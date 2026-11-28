@@ -486,7 +486,6 @@ body.controller-welcome .splitcontentright li .wiki, body.controller-welcome .sp
 body.controller-welcome .splitcontentright li .author, body.controller-welcome .splitcontentright p.author { font-size: var(--gb-fs-sm); color: var(--gb-muted); }
 
 /* ---------- error pages (404 / 403 / 422) ---------- */
-body:has(#content > p#errorExplanation) #main { justify-content: flex-start; }
 body:has(#content > p#errorExplanation) #main #content,
 body.gb-error-page #main #content {
   display: flex;

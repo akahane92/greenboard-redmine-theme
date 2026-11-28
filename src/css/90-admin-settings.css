@@ -15,7 +15,7 @@ body:has(#admin-menu) { --gb-form-label-w: 240px; --gb-t-label: var(--gb-form-la
    1. Admin shell — the admin menu becomes a left settings-nav card
    ===================================================================== */
 /* core lays #main out as flex row-reverse (sidebar first in DOM, shown right); admin wants it left */
-body:has(#sidebar #admin-menu) #main { flex-direction: row; align-items: flex-start; }
+body:has(#sidebar #admin-menu) #main { flex-direction: row; align-items: flex-start; justify-content: flex-start; }
 
 body:has(#sidebar #admin-menu) #sidebar {
   order: 0;
