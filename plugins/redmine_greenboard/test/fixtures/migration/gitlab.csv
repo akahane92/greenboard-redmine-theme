@@ -1,0 +1,4 @@
+Title,Description,Issue ID,IID,URL,State,Author,Author Username,Assignee,Assignee Username,Confidential,Locked,Due Date,Created At (UTC),Updated At (UTC),Closed At (UTC),Milestone,Weight,Labels,Time Estimate,Time Spent
+Login fails,"Steps:
+1. open the login page",501,1,https://gitlab.example.com/g/shop/-/issues/1,Open,John Smith,jsmith,Redmine Admin,admin,No,No,2026-11-10,2026-10-30 00:15:00,2026-11-02 09:00:00,,v1.0,,"bug,frontend",10800,5400
+Write docs,,502,2,https://gitlab.example.com/g/shop/-/issues/2,Closed,Outside Person,ext,,,No,No,,2026-10-31 01:00:00,2026-11-03 08:00:00,2026-11-03 08:00:00,,,docs,,

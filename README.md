@@ -111,6 +111,17 @@ npm ci            # 初回のみ（圧縮に使う esbuild を入れます。Nod
 `npm ci` をしていない場合は `npx` で同じ版の esbuild を取得して使います。
 共通部品（`15-c-*`）は 1 か所にだけ実装し、ページごとのファイルではレイアウトだけを指定する方針です（`docs/COMPONENTS.md`）。
 
+## プラグインのテスト
+
+`redmine_greenboard` のテストは Redmine 本体のテストの仕組みで動きます。Redmine 6 のソースの `plugins/` にこのプラグインを置き（シンボリックリンクでも構いません）、Redmine のディレクトリで実行します。
+
+```bash
+RAILS_ENV=test bin/rails db:create db:migrate
+bin/rails redmine:plugins:test NAME=redmine_greenboard
+```
+
+移行機能のテストは `plugins/redmine_greenboard/test/unit/migration/` にあります。各ツールのサンプル CSV（`test/fixtures/migration/`）を読み込み、取り込みの結果（「移行元キー」による二重取り込みの防止、元の日時の保持、通知メールを送らないこと）を確かめます。
+
 ## ライセンス
 
 GNU General Public License v2.0（Redmine と同じ）。`LICENSE` を参照してください。
