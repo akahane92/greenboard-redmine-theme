@@ -36,7 +36,7 @@
     var open = isOpen();
     if (btn) {
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      btn.setAttribute('aria-label', GB.t(open ? 'nav.closeMenu' : 'nav.openMenu'));
     }
     if (menu) {
       // 768–899 inside a project the closed drawer is the visible icon rail (95-responsive.css)
@@ -348,7 +348,7 @@
     btn.setAttribute('aria-controls', 'gb-flyout');
     if (!menu.id) menu.id = 'gb-flyout';
     menu.setAttribute('role', 'navigation');
-    menu.setAttribute('aria-label', 'メニュー');
+    menu.setAttribute('aria-label', GB.t('nav.menu'));
     menu.setAttribute('tabindex', '-1');
     syncState();
     decorateGeneralMenu();

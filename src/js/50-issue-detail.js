@@ -56,7 +56,7 @@
 
   // ---------- prev / next: « 前 | 12/14 | 次 » -> [‹] 12/14 [›] icon buttons ----------
   function npButton(src, dir) {
-    var label = dir === 'prev' ? '前の課題' : '次の課題';
+    var label = GB.t(dir === 'prev' ? 'issue.prev' : 'issue.next');
     var el;
     if (src && src.nodeType === 1 && src.tagName === 'A') {
       el = src;
@@ -286,7 +286,7 @@
       var sep = document.createElement('span');
       sep.className = 'gb-stat-sep';
       sep.setAttribute('aria-hidden', 'true');
-      sep.textContent = '・';
+      sep.textContent = GB.t('common.separator');
       stat.insertBefore(sep, n);
     });
   }
@@ -431,7 +431,7 @@
       n.textContent = n.textContent.replace(/\s*\(\s*$/, '（').replace(/^\s*\)\s*/, '）');
     });
     var label = li.querySelector(':scope > strong');
-    if (label && label.textContent.trim() === 'ステータス' && vals.length) {
+    if (label && /^(ステータス|Status)$/.test(label.textContent.trim()) && vals.length) {
       li.classList.add('gb-detail--status');
       loadStatusIds().then(function (map) {
         vals.forEach(function (i) {

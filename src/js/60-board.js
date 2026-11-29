@@ -133,7 +133,7 @@
     }
     var overdue = inner && inner.classList.contains('overdue');
     if (overdue) due.classList.add('is-overdue');
-    due.title = '期限日: ' + text + (overdue && text === dateText ? '（期限切れ）' : '');
+    due.title = GB.t('board.due', { date: text }) + (overdue && text === dateText ? GB.t('board.overdue') : '');
     var ic = icon('time', 'icon-svg gb-card-due__icon');
     if (ic) due.appendChild(ic);
     var label = document.createElement('span');
@@ -199,7 +199,7 @@
     var menu = header.querySelector('.js-contextmenu');
     if (menu) {
       // aria-label only: a title tooltip would stay open over the context menu this button opens
-      menu.setAttribute('aria-label', menu.getAttribute('title') || '操作');
+      menu.setAttribute('aria-label', menu.getAttribute('title') || GB.t('common.actions'));
       menu.removeAttribute('title');
     }
 
@@ -209,7 +209,7 @@
     if (project) {
       project.classList.add('gb-card-project');
       var pv = project.querySelector('.value');
-      if (pv) project.title = 'プロジェクト: ' + pv.textContent.trim();
+      if (pv) project.title = GB.t('board.project', { name: pv.textContent.trim() });
       if (subjectRow) subjectRow.insertAdjacentElement('afterend', project);
     }
 
@@ -228,7 +228,7 @@
     var name = userLink ? userLink.textContent.trim() : fieldValue(content, 'assigned_to');
     // grouped by 担当者: the swimlane title already shows who it is; unassigned = no avatar at all (§6.8)
     if (content.querySelector(':scope > .assigned_to') && groupBy() !== 'assigned_to' && name && name !== '-') {
-      foot.appendChild(avatar(name, '担当者: ' + name));
+      foot.appendChild(avatar(name, GB.t('board.assignee', { name: name })));
     }
     var cls = inner ? inner.className : '';
     var prio = fieldValue(content, 'priority');
@@ -236,7 +236,7 @@
     if (prio && prio !== '-') {
       var p = document.createElement('span');
       p.className = 'gb-card-prio';
-      p.title = '優先度: ' + prio;
+      p.title = GB.t('board.priority', { name: prio });
       p.textContent = prio;
       prioChip(p, level);
       foot.appendChild(p);
@@ -261,8 +261,8 @@
       th.removeAttribute('style'); // older builds wrote the colour inline
       var add = th.querySelector('a.add-issue-card');
       if (add) {
-        add.setAttribute('aria-label', '新しい課題');
-        add.title = '新しい課題';
+        add.setAttribute('aria-label', GB.t('board.newIssue'));
+        add.title = GB.t('board.newIssue');
       }
     });
     table.classList.add('gb-board');
@@ -319,10 +319,10 @@
       } else if (name && groupBy() === 'assigned_to') {
         // unassigned lane: core prints "(空)"; use the cards' wording
         Array.prototype.forEach.call(name.childNodes, function (n) {
-          if (n.nodeType === 3 && /[(（]\s*空\s*[)）]/.test(n.nodeValue)) {
+          if (n.nodeType === 3 && /[(（]\s*(空|blank)\s*[)）]/i.test(n.nodeValue)) {
             var t = document.createElement('span');
             t.className = 'gb-lane-empty';
-            t.textContent = '担当者なし';
+            t.textContent = GB.t('issues.noAssignee');
             name.replaceChild(t, n);
           }
         });
@@ -332,7 +332,7 @@
       if (exp && !exp.hasAttribute('role')) {
         exp.setAttribute('role', 'button');
         exp.setAttribute('tabindex', '0');
-        exp.setAttribute('aria-label', '折りたたみ');
+        exp.setAttribute('aria-label', GB.t('board.collapse'));
         exp.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); exp.click(); }
         });
@@ -363,7 +363,7 @@
       subject.dataset.gbSubject = '1';
       var label = content.querySelector('label[for="issue_subject"]');
       var word = label ? label.textContent.replace(/[*＊\s]/g, '') : '';
-      subject.setAttribute('placeholder', (word || '題名') + 'を入力');
+      subject.setAttribute('placeholder', GB.t('board.enterField', { field: word || GB.t('board.subject') }));
       // the plugin posts to the full issue form on errors; catch the common empty-subject case here
       subject.setAttribute('required', 'required');
     }

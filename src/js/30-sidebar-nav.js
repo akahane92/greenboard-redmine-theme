@@ -73,7 +73,7 @@
     // icon + label for each top-level item
     menu.querySelectorAll(':scope > ul > li > a').forEach(function (a) {
       var text = a.textContent.trim();
-      if (a.classList.contains('new-object')) text = '追加';
+      if (a.classList.contains('new-object')) text = GB.t('common.add');
       // no native title: the label is visible (expanded) or shown as a CSS tooltip (collapsed rail)
       a.removeAttribute('title');
       a.textContent = '';
@@ -127,11 +127,11 @@
     if (sprite) toggle.appendChild(svgIcon(sprite, 'chevrons-left', 'gb-nav-icon'));
     var tlabel = document.createElement('span');
     tlabel.className = 'gb-label';
-    tlabel.textContent = 'メニューを閉じる';
+    tlabel.textContent = GB.t('nav.closeMenu');
     toggle.appendChild(tlabel);
     function syncToggle() {
       var collapsed = document.documentElement.classList.contains('gb-nav-collapsed');
-      var text = collapsed ? 'メニューを開く' : 'メニューを閉じる';
+      var text = GB.t(collapsed ? 'nav.openMenu' : 'nav.closeMenu');
       // expanded: the label is visible, so no tooltip (it doubled the label); collapsed rail: tooltip only
       if (collapsed) toggle.title = text; else toggle.removeAttribute('title');
       toggle.setAttribute('aria-label', text);
@@ -158,7 +158,7 @@
     btn.setAttribute('aria-controls', 'sidebar-wrapper');
     function sync() {
       var collapsed = main.classList.contains('collapsedsidebar');
-      var text = collapsed ? 'サイドバーを開く' : 'サイドバーを閉じる';
+      var text = GB.t(collapsed ? 'nav.openSidebar' : 'nav.closeSidebar');
       btn.setAttribute('aria-label', text);
       btn.setAttribute('title', text);
       btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
@@ -218,7 +218,7 @@
     menu.id = 'main-menu';
     menu.className = 'tabs gb-app-nav';
     menu.setAttribute('role', 'navigation');
-    menu.setAttribute('aria-label', 'グローバルメニュー');
+    menu.setAttribute('aria-label', GB.t('nav.globalMenu'));
     menu.appendChild(ul);
     // mark the current page if it is one of the items
     var here = location.pathname.replace(/\/$/, '') || '/';

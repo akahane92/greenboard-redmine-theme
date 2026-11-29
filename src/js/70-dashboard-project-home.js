@@ -74,7 +74,7 @@
         all.className = 'gb-box-link';
         all.href = link.getAttribute('href');
         var data = GB.pageData();
-        all.textContent = (data.text && data.text.see_all) || 'すべて見る';
+        all.textContent = (data.text && data.text.see_all) || GB.t('dashboard.seeAll');
         h3.appendChild(all);
       }
     });
