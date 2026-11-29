@@ -37,6 +37,18 @@ module RedmineGreenboard
           super unless Quiet.active?
         end
       end
+
+      module WikiContentPatch
+        private
+
+        def send_notification_create
+          super unless Quiet.active?
+        end
+
+        def send_notification_update
+          super unless Quiet.active?
+        end
+      end
     end
   end
 end

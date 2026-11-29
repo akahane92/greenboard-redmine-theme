@@ -24,7 +24,9 @@ class GreenboardMigrationJob < ApplicationJob
 
   def collect(run, credentials)
     source = RedmineGreenboard::Migration::Sources.klass(run['source']).new(credentials, run)
-    data = source.collect
+    # days of work are read in the zone of the admin who started the run
+    zone = User.find_by(id: run['user_id'])&.time_zone || Time.zone
+    data = Time.use_zone(zone) { source.collect }
     run.write_data(data)
     run.log("collected #{data['issues'].size} issues")
     run.update('status' => 'ready', 'issue_count' => data['issues'].size, 'project_name' => data['project'])

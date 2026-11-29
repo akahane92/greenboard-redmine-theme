@@ -50,15 +50,217 @@ module RedmineGreenboard
           by_subject[src['subject']] ||= issue
           src['comments'].each { |c| add_comment(issue, src, c) }
           src['attachments'].each { |a| add_attachment(issue, src, a) }
+          Array(src['time_entries']).each { |t| add_time_entry(issue, src, t) } if time_activity
         rescue StandardError => e
           @counts['failed'] += 1
           @run.log("#{src['key'] || src['subject']}: #{e.class} #{e.message}")
         end
 
         link_parents(created, by_subject)
+        link_relations(key_field ? keyed_issues(key_field).merge(created) : created, by_subject) if @opt['import_relations']
         restore_dates
+        import_wiki(Array(@run.data['wiki_pages'])) if @opt['import_wiki']
+        import_files(Array(@run.data['files'])) if @opt['import_files']
         @run.progress(issues.size, issues.size)
         @counts.to_h
+      end
+
+      def enable_module(name)
+        return if @project.module_enabled?(name)
+
+        @project.enabled_module_names = @project.enabled_module_names | [name]
+      end
+
+      # --- time entries ---
+
+      def time_activity
+        return @time_activity if defined?(@time_activity)
+
+        @time_activity =
+          if @opt['import_time']
+            enable_module('time_tracking')
+            id = @opt['activity_id'].to_i
+            # a project may override (or switch off) a shared activity with its own copy
+            @project.activities.detect { |a| a.id == id || a.parent_id == id } || @project.activities.first
+          end
+        @run.log('time entries skipped: no time tracking activity') if @opt['import_time'] && @time_activity.nil?
+        @time_activity
+      end
+
+      def add_time_entry(issue, src, t)
+        user = user_for(t['user'])
+        comment = t['comment'].to_s
+        unless user || t['user'].nil?
+          who = t['user']['name'] || t['user']['login'] || t['user']['email']
+          comment = "元の記録者: #{who}#{comment.empty? ? '' : " — #{comment}"}"
+        end
+        user ||= issue.assigned_to.is_a?(User) && issue.assigned_to || @admin
+        # author = user: Redmine only checks membership when someone logs time for another
+        entry = TimeEntry.new(project: @project, issue: issue, user: user, author: user, activity: time_activity,
+                              hours: t['hours'], spent_on: t['spent_on'], comments: comment[0, 1024])
+        unless entry.save
+          # e.g. logging on a closed issue, a daily maximum or a future date — the source allowed it
+          @run.log("#{src['key'] || issue.subject}: time entry #{t['spent_on']} #{entry.errors.full_messages.join(', ')} — saved without validation")
+          entry.save(validate: false) or return
+        end
+        TimeEntry.where(id: entry.id).update_all(created_on: t['created_on'], updated_on: t['created_on']) if t['created_on']
+        @counts['time_entries'] += 1
+      rescue ActiveRecord::ActiveRecordError => e
+        @run.log("#{src['key'] || issue.subject}: time entry skipped (#{e.message})")
+      end
+
+      # --- relations ---
+
+      # key -> issue for issues an earlier run brought into this project
+      def keyed_issues(cf)
+        ids = CustomValue.where(custom_field_id: cf.id, customized_type: 'Issue', customized_id: @project.issues.select(:id))
+                         .where.not(value: [nil, '']).pluck(:value, :customized_id).to_h
+        found = Issue.where(id: ids.values).index_by(&:id)
+        ids.transform_values { |id| found[id] }.compact
+      end
+
+      def link_relations(by_key, by_subject)
+        Array(@created).each do |issue, src|
+          Array(src['relations']).each do |r|
+            other = by_key[r['key']] if r['key']
+            other ||= by_subject[r['subject']] if r['subject']
+            next unless other && other.id != issue.id
+
+            add_relation(issue, other, r['type'], src)
+          end
+        end
+      end
+
+      REVERSE = { 'blocked' => 'blocks', 'duplicated' => 'duplicates', 'copied_from' => 'copied_to' }.freeze
+
+      def add_relation(issue, other, type, src)
+        from, to = REVERSE.key?(type) ? [other, issue] : [issue, other]
+        type = REVERSE.fetch(type, type)
+        # both ends usually report the link; one relation per pair is enough
+        return if IssueRelation.where(issue_from_id: [from.id, to.id], issue_to_id: [from.id, to.id]).exists?
+
+        # fresh copies: an issue without a current journal writes no "relation added" history
+        rel = IssueRelation.new(issue_from: Issue.find(from.id), issue_to: Issue.find(to.id), relation_type: type)
+        if rel.save
+          @counts['relations'] += 1
+        else
+          @run.log("#{src['key'] || issue.subject}: relation to ##{other.id} skipped (#{rel.errors.full_messages.join(', ')})")
+        end
+      end
+
+      # --- wiki ---
+
+      def import_wiki(pages)
+        return if pages.empty?
+
+        enable_module('wiki')
+        wiki = @project.wiki || Wiki.create!(project: @project, start_page: 'Wiki')
+        fresh = wiki.pages.empty?
+        titles = {}
+        # parents first, so children can point at them
+        pages.sort_by { |p| p['path'].to_s.count('/') }.each do |src|
+          page = create_wiki_page(wiki, src, titles)
+          titles[src['path'] || src['title']] = page if page
+        end
+        start = titles['Home'] || titles['home'] || titles.values.first
+        wiki.update_column(:start_page, start.title) if fresh && start
+      end
+
+      # The page's own name, or its whole path when another page of this run took the name.
+      # A name that existed before the run means an earlier run brought it: skip.
+      def wiki_title(wiki, src)
+        @wiki_made ||= Set.new
+        clean = ->(s) { Wiki.titleize(s.to_s.gsub(%r{[,./?;|:\s]+}, '_'))[0, 200] }
+        base = clean.(src['title']).presence || 'Page'
+        return base unless wiki.find_page(base, with_redirect: false)
+        return nil unless @wiki_made.include?(base)
+
+        path = clean.(src['path'])
+        path.present? && !wiki.find_page(path, with_redirect: false) ? path : nil
+      end
+
+      def create_wiki_page(wiki, src, titles)
+        title = wiki_title(wiki, src)
+        unless title
+          @counts['wiki_skipped'] += 1
+          @run.log("wiki #{src['path']}: a page with this title exists, skipped")
+          return nil
+        end
+        author = user_for(src['author'])
+        text = body_with_origin(src['text'].to_s.strip.empty? ? '（本文なし）' : src['text'].to_s, src['author'], author, '元の作成者')
+        page = WikiPage.new(wiki: wiki, title: title, parent: titles[src['parent_title']])
+        content = WikiContent.new(page: page, author: author || @admin, text: text, comments: '移行')
+        # has_one :content does not autosave: save both or neither
+        WikiPage.transaction do
+          page.save!
+          content.page = page
+          content.save!
+        end
+        @wiki_made << title
+        add_container_files(page, src['attachments'], "wiki #{src['path']}")
+        if src['created_on'] || src['updated_on']
+          created = src['created_on'] || src['updated_on']
+          updated = src['updated_on'] || created
+          WikiPage.where(id: page.id).update_all(created_on: created)
+          WikiContent.where(id: content.id).update_all(updated_on: updated)
+          WikiContentVersion.where(wiki_content_id: content.id).update_all(updated_on: updated)
+        end
+        @counts['wiki_pages'] += 1
+        page
+      rescue ActiveRecord::ActiveRecordError => e
+        @run.log("wiki #{src['path']}: skipped (#{e.message})")
+        nil
+      end
+
+      # --- files ---
+
+      def import_files(files)
+        return if files.empty?
+
+        enable_module('files')
+        existing = @project.attachments.pluck(:filename, :filesize).to_set
+        files.each do |f|
+          path = File.join(@run.files_dir, File.basename(f['file'].to_s))
+          next unless File.file?(path)
+
+          if existing.include?([stored_name(f['filename']), File.size(path)])
+            @counts['files_skipped'] += 1
+            next
+          end
+          att = save_file(@project, f, path, "file #{f['dir']}#{f['filename']}") or next
+          att.update_column(:description, f['dir'].to_s.sub(%r{\A/}, '').sub(%r{/\z}, '')[0, 255]) if f['dir'].present? && f['dir'] != '/'
+          @counts['files'] += 1
+        end
+      end
+
+      # the name Redmine will store (it replaces characters such as ':' and '*')
+      def stored_name(name)
+        a = Attachment.new
+        a.filename = name.to_s
+        a.filename
+      end
+
+      def add_container_files(container, list, where)
+        Array(list).each do |a|
+          path = File.join(@run.files_dir, File.basename(a['file'].to_s))
+          next unless a['file'].present? && File.file?(path)
+
+          @counts['attachments'] += 1 if save_file(container, a, path, where)
+        end
+      end
+
+      def save_file(container, a, path, where)
+        File.open(path, 'rb') do |io|
+          att = Attachment.new(container: container, file: io, author: user_for(a['author']) || @admin)
+          att.filename = a['filename'].presence || File.basename(path)
+          att.content_type = Redmine::MimeType.of(att.filename).to_s
+          att.save!
+          att.update_column(:created_on, a['created_on']) if a['created_on']
+          att
+        end
+      rescue ActiveRecord::RecordInvalid => e
+        @run.log("#{where}: #{a['filename']} skipped (#{e.record.errors.full_messages.join(', ')})")
+        nil
       end
 
       def mapped(kind, value)

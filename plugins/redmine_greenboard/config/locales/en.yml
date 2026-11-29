@@ -7,7 +7,7 @@ en:
   gb_mig_via_api: API connection (also moves comments and attachments)
   gb_mig_file: CSV file
   gb_mig_csv_help_backlog: "Choose the CSV exported from Backlog's issue search results (Shift_JIS or UTF-8)."
-  gb_mig_csv_help_jira: "Choose the file from Jira's issue search: Export → CSV (all fields). Comments are imported too."
+  gb_mig_csv_help_jira: "Choose the file from Jira's issue search: Export → CSV (all fields). Comments, work logs and issue links are imported too."
   gb_mig_csv_help_gitlab: "Choose the file GitLab mails you after \"Export as CSV\" on the issue list. GitLab's CSV has no comments."
   gb_mig_csv_help_asana: "Choose the file from the Asana project's Export → CSV. Sections become statuses."
   gb_mig_url: URL
@@ -18,6 +18,9 @@ en:
   gb_mig_api_help_gitlab: "URL of your GitLab (blank for gitlab.com); project is its path (e.g. group/project). Use an access token with read_api."
   gb_mig_api_help_asana: "Project is the project URL or ID. Use a personal access token from the Asana developer console."
   gb_mig_api_note: "The key is used only while reading and is never stored in Redmine. A read-only key is recommended."
+  gb_mig_include: Besides issues
+  gb_mig_include_wiki: Also read the wiki and documents
+  gb_mig_include_files: Also read shared files
   gb_mig_export: Export for another tool
   gb_mig_export_format: Format
   gb_mig_export_help_backlog: "CSV for Backlog's bulk issue registration (250 issues per upload; statuses are not imported)."
@@ -43,6 +46,12 @@ en:
   gb_mig_result_members: Members added
   gb_mig_result_skipped: Skipped (already imported)
   gb_mig_result_failed: Failed
+  gb_mig_result_time_entries: Time entries
+  gb_mig_result_relations: Issue relations
+  gb_mig_result_wiki_pages: Wiki pages
+  gb_mig_result_files: Files
+  gb_mig_result_wiki_skipped: Wiki pages skipped (name taken)
+  gb_mig_result_files_skipped: Files skipped (already imported)
   gb_mig_open_issues: "Open the issues of %{project}"
   gb_mig_failed: The import failed
   gb_mig_retry: The collected data is still here, so you can import again (issues already imported are skipped).
@@ -61,6 +70,11 @@ en:
   gb_mig_opt_append_source: Link to the source issue at the end of the description
   gb_mig_opt_member_role: When the assignee is not a member
   gb_mig_opt_member_none: Leave unassigned
+  gb_mig_opt_time: "Import time entries (%{count})"
+  gb_mig_opt_activity: Activity for time entries
+  gb_mig_opt_relations: "Import issue relations (%{count}; counted from both ends, so fewer are created)"
+  gb_mig_opt_wiki: "Import wiki pages (%{count})"
+  gb_mig_opt_files: "Import shared files into the project's Files (%{count})"
   gb_mig_preview: Issues to import (first 10)
   gb_mig_key: Key
   gb_mig_start: Import

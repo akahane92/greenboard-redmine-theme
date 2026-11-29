@@ -29,13 +29,34 @@ module RedmineGreenboard
           labels: ['Labels'],
           parent: ['Parent', 'Parent id'],
           parent_key: ['Parent key'],
-          comment: ['Comment', 'Comment Body']
+          comment: ['Comment', 'Comment Body'],
+          log_work: ['Log Work', 'Worklog'],
+          time_spent: ['Time Spent', 'Time spent']
         }.freeze
+
+        LINK_COLUMN = /\A(inward|outward)issuelink/
+
+        # Jira link types by name -> Redmine relation, seen from the issue holding the link.
+        # "A clones B": A is the copy (copied_from B).
+        def self.link_relation(type_name, outward, key)
+          type =
+            case type_name.to_s.downcase
+            when /block/ then outward ? 'blocks' : 'blocked'
+            when /duplicat/ then outward ? 'duplicates' : 'duplicated'
+            when /clon/ then outward ? 'copied_from' : 'copied_to'
+            else 'relates'
+            end
+          Base.relation(type, key: key)
+        end
 
         def self.from_csv(table)
           raise Table::Error, 'missing Summary column' unless table.has?(H[:subject])
 
           id_to_key = table.rows.to_h { |r| [table.value(r, H[:id]), table.value(r, H[:key])] }
+          links = table.columns_matching(LINK_COLUMN).map do |i|
+            h = table.headers[i]
+            [i, h.match?(/\Aoutward/i), h[/\((.+)\)\s*\z/, 1].to_s]
+          end
           issues = table.rows.map do |row|
             parent = table.value(row, H[:parent_key]) || id_to_key[table.value(row, H[:parent])] || table.value(row, H[:parent])
             resolved = Base.time(table.value(row, H[:resolved]))
@@ -60,10 +81,33 @@ module RedmineGreenboard
               'created_on' => Base.time(table.value(row, H[:created])),
               'updated_on' => Base.time(table.value(row, H[:updated])),
               'closed_on' => resolved,
-              'comments' => table.values(row, H[:comment]).filter_map { |c| csv_comment(c) }
+              'comments' => table.values(row, H[:comment]).filter_map { |c| csv_comment(c) },
+              'time_entries' => csv_worklogs(table, row),
+              'relations' => links.filter_map do |i, outward, type|
+                v = row[i].to_s.strip
+                v.empty? ? nil : link_relation(type, outward, id_to_key[v] || v)
+              end
             )
           end
           { 'source' => 'jira', 'issues' => issues.reject { |i| i['subject'].blank? } }
+        end
+
+        # "comment;29/Nov/26 10:15 AM;<accountId or name>;<seconds>" per "Log Work" column — the
+        # comment may itself contain ';'. Without them, "Time Spent" becomes one entry.
+        def self.csv_worklogs(table, row)
+          logs = table.values(row, H[:log_work]).filter_map do |cell|
+            *comment, started, author, seconds = cell.split(';')
+            next if seconds.nil?
+
+            Base.time_entry(user: Base.person(login: author), spent_on: started, hours: Base.seconds_to_hours(seconds),
+                            comment: comment.join(';'), created_on: Base.time(started))
+          end
+          return logs if logs.any?
+
+          spent = Base.seconds_to_hours(table.value(row, H[:time_spent]))
+          date = table.value(row, H[:resolved]) || table.value(row, H[:updated])
+          [spent && Base.time_entry(user: Base.person(name: table.value(row, H[:assignee]), login: table.value(row, H[:assignee_id])),
+                                    spent_on: date, hours: spent, comment: 'Jira の作業時間（合計）')].compact
         end
 
         # "29/Nov/26 10:15 AM;<accountId or name>;body" — the body may itself contain ';'
@@ -80,7 +124,7 @@ module RedmineGreenboard
 
         FIELDS = %w[
           summary description issuetype status priority assignee reporter created updated duedate
-          resolutiondate labels fixVersions components parent attachment timeoriginalestimate comment
+          resolutiondate labels fixVersions components parent attachment timeoriginalestimate comment issuelinks
         ].freeze
 
         def initialize(params, run)
@@ -142,8 +186,30 @@ module RedmineGreenboard
             'closed_on' => Base.time(f['resolutiondate']),
             'url' => "#{@web}/browse/#{raw['key']}",
             'comments' => comments(raw['key'], media),
-            'attachments' => attachments.map { |a| a.except('jira_id') }
+            'attachments' => attachments.map { |a| a.except('jira_id') },
+            'time_entries' => worklogs(raw['key']),
+            'relations' => Array(f['issuelinks']).filter_map do |l|
+              other = l['outwardIssue'] || l['inwardIssue']
+              other && self.class.link_relation(l.dig('type', 'name'), l.key?('outwardIssue'), other['key'])
+            end
           )
+        end
+
+        def worklogs(key)
+          all = []
+          start = 0
+          loop do
+            page = @http.get_json("/rest/api/3/issue/#{key}/worklog", 'startAt' => start, 'maxResults' => 1000)
+            list = Array(page['worklogs'])
+            all.concat(list)
+            start += list.size
+            break if list.empty? || start >= page['total'].to_i
+          end
+          all.filter_map do |w|
+            Base.time_entry(user: api_person(w['author']), spent_on: w['started'],
+                            hours: Base.seconds_to_hours(w['timeSpentSeconds']), comment: Adf.to_markdown(w['comment']),
+                            created_on: Base.time(w['created']))
+          end
         end
 
         def api_person(u)

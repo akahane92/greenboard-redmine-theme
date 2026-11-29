@@ -29,6 +29,7 @@ class GreenboardMigrationsController < ApplicationController
     @mapper = Migration::Mapper.new(@run.data) if @run.importable?
     @projects = Project.active.sorted.to_a
     @roles = Role.givable.sorted.to_a
+    @activities = TimeEntryActivity.shared.active.sorted.to_a
   end
 
   def run
@@ -114,8 +115,9 @@ class GreenboardMigrationsController < ApplicationController
 
     # only the non-secret parts are kept on the run
     origin = [creds['url'], creds['project']].compact_blank.join(' / ')
+    include = Array(params[:include]).map(&:to_s) & Migration::Sources.includes(source)
     run = Migration::Run.create('source' => source, 'method' => 'api', 'user_id' => User.current.id,
-                                'origin' => origin[0, 200])
+                                'origin' => origin[0, 200], 'include' => include)
     run.log("collecting from #{Migration::Sources.name_of(source)}")
     GreenboardMigrationJob.perform_later(run.id, 'collect', creds)
     redirect_to greenboard_migration_path(run.id)
@@ -138,6 +140,11 @@ class GreenboardMigrationsController < ApplicationController
         'create_categories' => options[:create_categories] == '1',
         'force_closed' => options[:force_closed] == '1',
         'append_source' => options[:append_source] == '1',
+        'import_time' => options[:import_time] == '1',
+        'activity_id' => options[:activity_id].presence,
+        'import_relations' => options[:import_relations] == '1',
+        'import_wiki' => options[:import_wiki] == '1',
+        'import_files' => options[:import_files] == '1',
         'member_role_id' => options[:member_role_id].presence
       }
     }

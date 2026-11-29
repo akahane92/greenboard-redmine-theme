@@ -39,6 +39,7 @@ module RedmineGreenboard
 
       def initialize(data)
         @issues = Array(data['issues'])
+        @others = Array(data['wiki_pages']) + Array(data['files'])
       end
 
       def values(field)
@@ -53,6 +54,11 @@ module RedmineGreenboard
           add.(i['author'])
           i['comments'].each { |c| add.(c['author']) }
           i['attachments'].each { |a| add.(a['author']) }
+          Array(i['time_entries']).each { |t| add.(t['user']) }
+        end
+        @others.each do |x|
+          add.(x['author'])
+          Array(x['attachments']).each { |a| add.(a['author']) }
         end
         found
       end

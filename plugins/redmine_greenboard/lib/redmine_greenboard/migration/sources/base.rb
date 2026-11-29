@@ -17,9 +17,16 @@ module RedmineGreenboard
       #       'milestone', 'category', 'labels' => [], 'parent_key',
       #       'created_on' / 'updated_on' / 'closed_on' => ISO 8601,
       #       'url', 'comments' => [{ 'author' => person, 'created_on', 'body' }],
-      #       'attachments' => [{ 'filename', 'file' (name under run/files), 'author' => person, 'created_on' }]
+      #       'attachments' => [{ 'filename', 'file' (name under run/files), 'author' => person, 'created_on' }],
+      #       'time_entries' => [{ 'user' => person, 'spent_on' => 'YYYY-MM-DD', 'hours' => Float, 'comment',
+      #                            'created_on' }],
+      #       'relations' => [{ 'type' => one of RELATION_TYPES, 'key' => other issue's key,
+      #                         'subject' => its subject when the key is unknown (CSV) }]
       #     }],
-      #     'milestones' => [{ 'name', 'due_date', 'description', 'closed' }] }
+      #     'milestones' => [{ 'name', 'due_date', 'description', 'closed' }],
+      #     'wiki_pages' => [{ 'title', 'parent_title', 'text' (Markdown), 'author' => person,
+      #                       'created_on', 'updated_on', 'attachments' => [...] }],
+      #     'files' => [{ 'filename', 'file', 'dir', 'author' => person, 'created_on' }] }
       #
       #   person = { 'name', 'email', 'login' } (any may be nil)
       module Base
@@ -99,8 +106,51 @@ module RedmineGreenboard
 
         def issue(attrs)
           {
-            'comments' => [], 'attachments' => [], 'labels' => [], 'closed' => false
+            'comments' => [], 'attachments' => [], 'labels' => [], 'closed' => false,
+            'time_entries' => [], 'relations' => []
           }.merge(attrs.compact.transform_keys(&:to_s))
+        end
+
+        # Redmine's own relation names, read from the issue that carries the relation
+        RELATION_TYPES = %w[relates blocks blocked duplicates duplicated copied_to copied_from].freeze
+
+        def relation(type, key: nil, subject: nil)
+          type = 'relates' unless RELATION_TYPES.include?(type)
+          key = key.to_s.strip.presence
+          subject = subject.to_s.strip.presence
+          return nil unless key || subject
+
+          { 'type' => type, 'key' => key, 'subject' => subject }.compact
+        end
+
+        def time_entry(user:, spent_on:, hours:, comment: nil, created_on: nil)
+          hours = hours.to_f.round(2)
+          spent_on = local_date(spent_on)
+          return nil unless hours.positive? && spent_on
+
+          { 'user' => user, 'spent_on' => spent_on, 'hours' => hours,
+            'comment' => comment.to_s.strip.presence&.slice(0, 1000), 'created_on' => created_on }.compact
+        end
+
+        # The day work was done: a UTC timestamp ("…Z") is read in the importing admin's zone
+        # (09:00 JST is still the same day); one with its own offset keeps its local date.
+        def local_date(value)
+          v = value.to_s.strip
+          return Time.iso8601(v).in_time_zone(Time.zone).to_date.iso8601 if v.match?(/\A\d{4}-\d{2}-\d{2}T.*Z\z/)
+
+          date(v)
+        rescue ArgumentError
+          date(v)
+        end
+
+        # "A/B/C" (Backlog, GitLab) -> ["C", "A/B"]
+        def wiki_page(path:, text:, title: nil, author: nil, created_on: nil, updated_on: nil, attachments: [])
+          parts = path.to_s.split('/').map(&:strip).reject(&:empty?)
+          return nil if parts.empty?
+
+          { 'title' => title.presence || parts.last, 'parent_title' => parts[0..-2].join('/').presence, 'path' => parts.join('/'),
+            'text' => text.to_s, 'author' => author, 'created_on' => created_on, 'updated_on' => updated_on,
+            'attachments' => attachments }.compact
         end
 
         # Splits "a, b ,c" into ["a", "b", "c"]
