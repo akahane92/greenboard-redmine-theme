@@ -910,7 +910,7 @@ Rules
 - Modals < 600: full-screen sheet (radius 0, footer sticky). Menus: full-width bottom sheets are optional (P2).
 - Print (`@media print`, all rules in `css/97-print.css`): hide nav, top bar, sidebars, action bars, sticky bars, tabs other
   than the selected one, the comment box and avatars; content full width on white; prose 11pt black; project name as a 9pt
-  kicker; issue attributes as a ruled 2-column table (label cell #f2f2f2); tracker/status pills outlined black, not filled;
+  kicker; issue attributes as a ruled 2-column table (label cell #f2f2f2); tracker/status pills as black text with a grey outline, not filled;
   external link URLs printed after the link (not twice for bare URLs); relative times followed by the absolute time.
 
 Acceptance — responsive

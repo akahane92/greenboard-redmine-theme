@@ -77,10 +77,11 @@
 
   /* ---------- issue detail: subject + attributes table ---------- */
   .gb-issue-head { margin-bottom: 2mm !important; }
-  .gb-issue-head .badge { display: none !important; } /* 未完了: repeats the ステータス row */
+  .gb-issue-head .badge:not(.badge-private) { display: none !important; } /* 未完了: repeats the ステータス row (非公開 stays) */
   div.issue { border: 0 !important; box-shadow: none !important; padding: 0 !important; background: none !important; }
   div.issue .subject h3 { font-size: 16pt !important; line-height: 1.35 !important; color: #000 !important; }
-  div.issue p.author, #history .journal-header, #history .journal-header *, .wiki-update-info, div.wiki blockquote { color: #444 !important; }
+  div.issue p.author, #history .journal-header, #history .journal-header *, .wiki-update-info, div.wiki blockquote,
+  div.wiki blockquote :is(p, li, dt, dd) { color: #444 !important; }
 
   /* attributes as a ruled two-column table: label cell shaded, value cell plain */
   div.issue > div.attributes {
@@ -104,7 +105,12 @@
     border-bottom: 0.5pt solid #ccc;
     break-inside: avoid;
   }
-  div.issue > div.attributes .splitcontent > div > .attribute:last-child { border-bottom: 0; }
+  div.issue > div.attributes .splitcontent:not(:has(~ .splitcontent)) > div > .attribute:last-child { border-bottom: 0; }
+  /* full-width custom fields (long text: <hr><p><strong>label</strong></p><div.value>) sit outside .splitcontent: stacked, not the 2-column grid */
+  div.issue > div.attributes > .attribute { display: block !important; padding: 1.2mm 2mm !important; border-top: 0.5pt solid #999; border-bottom: 0; }
+  div.issue > div.attributes > .attribute > hr { display: none !important; }
+  div.issue > div.attributes > .attribute > p { margin: 0 0 1mm !important; font-size: 9.5pt; }
+  div.issue > div.attributes > .attribute > .value { display: block !important; padding: 0 !important; }
   div.issue > div.attributes .attribute :is(.label, .value) { width: auto !important; padding: 1.2mm 2mm !important; font-size: 9.5pt !important; }
   div.issue > div.attributes .attribute .label {
     background: #f2f2f2;
@@ -140,6 +146,7 @@
 
   /* history: print what the selected tab shows, with the tab's name as the section heading */
   #history { margin-top: 6mm !important; }
+  #history > h3 { display: none !important; } /* 履歴: the selected tab's name below is the heading */
   #history > .tabs { display: block !important; margin: 0 0 2mm !important; padding: 0 0 1mm !important; border: 0 !important; border-bottom: 0.5pt solid #999 !important; }
   #history > .tabs ul { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
   #history > .tabs li:not(:has(a.selected)) { display: none !important; }
@@ -182,6 +189,8 @@
   /* links: black underlined text; an external link prints its address after it instead of the underline
      (65-wiki.js marks bare autolinks with .gb-print-bare so their URL is not printed twice) */
   #content a, #content a:link, #content a:visited { color: #000 !important; }
+  /* metadata lines stay grey, links included */
+  #content :is(div.issue p.author, .wiki-update-info, #history .journal-header) a { color: #444 !important; }
   .wiki a, .wiki a:link, .wiki a:visited { text-decoration: underline !important; text-decoration-thickness: 0.5pt; }
   /* the screen's 12px "opens elsewhere" icon (65-wiki.css) means nothing on paper */
   div.wiki a.external::after { content: none; }
