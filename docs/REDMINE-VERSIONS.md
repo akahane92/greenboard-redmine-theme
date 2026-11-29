@@ -65,7 +65,7 @@ cd ../..
 | `dom-missing.txt` | テーマが参照しているのに、そのバージョンに見当たらない id・class |
 | `redmine.log` | Redmine のログ |
 
-`GB_KEEP=1` を付けるとテスト後もコンテナを残します（`http://127.0.0.1:3100`、`admin` / `greenboard-test`）。
+`GB_KEEP=1` を付けるとテスト後もコンテナを残します（`http://127.0.0.1:3100`、`admin` / `greenboard-test`。複数の対象を指定したときは 2 つ目から 3101、3102 … の順）。
 プロキシの内側で動かすときは `GB_BUILD_ARGS="--network host --build-arg HTTPS_PROXY=..."` で `docker build` に引数を渡せます。
 
 起動済みの Redmine に対して画面の確認だけを行うこともできます（`seed.rb` を実行済みであること）。

@@ -105,7 +105,7 @@ docker compose -f docker/compose.example.yaml up -d --build
 ### 複数の Redmine バージョンで確かめる
 
 ```bash
-./test/redmine-versions/run.sh          # 6.0 / 6.1 / 7.0 / 開発版（master）
+./test/redmine-versions/run.sh          # 6.0 / 6.1 / 7.0 / 開発版（master）/ 7.0 + redmine_issues_panel の開発版
 ```
 
 Docker で各バージョンを順に起動し、主要画面を 1280px と 375px で開いて、JavaScript のエラーや表示できない画面がないかを確かめます。

@@ -7,7 +7,8 @@
 # Needs Docker and Node.js with Playwright (cd test/redmine-versions && npm ci && npx playwright install chromium).
 # Results: test-results/<target>/ (screenshots, report.json, redmine.log). Exit code 1 if any target failed.
 #
-# Environment: GB_PORT (default 3100), GB_KEEP=1 keeps the containers running after the test,
+# Environment: GB_PORT (default 3100), GB_KEEP=1 keeps the containers running after the test (each target on
+#   its own port: GB_PORT, GB_PORT+1, ... in the order run),
 #   GB_BUILD_ARGS extra arguments for docker build (e.g. "--network host --build-arg HTTPS_PROXY=...").
 set -eu
 
@@ -32,7 +33,11 @@ if [ $# -eq 0 ]; then
 fi
 
 failed=''
+n=0
 for target in "$@"; do
+  # with GB_KEEP=1 the previous container still holds its port: give each target its own
+  if [ "${GB_KEEP:-}" = 1 ]; then PORT=$((${GB_PORT:-3100} + n)); fi
+  n=$((n + 1))
   line="$(target_line "$target")"
   image="$(echo "$line" | cut -d'|' -f2)"
   ref="$(echo "$line" | cut -d'|' -f3)"
@@ -56,8 +61,13 @@ for target in "$@"; do
     }
 
   docker rm -f "$name" >/dev/null 2>&1 || true
-  docker run -d --name "$name" -p "127.0.0.1:$PORT:3000" -e REDMINE_PLUGINS_MIGRATE=1 \
-    -e REDMINE_SECRET_KEY_BASE=greenboard-smoke-test-only "$tag" >/dev/null
+  if ! docker run -d --name "$name" -p "127.0.0.1:$PORT:3000" -e REDMINE_PLUGINS_MIGRATE=1 \
+      -e REDMINE_SECRET_KEY_BASE=greenboard-smoke-test-only "$tag" >/dev/null; then
+    echo "docker run failed (is port $PORT in use?)" >&2
+    failed="$failed $target"
+    docker rm -f "$name" >/dev/null 2>&1 || true
+    continue
+  fi
 
   # wait for the server (db:migrate and asset precompilation run first)
   i=0
@@ -68,13 +78,23 @@ for target in "$@"; do
       docker logs "$name" > "$out/redmine.log" 2>&1 || true
       tail -40 "$out/redmine.log" >&2
       failed="$failed $target"
-      docker rm -f "$name" >/dev/null 2>&1 || true
+      [ "${GB_KEEP:-}" = 1 ] || docker rm -f "$name" >/dev/null 2>&1 || true
       continue 2
     fi
     sleep 2
   done
 
-  docker exec -u redmine -e RAILS_ENV=production -e SECRET_KEY_BASE=greenboard-smoke-test-only "$name" bundle exec rails runner /usr/src/greenboard-test/seed.rb
+  # set -e would end the whole script here: record the failure and go on with the next target
+  # GB_ADMIN_PASSWORD (when set) goes to seed.rb too, so smoke.cjs logs in with the same password
+  if ! docker exec -u redmine -e RAILS_ENV=production -e SECRET_KEY_BASE=greenboard-smoke-test-only \
+      -e GB_ADMIN_PASSWORD "$name" \
+      bundle exec rails runner /usr/src/greenboard-test/seed.rb; then
+    echo "seed.rb failed" >&2
+    docker logs "$name" > "$out/redmine.log" 2>&1 || true
+    failed="$failed $target"
+    [ "${GB_KEEP:-}" = 1 ] || docker rm -f "$name" >/dev/null 2>&1 || true
+    continue
+  fi
 
   if ! node "$HERE/smoke.cjs" --base "http://127.0.0.1:$PORT" --label "$target" --out "$out"; then
     failed="$failed $target"
@@ -82,7 +102,7 @@ for target in "$@"; do
 
   # Redmine ids/classes the theme uses that this version no longer has (informational, does not fail)
   mkdir -p "$out/redmine-src"
-  for d in app lib public/javascripts public/stylesheets plugins; do
+  for d in app lib public/javascripts public/stylesheets plugins config/locales; do
     mkdir -p "$out/redmine-src/$(dirname "$d")"
     docker cp "$name:/usr/src/redmine/$d" "$out/redmine-src/$d" >/dev/null 2>&1 || true
   done

@@ -15,7 +15,9 @@ on:
     paths:
       - "themes/**"
       - "plugins/**"
+      - "src/**"
       - "test/redmine-versions/**"
+      - ".github/workflows/redmine-versions.yml"
   schedule:
     - cron: "0 18 * * 0" # Monday 03:00 JST: catches changes in Redmine master
   workflow_dispatch:

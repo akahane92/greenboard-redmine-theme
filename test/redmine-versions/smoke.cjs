@@ -102,7 +102,8 @@ async function firstIssuePath(page) {
     return a ? a.getAttribute('href') : null;
   });
   if (!href) throw new Error('no issue found in the demo project (did seed.rb run?)');
-  return href;
+  // href already carries Redmine's sub-path (if any): keep it as a full URL instead of appending it to BASE
+  return new URL(href, page.url()).href;
 }
 
 async function checkPage(context, def, vp, issuePath, outDir) {
@@ -123,10 +124,12 @@ async function checkPage(context, def, vp, issuePath, outDir) {
     }
   });
   page.on('requestfailed', (req) => {
+    // net::ERR_ABORTED: cancelled by a navigation or by closing the page, not a failure of the page
+    if (/ERR_ABORTED/.test((req.failure() || {}).errorText || '')) return;
     if (req.url().startsWith(origin)) errors.push('request failed: ' + req.url().slice(origin.length));
   });
 
-  const url = BASE + def.path.replace('{issue}', issuePath);
+  const url = def.path === '{issue}' ? issuePath : BASE + def.path;
   let status = 0;
   try {
     const res = await page.goto(url, { waitUntil: 'load' });
@@ -152,10 +155,10 @@ async function checkPage(context, def, vp, issuePath, outDir) {
       await page.waitForTimeout(500);
     }
     await page.screenshot({ path: shot });
-    return { page: def.name, viewport: vp.name, url: def.path, status, errors, overflow: check.overflow, screenshot: path.basename(shot) };
+    return { page: def.name, viewport: vp.name, url: def.path, status, errors: errors.slice(), overflow: check.overflow, screenshot: path.basename(shot) };
   } catch (e) {
     errors.push('failed to open: ' + e.message.split('\n')[0]);
-    return { page: def.name, viewport: vp.name, url: def.path, status, errors };
+    return { page: def.name, viewport: vp.name, url: def.path, status, errors: errors.slice() };
   } finally {
     await page.close();
   }
