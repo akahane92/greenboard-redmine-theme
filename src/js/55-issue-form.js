@@ -82,8 +82,11 @@
       setStatusData(status);
       var sp = status.parentNode;
       if (!sp.querySelector('.gb-quick')) {
+        // status names are data (Greenboard's defaults are Japanese whatever the UI language):
+        // accept the localized name and the default 処理済み
+        var doneNames = [GB.t('issueForm.doneStatus'), '処理済み'];
         var done = Array.prototype.find.call(status.options, function (o) {
-          return o.textContent.trim() === GB.t('issueForm.doneStatus');
+          return doneNames.indexOf(o.textContent.trim()) >= 0;
         });
         if (done && !done.selected) {
           var a = el('a', 'gb-quick', GB.t('issueForm.setStatus', { status: done.textContent.trim() }));

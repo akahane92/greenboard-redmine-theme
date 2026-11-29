@@ -12,7 +12,7 @@
   var dicts = { ja: {}, en: {} };
 
   function pageLang() {
-    var raw = String((document.documentElement && document.documentElement.lang) || 'ja').toLowerCase();
+    var raw = String((document.documentElement && document.documentElement.lang) || 'en').toLowerCase();
     if (dicts[raw]) return raw;
     var base = raw.split(/[-_]/)[0];
     return dicts[base] ? base : 'en';

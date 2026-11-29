@@ -59,7 +59,7 @@
     'drop.textCompact': 'or drag and drop',
     'editor.previewEmpty': 'Nothing to preview.',
     'filter.addPrompt': '+ Add filter',
-    'filter.conditions': '%{count} conditions',
+    'filter.conditions': '%{count} condition(s)',
     'filter.groupBy': 'Group: %{name}',
     'filter.saveQuery': 'Save custom query',
     'form.unset': 'Not set',

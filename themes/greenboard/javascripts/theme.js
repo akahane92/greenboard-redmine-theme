@@ -222,7 +222,7 @@
   var dicts = { ja: {}, en: {} };
 
   function pageLang() {
-    var raw = String((document.documentElement && document.documentElement.lang) || 'ja').toLowerCase();
+    var raw = String((document.documentElement && document.documentElement.lang) || 'en').toLowerCase();
     if (dicts[raw]) return raw;
     var base = raw.split(/[-_]/)[0];
     return dicts[base] ? base : 'en';
@@ -349,7 +349,7 @@
     'drop.textCompact': 'or drag and drop',
     'editor.previewEmpty': 'Nothing to preview.',
     'filter.addPrompt': '+ Add filter',
-    'filter.conditions': '%{count} conditions',
+    'filter.conditions': '%{count} condition(s)',
     'filter.groupBy': 'Group: %{name}',
     'filter.saveQuery': 'Save custom query',
     'form.unset': 'Not set',
@@ -3488,8 +3488,11 @@
       setStatusData(status);
       var sp = status.parentNode;
       if (!sp.querySelector('.gb-quick')) {
+        // status names are data (Greenboard's defaults are Japanese whatever the UI language):
+        // accept the localized name and the default 処理済み
+        var doneNames = [GB.t('issueForm.doneStatus'), '処理済み'];
         var done = Array.prototype.find.call(status.options, function (o) {
-          return o.textContent.trim() === GB.t('issueForm.doneStatus');
+          return doneNames.indexOf(o.textContent.trim()) >= 0;
         });
         if (done && !done.selected) {
           var a = el('a', 'gb-quick', GB.t('issueForm.setStatus', { status: done.textContent.trim() }));
