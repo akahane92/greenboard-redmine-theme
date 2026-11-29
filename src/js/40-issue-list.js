@@ -265,10 +265,9 @@
       tr.dataset.gbGroup = '1';
       avatarizeUsers(tr, 20);
       var name = tr.querySelector('span.name');
-      if (name && !name.children.length && /^\(\s*空\s*\)$|^\[?なし\]?$/.test(name.textContent.trim())) {
+      if (name && !name.children.length && /^\(\s*(空|blank)\s*\)$|^\[?(なし|none)\]?$/i.test(name.textContent.trim())) {
         name.classList.add('gb-group-blank');
-        name.textContent = /^(assigned_to|author)$/.test(gb) ? '担当者なし' : '未設定';
-        if (gb === 'author') name.textContent = '作成者なし';
+        name.textContent = blankLabel(gb);
       }
     });
   }
@@ -325,13 +324,13 @@
   }
 
   function blankLabel(kind) {
-    if (kind === 'assigned_to') return '担当者なし';
-    if (kind === 'author') return '作成者なし';
-    return '未設定';
+    if (kind === 'assigned_to') return GB.t('issues.noAssignee');
+    if (kind === 'author') return GB.t('issues.noAuthor');
+    return GB.t('form.unset');
   }
   function relabelBlankRows(root, kind) {
     root.querySelectorAll('td.name a, td.name').forEach(function (el) {
-      if (el.children.length || el.dataset.gbBlank || !/^\[\s*なし\s*\]$/.test(el.textContent.trim())) return;
+      if (el.children.length || el.dataset.gbBlank || !/^\[\s*(なし|none)\s*\]$/i.test(el.textContent.trim())) return;
       el.dataset.gbBlank = '1';
       el.classList.add('gb-group-blank');
       el.textContent = blankLabel(kind);
@@ -472,7 +471,7 @@
   }
   function tuneReportChart(chart, kind, statusIds) {
     var blank = blankLabel(kind);
-    var isBlank = function (t) { return typeof t === 'string' && /^\[\s*なし\s*\]$/.test(t.trim()); };
+    var isBlank = function (t) { return typeof t === 'string' && /^\[\s*(なし|none)\s*\]$/i.test(t.trim()); };
     var font = cssVar('--gb-font', 'sans-serif');
     var text2 = cssVar('--gb-text-2', '#55625e');
     var grid = cssVar('--gb-border', '#e0e5e3');
@@ -589,10 +588,10 @@
   // core mixes sprite arrows (→ ←) with text glyphs (⇈ ↑ ↓ ⇊) of different sizes; the four get the same sprite
   // arrow as → ← (rotated in CSS), so all six are one 16px icon set
   var MOVE = [
-    { re: /moveOptionTop/, icon: 'arrow-narrow-right', cls: 'gb-mv--top', label: '先頭へ移動' },
-    { re: /moveOptionUp/, icon: 'arrow-narrow-right', cls: 'gb-mv--up', label: '上へ移動' },
-    { re: /moveOptionDown/, icon: 'arrow-narrow-right', cls: 'gb-mv--down', label: '下へ移動' },
-    { re: /moveOptionBottom/, icon: 'arrow-narrow-right', cls: 'gb-mv--bottom', label: '末尾へ移動' }
+    { re: /moveOptionTop/, icon: 'arrow-narrow-right', cls: 'gb-mv--top', label: 'moveTop' },
+    { re: /moveOptionUp/, icon: 'arrow-narrow-right', cls: 'gb-mv--up', label: 'moveUp' },
+    { re: /moveOptionDown/, icon: 'arrow-narrow-right', cls: 'gb-mv--down', label: 'moveDown' },
+    { re: /moveOptionBottom/, icon: 'arrow-narrow-right', cls: 'gb-mv--bottom', label: 'moveBottom' }
   ];
   function decorateMoveButtons(root) {
     root.querySelectorAll('#list-definition .buttons button, .query-columns ~ .buttons button').forEach(function (b) {
@@ -601,7 +600,7 @@
       if (b.classList.contains('move-right') || b.classList.contains('move-left')) {
         b.dataset.gbMv = '1';
         b.classList.add('gb-mv');
-        var l = b.classList.contains('move-right') ? '表示する列に追加' : '表示する列から外す';
+        var l = GB.t(b.classList.contains('move-right') ? 'issues.addColumn' : 'issues.removeColumn');
         if (!b.title) b.title = l;
         if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', l);
         return;
@@ -612,8 +611,9 @@
         if (!icon) return;
         b.dataset.gbMv = '1';
         b.classList.add('gb-mv', d.cls);
-        b.title = d.label;
-        b.setAttribute('aria-label', d.label);
+        var label = GB.t('issues.' + d.label);
+        b.title = label;
+        b.setAttribute('aria-label', label);
         b.textContent = '';
         b.appendChild(icon);
         if (d.cls === 'gb-mv--top' || d.cls === 'gb-mv--bottom') {
@@ -656,13 +656,13 @@
   function watchContextMenu() {
     if (!document.body.classList.contains('controller-issues')) return;
     var menu = document.getElementById('context-menu');
-    if (!menu || menu.dataset.gbWatch || !window.MutationObserver) return;
+    if (!menu || menu.dataset.gbWatch) return;
     menu.dataset.gbWatch = '1';
     var sync = function () {
       var open = window.getComputedStyle(menu).display !== 'none' && menu.children.length > 0;
       document.body.classList.toggle('gb-cm-open', open);
     };
-    new window.MutationObserver(sync).observe(menu, { attributes: true, attributeFilter: ['style', 'class'], childList: true });
+    GB.observe(menu, { attributeFilter: ['style', 'class'], childList: true }, sync);
     sync();
   }
 
