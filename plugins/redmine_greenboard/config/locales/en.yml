@@ -1,4 +1,79 @@
 en:
+  gb_mig_menu: Migration
+  gb_mig_import: Import from another tool
+  gb_mig_source: Source
+  gb_mig_via: Method
+  gb_mig_via_csv: CSV file
+  gb_mig_via_api: API connection (also moves comments and attachments)
+  gb_mig_file: CSV file
+  gb_mig_csv_help_backlog: "Choose the CSV exported from Backlog's issue search results (Shift_JIS or UTF-8)."
+  gb_mig_csv_help_jira: "Choose the file from Jira's issue search: Export → CSV (all fields). Comments are imported too."
+  gb_mig_csv_help_gitlab: "Choose the file GitLab mails you after \"Export as CSV\" on the issue list. GitLab's CSV has no comments."
+  gb_mig_csv_help_asana: "Choose the file from the Asana project's Export → CSV. Sections become statuses."
+  gb_mig_url: URL
+  gb_mig_api_key: API key / token
+  gb_mig_source_project: Source project
+  gb_mig_api_help_backlog: "URL is the space URL (e.g. example.backlog.com); project is the project key (e.g. SHOP). Create the API key under Personal settings → API."
+  gb_mig_api_help_jira: "URL is the site URL (e.g. example.atlassian.net); project is the project key. Use your e-mail and an API token from id.atlassian.com."
+  gb_mig_api_help_gitlab: "URL of your GitLab (blank for gitlab.com); project is its path (e.g. group/project). Use an access token with read_api."
+  gb_mig_api_help_asana: "Project is the project URL or ID. Use a personal access token from the Asana developer console."
+  gb_mig_api_note: "The key is used only while reading and is never stored in Redmine. A read-only key is recommended."
+  gb_mig_export: Export for another tool
+  gb_mig_export_format: Format
+  gb_mig_export_help_backlog: "CSV for Backlog's bulk issue registration (250 issues per upload; statuses are not imported)."
+  gb_mig_export_help_jira: "CSV for Jira's CSV importer. Set the date format to yyyy-MM-dd HH:mm when importing. Users are written as e-mail addresses."
+  gb_mig_export_help_gitlab: "CSV for GitLab's issue import. Fields GitLab does not accept are appended to the description. Comments cannot be exported."
+  gb_mig_export_help_asana: "CSV for Asana's CSV import; map the columns in Asana's import screen."
+  gb_mig_history: Previous imports
+  gb_mig_origin: Imported from
+  gb_mig_status_collecting: Reading
+  gb_mig_status_ready: Waiting for mapping
+  gb_mig_status_importing: Importing
+  gb_mig_status_done: Done
+  gb_mig_status_failed: Failed
+  gb_mig_issue_count: "%{count} issues"
+  gb_mig_busy_collecting: "Reading data from the source. This page refreshes itself."
+  gb_mig_busy_importing: "Importing into Redmine. This page refreshes itself."
+  gb_mig_done: The import has finished.
+  gb_mig_result_issues: Issues
+  gb_mig_result_comments: Comments
+  gb_mig_result_attachments: Attachments
+  gb_mig_result_versions: Versions created
+  gb_mig_result_categories: Categories created
+  gb_mig_result_members: Members added
+  gb_mig_result_skipped: Skipped (already imported)
+  gb_mig_result_failed: Failed
+  gb_mig_open_issues: "Open the issues of %{project}"
+  gb_mig_failed: The import failed
+  gb_mig_retry: The collected data is still here, so you can import again (issues already imported are skipped).
+  gb_mig_log: Log
+  gb_mig_target: Target
+  gb_mig_target_help: "Try it on a test project first. No e-mail notifications are sent."
+  gb_mig_from: Source
+  gb_mig_to: Redmine
+  gb_mig_default_value: (default)
+  gb_mig_users_help: "Issues and comments by people without a matching user are created as the importing admin, with the original name at the top."
+  gb_mig_no_user: (no match)
+  gb_mig_opt_record_key: "Record the source key in the custom field \"移行元キー\" (prevents importing an issue twice)"
+  gb_mig_opt_versions: Create missing versions
+  gb_mig_opt_categories: Create missing categories (first label / component)
+  gb_mig_opt_force_closed: Give issues closed at the source a closed status
+  gb_mig_opt_append_source: Link to the source issue at the end of the description
+  gb_mig_opt_member_role: When the assignee is not a member
+  gb_mig_opt_member_none: Leave unassigned
+  gb_mig_preview: Issues to import (first 10)
+  gb_mig_key: Key
+  gb_mig_start: Import
+  gb_mig_start_confirm: Import the issues into the selected project?
+  gb_mig_error_source: Choose a source.
+  gb_mig_error_project: Choose a project.
+  gb_mig_error_busy: A running import cannot be deleted.
+  gb_mig_error_file: Choose a CSV file.
+  gb_mig_error_too_large: The file is too large (50 MB max).
+  gb_mig_error_no_issues: No issues were found. Check that the source matches the CSV.
+  gb_mig_error_csv: "The CSV could not be read (%{message}). Check that the source matches the CSV."
+  gb_mig_error_api_fields: Fill in every field the connection needs.
+  gb_mig_error_queue: "This Redmine stores jobs in a persistent queue, so API keys cannot be passed safely. Use a CSV file instead."
   label_my_page: Dashboard
   gb_projects: Projects
   gb_open_issues: Open

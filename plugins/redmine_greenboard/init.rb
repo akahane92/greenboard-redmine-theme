@@ -4,14 +4,21 @@ require File.expand_path('lib/redmine_greenboard/hooks', __dir__)
 require File.expand_path('lib/redmine_greenboard/locale_override', __dir__)
 require File.expand_path('lib/redmine_greenboard/query_name_patch', __dir__)
 require File.expand_path('lib/redmine_greenboard/gantt_patch', __dir__)
+require File.expand_path('lib/redmine_greenboard/migration/quiet', __dir__)
 
 Redmine::Plugin.register :redmine_greenboard do
   name 'Greenboard'
   author 'nerosui'
   description 'Greenboard テーマ用のダッシュボードブロックと既定値を提供します。'
-  version '0.2.0'
+  version '0.3.0'
   requires_redmine version_or_higher: '6.0'
+
+  menu :admin_menu, :greenboard_migrations, { controller: 'greenboard_migrations', action: 'index' },
+       caption: :gb_mig_menu, icon: 'import', html: { class: 'icon icon-import' }
 end
+
+# API keys / tokens typed into Administration → 移行 stay out of the request log
+Rails.application.config.filter_parameters += [:api_key]
 
 Redmine::MyPage.singleton_class.prepend(RedmineGreenboard::MyPagePatch)
 
@@ -20,6 +27,9 @@ Query.prepend(RedmineGreenboard::QueryNamePatch) unless Query <= RedmineGreenboa
 unless Redmine::Helpers::Gantt <= RedmineGreenboard::GanttPatch
   Redmine::Helpers::Gantt.prepend(RedmineGreenboard::GanttPatch)
 end
+
+Issue.prepend(RedmineGreenboard::Migration::Quiet::IssuePatch) unless Issue <= RedmineGreenboard::Migration::Quiet::IssuePatch
+Journal.prepend(RedmineGreenboard::Migration::Quiet::JournalPatch) unless Journal <= RedmineGreenboard::Migration::Quiet::JournalPatch
 
 ActiveSupport.on_load(:action_view) do
   include RedmineGreenboard::ViewHelper
