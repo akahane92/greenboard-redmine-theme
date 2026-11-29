@@ -133,6 +133,22 @@
   :root { --gb-dur-1: 0ms; --gb-dur-2: 0ms; }
 }
 
+/* === 01-i18n.css === */
+/* Wording that CSS draws itself (::before / ::after content). Japanese by default; other page
+   languages (<html lang>, written by Redmine) read English. Same keys as js/02-i18n-*.js. */
+:root {
+  --gb-copy-board-empty: "課題はありません";
+  --gb-copy-projects-legend: "凡例:";
+  --gb-copy-login-title: "アカウントにログイン";
+  --gb-copy-due-date: "期限日 ";
+}
+:root:not(:lang(ja)) {
+  --gb-copy-board-empty: "No issues";
+  --gb-copy-projects-legend: "Legend:";
+  --gb-copy-login-title: "Sign in to your account";
+  --gb-copy-due-date: "Due ";
+}
+
 /* === 10-global.css === */
 /* ==========================================================================
    10-global.css — base, layout frame and generic components (DESIGN.md §1–§2)
@@ -7338,7 +7354,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   justify-content: center;
 }
 .controller-issues_panel #content table.issues-panel:not(.gb-board--grouped) td.issue-card-receiver:not(:has(.issue-card:not(.add-issue-card))) > .issue-cards::before {
-  content: "課題はありません";
+  content: var(--gb-copy-board-empty);
   color: var(--gb-muted);
   font-size: 12px;
   white-space: nowrap;
@@ -14532,7 +14548,7 @@ body.controller-projects.action-index #content > p:has(.my-project), body.contro
   color: var(--gb-muted);
 }
 body.controller-projects.action-index #content > p:has(.my-project)::before,
-body.controller-projects.action-index #content > p.legend::before { content: "凡例:"; color: var(--gb-muted); }
+body.controller-projects.action-index #content > p.legend::before { content: var(--gb-copy-projects-legend); color: var(--gb-muted); }
 body.controller-projects.action-index #content > p:has(.my-project) .icon,
 body.controller-projects.action-index #content > p.legend .icon { display: inline-flex; align-items: center; gap: 4px; color: var(--gb-muted); font-size: var(--gb-fs-sm); }
 body.controller-projects.action-index #content > p .icon svg { width: 14px; height: 14px; }
@@ -15057,7 +15073,7 @@ dl#search-results dt:not(:has(> span.project)) > a { grid-row: 1; grid-column: 2
 /* login: a title under the mark, so the card does not open straight on a bare field label */
 body.action-login #login-form::before { margin-bottom: 12px; }
 body.action-login #login-form > form::before {
-  content: "アカウントにログイン";
+  content: var(--gb-copy-login-title);
   display: block;
   margin: 0 0 24px;
   text-align: center;
@@ -19077,7 +19093,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
   html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.due_date { order: 7; }
   html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.priority { order: 8; }
   html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td:is(.assigned_to, .due_date):empty { display: none; }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.due_date:not(:empty)::before { content: "期限日 "; color: var(--gb-muted); }
+  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.due_date:not(:empty)::before { content: var(--gb-copy-due-date); color: var(--gb-muted); }
   /* group headers and description / last-notes rows: full-width blocks */
   html body.controller-issues.action-index #content table.list.issues > tbody > tr.group { display: block; margin: 16px 0 8px; background: transparent; }
   html body.controller-issues.action-index #content table.list.issues > tbody > tr.group > td {

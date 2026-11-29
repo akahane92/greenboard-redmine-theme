@@ -207,6 +207,388 @@
   else runReady();
 })();
 
+// === 01-i18n.js ===
+// 01-i18n: wording for every string the theme adds to the page (DESIGN.md §4.4).
+// Public API (add only, never change signatures):
+//   GB.t(key, vars?)        -> the string for key in the page language; vars fill %{name} placeholders
+//   GB.tScope(prefix)       -> object whose properties read GB.t(prefix + '.' + name) when accessed
+//   GB.lang()               -> dictionary language in use ('ja' or 'en', or one added with GB.i18n.add)
+//   GB.i18n.add(lang, dict) -> add / override strings for a language ({ 'wiki.split': '...' })
+// Language: <html lang> (Redmine writes the user's language there). Unknown languages use English.
+// The redmine_greenboard plugin can override any key from Rails i18n (gb_js.* -> gb-data "i18n").
+// Lookup order: plugin override -> page language -> English -> Japanese -> the key itself.
+(function () {
+  var GB = window.GB = window.GB || {};
+  var dicts = { ja: {}, en: {} };
+
+  function pageLang() {
+    var raw = String((document.documentElement && document.documentElement.lang) || 'ja').toLowerCase();
+    if (dicts[raw]) return raw;
+    var base = raw.split(/[-_]/)[0];
+    return dicts[base] ? base : 'en';
+  }
+
+  // gb-data is printed by the plugin's html head hook, after theme.js: read it on first use once present.
+  var overrides = null;
+  function serverStrings() {
+    if (overrides) return overrides;
+    var el = document.getElementById('gb-data');
+    if (!el) return null;
+    var data = null;
+    try { data = JSON.parse(el.textContent); } catch (e) { data = null; }
+    overrides = (data && data.i18n && typeof data.i18n === 'object') ? data.i18n : {};
+    return overrides;
+  }
+
+  function fill(str, vars) {
+    if (!vars) return str;
+    return str.replace(/%\{(\w+)\}/g, function (m, name) {
+      return Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : m;
+    });
+  }
+
+  function has(obj, key) { return !!obj && Object.prototype.hasOwnProperty.call(obj, key) && typeof obj[key] === 'string'; }
+
+  GB.lang = pageLang;
+
+  GB.t = function (key, vars) {
+    var srv = serverStrings();
+    if (has(srv, key)) return fill(srv[key], vars);
+    var lang = pageLang();
+    var order = [lang, 'en', 'ja'];
+    for (var i = 0; i < order.length; i++) {
+      if (has(dicts[order[i]], key)) return fill(dicts[order[i]][key], vars);
+    }
+    return key;
+  };
+
+  GB.tScope = function (prefix) {
+    var scope = {};
+    var names = {};
+    Object.keys(dicts.ja).concat(Object.keys(dicts.en)).forEach(function (k) {
+      if (k.indexOf(prefix + '.') === 0) names[k.slice(prefix.length + 1)] = true;
+    });
+    Object.keys(names).forEach(function (name) {
+      Object.defineProperty(scope, name, {
+        enumerable: true,
+        get: function () { return GB.t(prefix + '.' + name); }
+      });
+    });
+    return scope;
+  };
+
+  GB.i18n = {
+    add: function (lang, dict) {
+      var l = String(lang || '').toLowerCase();
+      if (!l || !dict) return;
+      dicts[l] = dicts[l] || {};
+      Object.keys(dict).forEach(function (k) { dicts[l][k] = dict[k]; });
+    }
+  };
+})();
+
+// === 02-i18n-en.js ===
+// 02-i18n-en: English wording for GB.t (js/01-i18n.js). Keys are grouped by module prefix.
+(function () {
+  window.GB.i18n.add('en', {
+    'admin.desc.custom-fields': 'Add your own fields',
+    'admin.desc.enumerations': 'Priorities, activities and other choices',
+    'admin.desc.groups': 'Manage users together',
+    'admin.desc.info': 'Version and environment',
+    'admin.desc.issue-statuses': 'Define issue statuses',
+    'admin.desc.ldap-authentication': 'LDAP authentication settings',
+    'admin.desc.plugins': 'Installed plugins',
+    'admin.desc.projects': 'List and manage projects',
+    'admin.desc.roles': 'Set permissions per role',
+    'admin.desc.settings': 'System-wide settings',
+    'admin.desc.trackers': 'Issue types and the fields they use',
+    'admin.desc.users': 'Add, lock and set permissions for users',
+    'admin.desc.workflows': 'Status transitions and field permissions',
+    'admin.description': 'Description',
+    'admin.group.projects': 'Projects and issues',
+    'admin.group.system': 'System',
+    'admin.group.users': 'Users and permissions',
+    'admin.noAuthSources': 'No authentication modes yet',
+    'board.assignee': 'Assignee: %{name}',
+    'board.collapse': 'Collapse',
+    'board.due': 'Due date: %{date}',
+    'board.enterField': 'Enter %{field}',
+    'board.newIssue': 'New issue',
+    'board.overdue': ' (overdue)',
+    'board.priority': 'Priority: %{name}',
+    'board.project': 'Project: %{name}',
+    'board.subject': 'Subject',
+    'common.actions': 'Actions',
+    'common.add': 'Add',
+    'common.cancel': 'Cancel',
+    'common.close': 'Close',
+    'common.save': 'Save',
+    'common.separator': ' · ',
+    'dashboard.seeAll': 'See all',
+    'docs.cancel': 'Cancel',
+    'docs.close': 'Close',
+    'docs.commentPanel': 'Add a comment',
+    'docs.dropButton': 'Choose files',
+    'docs.dropText': 'Drag and drop files, or',
+    'docs.editDocument': 'Edit document',
+    'docs.editMessage': 'Edit message',
+    'docs.editNews': 'Edit news',
+    'docs.emptyBody': 'Please enter some content',
+    'docs.forums': 'Forums',
+    'docs.locked': 'Locked',
+    'docs.milestone': 'Milestone',
+    'docs.pickFile': 'Please choose a file',
+    'docs.readMore': 'Read more',
+    'docs.replyPanel': 'Write a reply',
+    'docs.sticky': 'Sticky',
+    'docs.writeComment': 'Add a comment…',
+    'docs.writeReply': 'Write a reply…',
+    'drop.button': 'Choose files',
+    'drop.buttonCompact': 'Attach files',
+    'drop.text': 'Drag and drop files, or',
+    'drop.textCompact': 'or drag and drop',
+    'editor.previewEmpty': 'Nothing to preview.',
+    'filter.addPrompt': '+ Add filter',
+    'filter.conditions': '%{count} conditions',
+    'filter.groupBy': 'Group: %{name}',
+    'filter.saveQuery': 'Save custom query',
+    'form.unset': 'Not set',
+    'header.allProjects': 'View all projects',
+    'header.newIssue': 'New issue',
+    'header.profile': 'Profile',
+    'header.projects': 'Projects',
+    'header.search': 'Search',
+    'header.searchProjects': 'Search projects',
+    'issue.next': 'Next issue',
+    'issue.prev': 'Previous issue',
+    'issueForm.addCategory': 'Add category',
+    'issueForm.addComment': 'Add a comment…',
+    'issueForm.addMilestone': 'Add milestone',
+    'issueForm.assignToMe': 'Assign to me',
+    'issueForm.clickToEditDescription': 'Click to edit the description',
+    'issueForm.copyOf': 'Copy of %{key}',
+    'issueForm.copyOptions': 'Copy options',
+    'issueForm.doneStatus': 'Resolved',
+    'issueForm.editAll': 'Edit all fields',
+    'issueForm.editDescription': 'Edit description',
+    'issueForm.editTitle': 'Edit issue',
+    'issueForm.filterByName': 'Filter by name',
+    'issueForm.hours': 'hours',
+    'issueForm.kbdAction': ' to %{action}',
+    'issueForm.notesPlaceholder': 'Comment (@ to notify a member)',
+    'issueForm.parentPlaceholder': 'Search by issue number or subject',
+    'issueForm.send': 'send',
+    'issueForm.setStatus': 'Set to %{status}',
+    'issueForm.showMore': 'Show %{count} more',
+    'issueForm.subjectPlaceholder': 'Enter a subject',
+    'issueForm.submitCompact': 'Submit',
+    'issueForm.timeCommentsPlaceholder': 'Note about the work',
+    'issueRow.key': 'Key',
+    'issues.addColumn': 'Add to selected columns',
+    'issues.moveBottom': 'Move to bottom',
+    'issues.moveDown': 'Move down',
+    'issues.moveTop': 'Move to top',
+    'issues.moveUp': 'Move up',
+    'issues.noAssignee': 'Unassigned',
+    'issues.noAuthor': 'No author',
+    'issues.removeColumn': 'Remove from selected columns',
+    'nav.closeMenu': 'Close menu',
+    'nav.closeSidebar': 'Close sidebar',
+    'nav.globalMenu': 'Global menu',
+    'nav.menu': 'Menu',
+    'nav.openMenu': 'Open menu',
+    'nav.openSidebar': 'Open sidebar',
+    'pages.back': 'Back to the previous page',
+    'pages.board': 'Board',
+    'pages.issues': 'Issues',
+    'pages.noDescription': 'No description',
+    'pages.wiki': 'Wiki',
+    'search.noResults': 'No matching results.',
+    'search.noResultsFor': 'No results match “%{q}”.',
+    'search.scope': 'Search in',
+    'search.toggleAll': 'Select / clear all',
+    'search.tryAgain': ' Try other keywords or search in other places.',
+    'welcome.dashboard': 'Dashboard',
+    'welcome.dashboardText': 'See your issues and recent updates.',
+    'welcome.issues': 'Issues',
+    'welcome.issuesText': 'Find issues across all projects.',
+    'welcome.lead': 'See your team\'s projects and issues in one place.',
+    'welcome.projects': 'Projects',
+    'welcome.projectsText': 'Open the projects you belong to.',
+    'wiki.actions': 'Actions',
+    'wiki.added': 'Added',
+    'wiki.anchor': 'Link to this heading',
+    'wiki.cancel': 'Cancel',
+    'wiki.collapse': 'Hide child pages',
+    'wiki.commentsPh': 'Note about the change (optional)',
+    'wiki.copy': 'Copy',
+    'wiki.deleteWiki': 'Delete wiki',
+    'wiki.expand': 'Show child pages',
+    'wiki.newShort': 'New page',
+    'wiki.next': 'Next',
+    'wiki.pages': 'Pages',
+    'wiki.previewBusy': 'Updating…',
+    'wiki.previewEmpty': 'Nothing to preview.',
+    'wiki.removed': 'Removed',
+    'wiki.revision': 'Revision',
+    'wiki.sidebarEdit': 'Edit sidebar',
+    'wiki.split': 'Side by side',
+    'wiki.splitTitle': 'Show the editor and preview side by side',
+    'wiki.toSave': 'to save'
+  });
+})();
+
+// === 02-i18n-ja.js ===
+// 02-i18n-ja: Japanese wording for GB.t (js/01-i18n.js). Keys are grouped by module prefix.
+(function () {
+  window.GB.i18n.add('ja', {
+    'admin.desc.custom-fields': '独自の入力項目を追加',
+    'admin.desc.enumerations': '優先度・作業分類などの選択肢',
+    'admin.desc.groups': 'ユーザーをまとめて管理',
+    'admin.desc.info': 'バージョンと動作環境',
+    'admin.desc.issue-statuses': '課題のステータスを定義',
+    'admin.desc.ldap-authentication': 'LDAP による認証の設定',
+    'admin.desc.plugins': 'インストール済みのプラグイン',
+    'admin.desc.projects': 'プロジェクトの一覧と管理',
+    'admin.desc.roles': 'ロールごとの権限を設定',
+    'admin.desc.settings': 'システム全体の設定',
+    'admin.desc.trackers': '課題の種類と使用する項目',
+    'admin.desc.users': 'ユーザーの追加・ロック・権限',
+    'admin.desc.workflows': 'ステータスの遷移と項目の権限',
+    'admin.description': '説明',
+    'admin.group.projects': 'プロジェクトと課題',
+    'admin.group.system': 'システム',
+    'admin.group.users': 'ユーザーと権限',
+    'admin.noAuthSources': '認証方式はまだ登録されていません',
+    'board.assignee': '担当者: %{name}',
+    'board.collapse': '折りたたみ',
+    'board.due': '期限日: %{date}',
+    'board.enterField': '%{field}を入力',
+    'board.newIssue': '新しい課題',
+    'board.overdue': '（期限切れ）',
+    'board.priority': '優先度: %{name}',
+    'board.project': 'プロジェクト: %{name}',
+    'board.subject': '題名',
+    'common.actions': '操作',
+    'common.add': '追加',
+    'common.cancel': 'キャンセル',
+    'common.close': '閉じる',
+    'common.save': '保存',
+    'common.separator': '・',
+    'dashboard.seeAll': 'すべて見る',
+    'docs.cancel': 'キャンセル',
+    'docs.close': '閉じる',
+    'docs.commentPanel': 'コメントを追加',
+    'docs.dropButton': 'ファイルを選択',
+    'docs.dropText': 'ファイルをドラッグ＆ドロップ、または',
+    'docs.editDocument': '文書の編集',
+    'docs.editMessage': 'メッセージの編集',
+    'docs.editNews': 'ニュースの編集',
+    'docs.emptyBody': '内容を入力してください',
+    'docs.forums': 'フォーラム',
+    'docs.locked': 'ロック',
+    'docs.milestone': 'マイルストーン',
+    'docs.pickFile': 'ファイルを選択してください',
+    'docs.readMore': '続きを読む',
+    'docs.replyPanel': '返答を書く',
+    'docs.sticky': 'スティッキー',
+    'docs.writeComment': 'コメントを追加…',
+    'docs.writeReply': '返答を書く…',
+    'drop.button': 'ファイルを選択',
+    'drop.buttonCompact': 'ファイルを添付',
+    'drop.text': 'ファイルをドラッグ＆ドロップ、または',
+    'drop.textCompact': 'またはドラッグ＆ドロップ',
+    'editor.previewEmpty': 'プレビューする内容がありません。',
+    'filter.addPrompt': '＋ フィルタを追加',
+    'filter.conditions': '%{count}件の条件',
+    'filter.groupBy': 'グループ: %{name}',
+    'filter.saveQuery': 'カスタムクエリを保存',
+    'form.unset': '未設定',
+    'header.allProjects': 'プロジェクト一覧を見る',
+    'header.newIssue': '課題の追加',
+    'header.profile': 'プロフィール',
+    'header.projects': 'プロジェクト',
+    'header.search': '検索',
+    'header.searchProjects': 'プロジェクトを検索',
+    'issue.next': '次の課題',
+    'issue.prev': '前の課題',
+    'issueForm.addCategory': 'カテゴリを追加',
+    'issueForm.addComment': 'コメントを追加…',
+    'issueForm.addMilestone': 'マイルストーンを追加',
+    'issueForm.assignToMe': '私が担当',
+    'issueForm.clickToEditDescription': 'クリックして説明を編集',
+    'issueForm.copyOf': '%{key} をコピー',
+    'issueForm.copyOptions': 'コピーのオプション',
+    'issueForm.doneStatus': '処理済み',
+    'issueForm.editAll': 'すべての項目を編集',
+    'issueForm.editDescription': '説明を編集',
+    'issueForm.editTitle': '課題の編集',
+    'issueForm.filterByName': '名前で絞り込み',
+    'issueForm.hours': '時間',
+    'issueForm.kbdAction': ' で%{action}',
+    'issueForm.notesPlaceholder': 'コメント（@ でメンバーに通知）',
+    'issueForm.parentPlaceholder': '課題番号または題名で検索',
+    'issueForm.send': '送信',
+    'issueForm.setStatus': '%{status}に設定',
+    'issueForm.showMore': 'ほか %{count} 件を表示',
+    'issueForm.subjectPlaceholder': '題名を入力',
+    'issueForm.submitCompact': '登録',
+    'issueForm.timeCommentsPlaceholder': '作業内容のメモ',
+    'issueRow.key': 'キー',
+    'issues.addColumn': '表示する列に追加',
+    'issues.moveBottom': '末尾へ移動',
+    'issues.moveDown': '下へ移動',
+    'issues.moveTop': '先頭へ移動',
+    'issues.moveUp': '上へ移動',
+    'issues.noAssignee': '担当者なし',
+    'issues.noAuthor': '作成者なし',
+    'issues.removeColumn': '表示する列から外す',
+    'nav.closeMenu': 'メニューを閉じる',
+    'nav.closeSidebar': 'サイドバーを閉じる',
+    'nav.globalMenu': 'グローバルメニュー',
+    'nav.menu': 'メニュー',
+    'nav.openMenu': 'メニューを開く',
+    'nav.openSidebar': 'サイドバーを開く',
+    'pages.back': '前のページに戻る',
+    'pages.board': 'ボード',
+    'pages.issues': '課題',
+    'pages.noDescription': '説明はありません',
+    'pages.wiki': 'Wiki',
+    'search.noResults': '一致する結果はありません。',
+    'search.noResultsFor': '「%{q}」に一致する結果はありません。',
+    'search.scope': '検索対象',
+    'search.toggleAll': 'すべて選択/解除',
+    'search.tryAgain': 'キーワードや検索対象を変えてお試しください。',
+    'welcome.dashboard': 'ダッシュボード',
+    'welcome.dashboardText': '自分の課題と最近の更新を確認します。',
+    'welcome.issues': '課題',
+    'welcome.issuesText': 'すべてのプロジェクトの課題を探します。',
+    'welcome.lead': 'チームのプロジェクトと課題を、ここからまとめて確認できます。',
+    'welcome.projects': 'プロジェクト',
+    'welcome.projectsText': '参加しているプロジェクトを開きます。',
+    'wiki.actions': '操作',
+    'wiki.added': '追加',
+    'wiki.anchor': 'この見出しへのリンク',
+    'wiki.cancel': 'キャンセル',
+    'wiki.collapse': '子ページを隠す',
+    'wiki.commentsPh': '変更内容のメモ（任意）',
+    'wiki.copy': 'コピー',
+    'wiki.deleteWiki': 'Wikiを削除',
+    'wiki.expand': '子ページを表示',
+    'wiki.newShort': '新規ページ',
+    'wiki.next': '次へ',
+    'wiki.pages': 'ページ',
+    'wiki.previewBusy': '更新中…',
+    'wiki.previewEmpty': 'プレビューする内容がありません。',
+    'wiki.removed': '削除',
+    'wiki.revision': 'リビジョン',
+    'wiki.sidebarEdit': 'サイドバーを編集',
+    'wiki.split': '並べて表示',
+    'wiki.splitTitle': 'エディタとプレビューを並べて表示',
+    'wiki.toSave': 'で保存'
+  });
+})();
+
 // === 15-c-comment.js ===
 // 15-c-comment: the collapsed comment entry row (owner: c-comment, DESIGN §6.10, ACCEPTANCE K1).
 // One builder for /issues/:id, /news/:id and /boards/:id/topics/:id; styled only by css/15-c-comment.css.
@@ -274,7 +656,6 @@
   var NARROW = 600;
   var CHEVRON = 28;
   var HELP_ROOM = 32; // css/15-c-editor.css: .jstElements padding-right on the tab line
-  var PREVIEW_EMPTY = 'プレビューする内容がありません。';
   var FIELD_SIZING = !!(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'));
 
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
@@ -406,8 +787,8 @@
 
   function fixEmptyPreview(root) {
     each(root.querySelectorAll('.jstBlock .wiki-preview > p:only-child'), function (p) {
-      if (p.dataset.gbEmpty || !/^プレビューするものがありません。?$/.test(p.textContent.trim())) return;
-      p.textContent = PREVIEW_EMPTY;
+      if (p.dataset.gbEmpty || !/^(プレビューするものがありません。?|Nothing to preview\.?)$/.test(p.textContent.trim())) return;
+      p.textContent = GB.t('editor.previewEmpty');
       p.classList.add('empty-preview');
       p.dataset.gbEmpty = '1';
     });
@@ -460,8 +841,6 @@
 (function () {
   var GB = window.GB;
   if (!GB) return;
-  var SAVE_LABEL = 'カスタムクエリを保存';
-  var ADD_PROMPT = '＋ フィルタを追加';
   var PHONE = '(max-width: 767px)';
 
   function isPhone() { return !!(window.matchMedia && window.matchMedia(PHONE).matches); }
@@ -486,10 +865,10 @@
 
   function summarize(form) {
     var n = checkedFilters(form).length;
-    legendSummary(legendOf(form, 'filters'), n ? n + '件の条件' : '');
+    legendSummary(legendOf(form, 'filters'), n ? GB.t('filter.conditions', { count: n }) : '');
     var group = form.querySelector('select#group_by');
     var opt = group && group.value ? group.options[group.selectedIndex] : null;
-    legendSummary(legendOf(form, 'options'), opt ? 'グループ: ' + opt.textContent.trim() : '');
+    legendSummary(legendOf(form, 'options'), opt ? GB.t('filter.groupBy', { name: opt.textContent.trim() }) : '');
   }
 
   function decoratePrompt(form) {
@@ -497,7 +876,7 @@
     if (!sel || sel.dataset.gbPrompt) return;
     sel.dataset.gbPrompt = '1';
     var blank = sel.querySelector('option[value=""]');
-    if (blank && !blank.textContent.trim()) blank.textContent = ADD_PROMPT;
+    if (blank && !blank.textContent.trim()) blank.textContent = GB.t('filter.addPrompt');
   }
 
   function decorateSave(form) {
@@ -505,7 +884,7 @@
     if (!save || save.dataset.gbSave) return;
     save.dataset.gbSave = '1';
     var label = save.querySelector('.icon-label');
-    var text = (label && label.textContent.trim()) || save.textContent.trim() || SAVE_LABEL;
+    var text = (label && label.textContent.trim()) || save.textContent.trim() || GB.t('filter.saveQuery');
     save.title = text;
     save.setAttribute('aria-label', text);
   }
@@ -593,9 +972,9 @@
 //   GB.form.labelText(label)     -> the label's text without the marker
 (function () {
   var GB = window.GB;
-  var UNSET_LABEL = '未設定';
   var PROMPT = /^-+\s.*\s-+$/;
-  var NONE = 'なし';
+  // core's label_none: 「なし」 (ja) / "none" (en)
+  var NONE = /^(なし|none)$/i;
   // 「なし」 here is a real choice (no formatting / no compression), not "no value": keep the wording
   var NONE_KEEP = '#settings_text_formatting, #settings_wiki_compression';
   // an empty-value first option that is a concrete choice shown in normal colour (§6.2):
@@ -618,7 +997,7 @@
   function noneOption(select) {
     var o = select.options[0];
     if (!o || o.value !== '' || o.dataset.gbUnset || isFilterForm(select) || select.matches(NONE_KEEP)) return null;
-    return (o.label || '').trim() === NONE ? o : null;
+    return NONE.test((o.label || '').trim()) ? o : null;
   }
 
   function isFilterForm(select) {
@@ -660,7 +1039,7 @@
   function decorate(root) {
     Array.prototype.forEach.call((root || document).querySelectorAll('select:not([multiple])'), function (select) {
       if (select.matches(SKIP) || (select.size && select.size > 1)) return;
-      if (!labelBlank(select, UNSET_LABEL)) muteOwnWording(select);
+      if (!labelBlank(select, GB.t('form.unset'))) muteOwnWording(select);
     });
   }
 
@@ -682,7 +1061,7 @@
 
   GB.form = {
     labelBlank: labelBlank, syncUnset: syncUnset, markRequired: markRequired, labelText: labelText,
-    UNSET_LABEL: UNSET_LABEL
+    get UNSET_LABEL() { return GB.t('form.unset'); }
   };
 
   GB.ready(function () {
@@ -702,7 +1081,7 @@
 // on its <p> (set by the issue form and the board modal), the dot is CSS (15-c-issue-row.css).
 (function () {
   var GB = window.GB;
-  var KEY_LABEL = 'キー';
+  function keyLabel() { return GB.t('issueRow.key'); }
 
   // ---------- I3: 「キー」 header wherever a column lists issue keys ----------
   function relabelKeyHeaders(root) {
@@ -714,15 +1093,15 @@
       // and its arrow stay as they are
       var walker = document.createTreeWalker(th, NodeFilter.SHOW_TEXT);
       for (var n = walker.nextNode(); n; n = walker.nextNode()) {
-        if (n.nodeValue.trim() === '#') n.nodeValue = KEY_LABEL;
+        if (n.nodeValue.trim() === '#') n.nodeValue = keyLabel();
       }
-      if (a && a.title) a.title = a.title.replace('"#"', '"' + KEY_LABEL + '"');
+      if (a && a.title) a.title = a.title.replace('"#"', '"' + keyLabel() + '"');
     });
     // column pickers (オプション → 項目, available / selected) and sort selects
     (root || document).querySelectorAll('select option').forEach(function (o) {
       if (o.value === 'id' && o.textContent.trim() === '#') {
-        o.textContent = KEY_LABEL;
-        if (o.label) o.label = KEY_LABEL;
+        o.textContent = keyLabel();
+        if (o.label) o.label = keyLabel();
       }
     });
   }
@@ -1139,7 +1518,7 @@
       if (ic && !a.querySelector('svg')) a.insertBefore(ic, a.firstChild);
       menu.appendChild(a);
     }
-    var profile = el('a', '', 'プロフィール');
+    var profile = el('a', '', GB.t('header.profile'));
     profile.href = loggedAs.getAttribute('href');
     item(profile, 'user');
     var logout = null;
@@ -1211,7 +1590,7 @@
     if (search) {
       var q = search.querySelector('input#q');
       if (q) {
-        if (!q.getAttribute('placeholder')) q.setAttribute('placeholder', '検索');
+        if (!q.getAttribute('placeholder')) q.setAttribute('placeholder', GB.t('header.search'));
         q.setAttribute('autocomplete', 'off');
       }
       // the visually hidden "検索" link must not be an invisible tab stop
@@ -1228,7 +1607,7 @@
       add.href = projectNew ? projectNew.getAttribute('href') : '/issues/new';
       var ic = GB.icon('add', 'gb-nav-icon');
       if (ic) add.appendChild(ic);
-      add.appendChild(el('span', '', '課題の追加'));
+      add.appendChild(el('span', '', GB.t('header.newIssue')));
       tools.appendChild(add);
     }
 
@@ -1242,7 +1621,6 @@
     document.documentElement.classList.add('gb-header-ready');
   }
 
-  var ALL_PROJECTS_LINK = 'プロジェクト一覧を見る';
 
   // project jump: keyboard reachable button (core trigger is a plain span), shorter idle label
   function enhanceProjectJump(jump) {
@@ -1260,13 +1638,13 @@
     if (!inProject) {
       trigger.setAttribute('aria-label', label.replace(/[.…]+$/, ''));
       trigger.setAttribute('title', label.replace(/[.…]+$/, ''));
-      trigger.textContent = 'プロジェクト';
+      trigger.textContent = GB.t('header.projects');
     } else {
       trigger.setAttribute('title', label);
     }
     var input = jump.querySelector('#projects-quick-search');
-    if (input && !input.getAttribute('aria-label')) input.setAttribute('aria-label', 'プロジェクトを検索');
-    if (input && !input.getAttribute('placeholder')) input.setAttribute('placeholder', 'プロジェクトを検索');
+    if (input && !input.getAttribute('aria-label')) input.setAttribute('aria-label', GB.t('header.searchProjects'));
+    if (input && !input.getAttribute('placeholder')) input.setAttribute('placeholder', GB.t('header.searchProjects'));
     trigger.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -1277,7 +1655,8 @@
       // the footer link repeated the 「全プロジェクト」 section heading right above it
       var relabelAll = function () {
         content.querySelectorAll('.drdn-items.all-projects > a').forEach(function (a) {
-          if (a.textContent.trim() !== ALL_PROJECTS_LINK) a.textContent = ALL_PROJECTS_LINK;
+          var label = GB.t('header.allProjects');
+          if (a.textContent.trim() !== label) a.textContent = label;
         });
       };
       relabelAll();
@@ -1410,7 +1789,7 @@
     }
     var close = el('button', 'gb-toast__close', '×');
     close.type = 'button';
-    close.setAttribute('aria-label', '閉じる');
+    close.setAttribute('aria-label', GB.t('common.close'));
     n.appendChild(close);
     var timer = null, left = 5000, started = 0;
     function dismiss() {
@@ -1554,7 +1933,7 @@
     // icon + label for each top-level item
     menu.querySelectorAll(':scope > ul > li > a').forEach(function (a) {
       var text = a.textContent.trim();
-      if (a.classList.contains('new-object')) text = '追加';
+      if (a.classList.contains('new-object')) text = GB.t('common.add');
       // no native title: the label is visible (expanded) or shown as a CSS tooltip (collapsed rail)
       a.removeAttribute('title');
       a.textContent = '';
@@ -1608,11 +1987,11 @@
     if (sprite) toggle.appendChild(svgIcon(sprite, 'chevrons-left', 'gb-nav-icon'));
     var tlabel = document.createElement('span');
     tlabel.className = 'gb-label';
-    tlabel.textContent = 'メニューを閉じる';
+    tlabel.textContent = GB.t('nav.closeMenu');
     toggle.appendChild(tlabel);
     function syncToggle() {
       var collapsed = document.documentElement.classList.contains('gb-nav-collapsed');
-      var text = collapsed ? 'メニューを開く' : 'メニューを閉じる';
+      var text = GB.t(collapsed ? 'nav.openMenu' : 'nav.closeMenu');
       // expanded: the label is visible, so no tooltip (it doubled the label); collapsed rail: tooltip only
       if (collapsed) toggle.title = text; else toggle.removeAttribute('title');
       toggle.setAttribute('aria-label', text);
@@ -1639,7 +2018,7 @@
     btn.setAttribute('aria-controls', 'sidebar-wrapper');
     function sync() {
       var collapsed = main.classList.contains('collapsedsidebar');
-      var text = collapsed ? 'サイドバーを開く' : 'サイドバーを閉じる';
+      var text = GB.t(collapsed ? 'nav.openSidebar' : 'nav.closeSidebar');
       btn.setAttribute('aria-label', text);
       btn.setAttribute('title', text);
       btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
@@ -1699,7 +2078,7 @@
     menu.id = 'main-menu';
     menu.className = 'tabs gb-app-nav';
     menu.setAttribute('role', 'navigation');
-    menu.setAttribute('aria-label', 'グローバルメニュー');
+    menu.setAttribute('aria-label', GB.t('nav.globalMenu'));
     menu.appendChild(ul);
     // mark the current page if it is one of the items
     var here = location.pathname.replace(/\/$/, '') || '/';
@@ -2046,10 +2425,9 @@
       tr.dataset.gbGroup = '1';
       avatarizeUsers(tr, 20);
       var name = tr.querySelector('span.name');
-      if (name && !name.children.length && /^\(\s*空\s*\)$|^\[?なし\]?$/.test(name.textContent.trim())) {
+      if (name && !name.children.length && /^\(\s*(空|blank)\s*\)$|^\[?(なし|none)\]?$/i.test(name.textContent.trim())) {
         name.classList.add('gb-group-blank');
-        name.textContent = /^(assigned_to|author)$/.test(gb) ? '担当者なし' : '未設定';
-        if (gb === 'author') name.textContent = '作成者なし';
+        name.textContent = blankLabel(gb);
       }
     });
   }
@@ -2106,13 +2484,13 @@
   }
 
   function blankLabel(kind) {
-    if (kind === 'assigned_to') return '担当者なし';
-    if (kind === 'author') return '作成者なし';
-    return '未設定';
+    if (kind === 'assigned_to') return GB.t('issues.noAssignee');
+    if (kind === 'author') return GB.t('issues.noAuthor');
+    return GB.t('form.unset');
   }
   function relabelBlankRows(root, kind) {
     root.querySelectorAll('td.name a, td.name').forEach(function (el) {
-      if (el.children.length || el.dataset.gbBlank || !/^\[\s*なし\s*\]$/.test(el.textContent.trim())) return;
+      if (el.children.length || el.dataset.gbBlank || !/^\[\s*(なし|none)\s*\]$/i.test(el.textContent.trim())) return;
       el.dataset.gbBlank = '1';
       el.classList.add('gb-group-blank');
       el.textContent = blankLabel(kind);
@@ -2253,7 +2631,7 @@
   }
   function tuneReportChart(chart, kind, statusIds) {
     var blank = blankLabel(kind);
-    var isBlank = function (t) { return typeof t === 'string' && /^\[\s*なし\s*\]$/.test(t.trim()); };
+    var isBlank = function (t) { return typeof t === 'string' && /^\[\s*(なし|none)\s*\]$/i.test(t.trim()); };
     var font = cssVar('--gb-font', 'sans-serif');
     var text2 = cssVar('--gb-text-2', '#55625e');
     var grid = cssVar('--gb-border', '#e0e5e3');
@@ -2370,10 +2748,10 @@
   // core mixes sprite arrows (→ ←) with text glyphs (⇈ ↑ ↓ ⇊) of different sizes; the four get the same sprite
   // arrow as → ← (rotated in CSS), so all six are one 16px icon set
   var MOVE = [
-    { re: /moveOptionTop/, icon: 'arrow-narrow-right', cls: 'gb-mv--top', label: '先頭へ移動' },
-    { re: /moveOptionUp/, icon: 'arrow-narrow-right', cls: 'gb-mv--up', label: '上へ移動' },
-    { re: /moveOptionDown/, icon: 'arrow-narrow-right', cls: 'gb-mv--down', label: '下へ移動' },
-    { re: /moveOptionBottom/, icon: 'arrow-narrow-right', cls: 'gb-mv--bottom', label: '末尾へ移動' }
+    { re: /moveOptionTop/, icon: 'arrow-narrow-right', cls: 'gb-mv--top', label: 'moveTop' },
+    { re: /moveOptionUp/, icon: 'arrow-narrow-right', cls: 'gb-mv--up', label: 'moveUp' },
+    { re: /moveOptionDown/, icon: 'arrow-narrow-right', cls: 'gb-mv--down', label: 'moveDown' },
+    { re: /moveOptionBottom/, icon: 'arrow-narrow-right', cls: 'gb-mv--bottom', label: 'moveBottom' }
   ];
   function decorateMoveButtons(root) {
     root.querySelectorAll('#list-definition .buttons button, .query-columns ~ .buttons button').forEach(function (b) {
@@ -2382,7 +2760,7 @@
       if (b.classList.contains('move-right') || b.classList.contains('move-left')) {
         b.dataset.gbMv = '1';
         b.classList.add('gb-mv');
-        var l = b.classList.contains('move-right') ? '表示する列に追加' : '表示する列から外す';
+        var l = GB.t(b.classList.contains('move-right') ? 'issues.addColumn' : 'issues.removeColumn');
         if (!b.title) b.title = l;
         if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', l);
         return;
@@ -2393,8 +2771,9 @@
         if (!icon) return;
         b.dataset.gbMv = '1';
         b.classList.add('gb-mv', d.cls);
-        b.title = d.label;
-        b.setAttribute('aria-label', d.label);
+        var label = GB.t('issues.' + d.label);
+        b.title = label;
+        b.setAttribute('aria-label', label);
         b.textContent = '';
         b.appendChild(icon);
         if (d.cls === 'gb-mv--top' || d.cls === 'gb-mv--bottom') {
@@ -2522,7 +2901,7 @@
 
   // ---------- prev / next: « 前 | 12/14 | 次 » -> [‹] 12/14 [›] icon buttons ----------
   function npButton(src, dir) {
-    var label = dir === 'prev' ? '前の課題' : '次の課題';
+    var label = GB.t(dir === 'prev' ? 'issue.prev' : 'issue.next');
     var el;
     if (src && src.nodeType === 1 && src.tagName === 'A') {
       el = src;
@@ -2752,7 +3131,7 @@
       var sep = document.createElement('span');
       sep.className = 'gb-stat-sep';
       sep.setAttribute('aria-hidden', 'true');
-      sep.textContent = '・';
+      sep.textContent = GB.t('common.separator');
       stat.insertBefore(sep, n);
     });
   }
@@ -2897,7 +3276,7 @@
       n.textContent = n.textContent.replace(/\s*\(\s*$/, '（').replace(/^\s*\)\s*/, '）');
     });
     var label = li.querySelector(':scope > strong');
-    if (label && label.textContent.trim() === 'ステータス' && vals.length) {
+    if (label && /^(ステータス|Status)$/.test(label.textContent.trim()) && vals.length) {
       li.classList.add('gb-detail--status');
       loadStatusIds().then(function (map) {
         vals.forEach(function (i) {
@@ -3032,10 +3411,8 @@
 // of #all_attributes (tracker / status / project change) and of the bulk form.
 (function () {
   var GB = window.GB;
-  var DONE_STATUS_NAME = '処理済み';
   var IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
   var fileSeq = 0;
-  var NOTES_PLACEHOLDER = 'コメント（@ でメンバーに通知）';
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -3071,16 +3448,16 @@
 
   function decorateFields(form) {
     var subject = form.querySelector('#issue_subject');
-    if (subject && !subject.hasAttribute('placeholder')) subject.setAttribute('placeholder', '題名を入力');
+    if (subject && !subject.hasAttribute('placeholder')) subject.setAttribute('placeholder', GB.t('issueForm.subjectPlaceholder'));
     var parent = form.querySelector('#issue_parent_issue_id');
-    if (parent && !parent.hasAttribute('placeholder')) parent.setAttribute('placeholder', '課題番号または題名で検索');
+    if (parent && !parent.hasAttribute('placeholder')) parent.setAttribute('placeholder', GB.t('issueForm.parentPlaceholder'));
     var notes = form.querySelector('#issue_notes, #bulk_edit_form #notes');
-    if (notes && !notes.hasAttribute('placeholder')) notes.setAttribute('placeholder', NOTES_PLACEHOLDER);
+    if (notes && !notes.hasAttribute('placeholder')) notes.setAttribute('placeholder', GB.t('issueForm.notesPlaceholder'));
 
     // 時間を記録: its 「コメント」 field sat right above the 「コメント」 section heading; call it 作業メモ
     // here only (field_comments is shared with every time-entry screen, so no locale change)
     var teComments = form.querySelector('#log_time #time_entry_comments');
-    if (teComments && !teComments.hasAttribute('placeholder')) teComments.setAttribute('placeholder', '作業内容のメモ');
+    if (teComments && !teComments.hasAttribute('placeholder')) teComments.setAttribute('placeholder', GB.t('issueForm.timeCommentsPlaceholder'));
     var teLabel = form.querySelector('#log_time label[for=time_entry_comments]');
     if (teLabel && !teLabel.hasAttribute('data-gb-relabel')) {
       teLabel.setAttribute('data-gb-relabel', '1');
@@ -3098,9 +3475,9 @@
     each(form.querySelectorAll('.attributes a.icon-add, #attributes a.icon-add'), function (a) {
       if (a.hasAttribute('aria-label')) return;
       var href = a.getAttribute('href') || '';
-      var label = /issue_categories/.test(href) ? 'カテゴリを追加'
-        : /versions/.test(href) ? 'マイルストーンを追加'
-          : (a.getAttribute('title') || '追加');
+      var label = /issue_categories/.test(href) ? GB.t('issueForm.addCategory')
+        : /versions/.test(href) ? GB.t('issueForm.addMilestone')
+          : (a.getAttribute('title') || GB.t('common.add'));
       a.setAttribute('aria-label', label);
       a.setAttribute('title', label);
     });
@@ -3112,10 +3489,10 @@
       var sp = status.parentNode;
       if (!sp.querySelector('.gb-quick')) {
         var done = Array.prototype.find.call(status.options, function (o) {
-          return o.textContent.trim() === DONE_STATUS_NAME;
+          return o.textContent.trim() === GB.t('issueForm.doneStatus');
         });
         if (done && !done.selected) {
-          var a = el('a', 'gb-quick', DONE_STATUS_NAME + 'に設定');
+          var a = el('a', 'gb-quick', GB.t('issueForm.setStatus', { status: done.textContent.trim() }));
           a.href = '#';
           a.addEventListener('click', function (e) {
             e.preventDefault();
@@ -3134,7 +3511,7 @@
     each(root.querySelectorAll('a.assign-to-me-link'), function (me) {
       if (!me.dataset.gbLabel) {
         me.dataset.gbLabel = '1';
-        me.textContent = '私が担当';
+        me.textContent = GB.t('issueForm.assignToMe');
       }
       var select = me.parentNode && me.parentNode.querySelector('select');
       if (select) syncAssignToMe(me, select);
@@ -3154,11 +3531,12 @@
     var isEdit = form.id === 'bulk_edit_form' || (form.id === 'issue-form' && form.classList.contains('edit_issue'));
     if (!isEdit) return;
     var submit = form.querySelector('input[type=submit][name=commit]');
-    if (!submit || submit.dataset.gbLabel === '保存') return;
-    submit.dataset.gbLabel = '保存';
+    var save = GB.t('common.save');
+    if (!submit || submit.dataset.gbLabel === save) return;
+    submit.dataset.gbLabel = save;
     if (form.closest('#update.gb-compact')) return;
-    submit.value = '保存';
-    submit.setAttribute('data-disable-with', '保存');
+    submit.value = save;
+    submit.setAttribute('data-disable-with', save);
   }
 
   // 説明 on edit: core hides the editor behind a pencil link. Make it a real button
@@ -3170,7 +3548,7 @@
     link.dataset.gbDesc = '1';
     link.classList.add('gb-desc-edit');
     var label = link.querySelector('.icon-label');
-    if (label) label.textContent = '説明を編集';
+    if (label) label.textContent = GB.t('issueForm.editDescription');
     var ta = wrap.querySelector('textarea');
     link.addEventListener('click', function () {
       var peekEl = link.parentNode.querySelector('.gb-desc-peek');
@@ -3181,7 +3559,7 @@
     var peek = el('div', 'gb-desc-peek');
     peek.appendChild(el('span', 'gb-desc-peek__text', ta.value.trim()));
     peek.setAttribute('aria-hidden', 'true');
-    peek.title = 'クリックして説明を編集';
+    peek.title = GB.t('issueForm.clickToEditDescription');
     peek.addEventListener('click', function () { link.click(); });
     link.parentNode.insertBefore(peek, link);
     renderPeek(form, peek);
@@ -3266,12 +3644,12 @@
       var sprite = GB.spriteHref();
       if (sprite) icon.appendChild(GB.svgIcon(sprite, 'attachment', 'icon-svg'));
       var text = el('span', 'gb-drop__text');
-      text.appendChild(el('span', 'gb-drop__full', 'ファイルをドラッグ＆ドロップ、または'));
-      text.appendChild(el('span', 'gb-drop__compact', 'またはドラッグ＆ドロップ'));
+      text.appendChild(el('span', 'gb-drop__full', GB.t('drop.text')));
+      text.appendChild(el('span', 'gb-drop__compact', GB.t('drop.textCompact')));
       var btn = el('label', 'gb-drop__btn');
       btn.htmlFor = input.id;
-      btn.appendChild(el('span', 'gb-drop__full', 'ファイルを選択'));
-      btn.appendChild(el('span', 'gb-drop__compact', 'ファイルを添付'));
+      btn.appendChild(el('span', 'gb-drop__full', GB.t('drop.button')));
+      btn.appendChild(el('span', 'gb-drop__compact', GB.t('drop.buttonCompact')));
       [icon, text, btn].forEach(function (n) { zone.insertBefore(n, limit); });
       zone.addEventListener('click', function (e) {
         if (e.target.closest('label, input, a')) return;
@@ -3297,7 +3675,7 @@
     each(form.querySelectorAll('#issue_estimated_hours, #time_entry_hours'), function (input) {
       var p = input.parentNode;
       if (!p || p.querySelector(':scope > .gb-hours-suffix')) return;
-      var text = '時間';
+      var text = GB.t('issueForm.hours');
       var n = input.nextSibling;
       while (n && n.nodeType === 3 && !n.textContent.trim()) n = n.nextSibling;
       if (n && n.nodeType === 3) {
@@ -3389,7 +3767,7 @@
       searchLabel.textContent = searchLabel.textContent.replace(/\s*[:：]\s*$/, '');
     }
     var search = document.getElementById('user_search');
-    if (search && !search.hasAttribute('placeholder')) search.setAttribute('placeholder', '名前で絞り込み');
+    if (search && !search.hasAttribute('placeholder')) search.setAttribute('placeholder', GB.t('issueForm.filterByName'));
     each(list.querySelectorAll('label'), function (label) {
       if (label.querySelector('.gb-avatar, .gb-f-avatar')) return;
       var input = label.querySelector('input');
@@ -3422,7 +3800,7 @@
     s.appendChild(el('kbd', null, IS_MAC ? '⌘' : 'Ctrl'));
     s.appendChild(document.createTextNode(' + '));
     s.appendChild(el('kbd', null, 'Enter'));
-    s.appendChild(document.createTextNode(' で' + (label || '送信')));
+    s.appendChild(document.createTextNode(GB.t('issueForm.kbdAction', { action: label || GB.t('issueForm.send') })));
     return s;
   }
 
@@ -3454,7 +3832,7 @@
     }
     var cancel = form.querySelector(':scope > a[href]');
     if (!cancel) {
-      cancel = el('a', null, 'キャンセル');
+      cancel = el('a', null, GB.t('common.cancel'));
       cancel.href = cancelHref(form);
     }
     cancel.classList.add('gb-cancel');
@@ -3541,8 +3919,9 @@
     h2.textContent = '';
     h2.classList.add('gb-form-title', 'gb-form-title--edit');
     // one line: 課題の編集 + tracker + key; the subject lives only in the 題名 field below
-    h2.appendChild(el('span', 'gb-form-heading', '課題の編集'));
-    if (document.title.indexOf('課題の編集') !== 0) document.title = '課題の編集 - ' + document.title;
+    var editTitle = GB.t('issueForm.editTitle');
+    h2.appendChild(el('span', 'gb-form-heading', editTitle));
+    if (document.title.indexOf(editTitle) !== 0) document.title = editTitle + ' - ' + document.title;
     if (tracker) h2.setAttribute('data-tracker', tracker.value);
     h2.appendChild(el('span', 'gb-form-tracker', m[1]));
     var key = el('span', 'gb-form-key', issueKey(m[2]));
@@ -3562,12 +3941,12 @@
     var title = h2.textContent.trim();
     h2.textContent = '';
     h2.classList.add('gb-form-title');
-    h2.appendChild(el('span', 'gb-form-eyebrow', issueKey(from.value) + ' をコピー'));
+    h2.appendChild(el('span', 'gb-form-eyebrow', GB.t('issueForm.copyOf', { key: issueKey(from.value) })));
     h2.appendChild(el('span', 'gb-form-main', title));
     var first = form.querySelector(':scope > .box > p:has(> input[type=checkbox])');
     var prev = first && first.previousElementSibling;
     if (first && !(prev && prev.classList.contains('gb-copy-title'))) {
-      first.parentNode.insertBefore(el('div', 'gb-copy-title', 'コピーのオプション'), first);
+      first.parentNode.insertBefore(el('div', 'gb-copy-title', GB.t('issueForm.copyOptions')), first);
     }
   }
 
@@ -3612,7 +3991,7 @@
     if (items.length > 5) {
       for (var i = 5; i < items.length; i++) items[i].classList.add('gb-more-hidden');
       var moreLi = el('li', 'gb-bulk-more-row');
-      var more = el('button', 'gb-bulk-more', 'ほか ' + (items.length - 5) + ' 件を表示');
+      var more = el('button', 'gb-bulk-more', GB.t('issueForm.showMore', { count: items.length - 5 }));
       more.type = 'button';
       more.addEventListener('click', function () {
         each(list.querySelectorAll('.gb-more-hidden'), function (li) { li.classList.remove('gb-more-hidden'); });
@@ -3673,7 +4052,7 @@
     var submit = form.querySelector('input[type=submit][name=commit]');
     if (submit) {
       if (!submit.dataset.gbLabel) submit.dataset.gbLabel = submit.value;
-      submit.value = on ? '登録' : submit.dataset.gbLabel;
+      submit.value = on ? GB.t('issueForm.submitCompact') : submit.dataset.gbLabel;
       submit.setAttribute('data-disable-with', submit.value);
     }
     var bar = form.querySelector('.gb-form-actions');
@@ -3681,13 +4060,13 @@
       var cancel = bar.querySelector('a.gb-cancel');
       var editAll = bar.querySelector('.gb-edit-all');
       var hint = bar.querySelector('.gb-kbd-hint');
-      if (cancel) cancel.textContent = on ? '閉じる' : 'キャンセル';
+      if (cancel) cancel.textContent = GB.t(on ? 'common.close' : 'common.cancel');
       var order = on ? [editAll, hint, cancel, submit] : [submit, cancel, hint, editAll];
       order.forEach(function (n) { if (n) bar.appendChild(n); });
     }
     var notes = document.getElementById('issue_notes');
     if (notes) {
-      notes.setAttribute('placeholder', NOTES_PLACEHOLDER);
+      notes.setAttribute('placeholder', GB.t('issueForm.notesPlaceholder'));
     }
     decorateFields(form);
   }
@@ -3709,7 +4088,7 @@
     if (!anchor) return;
 
     // the row itself is the shared C-comment component (js/15-c-comment.js); the panel logic stays here
-    var cta = GB.commentCta('コメントを追加…', function () {
+    var cta = GB.commentCta(GB.t('issueForm.addComment'), function () {
       setCompact(true);
       window.showAndScrollTo('update', 'issue_notes');
     }, currentUserName());
@@ -3720,13 +4099,13 @@
     var h3 = update.querySelector(':scope > h3');
     if (h3 && !h3.dataset.gbTitle) {
       h3.dataset.gbTitle = '1';
-      h3.textContent = '課題の編集';
+      h3.textContent = GB.t('issueForm.editTitle');
     }
 
     buildActionBar(form);
     var bar = form.querySelector('.gb-form-actions');
     if (bar && !bar.querySelector('.gb-edit-all')) {
-      var all = el('a', 'gb-edit-all', 'すべての項目を編集');
+      var all = el('a', 'gb-edit-all', GB.t('issueForm.editAll'));
       all.href = '#';
       all.addEventListener('click', function (e) {
         e.preventDefault();
@@ -4042,7 +4421,7 @@
     }
     var overdue = inner && inner.classList.contains('overdue');
     if (overdue) due.classList.add('is-overdue');
-    due.title = '期限日: ' + text + (overdue && text === dateText ? '（期限切れ）' : '');
+    due.title = GB.t('board.due', { date: text }) + (overdue && text === dateText ? GB.t('board.overdue') : '');
     var ic = icon('time', 'icon-svg gb-card-due__icon');
     if (ic) due.appendChild(ic);
     var label = document.createElement('span');
@@ -4108,7 +4487,7 @@
     var menu = header.querySelector('.js-contextmenu');
     if (menu) {
       // aria-label only: a title tooltip would stay open over the context menu this button opens
-      menu.setAttribute('aria-label', menu.getAttribute('title') || '操作');
+      menu.setAttribute('aria-label', menu.getAttribute('title') || GB.t('common.actions'));
       menu.removeAttribute('title');
     }
 
@@ -4118,7 +4497,7 @@
     if (project) {
       project.classList.add('gb-card-project');
       var pv = project.querySelector('.value');
-      if (pv) project.title = 'プロジェクト: ' + pv.textContent.trim();
+      if (pv) project.title = GB.t('board.project', { name: pv.textContent.trim() });
       if (subjectRow) subjectRow.insertAdjacentElement('afterend', project);
     }
 
@@ -4137,7 +4516,7 @@
     var name = userLink ? userLink.textContent.trim() : fieldValue(content, 'assigned_to');
     // grouped by 担当者: the swimlane title already shows who it is; unassigned = no avatar at all (§6.8)
     if (content.querySelector(':scope > .assigned_to') && groupBy() !== 'assigned_to' && name && name !== '-') {
-      foot.appendChild(avatar(name, '担当者: ' + name));
+      foot.appendChild(avatar(name, GB.t('board.assignee', { name: name })));
     }
     var cls = inner ? inner.className : '';
     var prio = fieldValue(content, 'priority');
@@ -4145,7 +4524,7 @@
     if (prio && prio !== '-') {
       var p = document.createElement('span');
       p.className = 'gb-card-prio';
-      p.title = '優先度: ' + prio;
+      p.title = GB.t('board.priority', { name: prio });
       p.textContent = prio;
       prioChip(p, level);
       foot.appendChild(p);
@@ -4170,8 +4549,8 @@
       th.removeAttribute('style'); // older builds wrote the colour inline
       var add = th.querySelector('a.add-issue-card');
       if (add) {
-        add.setAttribute('aria-label', '新しい課題');
-        add.title = '新しい課題';
+        add.setAttribute('aria-label', GB.t('board.newIssue'));
+        add.title = GB.t('board.newIssue');
       }
     });
     table.classList.add('gb-board');
@@ -4228,10 +4607,10 @@
       } else if (name && groupBy() === 'assigned_to') {
         // unassigned lane: core prints "(空)"; use the cards' wording
         Array.prototype.forEach.call(name.childNodes, function (n) {
-          if (n.nodeType === 3 && /[(（]\s*空\s*[)）]/.test(n.nodeValue)) {
+          if (n.nodeType === 3 && /[(（]\s*(空|blank)\s*[)）]/i.test(n.nodeValue)) {
             var t = document.createElement('span');
             t.className = 'gb-lane-empty';
-            t.textContent = '担当者なし';
+            t.textContent = GB.t('issues.noAssignee');
             name.replaceChild(t, n);
           }
         });
@@ -4241,7 +4620,7 @@
       if (exp && !exp.hasAttribute('role')) {
         exp.setAttribute('role', 'button');
         exp.setAttribute('tabindex', '0');
-        exp.setAttribute('aria-label', '折りたたみ');
+        exp.setAttribute('aria-label', GB.t('board.collapse'));
         exp.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); exp.click(); }
         });
@@ -4272,7 +4651,7 @@
       subject.dataset.gbSubject = '1';
       var label = content.querySelector('label[for="issue_subject"]');
       var word = label ? label.textContent.replace(/[*＊\s]/g, '') : '';
-      subject.setAttribute('placeholder', (word || '題名') + 'を入力');
+      subject.setAttribute('placeholder', GB.t('board.enterField', { field: word || GB.t('board.subject') }));
       // the plugin posts to the full issue form on errors; catch the common empty-subject case here
       subject.setAttribute('required', 'required');
     }
@@ -4691,28 +5070,8 @@
 (function () {
   var GB = window.GB || {};
 
-  // JS fallback copy (locale request filed for each string).
-  var T = {
-    split: '並べて表示',
-    splitTitle: 'エディタとプレビューを並べて表示',
-    previewEmpty: 'プレビューする内容がありません。',
-    previewBusy: '更新中…',
-    commentsPh: '変更内容のメモ（任意）',
-    toSave: 'で保存',
-    pages: 'ページ',
-    expand: '子ページを表示',
-    collapse: '子ページを隠す',
-    added: '追加',
-    removed: '削除',
-    cancel: 'キャンセル',
-    sidebarEdit: 'サイドバーを編集',
-    anchor: 'この見出しへのリンク',
-    actions: '操作',
-    revision: 'リビジョン',
-    next: '次へ',
-    newShort: '新規ページ',
-    deleteWiki: 'Wikiを削除'
-  };
+  // UI copy: see js/01-i18n.js (keys wiki.*).
+  var T = GB.tScope('wiki');
 
   var LANGS = {
     js: 'JavaScript', javascript: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript', rb: 'Ruby', ruby: 'Ruby',
@@ -4788,7 +5147,7 @@
       if (copy && !copy.hasAttribute('href')) {
         copy.setAttribute('role', 'button');
         copy.setAttribute('tabindex', '0');
-        if (!copy.getAttribute('aria-label')) copy.setAttribute('aria-label', copy.getAttribute('title') || 'コピー');
+        if (!copy.getAttribute('aria-label')) copy.setAttribute('aria-label', copy.getAttribute('title') || T.copy);
         copy.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copy.click(); }
         });
@@ -5701,27 +6060,8 @@
   var GB = window.GB;
   if (!GB) return;
 
-  // Fallback UI strings (Redmine has no client-side i18n; see report "requests").
-  var T = {
-    readMore: '続きを読む',
-    writeComment: 'コメントを追加…',
-    writeReply: '返答を書く…',
-    replyPanel: '返答を書く',
-    commentPanel: 'コメントを追加',
-    milestone: 'マイルストーン',
-    cancel: 'キャンセル',
-    close: '閉じる',
-    forums: 'フォーラム',
-    sticky: 'スティッキー',
-    locked: 'ロック',
-    dropText: 'ファイルをドラッグ＆ドロップ、または',
-    dropButton: 'ファイルを選択',
-    editNews: 'ニュースの編集',
-    editDocument: '文書の編集',
-    editMessage: 'メッセージの編集',
-    emptyBody: '内容を入力してください',
-    pickFile: 'ファイルを選択してください'
-  };
+  // UI copy: see js/01-i18n.js (keys docs.*).
+  var T = GB.tScope('docs');
 
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function once(el, key) {
@@ -6949,7 +7289,7 @@
         all.className = 'gb-box-link';
         all.href = link.getAttribute('href');
         var data = GB.pageData();
-        all.textContent = (data.text && data.text.see_all) || 'すべて見る';
+        all.textContent = (data.text && data.text.see_all) || GB.t('dashboard.seeAll');
         h3.appendChild(all);
       }
     });
@@ -8350,9 +8690,9 @@
 
   // ---------- /projects (board view): avatar, identifier, quick links ----------
   var LINKS = [
-    { cls: 'issues', label: '課題', icon: 'issue', path: '/issues' },
-    { cls: 'issues-panel', label: 'ボード', icon: 'apps', path: '/issues_panel' },
-    { cls: 'wiki', label: 'Wiki', icon: 'wiki-page', path: '/wiki' }
+    { cls: 'issues', label: 'pages.issues', icon: 'issue', path: '/issues' },
+    { cls: 'issues-panel', label: 'pages.board', icon: 'apps', path: '/issues_panel' },
+    { cls: 'wiki', label: 'pages.wiki', icon: 'wiki-page', path: '/wiki' }
   ];
   var MOD_KEY = 'greenboard.projmods.';
 
@@ -8363,7 +8703,7 @@
       a.href = '/projects/' + encodeURIComponent(ident) + l.path;
       var ic = GB.icon(l.icon, 'icon-svg');
       if (ic) a.appendChild(ic);
-      a.appendChild(el('span', '', l.label));
+      a.appendChild(el('span', '', GB.t(l.label)));
       box.appendChild(a);
     });
   }
@@ -8402,7 +8742,7 @@
         a.after(idEl);
         // keep the cards of one row the same shape: an explicit "no description" line instead of a blank band
         if (!card.querySelector('.wiki.description, .description')) {
-          card.appendChild(el('p', 'gb-proj-nodesc', '説明はありません'));
+          card.appendChild(el('p', 'gb-proj-nodesc', GB.t('pages.noDescription')));
         }
         var links = el('div', 'gb-proj-links');
         card.appendChild(links);
@@ -8541,11 +8881,11 @@
     keyifyLink(link, projectName);
   }
 
-  // ---------- home (/): Japanese welcome instead of Redmine's English default text; news rows ----------
+  // ---------- home (/): Greenboard welcome instead of Redmine's English default text; news rows ----------
   var WELCOME_LINKS = [
-    { href: '/my/page', icon: 'summary', title: 'ダッシュボード', text: '自分の課題と最近の更新を確認します。', auth: true },
-    { href: '/projects', icon: 'projects', title: 'プロジェクト', text: '参加しているプロジェクトを開きます。' },
-    { href: '/issues', icon: 'issue', title: '課題', text: 'すべてのプロジェクトの課題を探します。' }
+    { href: '/my/page', icon: 'summary', title: 'welcome.dashboard', text: 'welcome.dashboardText', auth: true },
+    { href: '/projects', icon: 'projects', title: 'welcome.projects', text: 'welcome.projectsText' },
+    { href: '/issues', icon: 'issue', title: 'welcome.issues', text: 'welcome.issuesText' }
   ];
   function decorateHome() {
     if (!document.body.classList.contains('controller-welcome')) return;
@@ -8556,7 +8896,7 @@
       // only Redmine's untouched default ("Welcome to Redmine … Welcome text setting"); a custom text stays
       if (/Welcome to Redmine/.test(txt) && /Welcome text/.test(txt)) {
         var box = el('div', 'gb-welcome');
-        box.appendChild(el('p', 'gb-welcome__lead', 'チームのプロジェクトと課題を、ここからまとめて確認できます。'));
+        box.appendChild(el('p', 'gb-welcome__lead', GB.t('welcome.lead')));
         var list = el('ul', 'gb-welcome__links');
         var signedIn = !!GB.currentUser();
         WELCOME_LINKS.forEach(function (l) {
@@ -8567,8 +8907,8 @@
           var ic = GB.icon(l.icon, 'gb-welcome__icon');
           if (ic) a.appendChild(ic);
           var body = el('span', 'gb-welcome__body');
-          body.appendChild(el('span', 'gb-welcome__title', l.title));
-          body.appendChild(el('span', 'gb-welcome__text', l.text));
+          body.appendChild(el('span', 'gb-welcome__title', GB.t(l.title)));
+          body.appendChild(el('span', 'gb-welcome__text', GB.t(l.text)));
           a.appendChild(body);
           li.appendChild(a);
           list.appendChild(li);
@@ -8621,7 +8961,7 @@
     document.body.classList.add('gb-error-page');
     // "戻る" → a clearer text button (falls back to the core label when history is empty)
     var back = document.querySelector('#content > p#errorExplanation ~ p > a[href^="javascript:history.back"]');
-    if (back && history.length > 1) back.textContent = '前のページに戻る';
+    if (back && history.length > 1) back.textContent = GB.t('pages.back');
   }
 
   // ---------- /users/:id: header with 64px avatar, name and meta list ----------
@@ -8689,9 +9029,9 @@
       var svg = toggle.querySelector('svg');
       if (svg) svg.remove();
       var lbl = toggle.querySelector('.icon-label');
-      if (lbl) lbl.textContent = 'すべて選択/解除';
-      else toggle.appendChild(el('span', 'icon-label', 'すべて選択/解除'));
-      toggle.parentNode.insertBefore(el('span', 'gb-search-types__caption', '検索対象'), toggle);
+      if (lbl) lbl.textContent = GB.t('search.toggleAll');
+      else toggle.appendChild(el('span', 'icon-label', GB.t('search.toggleAll')));
+      toggle.parentNode.insertBefore(el('span', 'gb-search-types__caption', GB.t('search.scope')), toggle);
     }
     // zero hits: an empty state instead of "結果 (0)" + a divider + an orphan "(0-0/0)" counter
     var results = document.getElementById('search-results');
@@ -8703,7 +9043,7 @@
       results.hidden = true;
       var q = input ? input.value.trim() : '';
       var empty = el('p', 'nodata gb-search-empty',
-        (q ? '「' + q + '」に一致する結果はありません。' : '一致する結果はありません。') + 'キーワードや検索対象を変えてお試しください。');
+        (q ? GB.t('search.noResultsFor', { q: q }) : GB.t('search.noResults')) + GB.t('search.tryAgain'));
       results.parentNode.insertBefore(empty, results.nextSibling);
     }
     // timeline rows: the date moves onto the title line (right column); an empty excerpt collapses
@@ -8758,7 +9098,7 @@
     var name = h2 && h2.textContent.trim();
     if (name && document.title.indexOf(name) !== 0) document.title = name + ' - ' + document.title;
     document.querySelectorAll('#content > form input[type=submit]').forEach(function (b) {
-      if (b.value === '適用') b.value = '保存';
+      if (b.value === '適用' || b.value === 'Apply') b.value = GB.t('common.save');
     });
   }
 
@@ -8894,28 +9234,14 @@
   function isProjectSettings() { return bodyHas('controller-projects', 'action-settings'); }
   function isAdminIndex() { return bodyHas('controller-admin', 'action-index'); }
 
-  // ---- /admin: one-line description under each card label (fallback copy; see report) ----
-  var ADMIN_DESC = {
-    projects: 'プロジェクトの一覧と管理',
-    users: 'ユーザーの追加・ロック・権限',
-    groups: 'ユーザーをまとめて管理',
-    roles: 'ロールごとの権限を設定',
-    trackers: '課題の種類と使用する項目',
-    'issue-statuses': '課題のステータスを定義',
-    workflows: 'ステータスの遷移と項目の権限',
-    'custom-fields': '独自の入力項目を追加',
-    enumerations: '優先度・作業分類などの選択肢',
-    settings: 'システム全体の設定',
-    'ldap-authentication': 'LDAP による認証の設定',
-    plugins: 'インストール済みのプラグイン',
-    info: 'バージョンと動作環境'
-  };
+  // ---- /admin: one-line description under each card label (keys admin.desc.* in js/01-i18n.js) ----
+  var ADMIN_DESC = GB.tScope('admin.desc');
 
   // the 13 links are grouped into titled sections (a flat 4-column grid left one card alone on the last row)
   var ADMIN_GROUPS = [
-    { title: 'プロジェクトと課題', keys: ['projects', 'trackers', 'issue-statuses', 'workflows', 'custom-fields', 'enumerations'] },
-    { title: 'ユーザーと権限', keys: ['users', 'groups', 'roles', 'ldap-authentication'] },
-    { title: 'システム', keys: ['settings', 'plugins', 'info'] }
+    { title: 'admin.group.projects', keys: ['projects', 'trackers', 'issue-statuses', 'workflows', 'custom-fields', 'enumerations'] },
+    { title: 'admin.group.users', keys: ['users', 'groups', 'roles', 'ldap-authentication'] },
+    { title: 'admin.group.system', keys: ['settings', 'plugins', 'info'] }
   ];
   function adminKey(a) {
     var key = null;
@@ -8955,7 +9281,7 @@
       var h = document.createElement('h3');
       h.className = 'gb-admin-group__title';
       h.id = 'gb-admin-group-' + gi;
-      h.textContent = g.title;
+      h.textContent = GB.t(g.title);
       section.setAttribute('aria-labelledby', h.id);
       var ul = document.createElement('ul');
       g.keys.forEach(function (k) {
@@ -9069,14 +9395,15 @@
     (root || document).querySelectorAll('body.controller-users.action-index table.list tr.user td.admin').forEach(function (td) {
       if (td.dataset.gbBool) return;
       var text = td.textContent.trim();
-      if (text !== 'はい' && text !== 'いいえ') return;
+      var yes = text === 'はい' || text === 'Yes';
+      if (!yes && text !== 'いいえ' && text !== 'No') return;
       td.dataset.gbBool = '1';
       td.classList.add('tick');
       var sr = document.createElement('span');
       sr.className = 'hidden-for-sighted';
       sr.textContent = text;
       td.textContent = '';
-      if (text === 'はい' && sprite) {
+      if (yes && sprite) {
         var wrap = document.createElement('span');
         wrap.className = 'icon-only icon-checked';
         wrap.appendChild(GB.svgIcon(sprite, 'checked', 's18 icon-svg'));
@@ -9138,7 +9465,7 @@
   }
 
   // ---- empty admin lists (/auth_sources …): empty state instead of a header-only table ----
-  var EMPTY_COPY = { 'controller-auth_sources': '認証方式はまだ登録されていません' };
+  var EMPTY_COPY = { 'controller-auth_sources': 'admin.noAuthSources' };
   function decorateEmptyLists() {
     var cl = document.body && document.body.classList;
     if (!cl) return;
@@ -9149,7 +9476,7 @@
       table.dataset.gbEmpty = '1';
       var p = document.createElement('p');
       p.className = 'nodata gb-admin-empty';
-      p.textContent = EMPTY_COPY[bodyClass];
+      p.textContent = GB.t(EMPTY_COPY[bodyClass]);
       table.parentNode.insertBefore(p, table);
     });
   }
@@ -9372,7 +9699,7 @@
     if (first) first.classList.add('name');
     var d = document.createElement('div');
     d.className = 'table-list-cell description';
-    d.textContent = '説明';
+    d.textContent = GB.t('admin.description');
     head.appendChild(d);
   }
 
@@ -9525,7 +9852,7 @@
     var open = isOpen();
     if (btn) {
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      btn.setAttribute('aria-label', GB.t(open ? 'nav.closeMenu' : 'nav.openMenu'));
     }
     if (menu) {
       // 768–899 inside a project the closed drawer is the visible icon rail (95-responsive.css)
@@ -9837,7 +10164,7 @@
     btn.setAttribute('aria-controls', 'gb-flyout');
     if (!menu.id) menu.id = 'gb-flyout';
     menu.setAttribute('role', 'navigation');
-    menu.setAttribute('aria-label', 'メニュー');
+    menu.setAttribute('aria-label', GB.t('nav.menu'));
     menu.setAttribute('tabindex', '-1');
     syncState();
     decorateGeneralMenu();
