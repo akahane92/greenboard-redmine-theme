@@ -12,7 +12,6 @@
   var NARROW = 600;
   var CHEVRON = 28;
   var HELP_ROOM = 32; // css/15-c-editor.css: .jstElements padding-right on the tab line
-  var PREVIEW_EMPTY = 'プレビューする内容がありません。';
   var FIELD_SIZING = !!(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'));
 
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
@@ -144,8 +143,8 @@
 
   function fixEmptyPreview(root) {
     each(root.querySelectorAll('.jstBlock .wiki-preview > p:only-child'), function (p) {
-      if (p.dataset.gbEmpty || !/^プレビューするものがありません。?$/.test(p.textContent.trim())) return;
-      p.textContent = PREVIEW_EMPTY;
+      if (p.dataset.gbEmpty || !/^(プレビューするものがありません。?|Nothing to preview\.?)$/.test(p.textContent.trim())) return;
+      p.textContent = GB.t('editor.previewEmpty');
       p.classList.add('empty-preview');
       p.dataset.gbEmpty = '1';
     });

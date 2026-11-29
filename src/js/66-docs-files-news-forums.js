@@ -4,27 +4,8 @@
   var GB = window.GB;
   if (!GB) return;
 
-  // Fallback UI strings (Redmine has no client-side i18n; see report "requests").
-  var T = {
-    readMore: '続きを読む',
-    writeComment: 'コメントを追加…',
-    writeReply: '返答を書く…',
-    replyPanel: '返答を書く',
-    commentPanel: 'コメントを追加',
-    milestone: 'マイルストーン',
-    cancel: 'キャンセル',
-    close: '閉じる',
-    forums: 'フォーラム',
-    sticky: 'スティッキー',
-    locked: 'ロック',
-    dropText: 'ファイルをドラッグ＆ドロップ、または',
-    dropButton: 'ファイルを選択',
-    editNews: 'ニュースの編集',
-    editDocument: '文書の編集',
-    editMessage: 'メッセージの編集',
-    emptyBody: '内容を入力してください',
-    pickFile: 'ファイルを選択してください'
-  };
+  // UI copy: see js/01-i18n.js (keys docs.*).
+  var T = GB.tScope('docs');
 
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function once(el, key) {

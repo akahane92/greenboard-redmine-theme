@@ -14,9 +14,9 @@
 //   GB.form.labelText(label)     -> the label's text without the marker
 (function () {
   var GB = window.GB;
-  var UNSET_LABEL = '未設定';
   var PROMPT = /^-+\s.*\s-+$/;
-  var NONE = 'なし';
+  // core's label_none: 「なし」 (ja) / "none" (en)
+  var NONE = /^(なし|none)$/i;
   // 「なし」 here is a real choice (no formatting / no compression), not "no value": keep the wording
   var NONE_KEEP = '#settings_text_formatting, #settings_wiki_compression';
   // an empty-value first option that is a concrete choice shown in normal colour (§6.2):
@@ -39,7 +39,7 @@
   function noneOption(select) {
     var o = select.options[0];
     if (!o || o.value !== '' || o.dataset.gbUnset || isFilterForm(select) || select.matches(NONE_KEEP)) return null;
-    return (o.label || '').trim() === NONE ? o : null;
+    return NONE.test((o.label || '').trim()) ? o : null;
   }
 
   function isFilterForm(select) {
@@ -81,7 +81,7 @@
   function decorate(root) {
     Array.prototype.forEach.call((root || document).querySelectorAll('select:not([multiple])'), function (select) {
       if (select.matches(SKIP) || (select.size && select.size > 1)) return;
-      if (!labelBlank(select, UNSET_LABEL)) muteOwnWording(select);
+      if (!labelBlank(select, GB.t('form.unset'))) muteOwnWording(select);
     });
   }
 
@@ -103,7 +103,7 @@
 
   GB.form = {
     labelBlank: labelBlank, syncUnset: syncUnset, markRequired: markRequired, labelText: labelText,
-    UNSET_LABEL: UNSET_LABEL
+    get UNSET_LABEL() { return GB.t('form.unset'); }
   };
 
   GB.ready(function () {
