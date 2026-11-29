@@ -1,0 +1,13 @@
+{
+  "name": "greenboard-redmine-theme",
+  "private": true,
+  "description": "Build tooling for the Greenboard Redmine theme (minifies the distributed CSS/JS)",
+  "license": "GPL-2.0",
+  "scripts": {
+    "build": "./src/build.sh",
+    "build:dev": "./src/build.sh --dev"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
