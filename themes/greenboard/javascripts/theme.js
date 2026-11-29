@@ -2619,6 +2619,20 @@
       n = next;
     }
     if (group.childNodes.length) container.insertBefore(group, n || null);
+    // print: the absolute time (the link's title) after 「1日前に更新」, before a trailing 「・」 (97-print.css)
+    group.querySelectorAll('.gb-when').forEach(function (w) {
+      var a = w.querySelector('a[title]');
+      if (!a) return;
+      var abs = document.createElement('span');
+      abs.className = 'gb-when-abs';
+      abs.textContent = '（' + a.title + '）';
+      var last = w.lastChild;
+      if (last && last.nodeType === 3 && /・\s*$/.test(last.nodeValue)) {
+        w.insertBefore(abs, last.splitText(last.nodeValue.search(/・\s*$/)));
+      } else {
+        w.appendChild(abs);
+      }
+    });
   }
 
   function decorateAuthor(issue) {
@@ -4872,6 +4886,8 @@
         cur = next;
       }
       p.insertBefore(phrase, hist || null);
+      // print: absolute time after 「1日前に更新」 (97-print.css)
+      if (timeLink.title) phrase.appendChild(el('span', 'gb-when-abs', '（' + timeLink.title + '）'));
     }
   }
 

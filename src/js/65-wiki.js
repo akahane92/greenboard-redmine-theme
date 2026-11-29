@@ -184,6 +184,8 @@
         cur = next;
       }
       p.insertBefore(phrase, hist || null);
+      // print: absolute time after 「1日前に更新」 (97-print.css)
+      if (timeLink.title) phrase.appendChild(el('span', 'gb-when-abs', '（' + timeLink.title + '）'));
     }
   }
 
