@@ -73,7 +73,7 @@
 .gb-cal-nav__btn:hover {
   background: var(--gb-surface-2);
   border-color: var(--gb-primary);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   text-decoration: none;
 }
 
@@ -130,7 +130,7 @@
 .controller-activities #activity_scope_form ul li label a,
 .controller-activities #activity_scope_form ul li label a:link,
 .controller-activities #activity_scope_form ul li label a:visited { color: var(--gb-text); font-size: 13px; text-decoration: none; }
-.controller-activities #activity_scope_form ul li label a:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.controller-activities #activity_scope_form ul li label a:hover { color: var(--gb-link); text-decoration: underline; }
 .controller-activities #activity_scope_form input[type="submit"] { width: 100%; }
 
 /* ==========================================================================
@@ -210,7 +210,7 @@
 .controller-versions.action-index #roadmap article header h3 a,
 .controller-versions.action-index #roadmap article header h3 a:link,
 .controller-versions.action-index #roadmap article header h3 a:visited { color: var(--gb-text); text-decoration: none; }
-.controller-versions.action-index #roadmap article header h3 a:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.controller-versions.action-index #roadmap article header h3 a:hover { color: var(--gb-link); text-decoration: underline; }
 
 /* version state tag (進行中 / ロック中 / 終了) — both pages */
 .controller-versions #roadmap .badge {
@@ -329,7 +329,7 @@
   flex: none;
   font-size: 13px;
   font-weight: var(--gb-fw-medium);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-variant-numeric: tabular-nums;
 }
 .controller-versions #roadmap table.related-issues .gb-rel__subject { color: var(--gb-text); }
@@ -347,7 +347,7 @@
   border: 0;
   border-radius: var(--gb-radius-sm);
   background: none;
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font: inherit;
   font-size: 13px;
   font-weight: var(--gb-fw-medium);
@@ -431,7 +431,7 @@
 .controller-versions.action-show #version-summary .time-tracking tr:last-child th,
 .controller-versions.action-show #version-summary .time-tracking tr:last-child td { border-bottom: 0; }
 .controller-versions.action-show #version-summary .time-tracking td a { color: var(--gb-text); font-weight: var(--gb-fw-bold); font-size: var(--gb-fs-md); }
-.controller-versions.action-show #version-summary .time-tracking td a:hover { color: var(--gb-primary-strong); }
+.controller-versions.action-show #version-summary .time-tracking td a:hover { color: var(--gb-link); }
 .controller-versions.action-show #version-summary .time-tracking .hours-dec,
 .controller-versions.action-show #version-summary .time-tracking .hours-int { font-size: inherit; }
 .controller-versions.action-show #version-summary .time-tracking td a .gb-unit {
@@ -451,7 +451,7 @@
 .controller-versions.action-show #status_by table tr { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 8px; }
 .controller-versions.action-show #status_by table td:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .controller-versions.action-show #status_by table td:first-child a { color: var(--gb-text); }
-.controller-versions.action-show #status_by table td:first-child a:hover { color: var(--gb-primary-strong); }
+.controller-versions.action-show #status_by table td:first-child a:hover { color: var(--gb-link); }
 .controller-versions.action-show #status_by table td:last-child { display: flex; align-items: center; gap: 8px; }
 .controller-versions.action-show #status_by table.progress {
   flex: 1;
@@ -559,7 +559,7 @@
   padding: 6px;
   vertical-align: top;
 }
-.controller-calendars #content ul.cal > li.calbody.nwday { background: #fbfcfc; }
+.controller-calendars #content ul.cal > li.calbody.nwday { background: var(--gb-nonwork-bg); }
 .controller-calendars #content ul.cal > li.calbody.odd,
 .controller-calendars #content ul.cal > li.calbody:not(.this-month) { background: var(--gb-surface-2); }
 .controller-calendars #content ul.cal p.day-num,
@@ -630,13 +630,13 @@
 .controller-calendars #content ul.cal div.version > a {
   flex: none;
   font-weight: var(--gb-fw-medium);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 .controller-calendars #content ul.cal div.issue.closed > a { color: var(--gb-muted); text-decoration: line-through; }
 .controller-calendars #content ul.cal div.version {
   background: var(--gb-surface);
   box-shadow: inset 0 0 0 1px var(--gb-primary-border);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-weight: var(--gb-fw-medium);
 }
 /* §: the chip shows one line — icon, #id, subject with ellipsis (the tooltip has everything).
@@ -707,7 +707,7 @@
 .controller-gantts #content #gantt_area .gantt_hdr a,
 .controller-gantts #content #gantt_area .gantt_hdr a:link,
 .controller-gantts #content #gantt_area .gantt_hdr a:visited { color: var(--gb-text-2); font-weight: var(--gb-fw-bold); text-decoration: none; }
-.controller-gantts #content #gantt_area .gantt_hdr a:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.controller-gantts #content #gantt_area .gantt_hdr a:hover { color: var(--gb-link); text-decoration: underline; }
 .controller-gantts #content #gantt_area .gantt_hdr small { font-size: 12px; color: var(--gb-muted); font-variant-numeric: tabular-nums; }
 .controller-gantts #content #gantt_area .gantt_hdr.nwday { background: var(--gb-surface-2); }
 .controller-gantts #content .gantt_hdr_selected_column_name { font-size: var(--gb-fs-sm); color: var(--gb-text-2); }
@@ -724,14 +724,14 @@
 .controller-gantts #content .gantt_subjects .icon svg { width: 14px; height: 14px; color: var(--gb-muted); stroke: currentColor; vertical-align: -2px; }
 .controller-gantts #content .gantt_subjects .project-name a,
 .controller-gantts #content .gantt_subjects .version-name a { color: var(--gb-text); font-weight: var(--gb-fw-bold); }
-.controller-gantts #content .gantt_subjects .issue-subject a.issue { color: var(--gb-primary-strong); font-weight: var(--gb-fw-medium); }
+.controller-gantts #content .gantt_subjects .issue-subject a.issue { color: var(--gb-link); font-weight: var(--gb-fw-medium); }
 .controller-gantts #content .gantt_subjects .issue-closed a.issue { color: var(--gb-muted); text-decoration: line-through; }
 .controller-gantts #content .gantt_subjects .issue-overdue a.issue { color: var(--gb-danger); }
 .controller-gantts #content .gantt_subjects div.issue-subject:hover,
 .controller-gantts #content .gantt_subjects div.version-name:hover,
 .controller-gantts #content .gantt_subjects div.project-name:hover { background: var(--gb-primary-softer); }
 .controller-gantts #content .gantt_subjects .context-menu-selection { background: var(--gb-primary-soft) !important; }
-.controller-gantts #content .gantt_subjects .context-menu-selection a { color: var(--gb-primary-strong) !important; }
+.controller-gantts #content .gantt_subjects .context-menu-selection a { color: var(--gb-link) !important; }
 .controller-gantts #content .gantt_subjects .expander svg { color: var(--gb-text-2); }
 /* the row's own ellipsis only works on inline content: core's inline-flex .icon wrapper would be cut hard */
 .controller-gantts #content .gantt_subjects div > span.icon { display: inline; }
@@ -1138,7 +1138,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
   font-size: var(--gb-fs-sm);
   color: var(--gb-text-2);
 }
-.controller-versions .gb-filter-note__link { margin-left: 4px; font-weight: var(--gb-fw-medium); color: var(--gb-primary-strong); }
+.controller-versions .gb-filter-note__link { margin-left: 4px; font-weight: var(--gb-fw-medium); color: var(--gb-link); }
 
 /* calendar: the chip layout follows the calendar's own width (sidebars change it, not only the viewport).
    Days narrower than ~140px get a two-line chip: #id on top, the subject below (2-line clamp). */
@@ -1172,7 +1172,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
   font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-medium);
   line-height: 1.5;
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   text-align: left;
   cursor: pointer;
 }
@@ -1222,10 +1222,10 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
     border-radius: 0;
     background: none;
   }
-  .controller-calendars #content ul.cal > li.calbody.today > p.day-num .gb-cal-date { color: var(--gb-primary-strong); }
+  .controller-calendars #content ul.cal > li.calbody.today > p.day-num .gb-cal-date { color: var(--gb-link); }
   .controller-calendars #content ul.cal > li.calbody.gb-cal-empty { padding-top: 5px; padding-bottom: 5px; min-height: 32px; }
   .controller-calendars #content ul.cal > li.calbody.gb-cal-empty > p.day-num .gb-cal-date { font-weight: var(--gb-fw-medium); color: var(--gb-disabled); }
-  .controller-calendars #content ul.cal > li.calbody.gb-cal-empty.today > p.day-num .gb-cal-date { color: var(--gb-primary-strong); }
+  .controller-calendars #content ul.cal > li.calbody.gb-cal-empty.today > p.day-num .gb-cal-date { color: var(--gb-link); }
   .controller-calendars #content ul.cal > li.calbody:not(.this-month).gb-cal-empty { display: none; }
   .controller-calendars #content ul.cal > li.calbody div.issue,
   .controller-calendars #content ul.cal > li.calbody div.version { margin: 0 0 4px; }
@@ -1374,7 +1374,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 .controller-timelog .gb-report-scroll { padding-left: 0; padding-right: 0; }
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report th.total,
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report td:last-child {
-  box-shadow: inset 1px 0 0 var(--gb-border), -10px 0 10px -6px rgba(15, 23, 42, .22);
+  box-shadow: inset 1px 0 0 var(--gb-border), -10px 0 10px -6px var(--gb-sticky-shade);
 }
 .controller-timelog #time-report.gb-report--c2 th:first-child,
 .controller-timelog #time-report.gb-report--c2 td:first-child {
@@ -1401,12 +1401,12 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 .controller-timelog #time-report.gb-report--c2 thead th:nth-child(2) { background: var(--gb-surface-2); }
 .controller-timelog .gb-report-scroll.gb-scrolled #time-report.gb-report--c2 th:nth-child(2),
 .controller-timelog .gb-report-scroll.gb-scrolled #time-report.gb-report--c2 td:nth-child(2) {
-  box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px rgba(15, 23, 42, .22);
+  box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-sticky-shade);
 }
 
 .controller-timelog .gb-report-scroll.gb-scrolled #time-report:not(.gb-report--c2) th:first-child,
 .controller-timelog .gb-report-scroll.gb-scrolled #time-report:not(.gb-report--c2) td:first-child {
-  box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px rgba(15, 23, 42, .22);
+  box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-sticky-shade);
 }
 
 /* gantt: label of an issue without a bar (no dates) reads as secondary */
@@ -1440,7 +1440,7 @@ body.controller-versions #content a.gb-form-cancel {
   margin-left: 8px;
   padding: 0 10px;
   border-radius: var(--gb-radius-sm);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-weight: var(--gb-fw-medium);
   vertical-align: middle;
   text-decoration: none;
@@ -1501,7 +1501,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-versions.action-show #content > .contextual > a.icon-edit:hover {
   border-color: var(--gb-primary);
   background: var(--gb-surface-2);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 .controller-versions.action-show #content > .contextual > a.icon-edit svg { width: 16px; height: 16px; color: currentColor; stroke: currentColor; }
 
@@ -1573,7 +1573,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   line-height: 16px;
   white-space: nowrap;
 }
-.controller-calendars #content ul.cal > li.calbody > span.icon-package > svg { flex: none; width: 12px; height: 12px; color: var(--gb-primary-strong); stroke: currentColor; }
+.controller-calendars #content ul.cal > li.calbody > span.icon-package > svg { flex: none; width: 12px; height: 12px; color: var(--gb-link); stroke: currentColor; }
 .controller-calendars #content ul.cal > li.calbody > span.icon-package > a {
   flex: 1 1 auto;
   min-width: 0;
@@ -1581,7 +1581,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   text-overflow: ellipsis;
   white-space: nowrap;
   font-weight: var(--gb-fw-medium);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 
 /* ==========================================================================
@@ -1762,7 +1762,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-gantts #query_form_with_buttons > p.contextual > span:last-child > a:hover {
   background: var(--gb-surface-2);
   border-color: var(--gb-primary);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   text-decoration: none;
 }
 @container (max-width: 640px) {
@@ -1809,11 +1809,11 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-timelog #time-report tr.total td:last-child { box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2); }
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report th.total,
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report td:last-child {
-  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px rgba(15, 23, 42, .22);
+  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px var(--gb-sticky-shade);
 }
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report thead th.total,
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report tr.total td:last-child {
-  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px rgba(15, 23, 42, .22);
+  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px var(--gb-sticky-shade);
 }
 /* phones: the pinned user column is wide enough for a full name (「プレビュー 確認用」 was cut) */
 @media screen and (max-width: 599px) {
@@ -1908,7 +1908,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   .controller-timelog #content #time-report.gb-report--grp tr.total td:nth-child(2) { background: var(--gb-surface-2); }
   .controller-timelog #content #time-report.gb-report--grp tr.subtotal td:nth-child(2) { background: var(--gb-surface); }
   .controller-timelog .gb-report-scroll.gb-scrolled #time-report.gb-report--grp :is(th, td):nth-child(2) {
-    box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px rgba(15, 23, 42, .22);
+    box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-sticky-shade);
   }
   .controller-timelog #time-report.gb-report--grp .gb-report-grp { display: inline; }
   .controller-timelog #time-report.gb-report--grp td.gb-report-grp-cell { white-space: normal; }
@@ -1943,11 +1943,11 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   .controller-timelog #content #time-report.gb-report--grp tr.total td:last-child { box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2); }
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp th.total,
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp td:last-child {
-    box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px rgba(15, 23, 42, .22);
+    box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px var(--gb-sticky-shade);
   }
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp thead th.total,
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp tr.total td:last-child {
-    box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px rgba(15, 23, 42, .22);
+    box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px var(--gb-sticky-shade);
   }
 }
 

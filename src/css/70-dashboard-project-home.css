@@ -59,7 +59,7 @@
 }
 .mypage-box > h3 a:not(.gb-box-link),
 .controller-projects.action-show .box > h3 a:not(.gb-box-link):not(.icon-only) { color: var(--gb-text); text-decoration: none; }
-.mypage-box > h3 a:not(.gb-box-link):hover { color: var(--gb-primary-strong); }
+.mypage-box > h3 a:not(.gb-box-link):hover { color: var(--gb-link); }
 .controller-projects.action-show .box > h3 > svg.icon-svg { width: 18px; height: 18px; color: var(--gb-text-2); stroke: currentColor; flex: none; }
 .controller-projects.action-show .box > h3 .icon-label { font-size: inherit; }
 
@@ -91,12 +91,12 @@ a.gb-box-link {
   border-radius: var(--gb-radius-sm);
   font-size: 13px;
   font-weight: var(--gb-fw-medium);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   white-space: nowrap;
   text-decoration: none;
   transition: background-color var(--gb-dur-1) var(--gb-ease);
 }
-.gb-box-link:hover { background: var(--gb-primary-soft); color: var(--gb-primary-hover); text-decoration: none; }
+.gb-box-link:hover { background: var(--gb-primary-soft); color: var(--gb-link-hover); text-decoration: none; }
 
 /* empty states inside cards */
 .mypage-box p.nodata,
@@ -306,7 +306,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 #my-page .mypage-box table.list tbody tr:last-child td { border-bottom: 0; }
 #my-page .mypage-box table.list td.id,
 #my-page .mypage-box table.list td.checkbox { white-space: nowrap; width: 1%; font-variant-numeric: tabular-nums; }
-#my-page .mypage-box table.list td.id a { color: var(--gb-primary-strong); font-weight: var(--gb-fw-medium); }
+#my-page .mypage-box table.list td.id a { color: var(--gb-link); font-weight: var(--gb-fw-medium); }
 #my-page .mypage-box table.list td.project,
 #my-page .mypage-box table.list td.tracker,
 #my-page .mypage-box table.list td.status { white-space: nowrap; width: 1%; }
@@ -377,7 +377,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   text-decoration: none;
   border-radius: var(--gb-radius-sm);
 }
-.gb-project-card__head:hover .gb-project-card__title { color: var(--gb-primary-strong); text-decoration: underline; }
+.gb-project-card__head:hover .gb-project-card__title { color: var(--gb-link); text-decoration: underline; }
 .gb-project-card__name { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
 .gb-project-card__title {
   font-size: 15px;
@@ -444,10 +444,10 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   border-radius: var(--gb-radius-sm);
   font-size: 13px;
   font-weight: var(--gb-fw-medium);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   text-decoration: none;
 }
-.gb-project-card__links a:hover { background: var(--gb-primary-soft); color: var(--gb-primary-hover); }
+.gb-project-card__links a:hover { background: var(--gb-primary-soft); color: var(--gb-link-hover); }
 
 /* other core blocks on the dashboard (news, documents, calendar, timelog, activity) */
 .mypage-box h4 { font-size: 13px; color: var(--gb-text-2); }
@@ -547,7 +547,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   text-decoration: none;
 }
 .gb-legend__row:hover { background: var(--gb-primary-softer); }
-.gb-legend__row:hover .gb-legend__name { color: var(--gb-primary-strong); text-decoration: underline; }
+.gb-legend__row:hover .gb-legend__name { color: var(--gb-link); text-decoration: underline; }
 .gb-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .gb-legend__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gb-legend__count { margin-left: auto; font-weight: var(--gb-fw-bold); font-variant-numeric: tabular-nums; }
@@ -575,7 +575,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   font-weight: var(--gb-fw-bold);
   color: var(--gb-text);
 }
-.gb-milestones__name:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.gb-milestones__name:hover { color: var(--gb-link); text-decoration: underline; }
 .gb-milestones__due {
   margin-left: auto;
   flex: none;
@@ -614,7 +614,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   font-size: var(--gb-fs-md);
   color: var(--gb-text);
 }
-.gb-categories__name:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.gb-categories__name:hover { color: var(--gb-link); text-decoration: underline; }
 .gb-categories__count {
   text-align: right;
   font-size: var(--gb-fs-sm);
@@ -652,7 +652,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 .controller-projects.action-show .issues.box table.issue-report td.name { text-align: left; font-weight: var(--gb-fw-medium); }
 .controller-projects.action-show .issues.box table.issue-report td.name a { color: var(--gb-text); }
 .controller-projects.action-show .issues.box table.issue-report td.total a { font-weight: var(--gb-fw-bold); }
-.controller-projects.action-show .issues.box table.issue-report td a:hover { color: var(--gb-primary-strong); }
+.controller-projects.action-show .issues.box table.issue-report td a:hover { color: var(--gb-link); }
 .controller-projects.action-show .issues.box table.issue-report tbody tr:hover { background: var(--gb-primary-softer); }
 .controller-projects.action-show .issues.box > h3 .icon-zoom-in {
   margin-left: auto;
@@ -681,7 +681,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   border-radius: var(--gb-radius-sm);
   font-size: 13px;
   font-weight: var(--gb-fw-medium);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 .controller-projects.action-show .box > p.gb-linkrow a:hover { background: var(--gb-primary-soft); text-decoration: none; }
 
@@ -726,7 +726,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   font-weight: var(--gb-fw-medium);
   color: var(--gb-text);
 }
-.controller-projects.action-show .news.box > p > a:first-child:hover { color: var(--gb-primary-strong); }
+.controller-projects.action-show .news.box > p > a:first-child:hover { color: var(--gb-link); }
 .controller-projects.action-show .news.box .comments { font-size: var(--gb-fs-sm); color: var(--gb-muted); }
 .controller-projects.action-show .news.box .summary {
   display: -webkit-box;
@@ -766,7 +766,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   text-decoration: none;
   max-width: 100%;
 }
-.gb-members__chip:hover { border-color: var(--gb-primary-border); background: var(--gb-primary-softer); color: var(--gb-primary-strong); }
+.gb-members__chip:hover { border-color: var(--gb-primary-border); background: var(--gb-primary-softer); color: var(--gb-link); }
 .gb-members__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 @media screen and (max-width: 1023px) {
@@ -850,7 +850,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   border: 0;
   border-radius: var(--gb-radius-sm);
   background: transparent;
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font: inherit;
   font-size: 13px;
   font-weight: var(--gb-fw-medium);
@@ -878,7 +878,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-medium);
   line-height: 18px;
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-variant-numeric: tabular-nums;
 }
 @container (max-width: 419px) {
@@ -921,7 +921,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   font-size: 13px;
   font-weight: var(--gb-fw-medium);
 }
-.gb-box-foot > a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: var(--gb-radius-sm); color: var(--gb-primary-strong); text-decoration: none; }
+.gb-box-foot > a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: var(--gb-radius-sm); color: var(--gb-link); text-decoration: none; }
 .gb-box-foot > a:hover { background: var(--gb-primary-soft); text-decoration: none; }
 @media screen and (max-width: 479px) {
   #my-page .mypage-box > .gb-box-foot { display: block; }

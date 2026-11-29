@@ -224,7 +224,7 @@
     padding: 0 12px 0 36px;
     border: 0;
     border-radius: var(--gb-radius-pill);
-    background: #fff;
+    background: var(--gb-surface);
     color: var(--gb-text);
     font-size: 16px;
     line-height: normal;
