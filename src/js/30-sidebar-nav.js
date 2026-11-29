@@ -108,7 +108,7 @@
     var addMenu = addBtn && addBtn.parentNode.querySelector('ul.menu-children');
     if (addBtn && addMenu) {
       var sync = function () { addBtn.setAttribute('aria-expanded', addMenu.classList.contains('visible') ? 'true' : 'false'); };
-      new MutationObserver(sync).observe(addMenu, { attributes: true, attributeFilter: ['class'] });
+      GB.observe(addMenu, { attributeFilter: ['class'] }, sync);
       document.addEventListener('click', function (e) {
         if (addMenu.classList.contains('visible') && !addBtn.parentNode.contains(e.target)) addMenu.classList.remove('visible');
       });
@@ -168,7 +168,7 @@
         if ($b.data('ui-tooltip')) $b.tooltip('close');
       }
     }
-    new MutationObserver(sync).observe(main, { attributes: true, attributeFilter: ['class'] });
+    GB.observe(main, { attributeFilter: ['class'] }, sync);
     sync();
   }
 

@@ -261,7 +261,7 @@
 
   // ---- new member / membership modal: core two-letter avatars → one initial (§2.9) ----
   // The modal and its search results arrive through rails-ujs (no jQuery ajaxComplete), so a
-  // MutationObserver on #ajax-modal re-decorates. The name is the text printed after the avatar.
+  // GB.observe on #ajax-modal re-decorates. The name is the text printed after the avatar.
   function decorateModalAvatars() {
     var modal = document.getElementById('ajax-modal');
     if (!modal) return;
@@ -278,14 +278,9 @@
   }
   function observeModal() {
     var modal = document.getElementById('ajax-modal');
-    if (!modal || modal.dataset.gbAvObs || !window.MutationObserver) return;
+    if (!modal || modal.dataset.gbAvObs) return;
     modal.dataset.gbAvObs = '1';
-    var queued = false;
-    new MutationObserver(function () {
-      if (queued) return;
-      queued = true;
-      window.requestAnimationFrame(function () { queued = false; decorateModalAvatars(); });
-    }).observe(modal, { childList: true, subtree: true });
+    GB.observe(modal, { childList: true, subtree: true }, decorateModalAvatars);
   }
 
   // ---- /issue_statuses: the workflow warning is cut with … on narrow screens; keep the full text as a tooltip ----

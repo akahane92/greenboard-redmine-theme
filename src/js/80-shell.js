@@ -40,8 +40,7 @@
     var menu = document.getElementById('context-menu');
     if (!menu || menu.dataset.gbCm) return;
     menu.dataset.gbCm = '1';
-    new MutationObserver(function () { clampMenu(menu); })
-      .observe(menu, { attributes: true, attributeFilter: ['style'] });
+    window.GB.observe(menu, { attributeFilter: ['style'] }, function () { clampMenu(menu); });
     menu.addEventListener('mouseover', function (e) {
       var li = e.target.closest && e.target.closest('li.folder');
       if (li && menu.contains(li) && !li.contains(e.relatedTarget)) placeSubmenu(li);
