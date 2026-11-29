@@ -3,14 +3,14 @@
 //   - 「＋ フィルタを追加」 as the blank option of #add_filter_select (the label stays for screen readers)
 //   - the save-query link is an icon button: title + aria-label 「カスタムクエリを保存」 (css/15-c-filter.css)
 //   - folded legends say what is active: フィルタ 「N件の条件」, オプション 「グループ: 〈name〉」 (.gb-opt-summary)
-//   - phones (< 768px): both fieldsets start folded on every load (not persisted); a validation error or a
+//   - phones (< 600px): both fieldsets start folded on every load (not persisted); a validation error or a
 //     checked filter without a value keeps フィルタ open
 (function () {
   var GB = window.GB;
   if (!GB) return;
   var SAVE_LABEL = 'カスタムクエリを保存';
   var ADD_PROMPT = '＋ フィルタを追加';
-  var PHONE = '(max-width: 767px)';
+  var PHONE = GB.mq.phone;
 
   function isPhone() { return !!(window.matchMedia && window.matchMedia(PHONE).matches); }
 

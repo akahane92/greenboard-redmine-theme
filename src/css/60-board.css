@@ -13,9 +13,9 @@
   --gb-board-gap: 12px;
 }
 .controller-issues_panel #content table.issues-panel.gb-board--many { --gb-board-col-min: 260px; }
-/* phones: one column at a time, snapping (DESIGN.md §4). From 768px up the 260px minimum stays,
+/* phones: one column at a time, snapping (DESIGN.md §4). From 600px up the 260px minimum stays,
    so the board shows as many columns as the scroller can fit and scrolls sideways for the rest. */
-@media (max-width: 767px) {
+@media screen and (width < 600px) {
   .controller-issues_panel #content,
   .controller-issues_panel #content table.issues-panel.gb-board--many { --gb-board-col-min: 84vw; }
   .controller-issues_panel #content form[data-cm-url] > .autoscroll {
@@ -45,7 +45,7 @@
 }
 /* phones: no inner vertical scroll (it nested a short scroller inside the page and cut cards under the sticky
    lane titles); the page scrolls, the board only scrolls sideways column by column */
-@media (max-width: 767px) {
+@media screen and (width < 600px) {
   .controller-issues_panel #content form[data-cm-url] > .autoscroll {
     max-height: none;
     min-height: 0;
@@ -693,7 +693,7 @@
 }
 /* from 600px: a centred 720px dialog with 16px room on each side (JS sizes and centres it). Below 600px it is
    the shared full-screen sheet of 95-responsive.css (left 0, 100vw, square corners), so no cap here. */
-@media (min-width: 600px) {
+@media screen and (width >= 600px) {
   .controller-issues_panel .ui-dialog.gb-card-modal,
   .controller-issues_panel .ui-dialog:has(#new-issue-card-modal) {
     max-width: calc(100vw - 32px);
@@ -885,13 +885,13 @@
 .controller-issues_panel #new-issue-card-modal form > p.buttons > a:hover { background: var(--gb-primary-soft); }
 .controller-issues_panel #new-issue-card-modal form > p.buttons > input[type=submit] { min-width: 96px; }
 
-@media (max-width: 600px) {
+@media screen and (width < 600px) {
   .controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft { grid-template-columns: minmax(0, 1fr); }
 }
 /* phones: the dialog is the full-screen sheet of 95-responsive.css. The sheet body scrolls (the rule above
    sets overflow: visible for the centred dialog) and the form fills it, so [キャンセル] [作成] sit on the sheet's
    bottom edge however short the form is, and stay pinned there while a long form scrolls under them. */
-@media (max-width: 599px) {
+@media screen and (width < 600px) {
   html body.controller-issues_panel .ui-dialog.ui-widget > #new-issue-card-modal.ui-dialog-content {
     display: flex;
     flex-direction: column;
@@ -949,7 +949,7 @@
 }
 .controller-issues_panel #content form.gb-board-frame--more-left::before,
 .controller-issues_panel #content form.gb-board-frame--more-right::after { opacity: 1; }
-@media (max-width: 767px) {
+@media screen and (width < 600px) {
   .controller-issues_panel #content form.gb-board-frame::before,
   .controller-issues_panel #content form.gb-board-frame::after { content: none; }
 }
@@ -998,7 +998,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
    column reaches the bottom of the board, as tall as the longest one: no white area under a short column.
    Grouped: the lanes stack their statuses (see the end of this file); there the cell is transparent and the
    card list carries the column look, so each status box is only as tall as its own cards. */
-@media (max-width: 767px) {
+@media screen and (width < 600px) {
   .controller-issues_panel #content table.gb-board--grouped tr[class^="issue-card-receivers"] td.issue-card-receiver {
     height: auto;
     padding: 0 !important;
@@ -1028,7 +1028,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
 /* ---------- phones: pinned copy of the column headers (60-board.js) ----------
    Shown only once the real header row has gone under the top bar; slides sideways with the board. */
 .controller-issues_panel #content .gb-board-heads { display: none; }
-@media (max-width: 767px) {
+@media screen and (width < 600px) {
   .controller-issues_panel #content .gb-board-heads {
     display: block;
     position: sticky;
@@ -1104,7 +1104,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
    lane title, then 「未対応 2」 heading + its cards, 「処理中 1」 + cards … Statuses without cards in that lane
    are left out, except the one holding the plugin's 「新しい課題」 button (the lane's assignee filled in).
    The header row and its pinned copy are not shown: every cell carries its own heading. */
-@media (max-width: 767px) {
+@media screen and (width < 600px) {
   .controller-issues_panel #content form[data-cm-url]:has(table.gb-board--grouped) > .autoscroll {
     width: 100%;
     margin: 0;

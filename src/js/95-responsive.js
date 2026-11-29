@@ -8,10 +8,10 @@
 //   - core .autoscroll boxes that overflow get edge-fade state classes (any width)
 (function () {
   if (!window.GB) return;
-  var MQ = window.matchMedia ? window.matchMedia('(max-width: 899px)') : null;
-  var RAIL = window.matchMedia ? window.matchMedia('(min-width: 768px) and (max-width: 899px)') : null;
+  var MQ = GB.media('mobile');
+  var RAIL = GB.media('tablet');
   // wide tables become their own scroller at every width below the full 1280 layout (DESIGN §3.9)
-  var WIDE_MQ = window.matchMedia ? window.matchMedia('(max-width: 1279px)') : null;
+  var WIDE_MQ = GB.media('belowWide');
 
   function isOpen() { return document.documentElement.classList.contains('flyout-is-active'); }
   function drawer() { return document.querySelector('.js-flyout-menu'); }
@@ -39,7 +39,7 @@
       btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
     }
     if (menu) {
-      // 768–899 inside a project the closed drawer is the visible icon rail (95-responsive.css)
+      // 600–899 inside a project the closed drawer is the visible icon rail (95-responsive.css)
       var rail = !!(RAIL && RAIL.matches && menu.querySelector('.js-project-menu > ul > li'));
       if (open || rail || !MQ || !MQ.matches) menu.removeAttribute('aria-hidden');
       else menu.setAttribute('aria-hidden', 'true');
@@ -126,8 +126,8 @@
   }
 
   // ---------- issue detail: secondary actions mirrored into the … menu ----------
-  // Below 768px CSS hides the text buttons next to 「編集」 and shows these copies in the menu instead
-  // (≥ 768px the copies are hidden). Copies keep href / data-* so rails-ujs (remote watch, method) still works;
+  // Below 600px CSS hides the text buttons next to 「編集」 and shows these copies in the menu instead
+  // (≥ 600px the copies are hidden). Copies keep href / data-* so rails-ujs (remote watch, method) still works;
   // the watcher link is replaced by core after AJAX, so this re-runs and re-tags.
   function mirrorKey(a) {
     var cls = (a.getAttribute('class') || '').split(/\s+/);
@@ -192,7 +192,7 @@
       if (icon) a.insertBefore(icon, a.firstChild);
     });
   }
-  // ---------- 768–899 icon rail: the hidden label becomes the hover tooltip of each icon ----------
+  // ---------- 600–899 icon rail: the hidden label becomes the hover tooltip of each icon ----------
   function railTitles() {
     Array.prototype.forEach.call(document.querySelectorAll('.flyout-menu .js-project-menu > ul > li > a'), function (a) {
       var label = a.querySelector('.gb-label');
@@ -282,10 +282,10 @@
     if (issue && window.ResizeObserver) new ResizeObserver(syncIssuePager).observe(issue);
   });
 
-  // ---------- issue detail (< 768): the compact comment panel is a bottom sheet (95-responsive.css) — this adds
+  // ---------- issue detail (< 600): the compact comment panel is a bottom sheet (95-responsive.css) — this adds
   // the dimmed backdrop (tap = 閉じる, the text stays in the hidden form as with the button) and locks the
   // page scroll while the sheet is open ----------
-  var SHEET_MQ = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+  var SHEET_MQ = GB.media('phone');
   var SHEET_OPEN = 'gb-m-sheet-open';
   var sheetBackdrop = null;
   function syncSheet() {

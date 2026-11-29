@@ -769,7 +769,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 .gb-members__chip:hover { border-color: var(--gb-primary-border); background: var(--gb-primary-softer); color: var(--gb-primary-strong); }
 .gb-members__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-@media screen and (max-width: 1023px) {
+@media screen and (width < 900px) {
   .controller-projects.action-show #content .splitcontent { grid-template-columns: minmax(0, 1fr); }
   #my-page.splitcontent { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "left" "right"; }
 }
@@ -814,7 +814,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   #my-page .mypage-box table.list td.subject .gb-subj__status { display: inline-flex; }
 }
 @supports not (container-type: inline-size) {
-  @media screen and (max-width: 1199px) {
+  @media screen and (width < 1280px) {
     #my-page .mypage-box table.list th.project,
     #my-page .mypage-box table.list td.project { display: none; }
     #my-page .mypage-box table.list:not(.gb-one-project) td.subject > .gb-subj__meta { display: flex; }
@@ -923,14 +923,14 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 }
 .gb-box-foot > a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: var(--gb-radius-sm); color: var(--gb-primary-strong); text-decoration: none; }
 .gb-box-foot > a:hover { background: var(--gb-primary-soft); text-decoration: none; }
-@media screen and (max-width: 479px) {
+@media screen and (width < 600px) {
   #my-page .mypage-box > .gb-box-foot { display: block; }
 }
 
 /* project home, stacked (one column): 状態 and マイルストーン come before the timeline, so the summary is on
    the first screens; the timeline keeps 8 updates (70-dashboard-project-home.js marks the rest) and ends
    with 「すべて見る」. Two columns: the timeline ends level with the summary column (--fit). */
-@media screen and (max-width: 1023px) {
+@media screen and (width < 900px) {
   html body.controller-projects.action-show #content .splitcontent { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
   .controller-projects.action-show #content .splitcontent > :is(.splitcontentleft, .splitcontentright) { display: contents; }
   .controller-projects.action-show .splitcontentleft > .wiki { order: -20; }
@@ -943,7 +943,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 }
 .controller-projects.action-show .gb-activity :is(.gb-timeline__item--fit, .gb-timeline__list--fit, .gb-timeline__day--fit) { display: none; }
 .controller-projects.action-show .gb-activity .gb-timeline__item:has(+ .gb-timeline__item--fit) { border-bottom: 0; }
-@media screen and (max-width: 1023px) {
+@media screen and (width < 900px) {
   .controller-projects.action-show .gb-activity :is(.gb-timeline__item--extra, .gb-timeline__list--extra, .gb-timeline__day--extra) { display: none; }
   .controller-projects.action-show .gb-activity > .gb-box-foot { display: block; }
   /* the last shown update ends the list: no separator above the footer's own rule */
@@ -960,7 +960,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
    ========================================================================== */
 /* dashboard issue tables: fixed column widths, so stacked blocks (担当している課題 / ウォッチしている課題 …)
    put #, ステータス and the badges of 題名 on the same vertical lines whatever their content */
-@media screen and (min-width: 480px) {
+@media screen and (width >= 600px) {
   #my-page .mypage-box table.list.issues { table-layout: fixed; }
   #my-page .mypage-box table.list.issues :is(th, td) { box-sizing: border-box; }
   #my-page .mypage-box table.list.issues :is(th, td).id { width: 84px; }

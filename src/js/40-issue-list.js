@@ -3,12 +3,12 @@
 (function () {
   var GB = window.GB;
 
-  // Issue list: the right sidebar (custom queries) starts collapsed on screens < 1440px so the
+  // Issue list: the right sidebar (custom queries) starts collapsed below the wide tier (< 1280px) so the
   // table gets the full width (DESIGN §3.3). Applied once per browser, before core reads its
   // per-page state; afterwards the user's own toggle (stored by core) is respected.
   (function defaultCollapseListSidebar() {
     if (!/^\/(?:projects\/[^\/]+\/)?issues\/?$/.test(location.pathname)) return;
-    if (window.innerWidth >= 1440) return;
+    if (window.matchMedia && window.matchMedia(GB.mq.wide).matches) return;
     try {
       if (localStorage.getItem('gb-issues-sidebar-default')) return;
       localStorage.setItem('gb-issues-sidebar-default', '1');
@@ -431,7 +431,7 @@
   // core's Chart.js bar charts: same terms as the table (マイルストーン / 未設定 …), theme colours (status series use
   // the status-pill colours, other series the category palette), full content width, legend below, and one
   // y-axis width for both charts so their plot areas line up
-  var reportChartMq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+  var reportChartMq = GB.media('phone');
   var CHART_PALETTE = ['--gb-primary', '--gb-av-1', '--gb-av-2', '--gb-av-3', '--gb-av-4', '--gb-av-5', '--gb-av-6', '--gb-av-7'];
   function cssVar(name, fallback) {
     var v = window.getComputedStyle(document.documentElement).getPropertyValue(name).trim();

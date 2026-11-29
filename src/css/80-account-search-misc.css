@@ -632,7 +632,7 @@ body.controller-users.action-show table.list.projects td:last-child,
 body.controller-users.action-show table.list.projects th,
 body.controller-users.action-show table.list.issue-report td.name,
 body.controller-users.action-show table.list.issue-report th { white-space: nowrap; }
-@media screen and (max-width: 1150px) {
+@media screen and (width < 1280px) {
   body.controller-users.action-show #content > .splitcontent { flex-direction: column; gap: 24px; }
   body.controller-users.action-show #content > .splitcontent > .splitcontentleft,
   body.controller-users.action-show #content > .splitcontent > .splitcontentright { flex: none; width: 100%; box-sizing: border-box; }
@@ -702,7 +702,7 @@ body.controller-welcome .splitcontentright .news a.gb-home-news__all:hover { bac
 /* list: same cells as /admin/projects — identifier in mono 13px (as on the project settings field),
    an empty 説明 shows a quiet 「–」 (desktop table only; the phone rows drop the empty part) */
 body.controller-projects.action-index table.list.projects td.identifier { font-family: var(--gb-font-mono); font-size: 13px; color: var(--gb-text-2); white-space: nowrap; }
-@media screen and (min-width: 600px) {
+@media screen and (width >= 600px) {
   body.controller-projects.action-index table.list.projects td.short_description:empty::before { content: "–"; color: var(--gb-muted); }
   /* rows with and without the マイプロジェクト icon are one height (the icon made them 49px vs 44px), as on /admin/projects */
   body.controller-projects.action-index table.list.projects > tbody > tr > td { height: 49px; box-sizing: border-box; }
@@ -741,7 +741,7 @@ body.controller-my.action-account fieldset.box p:has(> input[type=checkbox]) > l
 #content > p#errorExplanation { text-align: center; }
 
 /* ---------- phones ---------- */
-@media screen and (max-width: 599px) {
+@media screen and (width < 600px) {
   /* projects list: stacked rows (name / identifier · description) instead of a squeezed 3-column table */
   body.controller-projects.action-index table.list.projects,
   body.controller-projects.action-index table.list.projects tbody { display: block; width: 100%; }
@@ -821,7 +821,7 @@ body.action-login #login-form > form::before {
    ========================================================================== */
 body.controller-search #content > p.buttons { margin: 4px 0 12px; }
 
-@media screen and (max-width: 599px) {
+@media screen and (width < 600px) {
   /* mobile submit = lg (44px), the same height as the 44px inputs beside / above it */
   body.controller-search #wrapper #search-form .gb-search-bar input[type=submit],
   body.controller-my:is(.action-account, .action-password) #wrapper #content form input[type=submit] {
@@ -869,7 +869,7 @@ body.controller-search #content > p.buttons { margin: 4px 0 12px; }
    ========================================================================== */
 /* search 「オプション」: geometry and colour come from the shared disclosure-legend rule in 10-global.css */
 
-@media screen and (max-width: 599px) {
+@media screen and (width < 600px) {
   /* search: the scope select spans the full row, the same edges as the input + 検索 row above */
   body.controller-search #wrapper #search-form .box > p > select#scope { flex: 1 1 100%; width: 100%; max-width: none; }
   /* search: 検索対象 in two even columns instead of a ragged 3/2/2 wrap */
@@ -887,7 +887,7 @@ body.controller-search #content > p.buttons { margin: 4px 0 12px; }
    Round 6 polish (strict review round 3, 2026-11-24)
    ========================================================================== */
 /* search: the query field uses the 14px of the scope select and 検索 beside it (phones keep the 16px touch size) */
-@media screen and (min-width: 900px) {
+@media screen and (width >= 900px) {
   body.controller-search #search-form #search-input,
   body.controller-search #search-form input[type=text] { font-size: var(--gb-fs-md); }
 }
@@ -911,7 +911,7 @@ body.controller-users.action-show table.list.issue-report td:not(.name) { width:
 body.controller-users.action-show table.list.issue-report th:first-child,
 body.controller-users.action-show table.list.issue-report td.name { width: auto; white-space: nowrap; }
 
-@media screen and (max-width: 599px) {
+@media screen and (width < 600px) {
   /* search rows: project and date share one centred line (no 5px step between them) */
   html body #wrapper #content dl#search-results > dt > svg.icon-svg { margin-top: 0; }
   html body #wrapper #content dl#search-results > dt > .gb-search-date { align-self: center; line-height: 20px; }

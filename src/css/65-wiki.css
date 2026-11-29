@@ -381,7 +381,7 @@ div.wiki th, div.wiki td {
 div.wiki td { min-width: 8em; }
 div.wiki td:empty { min-width: 3em; }
 /* phones: off-screen columns of wide tables (4+ columns) wrap less, so rows stay even */
-@media (max-width: 600px) {
+@media screen and (width < 600px) {
   div.wiki table:has(tr > :nth-child(4)) :is(th, td) { min-width: 10em; max-width: 20em; }
   div.wiki table:has(tr > :nth-child(4)) td:empty { min-width: 3em; }
 }
@@ -969,7 +969,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
   pointer-events: none;
 }
 .gb-wiki-preview-status.is-busy { opacity: 1; }
-@media (max-width: 1023px) {
+@media screen and (width < 900px) {
   .gb-wiki-split-item { display: none !important; }
   .jstBlock.gb-wiki-split .jstEditor { display: block; }
   .jstBlock.gb-wiki-split .jstEditor > .wiki-preview { display: none !important; }
@@ -1474,7 +1474,7 @@ pre.text-diff,
 /* =====================================================================
    Narrow screens (component-level only; page layout lives in 95-responsive)
    ===================================================================== */
-@media (max-width: 899px) {
+@media screen and (width < 900px) {
   .controller-wiki form#wiki_form > .box.tabular { display: block; }
   .controller-wiki form#wiki_form > p:has(> input[type=submit]) { margin: 8px -16px -16px; padding: 12px 16px; }
   .gb-wiki-kbd-hint { display: none; }
@@ -1650,7 +1650,7 @@ table.list.wiki-page-versions td.buttons a { vertical-align: middle; }
 .controller-wiki.action-diff #content > h2 + p,
 .controller-wiki.action-diff .gb-wiki-diff-legend { max-width: var(--gb-prose-max); }
 
-@media (max-width: 600px) {
+@media screen and (width < 600px) {
   /* wiki page footer: meta and 履歴 left-aligned on their own rows instead of an orphan right-aligned link */
   .controller-wiki p.wiki-update-info:has(> a.gb-wiki-history-link) {
     display: grid;
@@ -1820,7 +1820,7 @@ html body .contextual .drdn-items > .gb-wiki-menu-sep {
 .controller-wiki form#wiki_form > div.tabular { max-width: none; }
 
 /* touch / phones: no drag & drop copy — just the file button with the size limit centred under it */
-@media (max-width: 480px), (hover: none) {
+@media screen and (width < 600px), (hover: none) {
   .controller-wiki :is(#wiki_form, #wiki_add_attachment) span.add_attachment.gb-drop {
     flex-direction: column;
     flex-wrap: nowrap;
@@ -1836,7 +1836,7 @@ html body .contextual .drdn-items > .gb-wiki-menu-sep {
 }
 
 /* drawer (≤ 899px): the page tree keeps its hierarchy and the current page uses the drawer's selected row */
-@media screen and (max-width: 899px) {
+@media screen and (width < 900px) {
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section ul.gb-wiki-tree ul {
     margin: 0;
     padding: 0;
@@ -1881,7 +1881,7 @@ html body .contextual .drdn-items > .gb-wiki-menu-sep {
 /* indexes: the short 「新規ページ」 label is for phones only */
 .controller-wiki #content > .contextual .gb-wiki-label-short { display: none; }
 /* phones: title and actions on one row (like the desktop header), no right-aligned orphan action row */
-@media (max-width: 600px) {
+@media screen and (width < 600px) {
   html body.controller-wiki:is(.action-index, .action-date_index) #content {
     flex-flow: row wrap;
     align-items: center;
@@ -1909,7 +1909,7 @@ html body .contextual .drdn-items > .gb-wiki-menu-sep {
 }
 
 /* phones (#content padding 16px 12px): the sticky 保存 bar spans exactly the card's inner width */
-@media (max-width: 479px) {
+@media screen and (width < 600px) {
   .controller-wiki form#wiki_form > p:has(> input[type=submit]) { margin: 8px -12px -16px; padding: 12px; }
 }
 
@@ -1928,7 +1928,7 @@ html body.controller-wiki table.annotate tr.bloc-1 + tr.bloc-0 > th.line-num { b
 
 /* 「サイドバーを編集」: right edge on the card's right line (count pills / 追加), and the Wiki heading row
    moves just below the collapse toggle so the two buttons never overlap */
-@media screen and (min-width: 900px) {
+@media screen and (width >= 900px) {
   body.controller-wiki #sidebar:has(#sidebar-switch-panel) #sidebar-wrapper > .contextual:has(> a.icon-edit[href$="/sidebar/edit"]) { padding-right: 0; }
   body.controller-wiki #sidebar:has(#sidebar-switch-panel) #sidebar-wrapper > .contextual:has(> a.icon-edit[href$="/sidebar/edit"]) + h3 { margin-top: 30px; }
 }

@@ -599,7 +599,7 @@
       if (v === '1') return true;
       if (v === '0') return false;
     } catch (e) { /* storage unavailable */ }
-    return window.innerWidth >= 1200;
+    return !!(window.matchMedia && window.matchMedia(GB.mq.wide).matches);
   }
   function saveSplitPref(on) {
     try { localStorage.setItem(SPLIT_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ }
@@ -731,7 +731,7 @@
     if (window.MutationObserver) {
       new MutationObserver(function () { if (!on()) untabbable(); }).observe(pv, { childList: true });
     }
-    if (splitPref() && window.matchMedia('(min-width: 1024px)').matches) setSplit(true, false);
+    if (splitPref() && window.matchMedia(GB.mq.desktop).matches) setSplit(true, false);
   }
 
   function editForm() {

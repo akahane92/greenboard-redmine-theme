@@ -589,7 +589,7 @@
     return Math.max(0, Math.round(bottom));
   }
 
-  function phoneQuery() { return window.matchMedia ? window.matchMedia('(max-width: 767px)') : null; }
+  function phoneQuery() { return GB.media('phone'); }
 
   function syncHeads() {
     if (!heads) return;

@@ -232,7 +232,7 @@
   }
   // Core renders the drawer's 「プロジェクト」 section (h3 + .js-project-menu) only where it renders #main-menu.
   // Give the rebuilt nav the same slot, so core responsive.js moves it into the drawer below 900px and the
-  // 768–899 icon rail (95-responsive.css) shows on every global page, not only on /projects, /activity, /search.
+  // 600–899 icon rail (95-responsive.css) shows on every global page, not only on /projects, /activity, /search.
   function ensureFlyoutSlot(ul) {
     var flyout = document.querySelector('.js-flyout-menu');
     if (!flyout || flyout.querySelector('.js-project-menu')) return;

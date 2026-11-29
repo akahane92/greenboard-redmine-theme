@@ -134,7 +134,7 @@ Overdue dates: `--gb-danger` + bold. Never use background colour on whole issue 
 --gb-ease: cubic-bezier(.2,.7,.3,1); --gb-dur-1:120ms; --gb-dur-2:200ms;
 ```
 
-- Page gutter: `#content` padding 24px (16px ≤ 900px). Card padding 20px 24px. Gap between cards 16px.
+- Page gutter: `#content` padding 24px (16px < 900px). Card padding 20px 24px. Gap between cards 16px.
 - Vertical rhythm inside a card: 16px between blocks, 8px between a label and its field, 20px between form rows.
 - Motion: colour/border/shadow transitions `--gb-dur-1`; panel open/close `--gb-dur-2`. Respect `prefers-reduced-motion`
   (no transitions). No bouncing, no parallax.
@@ -215,12 +215,12 @@ project new/info, my account. Implementation on Redmine's `.tabular`:
 - `fieldset` inside forms: no border; `legend` becomes a section title 14px/600 with a 1px `--gb-border` top divider and
   24px top padding (first one has none). Collapsible fieldsets keep their chevron, left of the legend.
 - Multi-column: CSS grid, `grid-template-columns: repeat(2, minmax(0, 1fr))`, gap `0 24px`; short fields
-  (dates, hours, %) may sit in a 4-column sub-grid. Collapse to 1 column ≤ 900px.
+  (dates, hours, %) may sit in a 4-column sub-grid. Collapse to 1 column < 900px.
 
 **Pattern T — Tabular (label left, 200px column). Only for dense settings screens**: Administration → Settings tabs,
 custom field / role / tracker / workflow / auth-source / enumeration forms, project settings sub-forms with many
 boolean rows. Spec: label column 200px, left-aligned, 13px/600, vertically centred to the 36px control; row gap 12px;
-field max-width 480px; the form sits in a white card with 20px 24px padding (no grey box). ≤ 900px falls back to Pattern S.
+field max-width 480px; the form sits in a white card with 20px 24px padding (no grey box). < 900px falls back to Pattern S.
 
 **Pattern I — Inline filter row**: query filters and list toolbars (§3.3).
 
@@ -885,27 +885,39 @@ Acceptance — admin-settings
 
 ### 3.9 responsive (`95-responsive.css`) — loaded last; only layout overrides, no new visual language
 
-Breakpoints: **≥ 1280** full layout; **1024–1279** right `#sidebar` drops below content as a full-width card
-(or stays collapsed), dashboard stays 2 columns; **768–1023** left nav becomes the 56px icon rail, all 2-column form
-grids → 1 column, dashboard/project home → 1 column, compact comment panel → single column; **< 768** left nav becomes
-an off-canvas drawer opened by a hamburger icon button at the left of the top bar (overlay `rgba(20,30,27,.45)`,
-280px, focus-trapped, Esc closes); top bar shows brand mark, hamburger, search icon (expands to full-width field),
-`＋` icon button (課題の追加), avatar; global links move into the drawer.
+Breakpoints — four tiers, the **only** viewport widths used in `src/css` (`@media`) and `src/js` (`GB.mq` in `00-core.js`):
+
+| Tier | Width | Query | Layout |
+|---|---|---|---|
+| phone | < 600 | `screen and (width < 600px)` | left nav = off-canvas drawer (hamburger at the left of the top bar, overlay `rgba(20,30,27,.45)`, 280px, focus-trapped, Esc closes); top bar = brand mark, hamburger, search icon (expands to a full-width field), `＋` icon button (課題の追加), avatar; global links move into the drawer; tables → stacked cards |
+| tablet | 600–899 | `screen and (600px <= width < 900px)` | left nav = 56px icon rail inside a project (hamburger expands it to the drawer); compact top bar (課題の追加 icon-only); 2-column form grids, dashboard and project home → 1 column; right `#sidebar` in the drawer |
+| desktop | 900–1279 | `screen and (900px <= width < 1280px)` | full left nav; right `#sidebar` drops below content (or stays collapsed); dashboard / project home 2 columns |
+| wide | ≥ 1280 | `screen and (width >= 1280px)` | full layout, user name in the top bar, issue-list sidebar open by default |
+
+- Write queries with the range syntax and these exact numbers only: `(width < 600px)` / `(width >= 600px)`,
+  `(width < 900px)` / `(width >= 900px)`, `(width < 1280px)` / `(width >= 1280px)`, or a band such as
+  `(600px <= width < 900px)`. `<` / `>=` on the same number never overlap and leave no 1px (or sub-pixel, when
+  zoomed) gap — do not write `max-width: 899px` / `min-width: 900px` pairs.
+- Always `screen and` (print gets its own `@media print`). In JS use `GB.mq.<tier>` / `GB.media(name)`, never a
+  literal width.
+- A component whose layout depends on its own width (a card, a panel, a table that may sit next to an open
+  sidebar) switches with `@container` on its own box instead of a viewport query; container sizes are free and
+  are not breakpoints.
 
 Rules
-- No horizontal page scroll at 1280 / 1024 / 768 / 375. Wide tables scroll inside `.autoscroll` with a right-edge fade.
-- `#content` padding 16px < 900px, 12px < 480px; cards radius 8px kept; page gutter 12px.
-- Touch (`pointer: coarse` or < 768): controls 44px high, table rows ≥ 48px, icon buttons 40px, 16px input font
+- No horizontal page scroll at 1440 / 1280 / 1024 / 768 / 640 / 375. Wide tables scroll inside `.autoscroll` with a right-edge fade.
+- `#content` padding 16px < 900px, 12px < 600px; cards radius 8px kept; page gutter 12px.
+- Touch (`pointer: coarse` or < 600): controls 44px high, table rows ≥ 48px, icon buttons 40px, 16px input font
   (prevents iOS zoom).
-- Issue list < 768: table → stacked cards via CSS (each `tr` a card: line 1 tracker badge + key + status pill right,
+- Issue list < 600: table → stacked cards via CSS (each `tr` a card: line 1 tracker badge + key + status pill right,
   line 2 subject 15px/500, line 3 assignee avatar + due date + priority; other columns hidden). Checkbox column hidden;
   context menu via the `…` button.
-- Issue detail < 768: attributes grid 1 column (`96px 1fr` rows); action bar → primary 「編集」 + `…` menu; journals full width.
-- Issue form < 768: single column; date pair stays side by side (2 × 1fr); sticky action bar full-width with primary
+- Issue detail < 600: attributes grid 1 column (`96px 1fr` rows); action bar → primary 「編集」 + `…` menu; journals full width.
+- Issue form < 600: single column; date pair stays side by side (2 × 1fr); sticky action bar full-width with primary
   button `flex: 1`; compact comment panel becomes a bottom sheet (fixed, radius `12px 12px 0 0`, max-height 85vh).
-- Board < 768: columns 84vw wide with horizontal scroll-snap (`x mandatory`), column headers sticky.
+- Board < 600: columns 84vw wide with horizontal scroll-snap (`x mandatory`), column headers sticky.
 - Wiki/document prose: 15px kept; `pre` and tables scroll; TOC not floated.
-- Calendar < 768: switch to list of days with issues (CSS: rows as blocks, empty days hidden) — P2; minimum is horizontal scroll with 96px columns.
+- Calendar < 600: switch to list of days with issues (CSS: rows as blocks, empty days hidden) — P2; minimum is horizontal scroll with 96px columns.
 - Gantt: horizontal scroll inside its container; subject column 200px.
 - Modals < 600: full-screen sheet (radius 0, footer sticky). Menus: full-width bottom sheets are optional (P2).
 - Print (`@media print`): hide nav, top bar, sidebars, action bars, sticky bars; content full width; prose 11pt black.

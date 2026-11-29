@@ -1300,7 +1300,7 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
 #update.gb-compact.gb-stack #attributes .splitcontentleft,
 #update.gb-compact.gb-stack #attributes .splitcontentright { display: contents; }
 #update.gb-compact.gb-stack #attributes .splitcontent p { margin: 0; }
-@media screen and (max-width: 899px) {
+@media screen and (width < 900px) {
   #issue-form #attributes .splitcontent,
   #bulk_edit_form .attributes .splitcontent { grid-template-columns: minmax(0, 1fr); }
   #issue-form #attributes { padding: 16px 16px 4px; }
@@ -1311,7 +1311,7 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
   #issue-form .gb-kbd-hint,
   #bulk_edit_form .gb-kbd-hint { display: none; }
 }
-@media screen and (max-width: 599px) {
+@media screen and (width < 600px) {
   #issue-form #all_attributes > p:has(> #issue_project_id),
   #issue-form #all_attributes > p:has(> #issue_tracker_id) { flex: 1 1 100%; }
   #issue-form #all_attributes > #issue_is_private_wrap { margin-left: 0; padding-left: 0; }
@@ -1423,14 +1423,14 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 16px;
 }
-@media screen and (max-width: 599px) {
+@media screen and (width < 600px) {
   /* phones — 2 tracks: regular fields full width, dates / hours / % side by side */
   #issue-form#issue-form #attributes .splitcontent,
   #bulk_edit_form#bulk_edit_form .attributes .splitcontent { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
   /* bulk 予定工数 has no 進捗率 partner: full width instead of a lone half */
   #bulk_edit_form#bulk_edit_form .attributes .splitcontent p:has(> #issue_estimated_hours):not(:has(~ p > #issue_done_ratio)) { grid-column: 1 / -1; }
 }
-@media screen and (max-width: 599px) {
+@media screen and (width < 600px) {
   /* トラッカー and プライベート share the first row (no lone checkbox row) */
   #issue-form #all_attributes > p:has(> #issue_tracker_id) { flex: 1 1 0; }
   #issue-form #all_attributes > #issue_is_private_wrap {
@@ -1495,7 +1495,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   #issue-form .gb-drop .gb-drop__text { display: none; }
 }
 
-@media screen and (max-width: 599px) {
+@media screen and (width < 600px) {
   /* compact panel footer divider spans the content width, as on desktop */
   #content #update.gb-compact #issue-form .gb-form-actions { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
   /* watcher search modal: one column, full names */
@@ -1505,7 +1505,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   /* sub-dialog dates are as wide as every other field */
   .ui-dialog #ajax-modal#ajax-modal input[type=date] { width: 100%; }
 }
-@media screen and (max-width: 899px) {
+@media screen and (width < 900px) {
   /* bulk attribute card: same inner padding as the issue form's card on narrow screens */
   #bulk_edit_form .box > fieldset.attributes .splitcontent { padding: 16px 16px 4px; }
 }
@@ -1535,7 +1535,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   line-height: 16px;
   vertical-align: bottom;
 }
-@media screen and (max-width: 899px) {
+@media screen and (width < 900px) {
   #issue-form fieldset#log_time > p:has(#time_entry_comments) { margin-top: 16px; } /* same row gap as the attribute grid */
 }
 

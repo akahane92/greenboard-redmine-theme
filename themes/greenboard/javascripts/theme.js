@@ -9,12 +9,26 @@
 //   GB.trackerIdOf(el), GB.statusPill(text, id), GB.trackerBadge(text, id), GB.icon(id, cls)
 //   GB.currentUser() -> {id, login, name, known}, GB.onCurrentUser(fn), GB.issueKey(projectIdentifier, id)
 //   (known === true when the display name came from the cache; otherwise name is the login until fetched)
+//   GB.mq.{phone,tablet,mobile,desktop,belowWide,wide} -> media query strings, GB.media(name) -> MediaQueryList|null
+//   (the four layout tiers of DESIGN.md §3.9: phone < 600 / tablet 600–899 / desktop 900–1279 / wide >= 1280;
+//   keep in sync with the @media queries in src/css)
 (function () {
   var GB = window.GB = window.GB || {};
   var readyFns = [], ajaxFns = [], isReady = false;
 
   GB.ready = function (fn) { if (isReady) fn(); else readyFns.push(fn); };
   GB.onAjax = function (fn) { ajaxFns.push(fn); };
+
+  // layout tiers (DESIGN.md §3.9). Range syntax, so there is no 1px gap or overlap at a boundary
+  GB.mq = {
+    phone: '(width < 600px)',
+    tablet: '(600px <= width < 900px)',
+    mobile: '(width < 900px)',       // phone + tablet: the left nav is a drawer / icon rail
+    desktop: '(width >= 900px)',
+    belowWide: '(width < 1280px)',
+    wide: '(width >= 1280px)'
+  };
+  GB.media = function (name) { return window.matchMedia ? window.matchMedia(GB.mq[name]) : null; };
 
   GB.spriteHref = function () {
     var use = document.querySelector('#icon-copy-source use') || document.querySelector('svg.icon-svg use');
@@ -455,14 +469,14 @@
 //   - 「＋ フィルタを追加」 as the blank option of #add_filter_select (the label stays for screen readers)
 //   - the save-query link is an icon button: title + aria-label 「カスタムクエリを保存」 (css/15-c-filter.css)
 //   - folded legends say what is active: フィルタ 「N件の条件」, オプション 「グループ: 〈name〉」 (.gb-opt-summary)
-//   - phones (< 768px): both fieldsets start folded on every load (not persisted); a validation error or a
+//   - phones (< 600px): both fieldsets start folded on every load (not persisted); a validation error or a
 //     checked filter without a value keeps フィルタ open
 (function () {
   var GB = window.GB;
   if (!GB) return;
   var SAVE_LABEL = 'カスタムクエリを保存';
   var ADD_PROMPT = '＋ フィルタを追加';
-  var PHONE = '(max-width: 767px)';
+  var PHONE = GB.mq.phone;
 
   function isPhone() { return !!(window.matchMedia && window.matchMedia(PHONE).matches); }
 
@@ -731,7 +745,7 @@
   // The column is measured on the gantt table, not the window: max(280px, min(420px, 45% of the table)).
   // At 1273px with the right sidebar open the table is ~710px -> 320px, which shows avatar / icon + key +
   // at least 12 full-width characters of every top-level subject; the chart keeps the remaining 55%+.
-  // Phones (<= 480px) keep a narrow column (95-responsive.css sizes it; the subject is in the row title).
+  // Phones (< 600px) keep a narrow column (95-responsive.css sizes it; the subject is in the row title).
   // Every element core sized to the column width moves by the same delta (as core's own column resize does);
   // bars are untouched. Re-measured when the table width changes, never on core's own drag-resize.
   var GANTT_MIN = 280;
@@ -740,7 +754,7 @@
   var GANTT_PHONE = 160;
 
   function ganttTarget(tableW) {
-    if (window.matchMedia('(max-width: 480px)').matches) return GANTT_PHONE;
+    if (window.matchMedia(GB.mq.phone).matches) return GANTT_PHONE;
     return Math.max(GANTT_MIN, Math.min(GANTT_MAX, Math.floor(tableW * GANTT_SHARE)));
   }
 
@@ -1713,7 +1727,7 @@
   }
   // Core renders the drawer's 「プロジェクト」 section (h3 + .js-project-menu) only where it renders #main-menu.
   // Give the rebuilt nav the same slot, so core responsive.js moves it into the drawer below 900px and the
-  // 768–899 icon rail (95-responsive.css) shows on every global page, not only on /projects, /activity, /search.
+  // 600–899 icon rail (95-responsive.css) shows on every global page, not only on /projects, /activity, /search.
   function ensureFlyoutSlot(ul) {
     var flyout = document.querySelector('.js-flyout-menu');
     if (!flyout || flyout.querySelector('.js-project-menu')) return;
@@ -1784,12 +1798,12 @@
 (function () {
   var GB = window.GB;
 
-  // Issue list: the right sidebar (custom queries) starts collapsed on screens < 1440px so the
+  // Issue list: the right sidebar (custom queries) starts collapsed below the wide tier (< 1280px) so the
   // table gets the full width (DESIGN §3.3). Applied once per browser, before core reads its
   // per-page state; afterwards the user's own toggle (stored by core) is respected.
   (function defaultCollapseListSidebar() {
     if (!/^\/(?:projects\/[^\/]+\/)?issues\/?$/.test(location.pathname)) return;
-    if (window.innerWidth >= 1440) return;
+    if (window.matchMedia && window.matchMedia(GB.mq.wide).matches) return;
     try {
       if (localStorage.getItem('gb-issues-sidebar-default')) return;
       localStorage.setItem('gb-issues-sidebar-default', '1');
@@ -2212,7 +2226,7 @@
   // core's Chart.js bar charts: same terms as the table (マイルストーン / 未設定 …), theme colours (status series use
   // the status-pill colours, other series the category palette), full content width, legend below, and one
   // y-axis width for both charts so their plot areas line up
-  var reportChartMq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+  var reportChartMq = GB.media('phone');
   var CHART_PALETTE = ['--gb-primary', '--gb-av-1', '--gb-av-2', '--gb-av-3', '--gb-av-4', '--gb-av-5', '--gb-av-6', '--gb-av-7'];
   function cssVar(name, fallback) {
     var v = window.getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -2567,7 +2581,7 @@
     if (pos) nav.classList.add('gb-np--has-pos');
   }
   // phones: the pager joins the author line (left of the like button) instead of an orphan row of its own
-  var npInlineMq = window.matchMedia ? window.matchMedia('(max-width: 480px)') : null;
+  var npInlineMq = GB.media('phone');
   function placePrevNext(issue) {
     var nav = issue.querySelector(':scope > .next-prev-links');
     if (!nav) return;
@@ -3753,7 +3767,7 @@
     sync();
 
     // one column when the panel (not just the viewport) is too narrow for editor + 280px fields
-    var stackMq = window.matchMedia('(max-width: 1000px)');
+    var stackMq = window.matchMedia(GB.mq.mobile);
     function syncStack() {
       var w = update.clientWidth;
       if (!w) return;
@@ -4498,7 +4512,7 @@
     return Math.max(0, Math.round(bottom));
   }
 
-  function phoneQuery() { return window.matchMedia ? window.matchMedia('(max-width: 767px)') : null; }
+  function phoneQuery() { return GB.media('phone'); }
 
   function syncHeads() {
     if (!heads) return;
@@ -5287,7 +5301,7 @@
       if (v === '1') return true;
       if (v === '0') return false;
     } catch (e) { /* storage unavailable */ }
-    return window.innerWidth >= 1200;
+    return !!(window.matchMedia && window.matchMedia(GB.mq.wide).matches);
   }
   function saveSplitPref(on) {
     try { localStorage.setItem(SPLIT_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ }
@@ -5419,7 +5433,7 @@
     if (window.MutationObserver) {
       new MutationObserver(function () { if (!on()) untabbable(); }).observe(pv, { childList: true });
     }
-    if (splitPref() && window.matchMedia('(min-width: 1024px)').matches) setSplit(true, false);
+    if (splitPref() && window.matchMedia(GB.mq.desktop).matches) setSplit(true, false);
   }
 
   function editForm() {
@@ -7337,7 +7351,7 @@
     var items = tl.querySelectorAll('.gb-timeline__item');
     items.forEach(function (li) { li.classList.remove('gb-timeline__item--fit'); });
     markTimelineDays(tl, 'fit');
-    if (window.matchMedia('(max-width: 1023px)').matches) return;
+    if (window.matchMedia(GB.mq.mobile).matches) return;
     var bottomOf = function (col) {
       var b = 0;
       Array.prototype.forEach.call(col.children, function (c) {
@@ -9497,10 +9511,10 @@
 //   - core .autoscroll boxes that overflow get edge-fade state classes (any width)
 (function () {
   if (!window.GB) return;
-  var MQ = window.matchMedia ? window.matchMedia('(max-width: 899px)') : null;
-  var RAIL = window.matchMedia ? window.matchMedia('(min-width: 768px) and (max-width: 899px)') : null;
+  var MQ = GB.media('mobile');
+  var RAIL = GB.media('tablet');
   // wide tables become their own scroller at every width below the full 1280 layout (DESIGN §3.9)
-  var WIDE_MQ = window.matchMedia ? window.matchMedia('(max-width: 1279px)') : null;
+  var WIDE_MQ = GB.media('belowWide');
 
   function isOpen() { return document.documentElement.classList.contains('flyout-is-active'); }
   function drawer() { return document.querySelector('.js-flyout-menu'); }
@@ -9528,7 +9542,7 @@
       btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
     }
     if (menu) {
-      // 768–899 inside a project the closed drawer is the visible icon rail (95-responsive.css)
+      // 600–899 inside a project the closed drawer is the visible icon rail (95-responsive.css)
       var rail = !!(RAIL && RAIL.matches && menu.querySelector('.js-project-menu > ul > li'));
       if (open || rail || !MQ || !MQ.matches) menu.removeAttribute('aria-hidden');
       else menu.setAttribute('aria-hidden', 'true');
@@ -9615,8 +9629,8 @@
   }
 
   // ---------- issue detail: secondary actions mirrored into the … menu ----------
-  // Below 768px CSS hides the text buttons next to 「編集」 and shows these copies in the menu instead
-  // (≥ 768px the copies are hidden). Copies keep href / data-* so rails-ujs (remote watch, method) still works;
+  // Below 600px CSS hides the text buttons next to 「編集」 and shows these copies in the menu instead
+  // (≥ 600px the copies are hidden). Copies keep href / data-* so rails-ujs (remote watch, method) still works;
   // the watcher link is replaced by core after AJAX, so this re-runs and re-tags.
   function mirrorKey(a) {
     var cls = (a.getAttribute('class') || '').split(/\s+/);
@@ -9681,7 +9695,7 @@
       if (icon) a.insertBefore(icon, a.firstChild);
     });
   }
-  // ---------- 768–899 icon rail: the hidden label becomes the hover tooltip of each icon ----------
+  // ---------- 600–899 icon rail: the hidden label becomes the hover tooltip of each icon ----------
   function railTitles() {
     Array.prototype.forEach.call(document.querySelectorAll('.flyout-menu .js-project-menu > ul > li > a'), function (a) {
       var label = a.querySelector('.gb-label');
@@ -9771,10 +9785,10 @@
     if (issue && window.ResizeObserver) new ResizeObserver(syncIssuePager).observe(issue);
   });
 
-  // ---------- issue detail (< 768): the compact comment panel is a bottom sheet (95-responsive.css) — this adds
+  // ---------- issue detail (< 600): the compact comment panel is a bottom sheet (95-responsive.css) — this adds
   // the dimmed backdrop (tap = 閉じる, the text stays in the hidden form as with the button) and locks the
   // page scroll while the sheet is open ----------
-  var SHEET_MQ = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+  var SHEET_MQ = GB.media('phone');
   var SHEET_OPEN = 'gb-m-sheet-open';
   var sheetBackdrop = null;
   function syncSheet() {

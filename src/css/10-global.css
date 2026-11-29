@@ -793,7 +793,7 @@ div.flash.notice.gb-toast {
 div.flash.notice.gb-toast.gb-toast--raised { bottom: max(80px, var(--gb-toast-bottom, 0px)); }
 /* the footer scrolled into view: the toast floats above it (JS sets --gb-toast-bottom), never over its text */
 /* with the left project nav, centre the toast on the page area beside it (not on the whole window) */
-@media screen and (min-width: 900px) {
+@media screen and (width >= 900px) {
   body:has(#main-menu) div.flash.notice.gb-toast { left: calc(50% + var(--gb-nav-w, 0px) / 2); }
 }
 div.flash.notice.gb-toast.is-leaving { opacity: 0; transform: translate(-50%, 8px); transition: opacity var(--gb-dur-2) var(--gb-ease), transform var(--gb-dur-2) var(--gb-ease); }
@@ -1519,7 +1519,7 @@ div.modal p.buttons > a:not(.icon-only):hover { background: var(--gb-primary-sof
 
 /* save toast: bottom-left of the page area (a snackbar), never over the right-aligned export links
    (p.other-formats) or the title-row actions */
-@media screen and (min-width: 900px) {
+@media screen and (width >= 900px) {
   html body div.flash.notice.gb-toast,
   html body:has(#main-menu) div.flash.notice.gb-toast {
     left: calc(var(--gb-nav-w, 0px) + 24px);

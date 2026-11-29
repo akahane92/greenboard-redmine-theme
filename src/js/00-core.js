@@ -7,12 +7,26 @@
 //   GB.trackerIdOf(el), GB.statusPill(text, id), GB.trackerBadge(text, id), GB.icon(id, cls)
 //   GB.currentUser() -> {id, login, name, known}, GB.onCurrentUser(fn), GB.issueKey(projectIdentifier, id)
 //   (known === true when the display name came from the cache; otherwise name is the login until fetched)
+//   GB.mq.{phone,tablet,mobile,desktop,belowWide,wide} -> media query strings, GB.media(name) -> MediaQueryList|null
+//   (the four layout tiers of DESIGN.md §3.9: phone < 600 / tablet 600–899 / desktop 900–1279 / wide >= 1280;
+//   keep in sync with the @media queries in src/css)
 (function () {
   var GB = window.GB = window.GB || {};
   var readyFns = [], ajaxFns = [], isReady = false;
 
   GB.ready = function (fn) { if (isReady) fn(); else readyFns.push(fn); };
   GB.onAjax = function (fn) { ajaxFns.push(fn); };
+
+  // layout tiers (DESIGN.md §3.9). Range syntax, so there is no 1px gap or overlap at a boundary
+  GB.mq = {
+    phone: '(width < 600px)',
+    tablet: '(600px <= width < 900px)',
+    mobile: '(width < 900px)',       // phone + tablet: the left nav is a drawer / icon rail
+    desktop: '(width >= 900px)',
+    belowWide: '(width < 1280px)',
+    wide: '(width >= 1280px)'
+  };
+  GB.media = function (name) { return window.matchMedia ? window.matchMedia(GB.mq[name]) : null; };
 
   GB.spriteHref = function () {
     var use = document.querySelector('#icon-copy-source use') || document.querySelector('svg.icon-svg use');

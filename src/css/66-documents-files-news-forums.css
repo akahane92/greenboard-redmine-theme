@@ -176,7 +176,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 #content .gbd-title-row > .contextual > a.icon-edit:hover { background: var(--gbd-green-hover); color: #fff; }
 #content .gbd-title-row > .contextual > a.icon-edit:focus-visible { outline: none; box-shadow: var(--gbd-focus); }
 #content .gbd-title-row > .contextual > a.icon-edit .icon-svg { width: 16px; height: 16px; stroke: #fff; }
-@media (max-width: 640px) {
+@media screen and (width < 600px) {
   #content .gbd-title-row > h2 { font-size: 20px; }
   #content .gbd-title-row > .contextual { gap: 0; margin-right: -6px; }
   #content .gbd-title-row > .contextual > a:not(.icon-edit) { padding: 0 6px; }
@@ -184,7 +184,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 }
 /* very narrow (topic, news, document detail alike): only 編集 keeps its label; every other action
    (ウォッチ / ウォッチをやめる / 引用 / 削除) is a 32px icon button — label stays for screen readers + tooltip */
-@media (max-width: 420px) {
+@media screen and (width < 600px) {
   #content .gbd-title-row:not(.gbd-title-row--list) > .contextual > a:not(.icon-edit) { width: 32px; height: 32px; padding: 0; justify-content: center; }
   #content .gbd-title-row:not(.gbd-title-row--list) > .contextual > a:not(.icon-edit) > .icon-label {
     position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
@@ -210,7 +210,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 #content .gbd-title-row--list > .contextual > a.icon-add:hover { background: var(--gbd-green-hover); color: #fff; }
 #content .gbd-title-row--list > .contextual > a.icon-add:focus-visible { outline: none; box-shadow: var(--gbd-focus); }
 #content .gbd-title-row--list > .contextual > a.icon-add .icon-svg { stroke: #fff; }
-@media (max-width: 640px) {
+@media screen and (width < 600px) {
   /* next to the create button, secondary actions (ウォッチ / 設定) become 32px icon buttons */
   #content .gbd-title-row--list > .contextual:has(> a.icon-add) > a:not(.icon-add) { width: 32px; height: 32px; padding: 0; justify-content: center; }
   #content .gbd-title-row--list > .contextual:has(> a.icon-add) > a:not(.icon-add) > .icon-label {
@@ -784,7 +784,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 .gbd-last-line .gbd-last-name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .gbd-last-line .gbd-last-sep { color: var(--gbd-muted); }
 .gbd-last-line .gbd-last-time { flex: none; }
-@media (max-width: 1180px) {
+@media screen and (width < 1280px) {
   .controller-boards.action-show table.list.messages :is(td.last_message, thead th:nth-child(5)) { display: none; }
   /* …and let the date / headers wrap instead of pushing the action buttons out of the card */
   .controller-files.action-index table.list.files td.filename { min-width: 120px; }
@@ -854,7 +854,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 .gbd-tl-item .journal-meta .reaction-button-wrapper a.reaction-button { border-color: transparent; }
 
 /* ================= narrow widths ================= */
-@media (max-width: 900px) {
+@media screen and (width < 900px) {
   .controller-documents.action-index .document-item {
     grid-template-columns: 32px minmax(0, 1fr);
     grid-template-areas: "icon title" "icon desc" "icon date";
@@ -866,7 +866,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
   .gbd-tl-item .journal-content.wiki,
   .controller-messages.action-show #replies .gbd-post--reply .journal-content.wiki { margin-left: 0; }
 }
-@media (max-width: 640px) {
+@media screen and (width < 600px) {
   /* reply / comment headers (forum replies + news comments, one rule): a single non-wrapping row —
      author block shrinks (its "さんが…前に追加" text wraps inside it), the action icons stay on the author row */
   .gbd-tl-item h4.journal-header { flex-wrap: nowrap; gap: 8px; }
@@ -1041,7 +1041,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 #sidebar #sidebar-wrapper > #watchers.gbd-watchers:first-child { padding-right: 0; }
 #sidebar #sidebar-wrapper > #watchers.gbd-watchers:first-child > h3 { min-height: 28px; margin-top: -6px; padding-right: 92px; }
 #sidebar #sidebar-wrapper > #watchers.gbd-watchers:first-child > .contextual { top: 0; right: 26px; display: flex; align-items: center; height: 28px; }
-@media (max-width: 640px) {
+@media screen and (width < 600px) {
   /* in-page panels (reply / comment / news edit / add): 16px inner padding on phones */
   #content > .gbd-add-panel,
   .controller-news.action-show #content > #edit-news,

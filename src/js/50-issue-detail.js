@@ -101,7 +101,7 @@
     if (pos) nav.classList.add('gb-np--has-pos');
   }
   // phones: the pager joins the author line (left of the like button) instead of an orphan row of its own
-  var npInlineMq = window.matchMedia ? window.matchMedia('(max-width: 480px)') : null;
+  var npInlineMq = GB.media('phone');
   function placePrevNext(issue) {
     var nav = issue.querySelector(':scope > .next-prev-links');
     if (!nav) return;

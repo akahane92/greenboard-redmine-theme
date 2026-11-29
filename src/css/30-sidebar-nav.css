@@ -4,7 +4,7 @@
    ========================================================================== */
 
 /* ---------- left project nav (desktop) ---------- */
-@media screen and (min-width: 900px) {
+@media screen and (width >= 900px) {
   :root { --gb-nav-w: var(--gb-sidebar-w); }
   html.gb-nav-collapsed { --gb-nav-w: var(--gb-sidebar-rail); }
 
@@ -259,7 +259,7 @@
 }
 
 /* ---------- right #sidebar card (desktop) ---------- */
-@media screen and (min-width: 900px) {
+@media screen and (width >= 900px) {
   #main #sidebar {
     position: sticky;
     top: calc(var(--gb-topbar-h) + 16px);
