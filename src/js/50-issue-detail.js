@@ -537,7 +537,12 @@
   }
 
   if (npInlineMq) {
-    var onNpMq = function () { if (isIssueShow()) redecorate(); };
+    // outside the observer's own handler, so hide the pass's mutations from it (else it re-runs once more)
+    var onNpMq = function () {
+      if (!isIssueShow()) return;
+      if (watch) watch.quiet(redecorate);
+      else redecorate();
+    };
     if (npInlineMq.addEventListener) npInlineMq.addEventListener('change', onNpMq);
     else if (npInlineMq.addListener) npInlineMq.addListener(onNpMq);
   }

@@ -143,7 +143,9 @@
   // ---- one shared MutationObserver for every module ----
   // GB.observe(target, options, fn) -> handle { target, disconnect(), quiet(work) }
   //   target: an element, or an array of elements watched with the same options by one handler.
-  //   options: the usual MutationObserver options (childList, subtree, attributes, attributeFilter, characterData).
+  //   options: the usual MutationObserver options (childList, subtree, attributes, attributeFilter, characterData);
+  //   attributeOldValue / characterDataOldValue are not supported (records carry no oldValue).
+  //   A registration whose watched nodes have all left the page is dropped at the next flush.
   //   fn(records) runs at most once per animation frame, only with the records that match its own target and
   //   options, and never with the mutations it made itself (so a decorator that rewrites what it watches cannot loop).
   //   handle.quiet(work) runs work() now and hides the mutations it makes from fn (e.g. a GB.onAjax re-decorate).
@@ -175,12 +177,16 @@
   }
 
   function moFlush() {
+    if (!moScheduled) return; // the rAF and the timer fallback both call this; only the first one runs
     moScheduled = false;
     moTake();
     var items = moQueue;
     moQueue = [];
     moRegs.slice().forEach(function (reg) {
       if (!reg.live) return;
+      // every watched node was removed from the page (core replaced it): drop the registration so the
+      // shared observer does not keep the detached nodes and their handlers alive forever
+      if (reg.targets.every(function (t) { return !t.isConnected; })) { reg.handle.disconnect(); return; }
       var recs = [];
       for (var i = 0; i < items.length; i++) {
         if (items[i].src !== reg && moMatch(reg, items[i].rec)) recs.push(items[i].rec);
@@ -196,9 +202,14 @@
   function moSchedule() {
     if (moScheduled) return;
     moScheduled = true;
-    // rAF runs before the next paint (no flash of undecorated DOM); it is paused in background tabs
-    if (window.requestAnimationFrame && !document.hidden) window.requestAnimationFrame(moFlush);
-    else window.setTimeout(moFlush, 16);
+    // rAF runs before the next paint (no flash of undecorated DOM); it is paused in background tabs, so a
+    // timer always backs it up (a tab hidden after the rAF was queued would otherwise stall every handler)
+    if (window.requestAnimationFrame && !document.hidden) {
+      window.requestAnimationFrame(moFlush);
+      window.setTimeout(moFlush, 100);
+    } else {
+      window.setTimeout(moFlush, 16);
+    }
   }
 
   // A node can be observed once per observer, so the options of every registration on it are merged.
@@ -228,7 +239,7 @@
       attributes: !!(opts.attributes || opts.attributeFilter),
       filter: opts.attributeFilter ? opts.attributeFilter.slice() : null
     };
-    var handle = {
+    var handle = reg.handle = {
       target: target,
       disconnect: function () {
         if (!reg.live) return;
@@ -3126,7 +3137,12 @@
   }
 
   if (npInlineMq) {
-    var onNpMq = function () { if (isIssueShow()) redecorate(); };
+    // outside the observer's own handler, so hide the pass's mutations from it (else it re-runs once more)
+    var onNpMq = function () {
+      if (!isIssueShow()) return;
+      if (watch) watch.quiet(redecorate);
+      else redecorate();
+    };
     if (npInlineMq.addEventListener) npInlineMq.addEventListener('change', onNpMq);
     else if (npInlineMq.addListener) npInlineMq.addListener(onNpMq);
   }
