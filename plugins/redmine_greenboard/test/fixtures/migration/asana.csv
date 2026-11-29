@@ -1,0 +1,5 @@
+Task ID,Created At,Completed At,Last Modified,Name,Section/Column,Assignee,Assignee Email,Start Date,Due Date,Tags,Notes,Projects,Parent task,Blocked By (Dependencies),Blocking (Dependencies)
+1200000000000001,2026-10-30,,2026-11-02,Login fails,In progress,Redmine Admin,Admin@somenet.foo,2026-11-01,2026-11-10,"bug,frontend","Steps:
+1. open the login page",Shop,,,1200000000000003
+1200000000000002,2026-10-31,2026-11-03,2026-11-03,Write docs,Done,,,,,,,Shop,Login fails,,
+1200000000000003,2026-10-31,,2026-10-31,Release,To do,,,,,,,Shop,,1200000000000001,
