@@ -280,7 +280,7 @@
     }
     requestAnimationFrame(check);
     if (window.ResizeObserver) new ResizeObserver(check).observe(art);
-    if (window.MutationObserver) new MutationObserver(check).observe(body, { childList: true, subtree: true, characterData: true });
+    GB.observe(body, { childList: true, subtree: true, characterData: true }, check);
     $all('img', body).forEach(function (img) { if (!img.complete) img.addEventListener('load', check); });
   }
   // The index view renders only the description; the summary lives on the detail page.
@@ -390,7 +390,7 @@
     }
     sync();
     // core's 引用 (quote) and other scripts toggle the form directly
-    if (window.MutationObserver) new MutationObserver(sync).observe(form, { attributes: true, attributeFilter: ['style', 'class'] });
+    GB.observe(form, { attributeFilter: ['style', 'class'] }, sync);
     function close() {
       form.style.display = 'none';
       sync();
@@ -512,7 +512,7 @@
       wasOpen = open;
     }
     sync();
-    if (window.MutationObserver) new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ['style', 'class'] });
+    GB.observe(panel, { attributeFilter: ['style', 'class'] }, sync);
   }
 
   /* ---------------- Forums ---------------- */
@@ -815,7 +815,7 @@
         wasOpen = open;
       }
       sync();
-      if (window.MutationObserver) new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ['style', 'class'] });
+      GB.observe(panel, { attributeFilter: ['style', 'class'] }, sync);
     });
   }
 
@@ -1088,13 +1088,8 @@
   var watchObserver = null;
   function observeWatchers() {
     var wrap = document.getElementById('sidebar-wrapper');
-    if (!wrap || watchObserver || !window.MutationObserver) return;
-    watchObserver = new MutationObserver(function () {
-      watchObserver.disconnect();
-      sidebarWatchers();
-      watchObserver.observe(wrap, { childList: true, subtree: true });
-    });
-    watchObserver.observe(wrap, { childList: true, subtree: true });
+    if (!wrap || watchObserver) return;
+    watchObserver = GB.observe(wrap, { childList: true, subtree: true }, sidebarWatchers);
   }
 
   /* ---------------- Form pages: the browser tab names the screen (「新しい文書 - デモ（削除可） - Redmine」) ---------------- */

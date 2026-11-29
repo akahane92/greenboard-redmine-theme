@@ -656,13 +656,13 @@
   function watchContextMenu() {
     if (!document.body.classList.contains('controller-issues')) return;
     var menu = document.getElementById('context-menu');
-    if (!menu || menu.dataset.gbWatch || !window.MutationObserver) return;
+    if (!menu || menu.dataset.gbWatch) return;
     menu.dataset.gbWatch = '1';
     var sync = function () {
       var open = window.getComputedStyle(menu).display !== 'none' && menu.children.length > 0;
       document.body.classList.toggle('gb-cm-open', open);
     };
-    new window.MutationObserver(sync).observe(menu, { attributes: true, attributeFilter: ['style', 'class'], childList: true });
+    GB.observe(menu, { attributeFilter: ['style', 'class'], childList: true }, sync);
     sync();
   }
 
