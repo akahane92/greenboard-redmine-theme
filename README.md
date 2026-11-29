@@ -30,6 +30,7 @@ Redmine 6 を、すっきりした緑基調のカード型 UI に作り替える
 | `site/` | 紹介ページ（GitHub Pages、ビルド済み） |
 | `site-src/` | 紹介ページのソースと `build.js` |
 | `docker/` | Docker で試すための例（`Dockerfile`、`compose.example.yaml`、`.env.example`） |
+| `test/redmine-versions/` | 複数の Redmine バージョンでの動作確認（`docs/REDMINE-VERSIONS.md`） |
 
 ## 必要なもの
 
@@ -100,6 +101,15 @@ docker compose -f docker/compose.example.yaml up -d --build
 
 `src/css/*.css` と `src/js/*.js` をファイル名順に連結して、`themes/greenboard/` に書き出します。
 共通部品（`15-c-*`）は 1 か所にだけ実装し、ページごとのファイルではレイアウトだけを指定する方針です（`docs/COMPONENTS.md`）。
+
+### 複数の Redmine バージョンで確かめる
+
+```bash
+./test/redmine-versions/run.sh          # 6.0 / 6.1 / 7.0 / 開発版（master）
+```
+
+Docker で各バージョンを順に起動し、主要画面を 1280px と 375px で開いて、JavaScript のエラーや表示できない画面がないかを確かめます。
+PR では GitHub Actions でも同じ確認が動きます。詳しくは `docs/REDMINE-VERSIONS.md` を見てください。
 
 ## ライセンス
 
