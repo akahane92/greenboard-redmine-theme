@@ -6,8 +6,8 @@ module RedmineGreenboard
   # (src/css/10-global.css: ".gb-status-1, .gb-col-st-1, … { --gb-st-x: var(--gb-st-1) }").
   # The theme only knows ids 1–6 / 1–3 (Redmine's Japanese default data), so this module
   #   * repeats that id map for every other status / tracker,
-  #   * sets --gb-st-<id> / --gb-tr-<id> for every colour that differs from the theme's own (the board chart and
-  #     other scripts read these tokens), and
+  #   * sets --gb-st-<id> / --gb-tr-<id> for every colour that differs from the theme's own and for every id the
+  #     theme does not map (the report chart and other scripts read these tokens), and
   #   * switches the text to dark on colours too light for white text.
   # Without the plugin the theme keeps its id-based defaults (unknown ids: --gb-st-6 / --gb-tr-default).
   module Colors
@@ -75,16 +75,19 @@ module RedmineGreenboard
     def css(status_ids = IssueStatus.pluck(:id), tracker_ids = Tracker.pluck(:id))
       vars = []
       rules = []
-      # an id the theme does not map and nobody picked a colour for falls back to the theme's grey / blue
-      [[status_ids, 'st', THEME_STATUS, saved(:status_colors), STATUS_SELECTORS, 'var(--gb-st-6)', STATUS_FALLBACK],
-       [tracker_ids, 'tr', THEME_TRACKER, saved(:tracker_colors), TRACKER_SELECTORS, 'var(--gb-tr-default)', TRACKER_FALLBACK]
-      ].each do |ids, key, theme, picked, selectors, fallback_var, fallback|
+      # an id the theme does not map always gets its own token (the report chart reads --gb-st-<id>), set to the
+      # theme's grey / blue unless a colour was picked: the literal colour, not var(--gb-st-6), so it never follows a
+      # colour picked for 却下 and matches what the settings page shows
+      [[status_ids, 'st', THEME_STATUS, saved(:status_colors), STATUS_SELECTORS, STATUS_FALLBACK],
+       [tracker_ids, 'tr', THEME_TRACKER, saved(:tracker_colors), TRACKER_SELECTORS, TRACKER_FALLBACK]
+      ].each do |ids, key, theme, picked, selectors, fallback|
         ids.map(&:to_i).sort.each do |id|
+          mapped = theme.key?(id)
           c = picked[id]
           c = nil if c == (theme[id] || fallback)
-          vars << "--gb-#{key}-#{id}: #{c};" if c
+          vars << "--gb-#{key}-#{id}: #{c || fallback};" if c || !mapped
           decl = []
-          decl << "--gb-#{key}-x: var(--gb-#{key}-#{id}, #{fallback_var});" unless theme.key?(id)
+          decl << "--gb-#{key}-x: var(--gb-#{key}-#{id});" unless mapped
           decl << "--gb-#{key}-fg: #{DARK_TEXT};" if c && light?(c)
           rules << "#{format(selectors, id: id)} { #{decl.join(' ')} }" if decl.any?
         end

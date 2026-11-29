@@ -1,7 +1,7 @@
 <%#
   Administration → Plugins → Greenboard → Configure (RedmineGreenboard::Colors).
   One row per status / tracker: a live preview badge, a colour picker (the submitted value) with its hex code,
-  and 「元の色に戻す」 (shown only when the colour differs from the theme's). A colour equal to the theme default is not written to the page, so later theme updates still apply.
+  and 「元の色に戻す」 (shown only when the colour differs from the theme's). A colour equal to the theme default is neither saved nor written to the page, so later theme updates still apply.
 %>
 <%
   colors = RedmineGreenboard::Colors
@@ -79,7 +79,7 @@
               <span class="gb-colors-pick">
                 <%= color_field_tag "settings[#{g[:kind]}][#{o.id}]", value, id: field_id,
                                     'aria-label': l(:gb_colors_pick_label, name: o.name), data: { gb_color_input: true } %>
-                <%= text_field_tag nil, value, class: 'gb-colors-hex', maxlength: 7, size: 7, spellcheck: false,
+                <%= text_field_tag nil, value, id: "#{field_id}_hex", class: 'gb-colors-hex', maxlength: 7, size: 7, spellcheck: false,
                                    autocomplete: 'off', pattern: '#?[0-9a-fA-F]{6}',
                                    'aria-label': l(:gb_colors_hex_label, name: o.name), data: { gb_color_hex: true } %>
               </span>
@@ -119,6 +119,16 @@
     row.querySelector('[data-gb-color-reset]').disabled = same;
     row.querySelector('[data-gb-color-modified]').hidden = same;
   }
+  // a colour still equal to the theme's is not submitted, so the saved settings hold only real choices and a later
+  // change of the theme's own colours is not pinned to the old value
+  var first = document.querySelector('[data-gb-color-row]');
+  var form = first && first.closest('form');
+  if (form) form.addEventListener('formdata', function (e) {
+    form.querySelectorAll('[data-gb-color-row]').forEach(function (row) {
+      var input = row.querySelector('[data-gb-color-input]');
+      if (input.value.toLowerCase() === row.getAttribute('data-default').toLowerCase()) e.formData.delete(input.name);
+    });
+  });
   document.querySelectorAll('[data-gb-color-row]').forEach(function (row) {
     var input = row.querySelector('[data-gb-color-input]');
     var text = row.querySelector('[data-gb-color-hex]');
