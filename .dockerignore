@@ -6,3 +6,7 @@ docs/
 site/
 site-src/
 .github/
+tests/
+test-results/
+playwright-report/
+!tests/redmine-versions/seed.rb

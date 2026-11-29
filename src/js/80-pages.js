@@ -12,9 +12,9 @@
 
   // ---------- /projects (board view): avatar, identifier, quick links ----------
   var LINKS = [
-    { cls: 'issues', label: '課題', icon: 'issue', path: '/issues' },
-    { cls: 'issues-panel', label: 'ボード', icon: 'apps', path: '/issues_panel' },
-    { cls: 'wiki', label: 'Wiki', icon: 'wiki-page', path: '/wiki' }
+    { cls: 'issues', label: 'pages.issues', icon: 'issue', path: '/issues' },
+    { cls: 'issues-panel', label: 'pages.board', icon: 'apps', path: '/issues_panel' },
+    { cls: 'wiki', label: 'pages.wiki', icon: 'wiki-page', path: '/wiki' }
   ];
   var MOD_KEY = 'greenboard.projmods.';
 
@@ -25,7 +25,7 @@
       a.href = '/projects/' + encodeURIComponent(ident) + l.path;
       var ic = GB.icon(l.icon, 'icon-svg');
       if (ic) a.appendChild(ic);
-      a.appendChild(el('span', '', l.label));
+      a.appendChild(el('span', '', GB.t(l.label)));
       box.appendChild(a);
     });
   }
@@ -64,7 +64,7 @@
         a.after(idEl);
         // keep the cards of one row the same shape: an explicit "no description" line instead of a blank band
         if (!card.querySelector('.wiki.description, .description')) {
-          card.appendChild(el('p', 'gb-proj-nodesc', '説明はありません'));
+          card.appendChild(el('p', 'gb-proj-nodesc', GB.t('pages.noDescription')));
         }
         var links = el('div', 'gb-proj-links');
         card.appendChild(links);
@@ -203,11 +203,11 @@
     keyifyLink(link, projectName);
   }
 
-  // ---------- home (/): Japanese welcome instead of Redmine's English default text; news rows ----------
+  // ---------- home (/): Greenboard welcome instead of Redmine's English default text; news rows ----------
   var WELCOME_LINKS = [
-    { href: '/my/page', icon: 'summary', title: 'ダッシュボード', text: '自分の課題と最近の更新を確認します。', auth: true },
-    { href: '/projects', icon: 'projects', title: 'プロジェクト', text: '参加しているプロジェクトを開きます。' },
-    { href: '/issues', icon: 'issue', title: '課題', text: 'すべてのプロジェクトの課題を探します。' }
+    { href: '/my/page', icon: 'summary', title: 'welcome.dashboard', text: 'welcome.dashboardText', auth: true },
+    { href: '/projects', icon: 'projects', title: 'welcome.projects', text: 'welcome.projectsText' },
+    { href: '/issues', icon: 'issue', title: 'welcome.issues', text: 'welcome.issuesText' }
   ];
   function decorateHome() {
     if (!document.body.classList.contains('controller-welcome')) return;
@@ -218,7 +218,7 @@
       // only Redmine's untouched default ("Welcome to Redmine … Welcome text setting"); a custom text stays
       if (/Welcome to Redmine/.test(txt) && /Welcome text/.test(txt)) {
         var box = el('div', 'gb-welcome');
-        box.appendChild(el('p', 'gb-welcome__lead', 'チームのプロジェクトと課題を、ここからまとめて確認できます。'));
+        box.appendChild(el('p', 'gb-welcome__lead', GB.t('welcome.lead')));
         var list = el('ul', 'gb-welcome__links');
         var signedIn = !!GB.currentUser();
         WELCOME_LINKS.forEach(function (l) {
@@ -229,8 +229,8 @@
           var ic = GB.icon(l.icon, 'gb-welcome__icon');
           if (ic) a.appendChild(ic);
           var body = el('span', 'gb-welcome__body');
-          body.appendChild(el('span', 'gb-welcome__title', l.title));
-          body.appendChild(el('span', 'gb-welcome__text', l.text));
+          body.appendChild(el('span', 'gb-welcome__title', GB.t(l.title)));
+          body.appendChild(el('span', 'gb-welcome__text', GB.t(l.text)));
           a.appendChild(body);
           li.appendChild(a);
           list.appendChild(li);
@@ -283,7 +283,7 @@
     document.body.classList.add('gb-error-page');
     // "戻る" → a clearer text button (falls back to the core label when history is empty)
     var back = document.querySelector('#content > p#errorExplanation ~ p > a[href^="javascript:history.back"]');
-    if (back && history.length > 1) back.textContent = '前のページに戻る';
+    if (back && history.length > 1) back.textContent = GB.t('pages.back');
   }
 
   // ---------- /users/:id: header with 64px avatar, name and meta list ----------
@@ -351,9 +351,9 @@
       var svg = toggle.querySelector('svg');
       if (svg) svg.remove();
       var lbl = toggle.querySelector('.icon-label');
-      if (lbl) lbl.textContent = 'すべて選択/解除';
-      else toggle.appendChild(el('span', 'icon-label', 'すべて選択/解除'));
-      toggle.parentNode.insertBefore(el('span', 'gb-search-types__caption', '検索対象'), toggle);
+      if (lbl) lbl.textContent = GB.t('search.toggleAll');
+      else toggle.appendChild(el('span', 'icon-label', GB.t('search.toggleAll')));
+      toggle.parentNode.insertBefore(el('span', 'gb-search-types__caption', GB.t('search.scope')), toggle);
     }
     // zero hits: an empty state instead of "結果 (0)" + a divider + an orphan "(0-0/0)" counter
     var results = document.getElementById('search-results');
@@ -365,7 +365,7 @@
       results.hidden = true;
       var q = input ? input.value.trim() : '';
       var empty = el('p', 'nodata gb-search-empty',
-        (q ? '「' + q + '」に一致する結果はありません。' : '一致する結果はありません。') + 'キーワードや検索対象を変えてお試しください。');
+        (q ? GB.t('search.noResultsFor', { q: q }) : GB.t('search.noResults')) + GB.t('search.tryAgain'));
       results.parentNode.insertBefore(empty, results.nextSibling);
     }
     // timeline rows: the date moves onto the title line (right column); an empty excerpt collapses
@@ -420,7 +420,7 @@
     var name = h2 && h2.textContent.trim();
     if (name && document.title.indexOf(name) !== 0) document.title = name + ' - ' + document.title;
     document.querySelectorAll('#content > form input[type=submit]').forEach(function (b) {
-      if (b.value === '適用') b.value = '保存';
+      if (b.value === '適用' || b.value === 'Apply') b.value = GB.t('common.save');
     });
   }
 

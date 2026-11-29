@@ -30,6 +30,8 @@ Redmine 6 / 7 を、すっきりした緑基調のカード型 UI に作り替�
 | `site/` | 紹介ページ（GitHub Pages、ビルド済み） |
 | `site-src/` | 紹介ページのソースと `build.js` |
 | `docker/` | Docker で試すための例（`Dockerfile`、`compose.example.yaml`、`.env.example`） |
+| `tests/visual/` | 表示崩れのチェック（主要画面のスクリーンショットと基準画像） |
+| `tests/redmine-versions/` | 複数の Redmine バージョンでの動作確認（`docs/REDMINE-VERSIONS.md`） |
 
 ## 必要なもの
 
@@ -53,7 +55,7 @@ docker compose -f docker/compose.example.yaml up -d --build
 ```
 
 `http://localhost:3000` を開き、管理者でログインしてテーマを選んでください。
-既定では Redmine 7 で起動します。Redmine 6 で試すときは `docker compose -f docker/compose.example.yaml build --build-arg REDMINE_VERSION=6` でビルドしてください。
+既定では Redmine 7 で起動します。Redmine 6 で試すときは `docker compose -f docker/compose.example.yaml build --build-arg REDMINE_IMAGE=redmine:6` でビルドしてください。
 
 ## ほかのツールからの移行
 
@@ -98,7 +100,7 @@ Redmine のリポジトリ機能で、コミットメッセージに `refs #21` 
 
 - ステータス名: 未対応 / 処理中 / 処理済み / 完了
 - ユーザー名の表示形式: 「姓 名」
-- 言語: 日本語
+- 言語: 日本語（English にすると、テーマが追加する文言も英語になります。その他の言語は英語で表示します）
 
 ## ソースからビルド
 
@@ -111,6 +113,41 @@ npm ci            # 初回のみ（圧縮に使う esbuild を入れます。Nod
 `src/css/*.css` と `src/js/*.js` をファイル名順に連結し、esbuild で圧縮して `themes/greenboard/` に書き出します。
 `npm ci` をしていない場合は `npx` で同じ版の esbuild を取得して使います。
 共通部品（`15-c-*`）は 1 か所にだけ実装し、ページごとのファイルではレイアウトだけを指定する方針です（`docs/COMPONENTS.md`）。
+`src/` を直したら、ビルドした `themes/greenboard/` も一緒にコミットしてください。
+
+## 自動チェック（CI）
+
+プルリクエストごとに GitHub Actions（`.github/workflows/ci.yml`）で次を確かめます。
+
+- **ビルドずれ**: `./src/build.sh` をやり直し、`themes/greenboard/` がコミットされたものと違えば失敗します（ビルド忘れや、ビルド済みファイルだけを直した場合）。
+- **stylelint / eslint**: `src/css` と `src/js` の書き間違いを見つけます（`npm run lint`）。
+- **表示崩れ**: Docker で Redmine を立ち上げ、架空のデータ（`tests/visual/seed.rb`）で主要な 8 画面を 375px と 1280px で撮り、
+  `tests/visual/screenshots/` の基準画像と比べます。日付は 2026-06-15 に固定しているので、日によって表示が変わることはありません。
+  変化があるとジョブが失敗し、プルリクエストに変わった画面の一覧と、比較画像（基準・今回・差分）へのリンクがコメントされます。
+
+見た目を意図して変えたときは、Actions の「CI」を **Run workflow** から、そのブランチを選んで update baselines にチェックを入れて実行すると、
+新しい基準画像がブランチにコミットされます（自動のコミットでは CI が再実行されないので、次のプッシュかプルリクエストの再実行で確かめてください）。
+
+手元で同じチェックをするには Docker と Node.js が必要です。
+
+```bash
+npm ci
+npm run lint
+tests/visual/run.sh            # 基準画像と比べる（結果は playwright-report/index.html）
+tests/visual/run.sh --update   # 基準画像を作り直す
+```
+
+基準画像は CI と同じ x86_64 の Linux で作ったものです。Apple Silicon の Mac では文字の描画がわずかに違うことがあるので、
+基準画像の更新は CI で行うのが確実です。
+
+### 複数の Redmine バージョンで確かめる
+
+```bash
+./tests/redmine-versions/run.sh          # 6.0 / 6.1 / 7.0 / 開発版（master）/ 7.0 + redmine_issues_panel の開発版
+```
+
+Docker で各バージョンを順に起動し、主要画面を 1280px と 375px で開いて、JavaScript のエラーや表示できない画面がないかを確かめます。
+PR では GitHub Actions でも同じ確認が動きます。詳しくは `docs/REDMINE-VERSIONS.md` を見てください。
 
 ## プラグインのテスト
 

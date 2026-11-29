@@ -4,27 +4,8 @@
   var GB = window.GB;
   if (!GB) return;
 
-  // Fallback UI strings (Redmine has no client-side i18n; see report "requests").
-  var T = {
-    readMore: '続きを読む',
-    writeComment: 'コメントを追加…',
-    writeReply: '返答を書く…',
-    replyPanel: '返答を書く',
-    commentPanel: 'コメントを追加',
-    milestone: 'マイルストーン',
-    cancel: 'キャンセル',
-    close: '閉じる',
-    forums: 'フォーラム',
-    sticky: 'スティッキー',
-    locked: 'ロック',
-    dropText: 'ファイルをドラッグ＆ドロップ、または',
-    dropButton: 'ファイルを選択',
-    editNews: 'ニュースの編集',
-    editDocument: '文書の編集',
-    editMessage: 'メッセージの編集',
-    emptyBody: '内容を入力してください',
-    pickFile: 'ファイルを選択してください'
-  };
+  // UI copy: see js/01-i18n.js (keys docs.*).
+  var T = GB.tScope('docs');
 
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function once(el, key) {
@@ -310,7 +291,7 @@
     }
     requestAnimationFrame(check);
     if (window.ResizeObserver) new ResizeObserver(check).observe(art);
-    if (window.MutationObserver) new MutationObserver(check).observe(body, { childList: true, subtree: true, characterData: true });
+    GB.observe(body, { childList: true, subtree: true, characterData: true }, check);
     $all('img', body).forEach(function (img) { if (!img.complete) img.addEventListener('load', check); });
   }
   // The index view renders only the description; the summary lives on the detail page.
@@ -420,7 +401,7 @@
     }
     sync();
     // core's 引用 (quote) and other scripts toggle the form directly
-    if (window.MutationObserver) new MutationObserver(sync).observe(form, { attributes: true, attributeFilter: ['style', 'class'] });
+    GB.observe(form, { attributeFilter: ['style', 'class'] }, sync);
     function close() {
       form.style.display = 'none';
       sync();
@@ -542,7 +523,7 @@
       wasOpen = open;
     }
     sync();
-    if (window.MutationObserver) new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ['style', 'class'] });
+    GB.observe(panel, { attributeFilter: ['style', 'class'] }, sync);
   }
 
   /* ---------------- Forums ---------------- */
@@ -845,7 +826,7 @@
         wasOpen = open;
       }
       sync();
-      if (window.MutationObserver) new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ['style', 'class'] });
+      GB.observe(panel, { attributeFilter: ['style', 'class'] }, sync);
     });
   }
 
@@ -1118,13 +1099,8 @@
   var watchObserver = null;
   function observeWatchers() {
     var wrap = document.getElementById('sidebar-wrapper');
-    if (!wrap || watchObserver || !window.MutationObserver) return;
-    watchObserver = new MutationObserver(function () {
-      watchObserver.disconnect();
-      sidebarWatchers();
-      watchObserver.observe(wrap, { childList: true, subtree: true });
-    });
-    watchObserver.observe(wrap, { childList: true, subtree: true });
+    if (!wrap || watchObserver) return;
+    watchObserver = GB.observe(wrap, { childList: true, subtree: true }, sidebarWatchers);
   }
 
   /* ---------------- Form pages: the browser tab names the screen (「新しい文書 - デモ（削除可） - Redmine」) ---------------- */

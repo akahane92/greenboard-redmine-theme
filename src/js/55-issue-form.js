@@ -5,10 +5,8 @@
 // of #all_attributes (tracker / status / project change) and of the bulk form.
 (function () {
   var GB = window.GB;
-  var DONE_STATUS_NAME = '処理済み';
   var IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
   var fileSeq = 0;
-  var NOTES_PLACEHOLDER = 'コメント（@ でメンバーに通知）';
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -44,16 +42,16 @@
 
   function decorateFields(form) {
     var subject = form.querySelector('#issue_subject');
-    if (subject && !subject.hasAttribute('placeholder')) subject.setAttribute('placeholder', '題名を入力');
+    if (subject && !subject.hasAttribute('placeholder')) subject.setAttribute('placeholder', GB.t('issueForm.subjectPlaceholder'));
     var parent = form.querySelector('#issue_parent_issue_id');
-    if (parent && !parent.hasAttribute('placeholder')) parent.setAttribute('placeholder', '課題番号または題名で検索');
+    if (parent && !parent.hasAttribute('placeholder')) parent.setAttribute('placeholder', GB.t('issueForm.parentPlaceholder'));
     var notes = form.querySelector('#issue_notes, #bulk_edit_form #notes');
-    if (notes && !notes.hasAttribute('placeholder')) notes.setAttribute('placeholder', NOTES_PLACEHOLDER);
+    if (notes && !notes.hasAttribute('placeholder')) notes.setAttribute('placeholder', GB.t('issueForm.notesPlaceholder'));
 
     // 時間を記録: its 「コメント」 field sat right above the 「コメント」 section heading; call it 作業メモ
     // here only (field_comments is shared with every time-entry screen, so no locale change)
     var teComments = form.querySelector('#log_time #time_entry_comments');
-    if (teComments && !teComments.hasAttribute('placeholder')) teComments.setAttribute('placeholder', '作業内容のメモ');
+    if (teComments && !teComments.hasAttribute('placeholder')) teComments.setAttribute('placeholder', GB.t('issueForm.timeCommentsPlaceholder'));
     var teLabel = form.querySelector('#log_time label[for=time_entry_comments]');
     if (teLabel && !teLabel.hasAttribute('data-gb-relabel')) {
       teLabel.setAttribute('data-gb-relabel', '1');
@@ -71,9 +69,9 @@
     each(form.querySelectorAll('.attributes a.icon-add, #attributes a.icon-add'), function (a) {
       if (a.hasAttribute('aria-label')) return;
       var href = a.getAttribute('href') || '';
-      var label = /issue_categories/.test(href) ? 'カテゴリを追加'
-        : /versions/.test(href) ? 'マイルストーンを追加'
-          : (a.getAttribute('title') || '追加');
+      var label = /issue_categories/.test(href) ? GB.t('issueForm.addCategory')
+        : /versions/.test(href) ? GB.t('issueForm.addMilestone')
+          : (a.getAttribute('title') || GB.t('common.add'));
       a.setAttribute('aria-label', label);
       a.setAttribute('title', label);
     });
@@ -84,11 +82,14 @@
       setStatusData(status);
       var sp = status.parentNode;
       if (!sp.querySelector('.gb-quick')) {
+        // status names are data (Greenboard's defaults are Japanese whatever the UI language):
+        // accept the localized name and the default 処理済み
+        var doneNames = [GB.t('issueForm.doneStatus'), '処理済み'];
         var done = Array.prototype.find.call(status.options, function (o) {
-          return o.textContent.trim() === DONE_STATUS_NAME;
+          return doneNames.indexOf(o.textContent.trim()) >= 0;
         });
         if (done && !done.selected) {
-          var a = el('a', 'gb-quick', DONE_STATUS_NAME + 'に設定');
+          var a = el('a', 'gb-quick', GB.t('issueForm.setStatus', { status: done.textContent.trim() }));
           a.href = '#';
           a.addEventListener('click', function (e) {
             e.preventDefault();
@@ -107,7 +108,7 @@
     each(root.querySelectorAll('a.assign-to-me-link'), function (me) {
       if (!me.dataset.gbLabel) {
         me.dataset.gbLabel = '1';
-        me.textContent = '私が担当';
+        me.textContent = GB.t('issueForm.assignToMe');
       }
       var select = me.parentNode && me.parentNode.querySelector('select');
       if (select) syncAssignToMe(me, select);
@@ -127,11 +128,12 @@
     var isEdit = form.id === 'bulk_edit_form' || (form.id === 'issue-form' && form.classList.contains('edit_issue'));
     if (!isEdit) return;
     var submit = form.querySelector('input[type=submit][name=commit]');
-    if (!submit || submit.dataset.gbLabel === '保存') return;
-    submit.dataset.gbLabel = '保存';
+    var save = GB.t('common.save');
+    if (!submit || submit.dataset.gbLabel === save) return;
+    submit.dataset.gbLabel = save;
     if (form.closest('#update.gb-compact')) return;
-    submit.value = '保存';
-    submit.setAttribute('data-disable-with', '保存');
+    submit.value = save;
+    submit.setAttribute('data-disable-with', save);
   }
 
   // 説明 on edit: core hides the editor behind a pencil link. Make it a real button
@@ -143,7 +145,7 @@
     link.dataset.gbDesc = '1';
     link.classList.add('gb-desc-edit');
     var label = link.querySelector('.icon-label');
-    if (label) label.textContent = '説明を編集';
+    if (label) label.textContent = GB.t('issueForm.editDescription');
     var ta = wrap.querySelector('textarea');
     link.addEventListener('click', function () {
       var peekEl = link.parentNode.querySelector('.gb-desc-peek');
@@ -154,7 +156,7 @@
     var peek = el('div', 'gb-desc-peek');
     peek.appendChild(el('span', 'gb-desc-peek__text', ta.value.trim()));
     peek.setAttribute('aria-hidden', 'true');
-    peek.title = 'クリックして説明を編集';
+    peek.title = GB.t('issueForm.clickToEditDescription');
     peek.addEventListener('click', function () { link.click(); });
     link.parentNode.insertBefore(peek, link);
     renderPeek(form, peek);
@@ -239,12 +241,12 @@
       var sprite = GB.spriteHref();
       if (sprite) icon.appendChild(GB.svgIcon(sprite, 'attachment', 'icon-svg'));
       var text = el('span', 'gb-drop__text');
-      text.appendChild(el('span', 'gb-drop__full', 'ファイルをドラッグ＆ドロップ、または'));
-      text.appendChild(el('span', 'gb-drop__compact', 'またはドラッグ＆ドロップ'));
+      text.appendChild(el('span', 'gb-drop__full', GB.t('drop.text')));
+      text.appendChild(el('span', 'gb-drop__compact', GB.t('drop.textCompact')));
       var btn = el('label', 'gb-drop__btn');
       btn.htmlFor = input.id;
-      btn.appendChild(el('span', 'gb-drop__full', 'ファイルを選択'));
-      btn.appendChild(el('span', 'gb-drop__compact', 'ファイルを添付'));
+      btn.appendChild(el('span', 'gb-drop__full', GB.t('drop.button')));
+      btn.appendChild(el('span', 'gb-drop__compact', GB.t('drop.buttonCompact')));
       [icon, text, btn].forEach(function (n) { zone.insertBefore(n, limit); });
       zone.addEventListener('click', function (e) {
         if (e.target.closest('label, input, a')) return;
@@ -270,7 +272,7 @@
     each(form.querySelectorAll('#issue_estimated_hours, #time_entry_hours'), function (input) {
       var p = input.parentNode;
       if (!p || p.querySelector(':scope > .gb-hours-suffix')) return;
-      var text = '時間';
+      var text = GB.t('issueForm.hours');
       var n = input.nextSibling;
       while (n && n.nodeType === 3 && !n.textContent.trim()) n = n.nextSibling;
       if (n && n.nodeType === 3) {
@@ -362,7 +364,7 @@
       searchLabel.textContent = searchLabel.textContent.replace(/\s*[:：]\s*$/, '');
     }
     var search = document.getElementById('user_search');
-    if (search && !search.hasAttribute('placeholder')) search.setAttribute('placeholder', '名前で絞り込み');
+    if (search && !search.hasAttribute('placeholder')) search.setAttribute('placeholder', GB.t('issueForm.filterByName'));
     each(list.querySelectorAll('label'), function (label) {
       if (label.querySelector('.gb-avatar, .gb-f-avatar')) return;
       var input = label.querySelector('input');
@@ -395,7 +397,7 @@
     s.appendChild(el('kbd', null, IS_MAC ? '⌘' : 'Ctrl'));
     s.appendChild(document.createTextNode(' + '));
     s.appendChild(el('kbd', null, 'Enter'));
-    s.appendChild(document.createTextNode(' で' + (label || '送信')));
+    s.appendChild(document.createTextNode(GB.t('issueForm.kbdAction', { action: label || GB.t('issueForm.send') })));
     return s;
   }
 
@@ -427,7 +429,7 @@
     }
     var cancel = form.querySelector(':scope > a[href]');
     if (!cancel) {
-      cancel = el('a', null, 'キャンセル');
+      cancel = el('a', null, GB.t('common.cancel'));
       cancel.href = cancelHref(form);
     }
     cancel.classList.add('gb-cancel');
@@ -514,8 +516,9 @@
     h2.textContent = '';
     h2.classList.add('gb-form-title', 'gb-form-title--edit');
     // one line: 課題の編集 + tracker + key; the subject lives only in the 題名 field below
-    h2.appendChild(el('span', 'gb-form-heading', '課題の編集'));
-    if (document.title.indexOf('課題の編集') !== 0) document.title = '課題の編集 - ' + document.title;
+    var editTitle = GB.t('issueForm.editTitle');
+    h2.appendChild(el('span', 'gb-form-heading', editTitle));
+    if (document.title.indexOf(editTitle) !== 0) document.title = editTitle + ' - ' + document.title;
     if (tracker) h2.setAttribute('data-tracker', tracker.value);
     h2.appendChild(el('span', 'gb-form-tracker', m[1]));
     var key = el('span', 'gb-form-key', issueKey(m[2]));
@@ -535,12 +538,12 @@
     var title = h2.textContent.trim();
     h2.textContent = '';
     h2.classList.add('gb-form-title');
-    h2.appendChild(el('span', 'gb-form-eyebrow', issueKey(from.value) + ' をコピー'));
+    h2.appendChild(el('span', 'gb-form-eyebrow', GB.t('issueForm.copyOf', { key: issueKey(from.value) })));
     h2.appendChild(el('span', 'gb-form-main', title));
     var first = form.querySelector(':scope > .box > p:has(> input[type=checkbox])');
     var prev = first && first.previousElementSibling;
     if (first && !(prev && prev.classList.contains('gb-copy-title'))) {
-      first.parentNode.insertBefore(el('div', 'gb-copy-title', 'コピーのオプション'), first);
+      first.parentNode.insertBefore(el('div', 'gb-copy-title', GB.t('issueForm.copyOptions')), first);
     }
   }
 
@@ -585,7 +588,7 @@
     if (items.length > 5) {
       for (var i = 5; i < items.length; i++) items[i].classList.add('gb-more-hidden');
       var moreLi = el('li', 'gb-bulk-more-row');
-      var more = el('button', 'gb-bulk-more', 'ほか ' + (items.length - 5) + ' 件を表示');
+      var more = el('button', 'gb-bulk-more', GB.t('issueForm.showMore', { count: items.length - 5 }));
       more.type = 'button';
       more.addEventListener('click', function () {
         each(list.querySelectorAll('.gb-more-hidden'), function (li) { li.classList.remove('gb-more-hidden'); });
@@ -646,7 +649,7 @@
     var submit = form.querySelector('input[type=submit][name=commit]');
     if (submit) {
       if (!submit.dataset.gbLabel) submit.dataset.gbLabel = submit.value;
-      submit.value = on ? '登録' : submit.dataset.gbLabel;
+      submit.value = on ? GB.t('issueForm.submitCompact') : submit.dataset.gbLabel;
       submit.setAttribute('data-disable-with', submit.value);
     }
     var bar = form.querySelector('.gb-form-actions');
@@ -654,13 +657,13 @@
       var cancel = bar.querySelector('a.gb-cancel');
       var editAll = bar.querySelector('.gb-edit-all');
       var hint = bar.querySelector('.gb-kbd-hint');
-      if (cancel) cancel.textContent = on ? '閉じる' : 'キャンセル';
+      if (cancel) cancel.textContent = GB.t(on ? 'common.close' : 'common.cancel');
       var order = on ? [editAll, hint, cancel, submit] : [submit, cancel, hint, editAll];
       order.forEach(function (n) { if (n) bar.appendChild(n); });
     }
     var notes = document.getElementById('issue_notes');
     if (notes) {
-      notes.setAttribute('placeholder', NOTES_PLACEHOLDER);
+      notes.setAttribute('placeholder', GB.t('issueForm.notesPlaceholder'));
     }
     decorateFields(form);
   }
@@ -682,7 +685,7 @@
     if (!anchor) return;
 
     // the row itself is the shared C-comment component (js/15-c-comment.js); the panel logic stays here
-    var cta = GB.commentCta('コメントを追加…', function () {
+    var cta = GB.commentCta(GB.t('issueForm.addComment'), function () {
       setCompact(true);
       window.showAndScrollTo('update', 'issue_notes');
     }, currentUserName());
@@ -693,13 +696,13 @@
     var h3 = update.querySelector(':scope > h3');
     if (h3 && !h3.dataset.gbTitle) {
       h3.dataset.gbTitle = '1';
-      h3.textContent = '課題の編集';
+      h3.textContent = GB.t('issueForm.editTitle');
     }
 
     buildActionBar(form);
     var bar = form.querySelector('.gb-form-actions');
     if (bar && !bar.querySelector('.gb-edit-all')) {
-      var all = el('a', 'gb-edit-all', 'すべての項目を編集');
+      var all = el('a', 'gb-edit-all', GB.t('issueForm.editAll'));
       all.href = '#';
       all.addEventListener('click', function (e) {
         e.preventDefault();
@@ -717,11 +720,11 @@
       cta.hidden = open;
       if (!open && !update.classList.contains('gb-compact')) setCompact(true);
     }
-    new MutationObserver(function () {
+    GB.observe(update, { attributeFilter: ['style'] }, function () {
       var wasOpen = cta.hidden;
       sync();
       if (wasOpen && !cta.hidden) GB.commentCta.focus(cta);
-    }).observe(update, { attributes: true, attributeFilter: ['style'] });
+    });
     setCompact(true);
     sync();
 
