@@ -2,7 +2,7 @@
 // Smoke test for Greenboard on one running Redmine: opens the main pages at 1280px and 375px and fails on
 // HTTP errors, JavaScript errors, missing theme files or a page that did not render.
 //
-//   node test/redmine-versions/smoke.cjs --base http://localhost:3000 --label 6.1 --out test-results/6.1
+//   node tests/redmine-versions/smoke.cjs --base http://localhost:3000 --label 6.1 --out test-results/6.1
 //
 // Options (or environment variables):
 //   --base   GB_BASE_URL        Redmine URL (default http://localhost:3000)

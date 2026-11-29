@@ -1,10 +1,10 @@
 #!/bin/sh
 # Start Greenboard on several Redmine versions, one after another, and run the smoke test on each.
 #
-#   ./test/redmine-versions/run.sh                 # every target below
-#   ./test/redmine-versions/run.sh 6.1 master      # only these
+#   ./tests/redmine-versions/run.sh                 # every target below
+#   ./tests/redmine-versions/run.sh 6.1 master      # only these
 #
-# Needs Docker and Node.js with Playwright (cd test/redmine-versions && npm ci && npx playwright install chromium).
+# Needs Docker and Node.js with Playwright (npm ci && npx playwright install chromium at the repository root).
 # Results: test-results/<target>/ (screenshots, report.json, redmine.log). Exit code 1 if any target failed.
 #
 # Environment: GB_PORT (default 3100), GB_KEEP=1 keeps the containers running after the test (each target on
@@ -13,7 +13,7 @@
 set -eu
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-HERE="$ROOT/test/redmine-versions"
+HERE="$ROOT/tests/redmine-versions"
 PORT="${GB_PORT:-3100}"
 
 # target | base image | Redmine source ref (empty = the image's) | redmine_issues_panel ref | builder image

@@ -1,4 +1,4 @@
-# Starts Greenboard on several Redmine versions and opens the main pages (test/redmine-versions/).
+# Starts Greenboard on several Redmine versions and opens the main pages (tests/redmine-versions/).
 # Released versions must pass. The development version (master) and the newest redmine_issues_panel
 # are reported but do not fail the run: they change without notice and are an early warning.
 name: Redmine versions
@@ -8,7 +8,7 @@ on:
       - "themes/**"
       - "plugins/**"
       - "src/**"
-      - "test/redmine-versions/**"
+      - "tests/redmine-versions/**"
       - ".github/workflows/redmine-versions.yml"
   push:
     branches: [main]
@@ -16,7 +16,7 @@ on:
       - "themes/**"
       - "plugins/**"
       - "src/**"
-      - "test/redmine-versions/**"
+      - "tests/redmine-versions/**"
       - ".github/workflows/redmine-versions.yml"
   schedule:
     - cron: "0 18 * * 0" # Monday 03:00 JST: catches changes in Redmine master
@@ -49,14 +49,12 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: test/redmine-versions/package-lock.json
       - name: Install Playwright
-        working-directory: test/redmine-versions
         run: |
           npm ci
           npx playwright install --with-deps chromium
       - name: Run the smoke test
-        run: ./test/redmine-versions/run.sh "${{ matrix.target }}"
+        run: ./tests/redmine-versions/run.sh "${{ matrix.target }}"
       - name: Upload screenshots and logs
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

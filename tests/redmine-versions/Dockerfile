@@ -1,6 +1,6 @@
-# Greenboard on one Redmine version, for the multi-version smoke test (test/redmine-versions/run.sh).
+# Greenboard on one Redmine version, for the multi-version smoke test (tests/redmine-versions/run.sh).
 # Build from the repository root:
-#   docker build -f test/redmine-versions/Dockerfile --build-arg REDMINE_IMAGE=redmine:6.0 -t gb-redmine:6.0 .
+#   docker build -f tests/redmine-versions/Dockerfile --build-arg REDMINE_IMAGE=redmine:6.0 -t gb-redmine:6.0 .
 #
 #   REDMINE_IMAGE     official image to start from (redmine:6.0, redmine:6.1, redmine:7.0 ...)
 #   REDMINE_REF       empty = use the Redmine inside the image. A branch or tag of github.com/redmine/redmine
@@ -57,4 +57,4 @@ RUN set -eux; \
 
 COPY --chown=redmine:redmine themes/greenboard themes/greenboard
 COPY --chown=redmine:redmine plugins/redmine_greenboard plugins/redmine_greenboard
-COPY --chown=redmine:redmine test/redmine-versions/seed.rb /usr/src/greenboard-test/seed.rb
+COPY --chown=redmine:redmine tests/redmine-versions/seed.rb /usr/src/greenboard-test/seed.rb

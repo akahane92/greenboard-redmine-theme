@@ -2,8 +2,8 @@
 // Lists the Redmine ids and classes the theme's sources (src/css, src/js) refer to, and checks which of them
 // a given Redmine source tree no longer contains. Run it against each Redmine version to see what changed.
 //
-//   node test/redmine-versions/dom-inventory.cjs                      # list every id/class with its use count
-//   node test/redmine-versions/dom-inventory.cjs --redmine <dir> ...   # names not found in those Redmine trees
+//   node tests/redmine-versions/dom-inventory.cjs                      # list every id/class with its use count
+//   node tests/redmine-versions/dom-inventory.cjs --redmine <dir> ...   # names not found in those Redmine trees
 //
 // <dir> is a Redmine checkout (app/, lib/, public/, plugins/). run.sh copies one out of each container and
 // writes the result to test-results/<target>/dom-missing.txt. A name counts as "found" when it appears as a word anywhere in the tree,
@@ -87,7 +87,7 @@ function collect() {
       }
     }
     for (const chunk of chunks) {
-      const sel = /(^|[\s>+~,(\[:*]|[a-z0-9\])])([#.])(-?[A-Za-z_][\w-]*)/g;
+      const sel = /(^|[\s>+~,([:*]|[a-z0-9\])])([#.])(-?[A-Za-z_][\w-]*)/g;
       let m;
       while ((m = sel.exec(chunk))) add(m[2] + m[3], file);
     }

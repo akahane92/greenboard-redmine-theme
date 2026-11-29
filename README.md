@@ -31,7 +31,7 @@ Redmine 6 を、すっきりした緑基調のカード型 UI に作り替える
 | `site-src/` | 紹介ページのソースと `build.js` |
 | `docker/` | Docker で試すための例（`Dockerfile`、`compose.example.yaml`、`.env.example`） |
 | `tests/visual/` | 表示崩れのチェック（主要画面のスクリーンショットと基準画像） |
-| `test/redmine-versions/` | 複数の Redmine バージョンでの動作確認（`docs/REDMINE-VERSIONS.md`） |
+| `tests/redmine-versions/` | 複数の Redmine バージョンでの動作確認（`docs/REDMINE-VERSIONS.md`） |
 
 ## 必要なもの
 
@@ -142,7 +142,7 @@ tests/visual/run.sh --update   # 基準画像を作り直す
 ### 複数の Redmine バージョンで確かめる
 
 ```bash
-./test/redmine-versions/run.sh          # 6.0 / 6.1 / 7.0 / 開発版（master）/ 7.0 + redmine_issues_panel の開発版
+./tests/redmine-versions/run.sh          # 6.0 / 6.1 / 7.0 / 開発版（master）/ 7.0 + redmine_issues_panel の開発版
 ```
 
 Docker で各バージョンを順に起動し、主要画面を 1280px と 375px で開いて、JavaScript のエラーや表示できない画面がないかを確かめます。

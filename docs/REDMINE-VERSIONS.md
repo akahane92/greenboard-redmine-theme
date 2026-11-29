@@ -5,7 +5,7 @@ Redmine を更新したときに崩れていないかを、バージョンを並
 
 ## 何を確かめるか
 
-`test/redmine-versions/` にあります。
+`tests/redmine-versions/` にあります。
 
 | ファイル | 内容 |
 |---|---|
@@ -48,12 +48,10 @@ Redmine を更新したときに崩れていないかを、バージョンを並
 Docker と Node.js が必要です。
 
 ```bash
-cd test/redmine-versions
-npm ci
+npm ci                              # リポジトリ直下で（Playwright もここで入ります）
 npx playwright install chromium
-cd ../..
-./test/redmine-versions/run.sh            # すべての対象
-./test/redmine-versions/run.sh 6.1 7.0    # 指定した対象だけ
+./tests/redmine-versions/run.sh            # すべての対象
+./tests/redmine-versions/run.sh 6.1 7.0    # 指定した対象だけ
 ```
 
 結果は `test-results/<名前>/` に出ます。
@@ -71,7 +69,7 @@ cd ../..
 起動済みの Redmine に対して画面の確認だけを行うこともできます（`seed.rb` を実行済みであること）。
 
 ```bash
-node test/redmine-versions/smoke.cjs --base http://localhost:3000 --password <admin のパスワード>
+node tests/redmine-versions/smoke.cjs --base http://localhost:3000 --password <admin のパスワード>
 ```
 
 ### CI で
@@ -82,12 +80,12 @@ node test/redmine-versions/smoke.cjs --base http://localhost:3000 --password <ad
 
 ## テーマが依存している Redmine の DOM
 
-`node test/redmine-versions/dom-inventory.cjs` で、`src/` が参照している Redmine の id・class を、
+`node tests/redmine-versions/dom-inventory.cjs` で、`src/` が参照している Redmine の id・class を、
 参照の多い順に一覧にできます（テーマが自分で作る `gb-` などは除きます）。Redmine のソースを渡すと、
 そのバージョンに見当たらないものだけを出します。
 
 ```bash
-node test/redmine-versions/dom-inventory.cjs --redmine ~/src/redmine     # Redmine のチェックアウト
+node tests/redmine-versions/dom-inventory.cjs --redmine ~/src/redmine     # Redmine のチェックアウト
 ```
 
 単語として出てくるかどうかで判定するため、「見つかった」からといってマークアップが同じとは限りません。
