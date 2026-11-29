@@ -24,6 +24,7 @@ module RedmineGreenboard
           start: ['Start Date'],
           parent_iid: ['Parent IID'],
           estimate: ['Time Estimate'],
+          spent: ['Time Spent'],
           url: ['URL']
         }.freeze
 
@@ -63,10 +64,18 @@ module RedmineGreenboard
               'created_on' => Base.time(table.value(row, H[:created]), zone: 'UTC'),
               'updated_on' => Base.time(table.value(row, H[:updated]), zone: 'UTC'),
               'closed_on' => Base.time(table.value(row, H[:closed]), zone: 'UTC'),
-              'url' => table.value(row, H[:url])
+              'url' => table.value(row, H[:url]),
+              'time_entries' => [total_spent(table.value(row, H[:spent]),
+                                             Base.person(name: table.value(row, H[:assignee]), login: table.value(row, H[:assignee_login])),
+                                             table.value(row, H[:closed]) || table.value(row, H[:updated]))].compact
             )
           end
           { 'source' => 'gitlab', 'issues' => issues.reject { |i| i['subject'].blank? } }
+        end
+
+        def self.total_spent(seconds, person, date)
+          h = Base.seconds_to_hours(seconds)
+          h && Base.time_entry(user: person, spent_on: date, hours: h, comment: 'GitLab の作業時間（合計）')
         end
 
         # --- REST API v4 ---
@@ -75,14 +84,19 @@ module RedmineGreenboard
           url = params[:url].to_s.strip.presence || 'https://gitlab.com'
           url = "https://#{url}" unless url.match?(%r{\Ahttps?://})
           @root = url.sub(%r{/+\z}, '')
-          @http = Http.new("#{@root}/api/v4", headers: { 'PRIVATE-TOKEN' => params[:api_key].to_s.strip })
+          token = params[:api_key].to_s.strip
+          # REST reads PRIVATE-TOKEN, GraphQL (time logs) the bearer header
+          @http = Http.new("#{@root}/api/v4", headers: { 'PRIVATE-TOKEN' => token, 'Authorization' => "Bearer #{token}" })
           @path = params[:project].to_s.strip.sub(%r{\A#{Regexp.escape(@root)}/}, '').sub(%r{/+\z}, '')
           @run = run
+          @include = Array(run['include'])
         end
 
         def collect
           project = @http.get_json("/projects/#{URI.encode_www_form_component(@path)}")
           pid = project['id']
+          # GraphQL needs the full path even when a numeric ID was typed in
+          @full_path = project['path_with_namespace'].presence || @path
           milestones = paged("/projects/#{pid}/milestones", {}).map do |m|
             { 'name' => m['title'], 'description' => m['description'], 'due_date' => Base.date(m['due_date']),
               'closed' => m['state'] == 'closed' }
@@ -95,8 +109,10 @@ module RedmineGreenboard
             @run.progress(n, raw.size)
             issue(pid, project['web_url'], i)
           end
-          { 'source' => 'gitlab', 'project' => project['name_with_namespace'] || project['name'],
-            'issues' => issues, 'milestones' => milestones }
+          data = { 'source' => 'gitlab', 'project' => project['name_with_namespace'] || project['name'],
+                   'issues' => issues, 'milestones' => milestones }
+          data['wiki_pages'] = wiki_pages(pid) if @include.include?('wiki') && project['wiki_enabled'] != false
+          data
         end
 
         private
@@ -139,8 +155,94 @@ module RedmineGreenboard
             'category' => labels.first, 'labels' => labels,
             'created_on' => Base.time(i['created_at']), 'updated_on' => Base.time(i['updated_at']),
             'closed_on' => Base.time(i['closed_at']),
-            'url' => i['web_url'], 'comments' => comments, 'attachments' => attachments
+            'url' => i['web_url'], 'comments' => comments, 'attachments' => attachments,
+            'time_entries' => timelogs(i), 'relations' => links(pid, i['iid'])
           )
+        end
+
+        # Per-entry time logs only exist in GraphQL; without it (old server, no access) the
+        # issue's total becomes one entry.
+        TIMELOGS = <<~GQL
+          query($path: ID!, $iid: String!, $after: String) {
+            project(fullPath: $path) { issue(iid: $iid) { timelogs(first: 100, after: $after) {
+              nodes { timeSpent spentAt summary user { name username publicEmail } }
+              pageInfo { hasNextPage endCursor } } } }
+          }
+        GQL
+
+        def timelogs(i)
+          return [] unless i.dig('time_stats', 'total_time_spent').to_i.positive?
+
+          unless @no_graphql
+            begin
+              logs = graphql_timelogs(i['iid'])
+              return logs if logs
+            rescue Http::Error => e
+              @no_graphql = true
+              @run.log("GitLab: time log details not available (#{e.message[0, 80]}), using totals")
+            end
+          end
+          [self.class.total_spent(i.dig('time_stats', 'total_time_spent'), api_person(Array(i['assignees']).first || i['assignee']),
+                                  i['closed_at'] || i['updated_at'])].compact
+        end
+
+        # nil when this issue's logs include removals ("/spend -1h"): Redmine has no negative
+        # time, so the issue's total is used instead
+        def graphql_timelogs(iid)
+          nodes = []
+          after = nil
+          loop do
+            res = @http.post_json("#{@root}/api/graphql",
+                                  'query' => TIMELOGS, 'variables' => { 'path' => @full_path, 'iid' => iid.to_s, 'after' => after })
+            raise Http::Error, res['errors'].map { |e| e['message'] }.join(', ') if res['errors'].present?
+
+            logs = res.dig('data', 'project', 'issue', 'timelogs')
+            raise Http::Error, 'project or issue not visible to GraphQL' unless logs
+
+            nodes.concat(Array(logs['nodes']))
+            break unless logs.dig('pageInfo', 'hasNextPage')
+
+            after = logs.dig('pageInfo', 'endCursor')
+          end
+          return nil if nodes.any? { |t| t['timeSpent'].to_i.negative? }
+
+          nodes.filter_map do |t|
+            u = t['user'] || {}
+            Base.time_entry(user: Base.person(name: u['name'], login: u['username'], email: u['publicEmail']),
+                            spent_on: t['spentAt'], hours: Base.seconds_to_hours(t['timeSpent']),
+                            comment: t['summary'], created_on: Base.time(t['spentAt']))
+          end
+        end
+
+        # "blocks" / "is_blocked_by" need GitLab Premium; links to other projects are left out
+        def links(pid, iid)
+          @http.get_json("/projects/#{pid}/issues/#{iid}/links").filter_map do |l|
+            next unless l['project_id'] == pid
+
+            type = { 'blocks' => 'blocks', 'is_blocked_by' => 'blocked' }[l['link_type']] || 'relates'
+            Base.relation(type, key: "##{l['iid']}")
+          end
+        rescue Http::Error => e
+          @run.log("##{iid}: links skipped (#{e.message[0, 80]})")
+          []
+        end
+
+        # Wiki pages: "a/b" slugs make the hierarchy. Files uploaded to the wiki live in its
+        # git repository, which the API does not serve; they are left as links.
+        def wiki_pages(pid)
+          list = @http.get_json("/projects/#{pid}/wikis", 'with_content' => 1)
+          @run.log("GitLab: #{list.size} wiki pages")
+          list.filter_map do |w|
+            text = w['content'].to_s
+            text = "```#{w['format']}\n#{text}\n```" unless w['format'].to_s.in?(['', 'markdown'])
+            # the slug ("dir/my-page") links parents and children; the title is what readers see
+            Base.wiki_page(path: w['slug'], title: w['title'].to_s.split('/').last, text: text)
+          end
+        rescue Http::Error => e
+          raise unless [403, 404].include?(e.status)
+
+          @run.log("GitLab: wiki not available (#{e.status})")
+          []
         end
 
         # Downloads /uploads/<secret>/<name> files referenced in +text+ and points the links at

@@ -30,7 +30,7 @@
   <div class="flash notice"><%= l(:gb_mig_done) %></div>
   <table class="list gb-mig-result">
     <tbody>
-      <% %w[issues comments attachments versions categories members skipped failed].each do |k| %>
+      <% %w[issues comments attachments time_entries relations wiki_pages files versions categories members skipped wiki_skipped files_skipped failed].each do |k| %>
         <% next unless res[k].to_i.positive? %>
         <tr><th><%= l(:"gb_mig_result_#{k}") %></th><td><%= res[k] %></td></tr>
       <% end %>

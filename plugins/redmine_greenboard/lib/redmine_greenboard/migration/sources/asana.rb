@@ -19,12 +19,14 @@ module RedmineGreenboard
           created: ['Created At'],
           updated: ['Last Modified'],
           completed: ['Completed At'],
-          parent: ['Parent task', 'Parent Task']
+          parent: ['Parent task', 'Parent Task'],
+          blocked_by: ['Blocked By (Dependencies)', 'Blocked By'],
+          blocking: ['Blocking (Dependencies)', 'Blocking']
         }.freeze
 
         TASK_FIELDS = %w[
           name notes completed completed_at assignee.name assignee.email due_on start_on created_at modified_at
-          tags.name memberships.project.gid memberships.section.name permalink_url created_by.name num_subtasks parent.gid
+          tags.name memberships.project.gid memberships.section.name permalink_url created_by.name num_subtasks parent.gid dependencies.gid
         ].join(',')
 
         def self.from_csv(table)
@@ -47,7 +49,10 @@ module RedmineGreenboard
               'parent_subject' => table.value(row, H[:parent]),
               'created_on' => Base.time(table.value(row, H[:created])),
               'updated_on' => Base.time(table.value(row, H[:updated])),
-              'closed_on' => completed
+              'closed_on' => completed,
+              # the export writes task IDs here (older ones wrote names): try both
+              'relations' => Base.list(table.value(row, H[:blocked_by])).filter_map { |v| Base.relation('blocked', key: v, subject: v) } +
+                             Base.list(table.value(row, H[:blocking])).filter_map { |v| Base.relation('blocks', key: v, subject: v) }
             )
           end
           { 'source' => 'asana', 'issues' => issues.reject { |i| i['subject'].blank? } }
@@ -124,8 +129,36 @@ module RedmineGreenboard
             'created_on' => Base.time(t['created_at']), 'updated_on' => Base.time(t['modified_at']),
             'closed_on' => Base.time(t['completed_at']),
             'url' => t['permalink_url'],
-            'comments' => comments(t['gid']), 'attachments' => attachments(t['gid'])
+            'comments' => comments(t['gid']), 'attachments' => attachments(t['gid']),
+            'relations' => Array(t['dependencies']).filter_map { |d| Base.relation('blocked', key: d['gid']) },
+            'time_entries' => time_entries(t['gid'])
           )
+        end
+
+        # Time tracking needs a paid plan; the first refusal turns it off for the run.
+        def time_entries(gid)
+          return [] if @no_time
+
+          list = []
+          offset = nil
+          loop do
+            q = { 'opt_fields' => 'duration_minutes,entered_on,created_at,created_by.name,created_by.email', 'limit' => 100 }
+            q['offset'] = offset if offset
+            res = @http.get_json("/tasks/#{gid}/time_tracking_entries", q)
+            list.concat(Array(res['data']))
+            offset = res.dig('next_page', 'offset')
+            break unless offset
+          end
+          list.filter_map do |e|
+            Base.time_entry(user: person(e['created_by']), spent_on: e['entered_on'], hours: e['duration_minutes'].to_f / 60,
+                            created_on: Base.time(e['created_at']))
+          end
+        rescue Http::Error => e
+          raise unless [400, 402, 403, 404].include?(e.status)
+
+          @no_time = true
+          @run.log("Asana: time tracking not available (#{e.status})")
+          []
         end
 
         def person(u)

@@ -23,6 +23,7 @@ module RedmineGreenboard
           start: %w[開始日 startdate],
           due: %w[期限日 duedate],
           estimated: %w[予定時間 estimatedhours],
+          actual: %w[実績時間 actualhours],
           milestone: %w[マイルストーン milestone],
           category: %w[カテゴリー カテゴリー名 カテゴリ category],
           parent: %w[親課題 親課題キー parentissue parent],
@@ -54,10 +55,19 @@ module RedmineGreenboard
               'parent_key' => table.value(row, H[:parent]),
               'created_on' => Base.time(table.value(row, H[:created])),
               'updated_on' => Base.time(table.value(row, H[:updated])),
-              'comments' => comment_cols.filter_map { |i| csv_comment(row[i]) }
+              'comments' => comment_cols.filter_map { |i| csv_comment(row[i]) },
+              'time_entries' => [actual_total(table.value(row, H[:actual]), Base.person(name: table.value(row, H[:assignee])),
+                                              table.value(row, H[:updated]) || table.value(row, H[:created]))].compact
             )
           end
           { 'source' => 'backlog', 'issues' => issues.reject { |i| i['subject'].blank? } }
+        end
+
+        # Backlog keeps only a total of actual hours per issue, not who logged what when: it
+        # becomes one entry for the assignee, on the issue's last update.
+        def self.actual_total(hours, person, date)
+          h = Base.hours(hours)
+          h && Base.time_entry(user: person, spent_on: date, hours: h, comment: 'Backlog の実績時間（合計）')
         end
 
         # A comment cell is plain text; when it starts with "name date" style metadata we
@@ -75,11 +85,13 @@ module RedmineGreenboard
           @project_key = params[:project].to_s.strip
           @web = "https://#{host}"
           @run = run
+          @include = Array(run['include'])
         end
 
         def collect
           project = @http.get_json("/projects/#{enc(@project_key)}")
           pid = project['id']
+          @notation = project['textFormattingRule'] == 'backlog'
           statuses = @http.get_json("/projects/#{pid}/statuses")
           closed_ids = statuses.select { |s| s['id'] == 4 || CLOSED_NAMES.include?(s['name'].to_s.downcase) }.map { |s| s['id'] }
           milestones = @http.get_json("/projects/#{pid}/versions").map do |v|
@@ -103,7 +115,7 @@ module RedmineGreenboard
           issues = raw.each_with_index.map do |i, n|
             @run.progress(n, raw.size)
             Base.issue(
-              'key' => i['issueKey'], 'subject' => i['summary'], 'description' => i['description'],
+              'key' => i['issueKey'], 'subject' => i['summary'], 'description' => text(i['description']),
               'type' => i.dig('issueType', 'name'), 'status' => i.dig('status', 'name'),
               'closed' => closed_ids.include?(i.dig('status', 'id')),
               'priority' => i.dig('priority', 'name'),
@@ -115,15 +127,146 @@ module RedmineGreenboard
               'parent_key' => keys[i['parentIssueId']],
               'created_on' => Base.time(i['created']), 'updated_on' => Base.time(i['updated']),
               'url' => "#{@web}/view/#{i['issueKey']}",
-              'comments' => comments(i['id']), 'attachments' => attachments(i)
+              'comments' => comments(i['id']), 'attachments' => attachments(i),
+              'time_entries' => [self.class.actual_total(i['actualHours'], api_person(i['assignee']), i['updated'] || i['created'])].compact,
+              'relations' => related(i)
             )
           end
-          { 'source' => 'backlog', 'project' => project['name'], 'issues' => issues, 'milestones' => milestones }
+          data = { 'source' => 'backlog', 'project' => project['name'], 'issues' => issues, 'milestones' => milestones }
+          if @include.include?('wiki')
+            data['wiki_pages'] = (project['useWiki'] == false ? [] : wiki_pages(pid)) +
+                                 (project['useDocument'] ? documents(pid) : [])
+          end
+          data['files'] = shared_files(pid) if @include.include?('files') && project['useFileSharing'] != false
+          data
         end
 
         private
 
         def enc(s) = URI.encode_www_form_component(s)
+
+        def text(s) = @notation ? BacklogNotation.to_markdown(s) : s
+
+        # Related issues came to Backlog in 2025; an older or restricted server answers 404,
+        # and then we stop asking.
+        def related(issue)
+          return [] if @no_related
+
+          @http.get_json("/issues/#{issue['id']}/relatedIssues").filter_map do |r|
+            Base.relation('relates', key: r['issueKey'])
+          end
+        rescue Http::Error => e
+          raise unless [400, 403, 404].include?(e.status)
+
+          @no_related = true
+          @run.log("Backlog: related issues not available (#{e.status})")
+          []
+        end
+
+        def wiki_pages(pid)
+          list = @http.get_json('/wikis', 'projectIdOrKey' => pid)
+          @run.log("Backlog: #{list.size} wiki pages")
+          list.filter_map do |w|
+            page = @http.get_json("/wikis/#{w['id']}")
+            files = Array(page['attachments']).filter_map do |a|
+              fetch("/api/v2/wikis/#{w['id']}/attachments/#{a['id']}", "blw-#{a['id']}", a, "wiki #{w['name']}")
+            end
+            Base.wiki_page(path: page['name'], text: text(page['content']), author: api_person(page['createdUser']),
+                           created_on: Base.time(page['created']), updated_on: Base.time(page['updated']),
+                           attachments: files)
+          end
+        end
+
+        # Documents (Backlog's newer wiki) are ProseMirror JSON; they sit under one
+        # "ドキュメント" page so their titles cannot clash with wiki pages.
+        def documents(pid)
+          list = []
+          offset = 0
+          loop do
+            page = @http.get_json('/documents', 'projectId[]' => pid, 'offset' => offset, 'count' => 100)
+            list.concat(page)
+            break if page.size < 100
+
+            offset += 100
+          end
+          @run.log("Backlog: #{list.size} documents")
+          return [] if list.empty?
+
+          paths = document_paths(pid)
+          root = Base.wiki_page(path: 'ドキュメント', text: '{{child_pages}}')
+          [root] + list.filter_map do |d|
+            doc = @http.get_json("/documents/#{d['id']}")
+            json = parse_json(doc['json'])
+            body = json.is_a?(Hash) && json['content'].present? ? Adf.to_markdown(json) : doc['plain'].to_s
+            files = Array(doc['attachments']).filter_map do |a|
+              fetch("/api/v2/documents/#{d['id']}/attachments/#{a['id']}", "bld-#{a['id']}", a, "document #{doc['title']}")
+            end
+            title = doc['title'].to_s.tr('/', '／').presence || d['id'].to_s
+            Base.wiki_page(path: ['ドキュメント', *paths[d['id'].to_s], title].join('/'), text: body,
+                           author: api_person(doc['createdUser']), created_on: Base.time(doc['created']),
+                           updated_on: Base.time(doc['updated']), attachments: files)
+          end
+        end
+
+        def parse_json(value)
+          return value unless value.is_a?(String)
+
+          JSON.parse(value)
+        rescue JSON::ParserError
+          nil
+        end
+
+        # id -> titles of its ancestors, from the document tree (empty when unavailable)
+        def document_paths(pid)
+          tree = @http.get_json('/documents/tree', 'projectIdOrKey' => pid)
+          out = {}
+          walk = lambda do |nodes, trail|
+            Array(nodes).each do |n|
+              out[n['id'].to_s] = trail
+              walk.(n['children'], trail + [n['name'].to_s.tr('/', '／')]) if Array(n['children']).any?
+            end
+          end
+          walk.(tree.dig('activeTree', 'children'), [])
+          out
+        rescue Http::Error
+          {}
+        end
+
+        def shared_files(pid, dir = '/', out = [], depth = 0)
+          return out if depth > 20
+
+          offset = 0
+          loop do
+            # a path segment: spaces as %20 (a "+" would stay a plus)
+            page = @http.get_json("/projects/#{pid}/files/metadata#{dir.split('/').map { |p| ERB::Util.url_encode(p) }.join('/')}/",
+                                  'offset' => offset, 'count' => 100, 'order' => 'asc')
+            page.each do |f|
+              if f['type'] == 'directory'
+                shared_files(pid, "#{f['dir']}#{f['name']}/", out, depth + 1)
+              else
+                got = fetch("/api/v2/projects/#{pid}/files/#{f['id']}", "blf-#{f['id']}", f, 'shared file')
+                out << got.merge('dir' => f['dir'].to_s) if got
+              end
+            end
+            break if page.size < 100
+
+            offset += 100
+          end
+          @run.log("Backlog: #{out.size} shared files") if depth.zero?
+          out
+        rescue Http::Error => e
+          @run.log("shared files #{dir}: skipped (#{e.message[0, 120]})")
+          out
+        end
+
+        def fetch(path, file, a, where)
+          @http.download(path, File.join(@run.files_dir, file))
+          { 'filename' => a['name'], 'file' => file, 'author' => api_person(a['createdUser']),
+            'created_on' => Base.time(a['created']) }
+        rescue Http::Error => e
+          @run.log("#{where}: #{a['name']} skipped (#{e.message})")
+          nil
+        end
 
         def api_person(u)
           return nil unless u
@@ -147,7 +290,7 @@ module RedmineGreenboard
             body = c['content'].to_s
             next if body.strip.empty?
 
-            { 'author' => api_person(c['createdUser']), 'created_on' => Base.time(c['created']), 'body' => body }
+            { 'author' => api_person(c['createdUser']), 'created_on' => Base.time(c['created']), 'body' => text(body) }
           end
         end
 

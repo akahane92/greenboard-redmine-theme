@@ -42,6 +42,11 @@
         <label for="gb-mig-project"><%= l(:gb_mig_source_project) %></label>
         <%= text_field_tag 'api[project]', '', id: 'gb-mig-project', size: 50, autocomplete: 'off' %>
       </p>
+      <p data-fields="include">
+        <label><%= l(:gb_mig_include) %></label>
+        <label class="inline" data-include="wiki"><%= check_box_tag 'include[]', 'wiki', true, id: 'gb-mig-inc-wiki' %> <%= l(:gb_mig_include_wiki) %></label>
+        <label class="inline" data-include="files"><%= check_box_tag 'include[]', 'files', true, id: 'gb-mig-inc-files' %> <%= l(:gb_mig_include_files) %></label>
+      </p>
       <% RedmineGreenboard::Migration::Sources.keys.each do |key| %>
         <p class="gb-mig-help" data-source="<%= key %>"><em class="info"><%= l(:"gb_mig_api_help_#{key}") %></em></p>
       <% end %>
@@ -108,7 +113,8 @@
 
 <%= javascript_tag do %>
   (function () {
-    var API_FIELDS = <%= raw RedmineGreenboard::Migration::Sources::LIST.transform_values { |v| v[:api].map(&:to_s) }.to_json %>;
+    var API_FIELDS = <%= raw RedmineGreenboard::Migration::Sources::LIST.transform_values { |v| v[:api].map(&:to_s) + (v[:include].any? ? ['include'] : []) }.to_json %>;
+    var INCLUDES = <%= raw RedmineGreenboard::Migration::Sources::LIST.transform_values { |v| v[:include] }.to_json %>;
     var form = document.getElementById('gb-mig-import');
     function sync() {
       var src = form.querySelector('#gb-mig-source').value;
@@ -119,6 +125,11 @@
         var on = API_FIELDS[src].indexOf(p.getAttribute('data-fields')) >= 0;
         p.hidden = !on;
         p.querySelectorAll('input').forEach(function (i) { i.disabled = !on || !api; });
+      });
+      form.querySelectorAll('[data-include]').forEach(function (l) {
+        var on = INCLUDES[src].indexOf(l.getAttribute('data-include')) >= 0;
+        l.hidden = !on;
+        l.querySelector('input').disabled = !on || !api;
       });
       form.querySelectorAll('.gb-mig-help').forEach(function (p) { p.hidden = p.getAttribute('data-source') !== src; });
     }

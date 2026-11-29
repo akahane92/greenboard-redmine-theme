@@ -7,7 +7,7 @@ ja:
   gb_mig_via_api: API でつなぐ（コメント・添付も移す）
   gb_mig_file: CSV ファイル
   gb_mig_csv_help_backlog: "Backlog の課題一覧で、検索結果を「CSV」で書き出したファイルを選びます。Shift_JIS と UTF-8 のどちらでも読めます。"
-  gb_mig_csv_help_jira: "Jira の課題検索で「エクスポート → CSV（すべてのフィールド）」を選んで書き出したファイルを選びます。コメントも取り込みます。"
+  gb_mig_csv_help_jira: "Jira の課題検索で「エクスポート → CSV（すべてのフィールド）」を選んで書き出したファイルを選びます。コメント・作業ログ・課題のリンクも取り込みます。"
   gb_mig_csv_help_gitlab: "GitLab の課題一覧で「Export as CSV」を選び、メールで届いたファイルを選びます。GitLab の CSV にはコメントが入っていません。"
   gb_mig_csv_help_asana: "Asana のプロジェクトで「エクスポート → CSV」を選んで書き出したファイルを選びます。セクションをステータスとして扱います。"
   gb_mig_url: URL
@@ -18,6 +18,9 @@ ja:
   gb_mig_api_help_gitlab: "URL は GitLab の URL です（空欄なら gitlab.com）。プロジェクトはパス（例: group/project）です。トークンは read_api 権限のアクセストークンを使います。"
   gb_mig_api_help_asana: "プロジェクトには、プロジェクトの URL か ID を入れます。トークンは Asana の開発者コンソールで発行した個人アクセストークンです。"
   gb_mig_api_note: "API キーは読み込みのあいだだけ使い、Redmine には保存しません。読み込みにだけ使える権限のキーをおすすめします。"
+  gb_mig_include: 課題のほかに
+  gb_mig_include_wiki: Wiki・ドキュメントも読み込む
+  gb_mig_include_files: 共有ファイルも読み込む
   gb_mig_export: ほかのツール向けに書き出す
   gb_mig_export_format: 書き出す形式
   gb_mig_export_help_backlog: "Backlog の「課題の一括登録」で読み込める CSV です。1 回に登録できるのは 250 件までなので、多いときはファイルを分けてください。ステータスは登録されず、すべて「未対応」になります。"
@@ -43,6 +46,12 @@ ja:
   gb_mig_result_members: 追加したメンバー
   gb_mig_result_skipped: 取り込み済みのため飛ばした課題
   gb_mig_result_failed: 取り込めなかった課題
+  gb_mig_result_time_entries: 作業時間
+  gb_mig_result_relations: 課題の関連
+  gb_mig_result_wiki_pages: Wiki ページ
+  gb_mig_result_files: ファイル
+  gb_mig_result_wiki_skipped: 同じ名前があるため飛ばした Wiki ページ
+  gb_mig_result_files_skipped: 取り込み済みのため飛ばしたファイル
   gb_mig_open_issues: "%{project} の課題を見る"
   gb_mig_failed: 取り込みに失敗しました
   gb_mig_retry: 読み込んだデータは残っています。もう一度取り込めます（取り込み済みの課題は飛ばします）。
@@ -61,6 +70,11 @@ ja:
   gb_mig_opt_append_source: 説明の末尾に、移行元の課題へのリンクを付ける
   gb_mig_opt_member_role: 担当者がメンバーでないとき
   gb_mig_opt_member_none: メンバーに追加せず、担当者を空にする
+  gb_mig_opt_time: "作業時間を取り込む（%{count} 件）"
+  gb_mig_opt_activity: 作業時間の作業分類
+  gb_mig_opt_relations: "課題同士の関連を取り込む（%{count} 件。両側から数えるので、実際の数はこれより少なくなります）"
+  gb_mig_opt_wiki: "Wiki ページを取り込む（%{count} 件）"
+  gb_mig_opt_files: "共有ファイルをプロジェクトの「ファイル」に取り込む（%{count} 件）"
   gb_mig_preview: 取り込む課題（先頭 10 件）
   gb_mig_key: キー
   gb_mig_start: 取り込む

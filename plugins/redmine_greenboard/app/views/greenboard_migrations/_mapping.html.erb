@@ -77,6 +77,27 @@
     <p><label><%= check_box_tag 'options[create_categories]', '1', true %> <span><%= l(:gb_mig_opt_categories) %></span></label></p>
     <p><label><%= check_box_tag 'options[force_closed]', '1', true %> <span><%= l(:gb_mig_opt_force_closed) %></span></label></p>
     <p><label><%= check_box_tag 'options[append_source]', '1', true %> <span><%= l(:gb_mig_opt_append_source) %></span></label></p>
+    <% issues_all = Array(@run.data['issues']) %>
+    <% time_count = issues_all.sum { |i| Array(i['time_entries']).size } %>
+    <% rel_count = issues_all.sum { |i| Array(i['relations']).size } %>
+    <% wiki_count = Array(@run.data['wiki_pages']).size %>
+    <% file_count = Array(@run.data['files']).size %>
+    <% if time_count.positive? %>
+      <p><label><%= check_box_tag 'options[import_time]', '1', true %> <span><%= l(:gb_mig_opt_time, count: time_count) %></span></label></p>
+      <p>
+        <label for="gb-mig-activity"><%= l(:gb_mig_opt_activity) %></label>
+        <%= select_tag 'options[activity_id]', options_from_collection_for_select(@activities, :id, :name, (@activities.find(&:is_default?) || @activities.first)&.id), id: 'gb-mig-activity' %>
+      </p>
+    <% end %>
+    <% if rel_count.positive? %>
+      <p><label><%= check_box_tag 'options[import_relations]', '1', true %> <span><%= l(:gb_mig_opt_relations, count: rel_count) %></span></label></p>
+    <% end %>
+    <% if wiki_count.positive? %>
+      <p><label><%= check_box_tag 'options[import_wiki]', '1', true %> <span><%= l(:gb_mig_opt_wiki, count: wiki_count) %></span></label></p>
+    <% end %>
+    <% if file_count.positive? %>
+      <p><label><%= check_box_tag 'options[import_files]', '1', true %> <span><%= l(:gb_mig_opt_files, count: file_count) %></span></label></p>
+    <% end %>
     <p>
       <label for="gb-mig-role"><%= l(:gb_mig_opt_member_role) %></label>
       <%= select_tag 'options[member_role_id]', content_tag(:option, l(:gb_mig_opt_member_none), value: '') +
