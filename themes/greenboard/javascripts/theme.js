@@ -9,6 +9,7 @@
 //   GB.trackerIdOf(el), GB.statusPill(text, id), GB.trackerBadge(text, id), GB.icon(id, cls)
 //   GB.currentUser() -> {id, login, name, known}, GB.onCurrentUser(fn), GB.issueKey(projectIdentifier, id)
 //   (known === true when the display name came from the cache; otherwise name is the login until fetched)
+//   GB.isRedmine7() -> true on Redmine 7+ (new top menu markup)
 (function () {
   var GB = window.GB = window.GB || {};
   var readyFns = [], ajaxFns = [], isReady = false;
@@ -139,6 +140,33 @@
     return span;
   };
 
+  // ---- Redmine 7 compatibility ----
+  // Redmine 7 replaced 「ログイン中: login」 (#loggedas) and the plain #account list with a user dropdown in
+  // nav.top-menu. The theme builds its own user menu, so it reads the same facts from the new markup:
+  // a hidden #loggedas (link to /users/:id with the login) is added, and every module keeps working unchanged.
+  GB.isRedmine7 = function () {
+    return !!document.querySelector('#top-menu .general-menu, #top-menu .profile-menu');
+  };
+  function shimLoggedAs() {
+    if (document.getElementById('loggedas')) return;
+    var top = document.getElementById('top-menu');
+    var acc = top && top.querySelector('#account.dropdown');
+    if (!acc) return;
+    var loginEl = acc.querySelector('.user-info .user-login');
+    var login = loginEl ? loginEl.textContent.trim().replace(/^@/, '') : '';
+    // the drawer avatar link carries the numeric id (/users/1); the dropdown only has /users/current
+    var src = document.querySelector('.flyout-menu__avatar a.user');
+    var a = document.createElement('a');
+    a.className = 'user';
+    a.href = (src && src.getAttribute('href')) || '/users/current';
+    a.textContent = login || (src ? src.textContent.trim() : '');
+    var div = document.createElement('div');
+    div.id = 'loggedas';
+    div.hidden = true;
+    div.appendChild(a);
+    top.appendChild(div);
+  }
+
   // ---- current user (display name is cached; login is always available) ----
   var meFns = [];
   var ME_KEY = 'greenboard.me2.';
@@ -151,6 +179,14 @@
       var cached = me.id && localStorage.getItem(ME_KEY + me.id);
       if (cached) { me.name = cached; me.known = true; }
     } catch (e) { /* storage unavailable */ }
+    // Redmine 7: the user dropdown already shows the display name
+    var shown = document.querySelector('#top-menu #account .user-info .user-name');
+    var name = shown && shown.textContent.trim();
+    if (name) {
+      me.name = name;
+      me.known = true;
+      try { if (me.id) localStorage.setItem(ME_KEY + me.id, name); } catch (e) { /* ignore */ }
+    }
     return me;
   }
   GB.currentUser = function () { return readMe(); };
@@ -159,6 +195,7 @@
   function refreshMe() {
     var me = readMe();
     if (!me || !me.id || !window.fetch) return;
+    if (document.querySelector('#top-menu #account .user-info .user-name')) return; // Redmine 7: name is in the page
     var stamp;
     try { stamp = Number(sessionStorage.getItem(ME_KEY + 'checked.' + me.id) || 0); } catch (e) { stamp = 0; }
     if (stamp && Date.now() - stamp < 30 * 60 * 1000) return;
@@ -188,6 +225,7 @@
   function runReady() {
     if (isReady) return;
     isReady = true;
+    try { shimLoggedAs(); } catch (e) { console.error('[greenboard]', e); }
     readyFns.forEach(function (fn) { try { fn(); } catch (e) { console.error('[greenboard]', e); } });
     if (window.jQuery) {
       jQuery(document).ajaxComplete(function () {
@@ -1139,11 +1177,15 @@
       if (ic && !a.querySelector('svg')) a.insertBefore(ic, a.firstChild);
       menu.appendChild(a);
     }
-    var profile = el('a', '', 'プロフィール');
+    // Redmine 7 has its own プロフィール link in the dropdown: move it here instead of leaving it behind
+    // (core would copy the leftover into the phone drawer)
+    var profile = account.querySelector('a.my-profile') || el('a', '', 'プロフィール');
+    profile.textContent = 'プロフィール';
     profile.href = loggedAs.getAttribute('href');
     item(profile, 'user');
     var logout = null;
     account.querySelectorAll('a').forEach(function (a) {
+      if (a === profile || a.classList.contains('dropdown-trigger')) return; // Redmine 7
       if (a.classList.contains('logout')) { logout = a; return; }
       item(a, a.classList.contains('my-account') ? 'settings' : 'link');
     });
@@ -1315,14 +1357,18 @@
   // global links: core only marks some of them; mark the current section (admin, dashboard, home)
   var ADMIN_CONTROLLERS = ['admin', 'settings', 'users', 'groups', 'roles', 'trackers', 'issue_statuses', 'workflows',
     'custom_fields', 'enumerations', 'auth_sources', 'ldap_auth_sources', 'imports', 'oauth2_applications', 'issue_relations'];
+  // Redmine 6: #top-menu > ul; Redmine 7: #top-menu .general-menu .top-menu__links > ul
+  function globalLinks(top, suffix) {
+    return ':scope > ul > li > a' + suffix + ', :scope > .general-menu > .top-menu__links > ul > li > a' + suffix;
+  }
   function markActiveGlobalLink(top) {
-    var links = top.querySelectorAll(':scope > ul > li > a');
-    var current = top.querySelector(':scope > ul > li > a.selected');
+    var links = top.querySelectorAll(globalLinks(top, ''));
+    var current = top.querySelector(globalLinks(top, '.selected'));
     var body = document.body;
     var inProject = !!document.querySelector('#header .current-project');
     // admin pages (incl. /admin/projects, which core marks as プロジェクト) belong to 管理
     if (body.classList.contains('controller-admin')) {
-      var adminLink = top.querySelector(':scope > ul > li > a.administration');
+      var adminLink = top.querySelector(globalLinks(top, '.administration'));
       if (adminLink) {
         if (current && current !== adminLink) current.classList.remove('selected');
         adminLink.classList.add('selected');
@@ -1337,7 +1383,7 @@
       else if (ctrl === 'my' && act === 'page') cls = 'my-page';
       else if (ctrl === 'welcome') cls = 'home';
       else if (!inProject && ctrl === 'projects' && act === 'index') cls = 'projects';
-      if (cls) current = top.querySelector(':scope > ul > li > a.' + cls);
+      if (cls) current = top.querySelector(globalLinks(top, '.' + cls));
       if (current) current.classList.add('selected');
     }
     links.forEach(function (a) { if (a === current) a.setAttribute('aria-current', 'page'); });
@@ -2543,10 +2589,36 @@
     else el.appendChild(document.createTextNode(dir === 'prev' ? '‹' : '›'));
     return el;
   }
+  // Redmine 7 renders the pager as span.pagination > ul.pages > li (previous / position / next).
+  // Turn it back into the Redmine 6 shape (« link, span.position, » link, plain text when disabled)
+  // so the buttons below are built the same way on both versions.
+  function flattenPagination(nav) {
+    var pages = nav.querySelector(':scope > .pagination > ul.pages');
+    if (!pages) return;
+    var prevLi = pages.querySelector(':scope > li.previous');
+    var posLi = pages.querySelector(':scope > li.position');
+    var nextLi = pages.querySelector(':scope > li.next');
+    function take(li) {
+      if (!li) return;
+      var a = li.querySelector('a');
+      nav.appendChild(a || document.createTextNode(li.textContent.trim()));
+    }
+    nav.textContent = '';
+    take(prevLi);
+    if (posLi) {
+      var pos = document.createElement('span');
+      pos.className = 'position';
+      var link = posLi.querySelector('a');
+      pos.appendChild(link || document.createTextNode(posLi.textContent.trim()));
+      nav.appendChild(pos);
+    }
+    take(nextLi);
+  }
   function decoratePrevNext(issue) {
     var nav = issue.querySelector(':scope > .next-prev-links');
     if (!nav || nav.dataset.gbNav) return;
     nav.dataset.gbNav = '1';
+    flattenPagination(nav);
     var pos = nav.querySelector(':scope > .position');
     var prev = null, next = null, prevSeen = false, nextSeen = false;
     Array.prototype.slice.call(nav.childNodes).forEach(function (n) {
@@ -5887,13 +5959,24 @@
     html: 'text-html', htm: 'text-html', css: 'text-css', xml: 'text-xml', js: 'application-javascript',
     rb: 'text-x-ruby', java: 'text-x-java', php: 'text-x-php', c: 'text-x-c', cs: 'text-x-csharp'
   };
+  // Redmine 7 renamed the image icons and added Office / audio / video ones (icon_for_mime_type)
+  var EXT_ICON_7 = {
+    png: 'photo', jpg: 'photo', jpeg: 'photo', gif: 'photo', tif: 'photo', tiff: 'photo', webp: 'photo', svg: 'photo',
+    docx: 'file-type-docx', xlsx: 'file-type-xls', pptx: 'file-type-ppt',
+    mp3: 'file-music', wav: 'file-music', ogg: 'file-music', m4a: 'file-music',
+    mp4: 'movie', mov: 'movie', webm: 'movie', avi: 'movie'
+  };
+  function extIcon(ext) {
+    if (GB.isRedmine7 && GB.isRedmine7() && EXT_ICON_7[ext]) return EXT_ICON_7[ext];
+    return EXT_ICON[ext] || 'file';
+  }
   function filesIndex() {
     $all('table.list.files td.filename').forEach(function (td) {
       if (!once(td, 'fn')) return;
       var a = td.querySelector('a');
       var ext = a ? (a.textContent.split('.').pop() || '').toLowerCase() : '';
       var wrap = el('span', 'gbd-file-icon');
-      wrap.appendChild(icon(EXT_ICON[ext] || 'file'));
+      wrap.appendChild(icon(extIcon(ext)));
       td.insertBefore(wrap, td.firstChild);
     });
     $all('table.list.files').forEach(function (table) {

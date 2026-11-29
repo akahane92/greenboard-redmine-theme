@@ -2,6 +2,9 @@
    Design tokens (DESIGN.md §1). Names are a public API: add, never rename/remove. */
 
 :root {
+  /* Redmine 7 core: colour of the 「current item」 markers (selected tab / sidebar link, today in the calendar).
+     Any marker the theme does not restyle shows in the brand green instead of indigo. */
+  --color-current-marker: var(--gb-primary-strong);
   /* ---- brand green ---- */
   --gb-primary: #3fae8a;         /* accents, active indicators, progress fill, focus ring base */
   --gb-primary-strong: #1a7f5e;  /* filled-button bg, link text (4.9:1 on white) */

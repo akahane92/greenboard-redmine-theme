@@ -66,6 +66,8 @@
     padding: 0;
     border: 0;
   }
+  /* Redmine 7: core pads the 「+」 item (#main-menu li:has(a#new-object)) to space it from the tabs */
+  #main-menu > ul > li:has(> a#new-object) { padding: 0; }
   #main-menu > ul > li > a,
   #main-menu > ul > li > a:link,
   #main-menu > ul > li > a:visited {
@@ -413,6 +415,7 @@
   font-weight: var(--gb-fw-bold);
   border-radius: var(--gb-radius-sm);
   box-sizing: border-box;
+  box-shadow: none; /* Redmine 7 marks it with an inset bar */
 }
 #sidebar a.selected svg.icon-svg { stroke: var(--gb-primary-strong) !important; }
 #sidebar .query.default { font-weight: var(--gb-fw-bold); }

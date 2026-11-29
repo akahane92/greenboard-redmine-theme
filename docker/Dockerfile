@@ -1,6 +1,8 @@
-# Redmine 6 + Greenboard theme + redmine_greenboard plugin + redmine_issues_panel (board)
+# Redmine 7 (or 6) + Greenboard theme + redmine_greenboard plugin + redmine_issues_panel (board)
 # Build from the repository root:  docker compose -f docker/compose.example.yaml up -d --build
-FROM redmine:6
+# Redmine 6:  docker compose -f docker/compose.example.yaml build --build-arg REDMINE_VERSION=6
+ARG REDMINE_VERSION=7
+FROM redmine:${REDMINE_VERSION}
 
 ARG ISSUES_PANEL_VERSION=v1.2.2
 

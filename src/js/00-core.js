@@ -7,6 +7,7 @@
 //   GB.trackerIdOf(el), GB.statusPill(text, id), GB.trackerBadge(text, id), GB.icon(id, cls)
 //   GB.currentUser() -> {id, login, name, known}, GB.onCurrentUser(fn), GB.issueKey(projectIdentifier, id)
 //   (known === true when the display name came from the cache; otherwise name is the login until fetched)
+//   GB.isRedmine7() -> true on Redmine 7+ (new top menu markup)
 (function () {
   var GB = window.GB = window.GB || {};
   var readyFns = [], ajaxFns = [], isReady = false;
@@ -137,6 +138,33 @@
     return span;
   };
 
+  // ---- Redmine 7 compatibility ----
+  // Redmine 7 replaced 「ログイン中: login」 (#loggedas) and the plain #account list with a user dropdown in
+  // nav.top-menu. The theme builds its own user menu, so it reads the same facts from the new markup:
+  // a hidden #loggedas (link to /users/:id with the login) is added, and every module keeps working unchanged.
+  GB.isRedmine7 = function () {
+    return !!document.querySelector('#top-menu .general-menu, #top-menu .profile-menu');
+  };
+  function shimLoggedAs() {
+    if (document.getElementById('loggedas')) return;
+    var top = document.getElementById('top-menu');
+    var acc = top && top.querySelector('#account.dropdown');
+    if (!acc) return;
+    var loginEl = acc.querySelector('.user-info .user-login');
+    var login = loginEl ? loginEl.textContent.trim().replace(/^@/, '') : '';
+    // the drawer avatar link carries the numeric id (/users/1); the dropdown only has /users/current
+    var src = document.querySelector('.flyout-menu__avatar a.user');
+    var a = document.createElement('a');
+    a.className = 'user';
+    a.href = (src && src.getAttribute('href')) || '/users/current';
+    a.textContent = login || (src ? src.textContent.trim() : '');
+    var div = document.createElement('div');
+    div.id = 'loggedas';
+    div.hidden = true;
+    div.appendChild(a);
+    top.appendChild(div);
+  }
+
   // ---- current user (display name is cached; login is always available) ----
   var meFns = [];
   var ME_KEY = 'greenboard.me2.';
@@ -149,6 +177,14 @@
       var cached = me.id && localStorage.getItem(ME_KEY + me.id);
       if (cached) { me.name = cached; me.known = true; }
     } catch (e) { /* storage unavailable */ }
+    // Redmine 7: the user dropdown already shows the display name
+    var shown = document.querySelector('#top-menu #account .user-info .user-name');
+    var name = shown && shown.textContent.trim();
+    if (name) {
+      me.name = name;
+      me.known = true;
+      try { if (me.id) localStorage.setItem(ME_KEY + me.id, name); } catch (e) { /* ignore */ }
+    }
     return me;
   }
   GB.currentUser = function () { return readMe(); };
@@ -157,6 +193,7 @@
   function refreshMe() {
     var me = readMe();
     if (!me || !me.id || !window.fetch) return;
+    if (document.querySelector('#top-menu #account .user-info .user-name')) return; // Redmine 7: name is in the page
     var stamp;
     try { stamp = Number(sessionStorage.getItem(ME_KEY + 'checked.' + me.id) || 0); } catch (e) { stamp = 0; }
     if (stamp && Date.now() - stamp < 30 * 60 * 1000) return;
@@ -186,6 +223,7 @@
   function runReady() {
     if (isReady) return;
     isReady = true;
+    try { shimLoggedAs(); } catch (e) { console.error('[greenboard]', e); }
     readyFns.forEach(function (fn) { try { fn(); } catch (e) { console.error('[greenboard]', e); } });
     if (window.jQuery) {
       jQuery(document).ajaxComplete(function () {

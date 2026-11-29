@@ -570,12 +570,12 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 /* ================= ニュース (News) ================= */
 
 /* list */
-.controller-news.action-index #content > article.news-article {
+.controller-news.action-index :is(#content, #content > #news-list) > article.news-article {
   max-width: 960px; margin: 0 0 12px; padding: 20px 24px;
   border: 1px solid var(--gbd-border); border-radius: var(--gbd-radius); background: #fff;
   transition: border-color var(--gbd-ease);
 }
-.controller-news.action-index #content > article.news-article:hover { border-color: var(--gbd-green-border); }
+.controller-news.action-index :is(#content, #content > #news-list) > article.news-article:hover { border-color: var(--gbd-green-border); }
 .controller-news.action-index article.news-article header { margin: 0 0 12px; }
 .controller-news.action-index article.news-article header > .gbd-tag--project { margin: 0 0 8px; }
 .controller-news.action-index article.news-article header h3 {
@@ -607,6 +607,11 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
   margin: 0 0 10px; font-size: 14px; font-weight: 500; line-height: 1.6; color: var(--gbd-text);
 }
 .controller-news.action-index article.news-article > .wiki > p.gbd-dup-summary { display: none; }
+/* Redmine 7 wraps the list in #news-list and indents the author line and body by 2rem with id-level rules */
+.controller-news.action-index #news-list article.news-article :is(header p.author, .wiki) { margin-inline-start: 0; }
+.controller-news.action-index #news-list article.news-article header h3 { margin-block-end: 8px; }
+.controller-news.action-index #news-list article.news-article header p.author { margin-block: 0; color: inherit; }
+.controller-news.action-index #news-list article.news-article .wiki > p:first-child { margin-block-start: 0; }
 #content a.gbd-more:hover { text-decoration: underline; }
 
 /* detail: the card keeps the full content width (same edges as list/edit); only the .wiki text column is capped */
@@ -862,7 +867,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
   .controller-documents.action-index .document-item .updated_on { align-self: start; }
   .controller-boards.action-index table.list.boards td.last-message { display: none; }
   .controller-boards.action-index table.list.boards tbody td:nth-child(3) { border-right: 1px solid var(--gbd-border); border-radius: 0 8px 8px 0; }
-  .controller-news.action-index #content > article.news-article { padding: 16px; }
+  .controller-news.action-index :is(#content, #content > #news-list) > article.news-article { padding: 16px; }
   .gbd-tl-item .journal-content.wiki,
   .controller-messages.action-show #replies .gbd-post--reply .journal-content.wiki { margin-left: 0; }
 }
