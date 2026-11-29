@@ -1853,6 +1853,9 @@ label.error + * .jstBlock:focus-within { box-shadow: var(--gb-focus-danger); }
   border-bottom: 2px solid var(--gb-primary);
   box-shadow: none;
 }
+/* keyboard focus: the tabs reset box-shadow above, so the inset ring is restated here */
+#content .jstBlock .jstTabs.tabs li a:focus-visible,
+.jstBlock .jstTabs.tabs li a:focus-visible { outline: none; box-shadow: var(--gb-focus-ring-inset); }
 #content .jstBlock .jstTabs.tabs li.hidden { display: none; }
 
 /* toolbar cell: a 1px separator after the tabs, then the buttons */
@@ -9295,6 +9298,7 @@ button.gb-wiki-split-toggle {
   cursor: pointer;
 }
 button.gb-wiki-split-toggle:hover { background: var(--gb-surface-3); color: var(--gb-text); border-color: transparent; }
+button.gb-wiki-split-toggle:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 button.gb-wiki-split-toggle[aria-pressed="true"] {
   background: var(--gb-primary-soft);
   border-color: var(--gb-primary-border);
