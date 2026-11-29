@@ -30,16 +30,16 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - run: npm ci
       - name: Rebuild the theme from src/
         run: ./src/build.sh
       - name: Check that themes/greenboard matches src/
         run: |
           if [ -n "$(git status --porcelain -- themes/greenboard)" ]; then
             git --no-pager diff --stat -- themes/greenboard
-            echo "::error::themes/greenboard/ does not match src/. Run ./src/build.sh and commit the result (edit src/, not the built files)."
+            echo "::error::themes/greenboard/ does not match src/. Run npm ci and ./src/build.sh (not --dev), then commit the result (edit src/, not the built files)."
             exit 1
           fi
-      - run: npm ci
       - name: stylelint
         run: npm run lint:css
       - name: eslint

@@ -85,21 +85,31 @@ docker compose -f docker/compose.example.yaml up -d --build
 
 取り込みはバックグラウンドで動きます。途中で Redmine を再起動すると止まり、30 分後に「失敗」と表示されます。読み込んだデータは残っているので、その画面からもう一度取り込めます（取り込み済みの課題は飛ばします）。
 
+## コミットと課題の結び付け
+
+Redmine のリポジトリ機能で、コミットメッセージに `refs #21` と書くと課題 #21 に結び付きます。
+`redmine_greenboard` プラグインを入れると、画面に出る課題キーの形（`refs DEMO-21`、`fixes MY-PROJECT-21 @1h`）でも書けます。
+`#21` は GitHub などでは同じリポジトリの issue / プルリクエスト #21 へのリンクになるため（`fixes #21` は GitHub の #21 を閉じます）、キーの形で書くと混ざりません。
+キーは、プロジェクト識別子とそのプロジェクトの課題が一致するときだけ読み取ります（`UTF-8` のような文字は対象外）。
+
 ## 推奨設定
 
 このテーマは、次の設定を前提に作っています（必須ではありません）。
 
 - ステータス名: 未対応 / 処理中 / 処理済み / 完了
 - ユーザー名の表示形式: 「姓 名」
-- 言語: 日本語
+- 言語: 日本語（English にすると、テーマが追加する文言も英語になります。その他の言語は英語で表示します）
 
 ## ソースからビルド
 
 ```bash
-./src/build.sh
+npm ci            # 初回のみ（圧縮に使う esbuild を入れます。Node.js が必要）
+./src/build.sh    # 圧縮版をビルド（配布・コミットはこちら）
+./src/build.sh --dev   # 非圧縮版（ファイルごとの区切りコメント付き。ローカルでのデバッグ用）
 ```
 
-`src/css/*.css` と `src/js/*.js` をファイル名順に連結して、`themes/greenboard/` に書き出します。
+`src/css/*.css` と `src/js/*.js` をファイル名順に連結し、esbuild で圧縮して `themes/greenboard/` に書き出します。
+`npm ci` をしていない場合は `npx` で同じ版の esbuild を取得して使います。
 共通部品（`15-c-*`）は 1 か所にだけ実装し、ページごとのファイルではレイアウトだけを指定する方針です（`docs/COMPONENTS.md`）。
 `src/` を直したら、ビルドした `themes/greenboard/` も一緒にコミットしてください。
 
@@ -127,6 +137,17 @@ tests/visual/run.sh --update   # 基準画像を作り直す
 
 基準画像は CI と同じ x86_64 の Linux で作ったものです。Apple Silicon の Mac では文字の描画がわずかに違うことがあるので、
 基準画像の更新は CI で行うのが確実です。
+
+## プラグインのテスト
+
+`redmine_greenboard` のテストは Redmine 本体のテストの仕組みで動きます。Redmine 6 のソースの `plugins/` にこのプラグインを置き（シンボリックリンクでも構いません）、Redmine のディレクトリで実行します。
+
+```bash
+RAILS_ENV=test bin/rails db:create db:migrate
+bin/rails redmine:plugins:test NAME=redmine_greenboard
+```
+
+移行機能のテストは `plugins/redmine_greenboard/test/unit/migration/` にあります。各ツールのサンプル CSV（`test/fixtures/migration/`）を読み込み、取り込みの結果（「移行元キー」による二重取り込みの防止、元の日時の保持、通知メールを送らないこと）を確かめます。
 
 ## ライセンス
 
