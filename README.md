@@ -102,10 +102,13 @@ Redmine のリポジトリ機能で、コミットメッセージに `refs #21` 
 ## ソースからビルド
 
 ```bash
-./src/build.sh
+npm ci            # 初回のみ（圧縮に使う esbuild を入れます。Node.js が必要）
+./src/build.sh    # 圧縮版をビルド（配布・コミットはこちら）
+./src/build.sh --dev   # 非圧縮版（ファイルごとの区切りコメント付き。ローカルでのデバッグ用）
 ```
 
-`src/css/*.css` と `src/js/*.js` をファイル名順に連結して、`themes/greenboard/` に書き出します。
+`src/css/*.css` と `src/js/*.js` をファイル名順に連結し、esbuild で圧縮して `themes/greenboard/` に書き出します。
+`npm ci` をしていない場合は `npx` で同じ版の esbuild を取得して使います。
 共通部品（`15-c-*`）は 1 か所にだけ実装し、ページごとのファイルではレイアウトだけを指定する方針です（`docs/COMPONENTS.md`）。
 
 ## ライセンス
