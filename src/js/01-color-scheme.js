@@ -84,7 +84,10 @@
         o.value = v; o.textContent = LABELS[v];
         select.appendChild(o);
       });
-      p.appendChild(label); p.appendChild(select);
+      var hint = document.createElement('em');
+      hint.className = 'info';
+      hint.textContent = 'このブラウザにだけ保存され、選ぶとすぐに切り替わります。';
+      p.appendChild(label); p.appendChild(select); p.appendChild(hint);
       box.appendChild(p);
       select.value = GB.colorScheme.get();
     }
