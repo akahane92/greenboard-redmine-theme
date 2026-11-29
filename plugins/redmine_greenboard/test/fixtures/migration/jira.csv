@@ -1,0 +1,5 @@
+Summary,Issue key,Issue id,Issue Type,Status,Status Category,Priority,Assignee,Assignee Id,Reporter,Reporter Id,Created,Updated,Resolved,Due date,Original Estimate,Fix Version/s,Component/s,Labels,Labels,Parent,Description,Comment,Comment,Log Work,Outward issue link (Blocks),Inward issue link (Blocks),Outward issue link (Cloners)
+Login fails,SHOP-1,10001,Bug,In Progress,In Progress,High,Redmine Admin,admin,John Smith,jsmith,30/Oct/26 9:15 AM,02/Nov/26 6:00 PM,,10/Nov/26,10800,v1.0,Front,ui,urgent,,"Steps:
+1. open the login page",01/Nov/26 10:00 AM;jsmith;Looking into it; will report,02/Nov/26 5:30 PM;admin;Fixed,Investigated;01/Nov/26 10:15 AM;admin;5400,10003,,
+Write docs,SHOP-2,10002,Sub-task,Done,Done,Medium,,,Outside Person,ext-1,31/Oct/26 10:00 AM,03/Nov/26 5:00 PM,03/Nov/26 5:00 PM,,,,,,,10001,,,,,,,
+Release,SHOP-3,10003,Task,To Do,To Do,Medium,,,John Smith,jsmith,31/Oct/26 11:00 AM,31/Oct/26 11:00 AM,,,,,,,,,,,,,,10001,10002

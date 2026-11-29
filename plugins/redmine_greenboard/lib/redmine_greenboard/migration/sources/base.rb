@@ -61,11 +61,20 @@ module RedmineGreenboard
 
         def plain_date(v)
           DATE_FORMATS.each do |f|
-            return Date.strptime(v, f).iso8601
+            return strptime(Date, v, f).iso8601
           rescue ArgumentError
             next
           end
           nil
+        end
+
+        # strptime that refuses text left over: Date.strptime('11/03/2026', '%Y/%m/%d') would
+        # otherwise read year 11, day 20 and ignore the trailing "26"
+        def strptime(klass, v, format)
+          parsed = Date._strptime(v, format)
+          raise ArgumentError, 'invalid date' if parsed.nil? || parsed.key?(:leftover)
+
+          klass.strptime(v, format)
         end
 
         # ISO 8601 or nil. Strings without a zone are read in +zone+ (GitLab's CSV is UTC,
@@ -77,7 +86,7 @@ module RedmineGreenboard
 
           tz = zone ? ActiveSupport::TimeZone[zone] : Time.zone
           TIME_FORMATS.each do |f|
-            t = DateTime.strptime(v, f)
+            t = strptime(DateTime, v, f)
             return tz.local(t.year, t.month, t.day, t.hour, t.min, t.sec).utc.iso8601
           rescue ArgumentError
             next
