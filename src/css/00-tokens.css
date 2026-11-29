@@ -33,7 +33,7 @@
   --gb-st-1: #bc544e; /* 未対応 */
   --gb-st-2: #3579b5; /* 処理中 */
   --gb-st-3: #258275; /* 処理済み */
-  --gb-st-4: #ac6300; /* フィードバック */
+  --gb-st-4: #b45309; /* フィードバック */
   --gb-st-5: #6f7b00; /* 完了 */
   --gb-st-6: #757575; /* 却下 */
 
@@ -53,7 +53,7 @@
 
   /* ---- priority (text/arrow colour only) ---- */
   --gb-prio-low: #4488c5;
-  --gb-prio-normal: #74807c;
+  --gb-prio-normal: var(--gb-muted);
   --gb-prio-high: #e0625b;
 
   /* ---- avatar palette (white text) ---- */

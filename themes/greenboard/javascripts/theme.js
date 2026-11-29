@@ -4666,6 +4666,23 @@
   var moveMenu = null;     // the open menu, if any
   var moveFocus = null;    // issue id whose button gets focus back after the board re-renders
 
+  var MOVE_TITLE = 'ステータスを変更';
+  // ⇄ (Tabler "arrows-left-right", same stroke style as Redmine's sprite): "move between columns", unlike the
+  // → that marks 通常 priority on the same card
+  function moveIcon() {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'icon-svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    ['M21 17H3', 'M6 10L3 7l3-3', 'M3 7h18', 'M18 20l3-3-3-3'].forEach(function (d) {
+      var path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', d);
+      svg.appendChild(path);
+    });
+    return svg;
+  }
+
   function statusCells(card) {
     var td = card.closest('td.issue-card-receiver');
     var row = td && td.parentNode;
@@ -4705,8 +4722,10 @@
     moveMenu = null;
     document.removeEventListener('mousedown', outsideMoveMenu, true);
     window.removeEventListener('resize', closeMoveMenuNoFocus);
+    document.removeEventListener('scroll', closeMoveMenuNoFocus, true);
     if (btn) {
       btn.setAttribute('aria-expanded', 'false');
+      btn.title = MOVE_TITLE;
       if (restore) btn.focus();
     }
   }
@@ -4729,9 +4748,14 @@
       .done(function () {
         var moved = document.getElementById('issue-card-' + id);
         var ok = moved && moved.getAttribute('data-status-id') === data.status_id;
+        // a refusal the server explains (workflow, permissions) already shows the plugin's own alert
         announce(ok ? key + ' を「' + name + '」に移動しました' : key + ' を移動できませんでした');
       })
-      .fail(function () { announce(key + ' を移動できませんでした'); })
+      .fail(function () {
+        var msg = key + ' を移動できませんでした';
+        announce(msg);
+        window.alert(msg + '。ページを再読み込みしてからもう一度お試しください。'); // same feedback as the plugin's drop
+      })
       .always(function () {
         // the plugin re-renders the cells; our ajaxComplete pass rebuilds the buttons, then focus returns
         setTimeout(function () {
@@ -4799,10 +4823,13 @@
     menu.style.left = Math.max(8 + window.scrollX, left) + 'px';
     moveMenu = menu;
     btn.setAttribute('aria-expanded', 'true');
+    btn.removeAttribute('title'); // the tooltip would sit over the menu
     document.addEventListener('mousedown', outsideMoveMenu, true);
     window.addEventListener('resize', closeMoveMenuNoFocus);
+    // the menu is placed on the page, so any scroll (window or the board's own scroller) would detach it
+    document.addEventListener('scroll', closeMoveMenuNoFocus, true);
     var start = items.filter(function (it) { return it.getAttribute('aria-checked') === 'true'; })[0] || items[0];
-    start.focus();
+    start.focus({ preventScroll: true });
   }
 
   function addMoveButton(card, header) {
@@ -4815,8 +4842,8 @@
     btn.setAttribute('aria-expanded', 'false');
     var td = card.closest('td.issue-card-receiver');
     btn.setAttribute('aria-label', 'ステータスを変更（現在: ' + (td ? cellName(td) : '') + '）');
-    var svg = icon('arrow-right', 'icon-svg');
-    if (svg) btn.appendChild(svg);
+    btn.title = MOVE_TITLE; // sighted mouse users learn the button from its tooltip (removed while the menu is open)
+    btn.appendChild(moveIcon());
     // keep the plugin's drag handle and context menu from treating the button as a card click
     btn.addEventListener('mousedown', function (e) { e.stopPropagation(); });
     btn.addEventListener('click', function (e) {
@@ -4833,6 +4860,7 @@
   }
 
   function decorateMoveButtons() {
+    if (moveMenu && !document.body.contains(moveMenu.gbButton)) closeMoveMenu(false);
     document.querySelectorAll('.issue-card[data-issue-id]').forEach(function (card) {
       var header = card.querySelector('.card-content > .header');
       if (header) addMoveButton(card, header);

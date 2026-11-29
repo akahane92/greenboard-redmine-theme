@@ -497,7 +497,7 @@
   opacity: 0;
   transition: opacity var(--gb-dur-1, 120ms), background-color var(--gb-dur-1, 120ms);
 }
-.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move svg { width: 16px; height: 16px; margin: 0; stroke: currentColor; }
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move svg { width: 16px; height: 16px; margin: 0; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .controller-issues_panel #content .issue-card .card-content > .header .gb-card-move ~ .js-contextmenu { margin-left: 2px; }
 .controller-issues_panel #content .issue-card:hover .card-content > .header .gb-card-move,
 .controller-issues_panel #content .issue-card:focus-within .card-content > .header .gb-card-move,

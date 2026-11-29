@@ -68,7 +68,7 @@ no raw hex in feature CSS except the tracker/priority colours listed here.
 
   /* status (existing ids; do not change values) */
   --gb-st-1: #bc544e; /* 未対応 */  --gb-st-2: #3579b5; /* 処理中 */
-  --gb-st-3: #258275; /* 処理済み */ --gb-st-4: #ac6300; /* フィードバック */
+  --gb-st-3: #258275; /* 処理済み */ --gb-st-4: #b45309; /* フィードバック */
   --gb-st-5: #6f7b00; /* 完了 */    --gb-st-6: #757575; /* 却下 */
 
   /* semantic NEW */
@@ -82,7 +82,7 @@ no raw hex in feature CSS except the tracker/priority colours listed here.
   --gb-tr-default: #55789d;
 
   /* priority NEW (text/arrow colour only, never row backgrounds) */
-  --gb-prio-low: #4488c5; --gb-prio-normal: #74807c; --gb-prio-high: #e0625b; /* 高め/急いで/今すぐ all use high */
+  --gb-prio-low: #4488c5; --gb-prio-normal: var(--gb-muted); --gb-prio-high: #e0625b; /* 高め/急いで/今すぐ all use high */
 
   /* avatar palette NEW (8 colours, white text) */
   --gb-av-0:#4a9d7c; --gb-av-1:#4488c5; --gb-av-2:#c9772e; --gb-av-3:#8a6bb8;
