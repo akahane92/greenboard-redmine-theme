@@ -780,6 +780,12 @@
     });
   }
 
+  // the status a card is in = the status column (cell) holding it
+  function cardStatus(card) {
+    var td = card.closest('td.issue-card-receiver[data-status-id]');
+    return td ? td.getAttribute('data-status-id') : card.getAttribute('data-status-id');
+  }
+
   function cellName(td) {
     var n = td.querySelector(':scope > .gb-cell-head .gb-cell-head__name');
     return n ? n.textContent.trim() : '';
@@ -790,7 +796,8 @@
     return k ? k.textContent.trim() : '#' + card.getAttribute('data-issue-id');
   }
 
-  function announce(text) {
+  // the live region must exist before its text changes, or screen readers miss the first announcement
+  function liveRegion() {
     var live = document.getElementById('gb-board-live');
     if (!live) {
       live = document.createElement('div');
@@ -799,6 +806,11 @@
       live.setAttribute('role', 'status');
       document.body.appendChild(live);
     }
+    return live;
+  }
+
+  function announce(text) {
+    var live = liveRegion();
     live.textContent = '';
     setTimeout(function () { live.textContent = text; }, 50);
   }
@@ -806,6 +818,8 @@
   function closeMoveMenu(restore) {
     if (!moveMenu) return;
     var btn = moveMenu.gbButton;
+    // focus inside the menu (Tab, scroll, resize) would fall back to <body> once the menu is gone
+    if (moveMenu.contains(document.activeElement)) restore = true;
     moveMenu.remove();
     moveMenu = null;
     document.removeEventListener('mousedown', outsideMoveMenu, true);
@@ -829,13 +843,17 @@
     if (td.hasAttribute('data-group-key')) data.group_key = td.getAttribute('data-group-key');
     if (td.hasAttribute('data-group-value')) data.group_value = td.getAttribute('data-group-value');
     var key = cardKey(card), name = cellName(td), id = data.id;
+    var from = card.closest('td.issue-card-receiver');
+    var targetCellId = td.id, fromCellId = from ? from.id : td.id;
     // same URL the plugin's drop handler uses, below Redmine's sub-URI if there is one
     var root = location.pathname.replace(/\/(?:projects\/[^/]+\/)?issues_panel\/?$/, '');
     moveFocus = id;
     jQuery.ajax({ url: root + '/move_issue_card.js', type: 'put', data: data, dataType: 'script' })
       .done(function () {
         var moved = document.getElementById('issue-card-' + id);
-        var ok = moved && moved.getAttribute('data-status-id') === data.status_id;
+        // the plugin removes the card and re-renders the target cell; a card the current query no longer shows
+        // is simply gone, which is still a successful move (a refused one is put back in its old cell)
+        var ok = moved ? cardStatus(moved) === data.status_id : true;
         // a refusal the server explains (workflow, permissions) already shows the plugin's own alert
         announce(ok ? key + ' を「' + name + '」に移動しました' : key + ' を移動できませんでした');
       })
@@ -848,6 +866,9 @@
         // the plugin re-renders the cells; our ajaxComplete pass rebuilds the buttons, then focus returns
         setTimeout(function () {
           var btn = document.querySelector('#issue-card-' + id + ' .gb-card-move');
+          // card no longer on the board: land on the target column's first card, else its original column's
+          if (!btn) btn = document.querySelector('#' + CSS.escape(targetCellId) + ' .gb-card-move') ||
+            document.querySelector('#' + CSS.escape(fromCellId) + ' .gb-card-move');
           if (btn && moveFocus === id) btn.focus();
           moveFocus = null;
         }, 0);
@@ -856,7 +877,7 @@
 
   function openMoveMenu(btn, card) {
     closeMoveMenu(false);
-    var current = card.getAttribute('data-status-id');
+    var current = cardStatus(card);
     var cells = statusCells(card);
     var menu = document.createElement('div');
     menu.className = 'gb-move-menu';
@@ -899,7 +920,7 @@
       else if (e.key === 'Home') next = items[0];
       else if (e.key === 'End') next = items[items.length - 1];
       else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMoveMenu(true); return; }
-      else if (e.key === 'Tab') { closeMoveMenu(false); return; }
+      else if (e.key === 'Tab') { closeMoveMenu(true); return; } // focus back on the button, then Tab moves on from it
       if (next) { e.preventDefault(); next.focus(); }
     });
     document.body.appendChild(menu);
@@ -949,6 +970,7 @@
 
   function decorateMoveButtons() {
     if (moveMenu && !document.body.contains(moveMenu.gbButton)) closeMoveMenu(false);
+    if (document.querySelector('.issue-card[data-issue-id]')) liveRegion();
     document.querySelectorAll('.issue-card[data-issue-id]').forEach(function (card) {
       var header = card.querySelector('.card-content > .header');
       if (header) addMoveButton(card, header);

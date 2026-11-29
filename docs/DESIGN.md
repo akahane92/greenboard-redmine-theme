@@ -66,7 +66,7 @@ no raw hex in feature CSS except the tracker/priority colours listed here.
   /* left nav (existing) */
   --gb-nav-bg: #2f3e3b; --gb-nav-text: #cfe0da; --gb-nav-active: #3f524e;
 
-  /* status (existing ids; do not change values) */
+  /* status (existing ids; darkened for white pill text in #11) */
   --gb-st-1: #bc544e; /* 未対応 */  --gb-st-2: #3579b5; /* 処理中 */
   --gb-st-3: #258275; /* 処理済み */ --gb-st-4: #b45309; /* フィードバック */
   --gb-st-5: #6f7b00; /* 完了 */    --gb-st-6: #757575; /* 却下 */
@@ -409,7 +409,7 @@ Pages
 
 Acceptance — global-shell
 - [ ] Body text computes to 14px; no visible text < 12px on any audited page (check with `getComputedStyle`).
-- [ ] All text inputs/selects are 36px high, buttons 36px (sm 28px); primary button bg is `#1a7f5e`.
+- [ ] All text inputs/selects are 36px high, buttons 36px (sm 28px); primary button bg is `#197959`.
 - [ ] `#content` card height hugs content on `/documents/3` (no blank white slab to the viewport bottom).
 - [ ] Right sidebar is a white sticky card with 13px links; no solid-colour "selected" block; collapses to zero width.
 - [ ] Header search has no visible "検索:" label; search and project jump are 32px, aligned on one baseline with the green button.

@@ -1,6 +1,6 @@
 // 97-a11y-labels — accessible names for Redmine core controls that have none (refs #11)
 // axe reports these as critical on the main pages. Only names are added; nothing visible changes and a
-// control that already has a name (aria-label, aria-labelledby or a <label>) is left alone.
+// control that already has a name (aria-label, aria-labelledby or a <label>) is left alone (except the reaction button, whose name follows its state).
 //   - filter rows: the operator select and value fields  → 「ステータスの条件」 / 「ステータスの値」
 //   - issue list: row checkboxes → 「DEMO-5 を選択」, the select-all box → its own title
 //   - editor textareas without a label (wiki page body)  → 「本文」
@@ -27,8 +27,10 @@
       var field = label ? label.textContent.trim() : '';
       if (!field) return;
       row.querySelectorAll('.operator select, td.operator select').forEach(function (s) { name(s, field + 'の条件'); });
-      row.querySelectorAll('.values :is(select, input:not([type=hidden])), td.values :is(select, input:not([type=hidden]))').forEach(function (s) {
-        name(s, field + 'の値');
+      var values = row.querySelectorAll('.values :is(select, input:not([type=hidden])), td.values :is(select, input:not([type=hidden]))');
+      // 「の間」 (between) has two fields: number them so each one has its own name
+      values.forEach(function (s, i) {
+        name(s, field + 'の値' + (values.length > 1 ? '（' + (i + 1) + '）' : ''));
       });
     });
   }
@@ -60,8 +62,11 @@
 
   function labelReactions(root) {
     root.querySelectorAll('a.reaction-button').forEach(function (a) {
-      // a link (data-method), so no aria-pressed: the name says what activating it does
-      a.setAttribute('aria-label', a.classList.contains('reacted') ? 'リアクションを取り消す' : 'リアクション');
+      // a link (data-method), so no aria-pressed: the name says what activating it does. aria-label replaces
+      // the link's content, so the visible count is kept in the name
+      var count = (a.textContent || '').replace(/\s+/g, ' ').trim();
+      var label = a.classList.contains('reacted') ? 'リアクションを取り消す' : 'リアクション';
+      a.setAttribute('aria-label', count ? label + ' ' + count : label);
     });
   }
 
