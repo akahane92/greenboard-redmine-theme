@@ -19,8 +19,13 @@ class GreenboardMigrationBaseTest < ActiveSupport::TestCase
     assert_equal '2026-11-03', Base.date('11/03/2026')
     assert_equal '2026-11-03', Base.date('03.11.2026')
     assert_equal '2026-11-03', Base.date('03/Nov/26 9:15 AM')
+    Time.use_zone('Tokyo') do
+      assert_equal '2026-11-03', Base.date('03/Nov/26 8:00 AM'), 'the day as written, not the UTC day'
+      assert_equal '2026-11-03', Base.date('2026/11/03 00:30:00')
+    end
     assert_nil Base.date('')
     assert_nil Base.date('someday')
+    assert_nil Base.date('11/03/26'), 'not the year 11'
   end
 
   def test_time_without_zone_is_read_in_the_current_zone

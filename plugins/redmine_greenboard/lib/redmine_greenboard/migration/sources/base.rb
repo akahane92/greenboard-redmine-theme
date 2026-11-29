@@ -56,7 +56,18 @@ module RedmineGreenboard
           return nil if v.empty?
           return v[0, 10] if v.match?(/\A\d{4}-\d{2}-\d{2}/)
 
-          plain_date(v) || time(v)&.slice(0, 10)
+          plain_date(v) || local_time_date(v)
+        end
+
+        # The calendar day of a date-time string as written ("01/Nov/26 8:00 AM" -> 2026-11-01),
+        # not converted to UTC first, which would move early-morning or late-evening times a day
+        def local_time_date(v)
+          TIME_FORMATS.each do |f|
+            return strptime(DateTime, v, f).to_date.iso8601
+          rescue ArgumentError
+            next
+          end
+          nil
         end
 
         def plain_date(v)
@@ -68,11 +79,12 @@ module RedmineGreenboard
           nil
         end
 
-        # strptime that refuses text left over: Date.strptime('11/03/2026', '%Y/%m/%d') would
-        # otherwise read year 11, day 20 and ignore the trailing "26"
+        # strptime that refuses text left over and short %Y years: Date.strptime('11/03/2026',
+        # '%Y/%m/%d') would otherwise read year 11, day 20 and ignore the trailing "26"
         def strptime(klass, v, format)
           parsed = Date._strptime(v, format)
           raise ArgumentError, 'invalid date' if parsed.nil? || parsed.key?(:leftover)
+          raise ArgumentError, 'invalid year' if format.include?('%Y') && parsed[:year].to_i < 1000
 
           klass.strptime(v, format)
         end
