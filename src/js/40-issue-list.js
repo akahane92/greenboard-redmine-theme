@@ -583,6 +583,11 @@
       if (reportChartMq.addEventListener) reportChartMq.addEventListener('change', run);
       else if (reportChartMq.addListener) reportChartMq.addListener(run);
     }
+    // dark mode: the colours above are copied from the tokens, so repaint when the scheme changes (or for print)
+    if (!document.gbChartSchemeBound) {
+      document.gbChartSchemeBound = true;
+      document.addEventListener('gb:colorscheme', run);
+    }
   }
 
   // ---------- query options: column move buttons as one icon set ----------

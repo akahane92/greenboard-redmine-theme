@@ -14,10 +14,18 @@
   var root = document.documentElement;
 
   function normalize(v) { return v === 'light' || v === 'dark' ? v : 'auto'; }
+  // JS that copies token values (the issue report charts) listens for 'gb:colorscheme' to repaint
+  function changed() {
+    var ev;
+    try { ev = new CustomEvent('gb:colorscheme'); } catch (e) { ev = document.createEvent('Event'); ev.initEvent('gb:colorscheme', false, false); }
+    document.dispatchEvent(ev);
+  }
   function apply(v) {
     v = normalize(v);
+    var before = root.getAttribute('data-theme');
     if (v === 'auto') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme', v);
+    if (root.getAttribute('data-theme') !== before) changed();
   }
   function stored() {
     try { return normalize(window.localStorage.getItem(KEY)); } catch (e) { return 'auto'; }
@@ -28,10 +36,31 @@
 
   GB.colorScheme = {
     get: function () { return normalize(root.getAttribute('data-theme')); },
-    set: function (v) { v = normalize(v); store(v); apply(v); }
+    set: function (v) { v = normalize(v); store(v); apply(v); },
+    preview: function (v) { apply(v); } // this page only; nothing is stored
   };
 
   apply(stored());
+
+  // 自動: the OS switching light / dark changes the tokens without an attribute change
+  var osDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  if (osDark) {
+    if (osDark.addEventListener) osDark.addEventListener('change', changed);
+    else if (osDark.addListener) osDark.addListener(changed);
+  }
+  // print always uses the light tokens: force them while printing so copied values (charts) are light too
+  var beforePrint = null;
+  window.addEventListener('beforeprint', function () {
+    beforePrint = root.getAttribute('data-theme');
+    root.setAttribute('data-theme', 'light');
+    changed();
+  });
+  window.addEventListener('afterprint', function () {
+    if (beforePrint === null) root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', beforePrint);
+    beforePrint = null;
+    changed();
+  });
 
   var LABELS = { auto: '自動（OS の設定に合わせる）', light: 'ライト', dark: 'ダーク' };
 
@@ -59,7 +88,12 @@
       box.appendChild(p);
       select.value = GB.colorScheme.get();
     }
-    // preview at once; with the plugin the account keeps it after 保存
-    select.addEventListener('change', function () { GB.colorScheme.set(select.value); });
+    // preview at once. With the plugin (the select has a name) the account keeps it only after 保存, and the
+    // plugin's head script then copies it to localStorage; without the plugin this browser keeps it now.
+    var saved = !!select.name;
+    select.addEventListener('change', function () {
+      if (saved) GB.colorScheme.preview(select.value);
+      else GB.colorScheme.set(select.value);
+    });
   });
 })();

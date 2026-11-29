@@ -158,7 +158,7 @@
 
   --gb-primary: #4cc39b;
   --gb-primary-strong: #1a7f5e;  /* stays a fill colour: white text 4.9:1 */
-  --gb-primary-hover: #1d8a66;   /* lighter on hover, as dark UIs do */
+  --gb-primary-hover: #1c8461;   /* lighter on hover, as dark UIs do; white text 4.6:1 */
   --gb-primary-dark: #3fae8a;
   --gb-primary-soft: #1d3a31;
   --gb-primary-softer: #182b25;
