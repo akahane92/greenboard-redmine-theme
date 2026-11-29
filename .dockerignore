@@ -9,3 +9,4 @@ site-src/
 tests/
 test-results/
 playwright-report/
+!tests/redmine-versions/seed.rb
