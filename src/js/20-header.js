@@ -195,7 +195,7 @@
         });
       };
       relabelAll();
-      new MutationObserver(relabelAll).observe(content, { childList: true, subtree: true });
+      GB.observe(content, { childList: true, subtree: true }, relabelAll);
       content.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
           e.preventDefault();
@@ -204,7 +204,7 @@
         }
       });
     }
-    new MutationObserver(function () {
+    GB.observe(jump, { attributeFilter: ['class'] }, function () {
       var open = jump.classList.contains('expanded');
       trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
       // the hover tooltip (project name) must not cover the dropdown's search field while it is open
@@ -223,7 +223,7 @@
         trigger.setAttribute('title', trigger.getAttribute('data-gb-title'));
         trigger.removeAttribute('data-gb-title');
       }
-    }).observe(jump, { attributes: true, attributeFilter: ['class'] });
+    });
   }
 
   // global links: core only marks some of them; mark the current section (admin, dashboard, home)

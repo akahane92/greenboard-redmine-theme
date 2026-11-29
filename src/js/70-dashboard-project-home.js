@@ -188,19 +188,14 @@
   // which never fires jQuery's ajaxComplete: watch the dashboard DOM instead.
   function observeDashboard() {
     var content = document.getElementById('content');
-    if (!content || !document.getElementById('my-page') || !window.MutationObserver) return;
+    if (!content || !document.getElementById('my-page')) return;
     if (content.getAttribute('data-gb-observed')) return;
     content.setAttribute('data-gb-observed', '1');
-    var queued = false;
     var run = function () {
-      queued = false;
       try { redecorateDashboard(); } catch (e) { console.error('[greenboard]', e); }
     };
-    new MutationObserver(function () {
-      if (queued) return;
-      queued = true;
-      window.setTimeout(run, 0);
-    }).observe(content, { childList: true, subtree: true });
+    // GB.observe already batches per frame and skips the redecorate's own mutations
+    GB.observe(content, { childList: true, subtree: true }, run);
     document.addEventListener('ajax:complete', function () { window.setTimeout(run, 0); });
   }
 

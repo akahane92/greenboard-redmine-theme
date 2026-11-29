@@ -717,11 +717,11 @@
       cta.hidden = open;
       if (!open && !update.classList.contains('gb-compact')) setCompact(true);
     }
-    new MutationObserver(function () {
+    GB.observe(update, { attributeFilter: ['style'] }, function () {
       var wasOpen = cta.hidden;
       sync();
       if (wasOpen && !cta.hidden) GB.commentCta.focus(cta);
-    }).observe(update, { attributes: true, attributeFilter: ['style'] });
+    });
     setCompact(true);
     sync();
 

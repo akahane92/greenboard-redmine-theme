@@ -311,7 +311,7 @@
   GB.ready(function () {
     var update = document.getElementById('update');
     if (!update || !document.body.classList.contains('controller-issues')) return;
-    new MutationObserver(syncSheet).observe(update, { attributes: true, attributeFilter: ['style', 'class'] });
+    GB.observe(update, { attributeFilter: ['style', 'class'] }, syncSheet);
     if (SHEET_MQ) {
       if (SHEET_MQ.addEventListener) SHEET_MQ.addEventListener('change', syncSheet);
       else if (SHEET_MQ.addListener) SHEET_MQ.addListener(syncSheet);
@@ -358,15 +358,15 @@
     window.addEventListener('load', function () { decorateGeneralMenu(); syncDrawerAvatar(); markEmptySections(); railTitles(); syncState(); });
     // the global nav rebuilt by 30-sidebar-nav.js can reach the drawer late (first visit): title its rail icons then
     // (the drawer slot itself may be added late too, so watch the drawer and react to project-menu changes only)
-    new MutationObserver(function (list) {
+    GB.observe(menu, { childList: true, subtree: true }, function (list) {
       var hit = list.some(function (m) {
         return m.target === menu || (m.target.classList && m.target.classList.contains('js-project-menu'));
       });
       if (hit) { markEmptySections(); railTitles(); syncState(); }
-    }).observe(menu, { childList: true, subtree: true });
+    });
 
     var wasOpen = false;
-    new MutationObserver(function () {
+    GB.observe(html, { attributeFilter: ['class'] }, function () {
       var open = isOpen();
       if (open === wasOpen) return;
       wasOpen = open;
@@ -380,7 +380,7 @@
       } else if (menu.contains(document.activeElement)) {
         btn.focus({ preventScroll: true });
       }
-    }).observe(html, { attributes: true, attributeFilter: ['class'] });
+    });
 
     // overlay tap: the overlay is #wrapper::before, so the event target is #wrapper itself
     document.getElementById('wrapper').addEventListener('click', function (e) {

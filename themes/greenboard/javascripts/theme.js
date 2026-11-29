@@ -9,6 +9,7 @@
 //   GB.trackerIdOf(el), GB.statusPill(text, id), GB.trackerBadge(text, id), GB.icon(id, cls)
 //   GB.currentUser() -> {id, login, name, known}, GB.onCurrentUser(fn), GB.issueKey(projectIdentifier, id)
 //   (known === true when the display name came from the cache; otherwise name is the login until fetched)
+//   GB.observe(target, options, fn) -> { target, disconnect(), quiet(work) }: the one shared MutationObserver
 (function () {
   var GB = window.GB = window.GB || {};
   var readyFns = [], ajaxFns = [], isReady = false;
@@ -137,6 +138,128 @@
     span.className = 'gb-tracker' + (id ? ' gb-tracker-' + id : '');
     span.textContent = text;
     return span;
+  };
+
+  // ---- one shared MutationObserver for every module ----
+  // GB.observe(target, options, fn) -> handle { target, disconnect(), quiet(work) }
+  //   target: an element, or an array of elements watched with the same options by one handler.
+  //   options: the usual MutationObserver options (childList, subtree, attributes, attributeFilter, characterData).
+  //   fn(records) runs at most once per animation frame, only with the records that match its own target and
+  //   options, and never with the mutations it made itself (so a decorator that rewrites what it watches cannot loop).
+  //   handle.quiet(work) runs work() now and hides the mutations it makes from fn (e.g. a GB.onAjax re-decorate).
+  // Every module shares this one observer instead of creating its own: one callback per change, batched per frame.
+  var moRegs = [], moShared = null, moQueue = [], moScheduled = false, moCurrent = null;
+
+  function moMatch(reg, rec) {
+    if (rec.type === 'attributes') {
+      if (!reg.attributes || (reg.filter && reg.filter.indexOf(rec.attributeName) < 0)) return false;
+    } else if (rec.type === 'childList') {
+      if (!reg.childList) return false;
+    } else if (!reg.characterData) {
+      return false;
+    }
+    for (var i = 0; i < reg.targets.length; i++) {
+      var t = reg.targets[i];
+      if (rec.target === t || (reg.subtree && t.contains(rec.target))) return true;
+    }
+    return false;
+  }
+
+  // Pending records are tagged with the handler whose code is running (moCurrent), or null for page changes.
+  function moTake(src) {
+    if (!moShared) return;
+    if (src === undefined) src = moCurrent;
+    var recs = moShared.takeRecords();
+    recs.forEach(function (rec) { moQueue.push({ rec: rec, src: src }); });
+    if (recs.length) moSchedule(); // taken records no longer reach the observer callback
+  }
+
+  function moFlush() {
+    moScheduled = false;
+    moTake();
+    var items = moQueue;
+    moQueue = [];
+    moRegs.slice().forEach(function (reg) {
+      if (!reg.live) return;
+      var recs = [];
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].src !== reg && moMatch(reg, items[i].rec)) recs.push(items[i].rec);
+      }
+      if (!recs.length) return;
+      moCurrent = reg;
+      try { reg.fn(recs); } catch (e) { console.error('[greenboard]', e); }
+      moTake(); // what this handler changed goes to the others in the next frame, not back to itself
+      moCurrent = null;
+    });
+  }
+
+  function moSchedule() {
+    if (moScheduled) return;
+    moScheduled = true;
+    // rAF runs before the next paint (no flash of undecorated DOM); it is paused in background tabs
+    if (window.requestAnimationFrame && !document.hidden) window.requestAnimationFrame(moFlush);
+    else window.setTimeout(moFlush, 16);
+  }
+
+  // A node can be observed once per observer, so the options of every registration on it are merged.
+  function moObserveNode(node) {
+    var o = { childList: false, subtree: false, characterData: false }, attrs = false, filter = [];
+    moRegs.forEach(function (reg) {
+      if (reg.targets.indexOf(node) < 0) return;
+      if (reg.childList) o.childList = true;
+      if (reg.subtree) o.subtree = true;
+      if (reg.characterData) o.characterData = true;
+      if (reg.attributes) {
+        if (!reg.filter) attrs = true;
+        else if (attrs !== true) { attrs = 'filter'; reg.filter.forEach(function (a) { if (filter.indexOf(a) < 0) filter.push(a); }); }
+      }
+    });
+    if (attrs === true) o.attributes = true;
+    else if (attrs === 'filter') o.attributeFilter = filter;
+    if (o.childList || o.characterData || attrs) moShared.observe(node, o);
+  }
+
+  GB.observe = function (target, options, fn) {
+    var opts = options || {};
+    var targets = (Array.isArray(target) ? target : [target]).filter(Boolean);
+    var reg = {
+      targets: targets, fn: fn, live: true,
+      childList: !!opts.childList, subtree: !!opts.subtree, characterData: !!opts.characterData,
+      attributes: !!(opts.attributes || opts.attributeFilter),
+      filter: opts.attributeFilter ? opts.attributeFilter.slice() : null
+    };
+    var handle = {
+      target: target,
+      disconnect: function () {
+        if (!reg.live) return;
+        reg.live = false;
+        moRegs.splice(moRegs.indexOf(reg), 1);
+        if (!moShared) return;
+        // MutationObserver cannot unobserve one node: keep pending records, then re-observe what is left
+        moTake();
+        moShared.disconnect();
+        var nodes = [];
+        moRegs.forEach(function (r) { r.targets.forEach(function (t) { if (nodes.indexOf(t) < 0) nodes.push(t); }); });
+        nodes.forEach(moObserveNode);
+      },
+      quiet: function (work) {
+        if (!reg.live) { work(); return; }
+        var prev = moCurrent;
+        moTake();
+        moCurrent = reg;
+        try { work(); } finally { moTake(); moCurrent = prev; }
+      }
+    };
+    if (!targets.length || !fn || !window.MutationObserver) { reg.live = false; return handle; }
+    if (!moShared) {
+      moShared = new MutationObserver(function (recs) {
+        recs.forEach(function (rec) { moQueue.push({ rec: rec, src: null }); });
+        moSchedule();
+      });
+    }
+    moRegs.push(reg);
+    targets.forEach(moObserveNode);
+    return handle;
   };
 
   // ---- current user (display name is cached; login is always available) ----
@@ -1281,7 +1404,7 @@
         });
       };
       relabelAll();
-      new MutationObserver(relabelAll).observe(content, { childList: true, subtree: true });
+      GB.observe(content, { childList: true, subtree: true }, relabelAll);
       content.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
           e.preventDefault();
@@ -1290,7 +1413,7 @@
         }
       });
     }
-    new MutationObserver(function () {
+    GB.observe(jump, { attributeFilter: ['class'] }, function () {
       var open = jump.classList.contains('expanded');
       trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
       // the hover tooltip (project name) must not cover the dropdown's search field while it is open
@@ -1309,7 +1432,7 @@
         trigger.setAttribute('title', trigger.getAttribute('data-gb-title'));
         trigger.removeAttribute('data-gb-title');
       }
-    }).observe(jump, { attributes: true, attributeFilter: ['class'] });
+    });
   }
 
   // global links: core only marks some of them; mark the current section (admin, dashboard, home)
@@ -1589,7 +1712,7 @@
     var addMenu = addBtn && addBtn.parentNode.querySelector('ul.menu-children');
     if (addBtn && addMenu) {
       var sync = function () { addBtn.setAttribute('aria-expanded', addMenu.classList.contains('visible') ? 'true' : 'false'); };
-      new MutationObserver(sync).observe(addMenu, { attributes: true, attributeFilter: ['class'] });
+      GB.observe(addMenu, { attributeFilter: ['class'] }, sync);
       document.addEventListener('click', function (e) {
         if (addMenu.classList.contains('visible') && !addBtn.parentNode.contains(e.target)) addMenu.classList.remove('visible');
       });
@@ -1649,7 +1772,7 @@
         if ($b.data('ui-tooltip')) $b.tooltip('close');
       }
     }
-    new MutationObserver(sync).observe(main, { attributes: true, attributeFilter: ['class'] });
+    GB.observe(main, { attributeFilter: ['class'] }, sync);
     sync();
   }
 
@@ -2437,13 +2560,13 @@
   function watchContextMenu() {
     if (!document.body.classList.contains('controller-issues')) return;
     var menu = document.getElementById('context-menu');
-    if (!menu || menu.dataset.gbWatch || !window.MutationObserver) return;
+    if (!menu || menu.dataset.gbWatch) return;
     menu.dataset.gbWatch = '1';
     var sync = function () {
       var open = window.getComputedStyle(menu).display !== 'none' && menu.children.length > 0;
       document.body.classList.toggle('gb-cm-open', open);
     };
-    new window.MutationObserver(sync).observe(menu, { attributes: true, attributeFilter: ['style', 'class'], childList: true });
+    GB.observe(menu, { attributeFilter: ['style', 'class'], childList: true }, sync);
     sync();
   }
 
@@ -2986,26 +3109,19 @@
 
   // Redmine's data-remote links/forms (add relation, watch toggle, journal edit) go through rails-ujs and
   // replace #relations / #watchers / journals without jQuery ajax events: re-decorate on DOM changes too.
-  // The observer is paused while decorating, and every decorator is idempotent, so it cannot loop.
-  var observer = null, pending = 0;
+  // The shared observer (GB.observe) never reports a handler's own mutations, and every decorator is
+  // idempotent, so it cannot loop. The watched nodes are re-resolved after each pass (core may replace them).
+  var watch = null;
   function observeTargets() {
-    if (!observer) return;
-    ['#content > div.issue', '#history', '#sidebar'].forEach(function (sel) {
-      var el = document.querySelector(sel);
-      if (el) observer.observe(el, { childList: true, subtree: true });
-    });
+    var els = ['#content > div.issue', '#history', '#sidebar'].map(function (sel) {
+      return document.querySelector(sel);
+    }).filter(Boolean);
+    if (watch && watch.target.length === els.length && els.every(function (el, i) { return watch.target[i] === el; })) return;
+    if (watch) watch.disconnect();
+    watch = GB.observe(els, { childList: true, subtree: true }, redecorate);
   }
   function redecorate() {
-    pending = 0;
-    if (observer) observer.disconnect();
     try { decorateAll(document); } catch (e) { console.error('[greenboard]', e); }
-    if (observer) { observer.takeRecords(); observeTargets(); }
-  }
-  function startObserver() {
-    if (observer || !window.MutationObserver) return;
-    observer = new MutationObserver(function () {
-      if (!pending) pending = window.setTimeout(redecorate, 0);
-    });
     observeTargets();
   }
 
@@ -3017,10 +3133,9 @@
 
   GB.onAjax(function (root) {
     if (!isIssueShow()) return;
-    if (observer) observer.disconnect();
-    decorateAll(root);
-    if (observer) { observer.takeRecords(); observeTargets(); }
-    startObserver();
+    if (watch) watch.quiet(function () { decorateAll(root); });
+    else decorateAll(root);
+    observeTargets();
   });
 })();
 
@@ -3744,11 +3859,11 @@
       cta.hidden = open;
       if (!open && !update.classList.contains('gb-compact')) setCompact(true);
     }
-    new MutationObserver(function () {
+    GB.observe(update, { attributeFilter: ['style'] }, function () {
       var wasOpen = cta.hidden;
       sync();
       if (wasOpen && !cta.hidden) GB.commentCta.focus(cta);
-    }).observe(update, { attributes: true, attributeFilter: ['style'] });
+    });
     setCompact(true);
     sync();
 
@@ -4650,9 +4765,9 @@
   // the plugin fills the preview box outside jQuery's ajax events, so watch the box itself
   function watchPreview() {
     var holder = document.getElementById('issue_panel_issue_description');
-    if (!holder || holder.dataset.gbWatch || !window.MutationObserver) return;
+    if (!holder || holder.dataset.gbWatch) return;
     holder.dataset.gbWatch = '1';
-    new MutationObserver(decoratePreview).observe(holder, { childList: true });
+    GB.observe(holder, { childList: true }, decoratePreview);
     decoratePreview();
   }
 
@@ -5416,9 +5531,7 @@
     });
     // switching to the preview tab while split is on is not possible (tab hidden); keep state sane anyway
     pTab.addEventListener('click', function () { if (on()) setSplit(false, false); });
-    if (window.MutationObserver) {
-      new MutationObserver(function () { if (!on()) untabbable(); }).observe(pv, { childList: true });
-    }
+    GB.observe(pv, { childList: true }, function () { if (!on()) untabbable(); });
     if (splitPref() && window.matchMedia('(min-width: 1024px)').matches) setSplit(true, false);
   }
 
@@ -5996,7 +6109,7 @@
     }
     requestAnimationFrame(check);
     if (window.ResizeObserver) new ResizeObserver(check).observe(art);
-    if (window.MutationObserver) new MutationObserver(check).observe(body, { childList: true, subtree: true, characterData: true });
+    GB.observe(body, { childList: true, subtree: true, characterData: true }, check);
     $all('img', body).forEach(function (img) { if (!img.complete) img.addEventListener('load', check); });
   }
   // The index view renders only the description; the summary lives on the detail page.
@@ -6106,7 +6219,7 @@
     }
     sync();
     // core's 引用 (quote) and other scripts toggle the form directly
-    if (window.MutationObserver) new MutationObserver(sync).observe(form, { attributes: true, attributeFilter: ['style', 'class'] });
+    GB.observe(form, { attributeFilter: ['style', 'class'] }, sync);
     function close() {
       form.style.display = 'none';
       sync();
@@ -6228,7 +6341,7 @@
       wasOpen = open;
     }
     sync();
-    if (window.MutationObserver) new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ['style', 'class'] });
+    GB.observe(panel, { attributeFilter: ['style', 'class'] }, sync);
   }
 
   /* ---------------- Forums ---------------- */
@@ -6531,7 +6644,7 @@
         wasOpen = open;
       }
       sync();
-      if (window.MutationObserver) new MutationObserver(sync).observe(panel, { attributes: true, attributeFilter: ['style', 'class'] });
+      GB.observe(panel, { attributeFilter: ['style', 'class'] }, sync);
     });
   }
 
@@ -6804,13 +6917,8 @@
   var watchObserver = null;
   function observeWatchers() {
     var wrap = document.getElementById('sidebar-wrapper');
-    if (!wrap || watchObserver || !window.MutationObserver) return;
-    watchObserver = new MutationObserver(function () {
-      watchObserver.disconnect();
-      sidebarWatchers();
-      watchObserver.observe(wrap, { childList: true, subtree: true });
-    });
-    watchObserver.observe(wrap, { childList: true, subtree: true });
+    if (!wrap || watchObserver) return;
+    watchObserver = GB.observe(wrap, { childList: true, subtree: true }, sidebarWatchers);
   }
 
   /* ---------------- Form pages: the browser tab names the screen (「新しい文書 - デモ（削除可） - Redmine」) ---------------- */
@@ -7063,19 +7171,14 @@
   // which never fires jQuery's ajaxComplete: watch the dashboard DOM instead.
   function observeDashboard() {
     var content = document.getElementById('content');
-    if (!content || !document.getElementById('my-page') || !window.MutationObserver) return;
+    if (!content || !document.getElementById('my-page')) return;
     if (content.getAttribute('data-gb-observed')) return;
     content.setAttribute('data-gb-observed', '1');
-    var queued = false;
     var run = function () {
-      queued = false;
       try { redecorateDashboard(); } catch (e) { console.error('[greenboard]', e); }
     };
-    new MutationObserver(function () {
-      if (queued) return;
-      queued = true;
-      window.setTimeout(run, 0);
-    }).observe(content, { childList: true, subtree: true });
+    // GB.observe already batches per frame and skips the redecorate's own mutations
+    GB.observe(content, { childList: true, subtree: true }, run);
     document.addEventListener('ajax:complete', function () { window.setTimeout(run, 0); });
   }
 
@@ -8817,8 +8920,7 @@
     var menu = document.getElementById('context-menu');
     if (!menu || menu.dataset.gbCm) return;
     menu.dataset.gbCm = '1';
-    new MutationObserver(function () { clampMenu(menu); })
-      .observe(menu, { attributes: true, attributeFilter: ['style'] });
+    window.GB.observe(menu, { attributeFilter: ['style'] }, function () { clampMenu(menu); });
     menu.addEventListener('mouseover', function (e) {
       var li = e.target.closest && e.target.closest('li.folder');
       if (li && menu.contains(li) && !li.contains(e.relatedTarget)) placeSubmenu(li);
@@ -9156,7 +9258,7 @@
 
   // ---- new member / membership modal: core two-letter avatars → one initial (§2.9) ----
   // The modal and its search results arrive through rails-ujs (no jQuery ajaxComplete), so a
-  // MutationObserver on #ajax-modal re-decorates. The name is the text printed after the avatar.
+  // GB.observe on #ajax-modal re-decorates. The name is the text printed after the avatar.
   function decorateModalAvatars() {
     var modal = document.getElementById('ajax-modal');
     if (!modal) return;
@@ -9173,14 +9275,9 @@
   }
   function observeModal() {
     var modal = document.getElementById('ajax-modal');
-    if (!modal || modal.dataset.gbAvObs || !window.MutationObserver) return;
+    if (!modal || modal.dataset.gbAvObs) return;
     modal.dataset.gbAvObs = '1';
-    var queued = false;
-    new MutationObserver(function () {
-      if (queued) return;
-      queued = true;
-      window.requestAnimationFrame(function () { queued = false; decorateModalAvatars(); });
-    }).observe(modal, { childList: true, subtree: true });
+    GB.observe(modal, { childList: true, subtree: true }, decorateModalAvatars);
   }
 
   // ---- /issue_statuses: the workflow warning is cut with … on narrow screens; keep the full text as a tooltip ----
@@ -9800,7 +9897,7 @@
   GB.ready(function () {
     var update = document.getElementById('update');
     if (!update || !document.body.classList.contains('controller-issues')) return;
-    new MutationObserver(syncSheet).observe(update, { attributes: true, attributeFilter: ['style', 'class'] });
+    GB.observe(update, { attributeFilter: ['style', 'class'] }, syncSheet);
     if (SHEET_MQ) {
       if (SHEET_MQ.addEventListener) SHEET_MQ.addEventListener('change', syncSheet);
       else if (SHEET_MQ.addListener) SHEET_MQ.addListener(syncSheet);
@@ -9847,15 +9944,15 @@
     window.addEventListener('load', function () { decorateGeneralMenu(); syncDrawerAvatar(); markEmptySections(); railTitles(); syncState(); });
     // the global nav rebuilt by 30-sidebar-nav.js can reach the drawer late (first visit): title its rail icons then
     // (the drawer slot itself may be added late too, so watch the drawer and react to project-menu changes only)
-    new MutationObserver(function (list) {
+    GB.observe(menu, { childList: true, subtree: true }, function (list) {
       var hit = list.some(function (m) {
         return m.target === menu || (m.target.classList && m.target.classList.contains('js-project-menu'));
       });
       if (hit) { markEmptySections(); railTitles(); syncState(); }
-    }).observe(menu, { childList: true, subtree: true });
+    });
 
     var wasOpen = false;
-    new MutationObserver(function () {
+    GB.observe(html, { attributeFilter: ['class'] }, function () {
       var open = isOpen();
       if (open === wasOpen) return;
       wasOpen = open;
@@ -9869,7 +9966,7 @@
       } else if (menu.contains(document.activeElement)) {
         btn.focus({ preventScroll: true });
       }
-    }).observe(html, { attributes: true, attributeFilter: ['class'] });
+    });
 
     // overlay tap: the overlay is #wrapper::before, so the event target is #wrapper itself
     document.getElementById('wrapper').addEventListener('click', function (e) {

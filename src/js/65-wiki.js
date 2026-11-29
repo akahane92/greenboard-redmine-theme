@@ -728,9 +728,7 @@
     });
     // switching to the preview tab while split is on is not possible (tab hidden); keep state sane anyway
     pTab.addEventListener('click', function () { if (on()) setSplit(false, false); });
-    if (window.MutationObserver) {
-      new MutationObserver(function () { if (!on()) untabbable(); }).observe(pv, { childList: true });
-    }
+    GB.observe(pv, { childList: true }, function () { if (!on()) untabbable(); });
     if (splitPref() && window.matchMedia('(min-width: 1024px)').matches) setSplit(true, false);
   }
 

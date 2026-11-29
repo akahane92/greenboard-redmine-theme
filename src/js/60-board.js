@@ -741,9 +741,9 @@
   // the plugin fills the preview box outside jQuery's ajax events, so watch the box itself
   function watchPreview() {
     var holder = document.getElementById('issue_panel_issue_description');
-    if (!holder || holder.dataset.gbWatch || !window.MutationObserver) return;
+    if (!holder || holder.dataset.gbWatch) return;
     holder.dataset.gbWatch = '1';
-    new MutationObserver(decoratePreview).observe(holder, { childList: true });
+    GB.observe(holder, { childList: true }, decoratePreview);
     decoratePreview();
   }
 
