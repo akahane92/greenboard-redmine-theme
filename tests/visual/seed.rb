@@ -1,6 +1,6 @@
 # Fixed demo data for the screenshot tests. Run inside the visual-test Redmine container:
-#   faketime -f "@$FAKE_NOW" bundle exec rails runner /greenboard-visual/seed.rb
-# The clock is faked (see compose.yaml), so the timestamps below always read the same on screen.
+#   bundle exec rails runner /greenboard-visual/seed.rb   (run.sh does this)
+# The clock is faked through RUBYOPT and fake_clock.rb (see compose.yaml), so the timestamps below always read the same on screen.
 # All names and text are fictional.
 
 ADMIN_PASSWORD = 'visual-test-admin'
