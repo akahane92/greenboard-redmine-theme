@@ -5371,11 +5371,6 @@ body.controller-issues.action-show #watchers ul.watchers li a.delete:focus-visib
 body.controller-issues.action-show #watchers ul.watchers li a.delete:hover { background: var(--gb-danger-soft); }
 body.controller-issues.action-show #watchers ul.watchers li a.delete svg { width: 14px; height: 14px; }
 
-/* print: keep the issue readable */
-@media print {
-  body.controller-issues.action-show div.issue > div.attributes { background: none; padding: 0; }
-}
-
 /* export links under the issue: no "|" separators */
 body.controller-issues.action-show p.other-formats span + span::before,
 body.controller-issues.action-index p.other-formats span + span::before { content: none; }
@@ -9822,13 +9817,6 @@ pre.text-diff,
   /* core responsive.css makes #wrapper a scroll container (overflow-x: hidden), which disables the sticky 保存 bar.
      clip keeps the horizontal clipping without creating a scroll container. */
   .controller-wiki:is(.action-edit, .action-update, .action-new, .action-create) #wrapper { overflow-x: clip; overflow-y: visible; }
-}
-
-/* print: clean prose */
-@media print {
-  div.wiki { --gbw-fs: 11pt; color: #000; max-width: none !important; }
-  div.wiki pre { white-space: pre-wrap; }
-  .gb-wiki-tree-section, .gb-wiki-split-item, div.pre-wrapper a.copy-pre-content-link { display: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -19919,14 +19907,6 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
   }
 }
 
-/* ---------- print ---------- */
-@media print {
-  #top-menu, #header .mobile-toggle-button, #main-menu, #sidebar, .flyout-menu, #footer,
-  .gb-form-actions, #content > .contextual { display: none !important; }
-  #main, #content { padding: 0 !important; margin: 0 !important; border: 0 !important; box-shadow: none !important; max-width: none !important; }
-  body, #main { background: #fff !important; }
-}
-
 /* ==========================================================================
    Round 7 (strict review round 4, 2026-11-24)
    ========================================================================== */
@@ -20036,5 +20016,172 @@ html body #content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
   html body #content table.gb-m-wide.gb-m-end {
     -webkit-mask-image: none;
     mask-image: none;
+  }
+}
+
+/* === 97-print.css === */
+/* ==========================================================================
+   97-print.css — printing / "Save as PDF" (DESIGN.md §3.9 Print). owner: print
+   Every print rule of the theme lives here (moved from 50-issue-detail, 65-wiki and
+   95-responsive). Goal: an issue or wiki page prints as a document — body text and the
+   issue attributes only, full width on white paper, no navigation or controls.
+
+   Core application.css hides #header, .contextual, .other-formats … in its own print block;
+   the theme's screen rules are mostly unscoped, so the !important below is needed to beat
+   them (layout rules written for every medium, e.g. `display: flex` on action bars).
+   ========================================================================== */
+
+@media print {
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+
+  /* ---------- page shell: no navigation, white paper, content full width ---------- */
+  :root { --gb-nav-w: 0px; }
+  html, body, #wrapper, #main, #content { background: #fff !important; }
+  body { color: #000; font-size: 10pt; }
+  #top-menu, #main-menu, #sidebar, .flyout-menu, #footer, #ajax-indicator, #ajax-modal,
+  #header .mobile-toggle-button, #header #quick-search, #header .gb-proj-avatar,
+  #flash_notice, #flash_error, .flash, #errorExplanation { display: none !important; }
+  #wrapper, #main { display: block !important; }
+  #main, #content {
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    max-width: none !important;
+    width: auto !important;
+    float: none !important;
+  }
+
+  /* project name as a small running head above the page title (core hides #header on print) */
+  #header:has(.current-project) {
+    display: block !important;
+    padding: 0 0 4mm !important;
+    margin: 0 0 4mm;
+    border-bottom: 0.5pt solid #999;
+  }
+  #header h1 { font-size: 9pt !important; font-weight: normal !important; line-height: 1.4 !important; color: #444 !important; }
+  #header h1 .breadcrumbs, #header h1 .breadcrumbs a { display: inline !important; font-size: 9pt !important; color: #444 !important; }
+  #header h1 .gb-header-title { display: block !important; }
+
+  /* ---------- controls: buttons, menus, tabs, inputs ---------- */
+  .contextual, #content > .contextual, .gb-issue-head > .contextual, .gb-form-actions, p.other-formats, .drdn,
+  .gb-sec__add, .reaction, .journal-actions, #history > .tabs, .gb-comment-cta, #update, #add_notes,
+  .gb-wiki-tree-section, .gb-wiki-split-item, .gb-wiki-history-link,
+  div.pre-wrapper a.copy-pre-content-link, a.wiki-anchor, .gb-scroll-btn,
+  #issue_tree td.buttons, #issue_tree td.checkbox, #relations td.buttons, #relations td.checkbox,
+  .icon-only, input[type="checkbox"], form .buttons { display: none !important; }
+
+  /* all journals print even when the 「コメント」 tab was selected; the tab bar itself is hidden */
+  #history .tab-content { display: block !important; }
+
+  /* ---------- page-break hygiene ---------- */
+  h1, h2, h3, h4, h5, h6, .gb-sec__title, .journal-header { break-after: avoid; }
+  pre, blockquote, table, tr, img, div.attributes, .journal, .gb-issue-head { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+
+  /* ---------- colour: pills and badges keep their fill (tiny, and unreadable without it) ---------- */
+  .gb-tracker, .gb-status, .badge, table.progress, table.progress td, .gb-avatar {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---------- issue detail: subject + attributes table ---------- */
+  .gb-issue-head { margin-bottom: 2mm !important; }
+  div.issue { border: 0 !important; box-shadow: none !important; padding: 0 !important; background: none !important; }
+  div.issue .subject h3 { font-size: 16pt !important; line-height: 1.35 !important; color: #000 !important; }
+  div.issue p.author { color: #444; }
+
+  /* attributes as a ruled two-column table: label cell shaded, value cell plain */
+  div.issue > div.attributes {
+    margin: 4mm 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    border: 0.5pt solid #999 !important;
+    border-radius: 0 !important;
+  }
+  div.issue > div.attributes .splitcontent { display: flex !important; gap: 0 !important; }
+  div.issue > div.attributes .splitcontentleft,
+  div.issue > div.attributes .splitcontentright { flex: 1 1 0; width: auto !important; min-width: 0; padding: 0 !important; margin: 0 !important; }
+  div.issue > div.attributes .splitcontentleft + :is(.splitcontentleft, .splitcontentright) { border-left: 0.5pt solid #999; }
+  div.issue > div.attributes .attribute {
+    display: grid !important;
+    grid-template-columns: 30mm 1fr !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-bottom: 0.5pt solid #ccc;
+    break-inside: avoid;
+  }
+  div.issue > div.attributes .splitcontent > div > .attribute:last-child { border-bottom: 0; }
+  div.issue > div.attributes .attribute .label {
+    width: auto !important;
+    padding: 1.2mm 2mm !important;
+    background: #f2f2f2;
+    border-right: 0.5pt solid #ccc;
+    color: #333 !important;
+    font-weight: bold;
+    white-space: normal !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  div.issue > div.attributes .attribute .value {
+    width: auto !important;
+    padding: 1.2mm 2mm !important;
+    color: #000 !important;
+    display: flex !important;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2mm;
+  }
+  div.issue > div.attributes .attribute .value a { color: #000 !important; text-decoration: none !important; }
+  /* custom fields that span the full width (long text) */
+  div.issue > div.attributes > .attribute, div.issue > div.attributes > div > .attribute.cf_long { grid-template-columns: 30mm 1fr !important; }
+
+  div.issue .gb-sec { margin-top: 5mm !important; padding: 0 !important; border: 0 !important; }
+  div.issue .gb-sec__title { margin: 0 0 2mm !important; padding-bottom: 1mm; border-bottom: 0.5pt solid #999; }
+
+  /* subtasks / related issues: plain ruled rows; an empty section (heading only) is left out */
+  #relations:not(:has(table)), #issue_tree:not(:has(table)) { display: none !important; }
+  #issue_tree table.list, #relations table.list { border-collapse: collapse; width: 100%; }
+  #issue_tree table.list tr, #relations table.list tr { background: none !important; }
+  #issue_tree table.list td, #relations table.list td { border-bottom: 0.5pt solid #ccc !important; padding: 1mm 1.5mm !important; }
+
+  /* history */
+  #history { margin-top: 6mm !important; }
+  #history .journal { padding: 2mm 0 !important; border-bottom: 0.5pt solid #ccc; }
+  #history .journal > .gb-avatar { display: none; }
+  #history .journal > .note { margin: 0 !important; padding: 0 !important; }
+  #history .journal:last-child { border-bottom: 0; }
+  #history .journal .journal-header { color: #444; }
+
+  /* ---------- prose (description, notes, wiki, news, documents) ---------- */
+  div.wiki { --gbw-fs: 11pt; color: #000; max-width: none !important; }
+  div.wiki :is(h1, h2, h3, h4, h5, h6) { color: #000; }
+  div.wiki pre { white-space: pre-wrap; word-break: break-word; border: 0.5pt solid #ccc; }
+  div.wiki .gb-wiki-table-scroll, div.wiki .autoscroll { overflow: visible !important; }
+  div.wiki table { border-collapse: collapse; }
+  div.wiki table :is(td, th) { border: 0.5pt solid #999 !important; }
+
+  /* links: dark underlined text; external links get their address printed after them
+     (65-wiki.js marks bare autolinks with .gb-print-bare so their URL is not printed twice) */
+  #content a, #content a:link, #content a:visited { color: #000 !important; }
+  .wiki a, .wiki a:link, .wiki a:visited { text-decoration: underline !important; text-decoration-thickness: 0.5pt; }
+  /* the screen's 12px "opens elsewhere" icon (65-wiki.css) means nothing on paper */
+  div.wiki a.external::after { content: none; }
+  div.wiki a.external[href^="http"]:not(.gb-print-bare)::after {
+    content: " (" attr(href) ")";
+    display: inline;
+    width: auto;
+    height: auto;
+    margin: 0;
+    vertical-align: baseline;
+    background: none;
+    -webkit-mask: none;
+    mask: none;
+    opacity: 1;
+    color: #444;
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
   }
 }

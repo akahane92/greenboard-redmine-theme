@@ -4780,6 +4780,12 @@
       if (!a.getAttribute('aria-label')) a.setAttribute('aria-label', T.anchor);
       if (!a.title) a.title = T.anchor;
     });
+    // print: external links get " (URL)" after them (97-print.css); a bare autolink already shows its URL
+    root.querySelectorAll('div.wiki a.external[href^="http"]').forEach(function (a) {
+      if (!once(a, 'url')) return;
+      var norm = function (s) { return String(s || '').trim().replace(/^https?:\/\//i, '').replace(/\/$/, '').toLowerCase(); };
+      if (norm(a.textContent) === norm(a.getAttribute('href'))) a.classList.add('gb-print-bare');
+    });
     root.querySelectorAll('div.wiki div.pre-wrapper').forEach(function (w) {
       if (!once(w, 'pre')) return;
       var name = langName(w.querySelector('pre > code[data-language]'));

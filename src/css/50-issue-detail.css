@@ -952,11 +952,6 @@ body.controller-issues.action-show #watchers ul.watchers li a.delete:focus-visib
 body.controller-issues.action-show #watchers ul.watchers li a.delete:hover { background: var(--gb-danger-soft); }
 body.controller-issues.action-show #watchers ul.watchers li a.delete svg { width: 14px; height: 14px; }
 
-/* print: keep the issue readable */
-@media print {
-  body.controller-issues.action-show div.issue > div.attributes { background: none; padding: 0; }
-}
-
 /* export links under the issue: no "|" separators */
 body.controller-issues.action-show p.other-formats span + span::before,
 body.controller-issues.action-index p.other-formats span + span::before { content: none; }

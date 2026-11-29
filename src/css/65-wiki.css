@@ -1524,13 +1524,6 @@ pre.text-diff,
   .controller-wiki:is(.action-edit, .action-update, .action-new, .action-create) #wrapper { overflow-x: clip; overflow-y: visible; }
 }
 
-/* print: clean prose */
-@media print {
-  div.wiki { --gbw-fs: 11pt; color: #000; max-width: none !important; }
-  div.wiki pre { white-space: pre-wrap; }
-  .gb-wiki-tree-section, .gb-wiki-split-item, div.pre-wrapper a.copy-pre-content-link { display: none !important; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   div.pre-wrapper a.copy-pre-content-link,
   div.wiki-page .contextual[id^="section-"] a,
