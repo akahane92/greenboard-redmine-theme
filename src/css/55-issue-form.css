@@ -8,7 +8,7 @@
 /* ---------- private aliases (fall back to DESIGN §1 values) ---------- */
 #issue-form, #bulk_edit_form, #bulk-selection, #new-watcher-form,
 body.controller-issues #content > h2 {
-  --f-strong: var(--gb-primary-strong, #1a7f5e);
+  --f-strong: var(--gb-primary-strong, #197959);
   --f-hover: var(--gb-primary-hover, #146b4f);
   --f-soft: var(--gb-primary-soft, #e8f6f1);
   --f-softer: var(--gb-primary-softer, #f3faf7);
@@ -17,7 +17,7 @@ body.controller-issues #content > h2 {
   --f-s3: var(--gb-surface-3, #eef1f0);
   --f-bs: var(--gb-border-strong, #c9d1ce);
   --f-text2: var(--gb-text-2, #55625e);
-  --f-muted: var(--gb-muted, #74807c);
+  --f-muted: var(--gb-muted, #636d6a);
   --f-danger: var(--gb-danger, #d64545);
   --f-danger-soft: var(--gb-danger-soft, #fdeceb);
   --f-focus: var(--gb-focus, 0 0 0 3px rgba(63, 174, 138, .30));
@@ -174,12 +174,12 @@ body.controller-issues #content > h2 {
 
 /* tracker = 種別: coloured marker on the select */
 #issue-form #all_attributes > p:has(> #issue_tracker_id) select {
-  border-left: 4px solid var(--gbf-tracker, var(--gb-tr-default, #6b8fb5));
+  border-left: 4px solid var(--gbf-tracker, var(--gb-tr-default, #55789d));
   font-weight: 600;
 }
-#issue-form p[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #e0625b); }
-#issue-form p[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #7fa32b); }
-#issue-form p[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #e09a2f); }
+#issue-form p[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #c74b46); }
+#issue-form p[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #5e8000); }
+#issue-form p[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #a86500); }
 
 /* ---------- 2.2 題名 ---------- */
 #issue-form input#issue_subject {
@@ -453,7 +453,7 @@ body.controller-issues #content > h2 {
 }
 #new-watcher-form #users_for_watcher label:hover { background: var(--gb-primary-softer, #f3faf7); }
 #new-watcher-form #users_for_watcher label:has(input:checked) { background: var(--gb-primary-soft, #e8f6f1); font-weight: 500; }
-#new-watcher-form #users_for_watcher input[type=checkbox] { margin: 0; accent-color: var(--gb-primary-strong, #1a7f5e); }
+#new-watcher-form #users_for_watcher input[type=checkbox] { margin: 0; accent-color: var(--gb-primary-strong, #197959); }
 
 
 /* ==========================================================================
@@ -908,12 +908,12 @@ body.controller-issues #content > h2 .gb-form-tracker {
   font-size: 12px;
   font-weight: 600;
   color: #fff;
-  background: var(--gbf-tracker, var(--gb-tr-default, #6b8fb5));
+  background: var(--gbf-tracker, var(--gb-tr-default, #55789d));
   border-radius: 999px;
 }
-body.controller-issues #content > h2[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #e0625b); }
-body.controller-issues #content > h2[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #7fa32b); }
-body.controller-issues #content > h2[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #e09a2f); }
+body.controller-issues #content > h2[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #c74b46); }
+body.controller-issues #content > h2[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #5e8000); }
+body.controller-issues #content > h2[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #a86500); }
 body.controller-issues #content > h2 .gb-form-eyebrow {
   flex: 0 0 100%;
   font-size: 12px;
@@ -958,12 +958,12 @@ body.controller-issues #content > h2 .gb-form-key { color: var(--f-strong); font
   font-size: 12px;
   font-weight: 600;
   color: #fff;
-  background: var(--gbf-tracker, var(--gb-tr-default, #6b8fb5));
+  background: var(--gbf-tracker, var(--gb-tr-default, #55789d));
   border-radius: 999px;
 }
-#bulk-selection .gb-bulk-tracker[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #e0625b); }
-#bulk-selection .gb-bulk-tracker[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #7fa32b); }
-#bulk-selection .gb-bulk-tracker[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #e09a2f); }
+#bulk-selection .gb-bulk-tracker[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #c74b46); }
+#bulk-selection .gb-bulk-tracker[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #5e8000); }
+#bulk-selection .gb-bulk-tracker[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #a86500); }
 #bulk-selection a.issue { flex: none; font-weight: 500; color: var(--f-strong); font-variant-numeric: tabular-nums; }
 #bulk-selection .gb-bulk-subject { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--gb-text); }
 #bulk-selection .gb-bulk-more {
@@ -1466,11 +1466,11 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 /* ---------- watcher search modal: list starts on the search field's left edge */
 #new-watcher-form#new-watcher-form #users_for_watcher { column-gap: 24px; }
 #new-watcher-form#new-watcher-form #users_for_watcher label { padding: 0; background: transparent; }
-#new-watcher-form#new-watcher-form #users_for_watcher label:hover { color: var(--gb-primary-strong, #1a7f5e); }
+#new-watcher-form#new-watcher-form #users_for_watcher label:hover { color: var(--gb-primary-strong, #197959); }
 #new-watcher-form#new-watcher-form #users_for_watcher label:has(input:checked) { font-weight: 500; }
 
 /* ---------- sub-dialogs (新しいカテゴリ / 新しいマイルストーン …): same controls as the form body */
-#ajax-modal#ajax-modal input[type=date].gb-empty { color: var(--gb-muted, #74807c); }
+#ajax-modal#ajax-modal input[type=date].gb-empty { color: var(--gb-muted, #636d6a); }
 
 /* ---------- bulk edit ---------- */
 /* every field takes half the card (予定工数 is no longer a lone quarter-width box) */

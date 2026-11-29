@@ -4,7 +4,7 @@
 :root {
   /* ---- brand green ---- */
   --gb-primary: #3fae8a;         /* accents, active indicators, progress fill, focus ring base */
-  --gb-primary-strong: #1a7f5e;  /* filled-button bg, link text (4.9:1 on white) */
+  --gb-primary-strong: #197959;  /* filled-button bg, link text (5.4:1 on white, 4.8:1 on --gb-primary-soft) */
   --gb-primary-hover: #146b4f;   /* hover of filled buttons / links */
   --gb-primary-dark: #2c8f70;    /* borders/icons only, not text-on-fill */
   --gb-primary-soft: #e8f6f1;    /* selected rows, hover tint, soft buttons */
@@ -21,7 +21,7 @@
   --gb-border-hover: #aab5b1;
   --gb-text: #2f3a37;
   --gb-text-2: #55625e;
-  --gb-muted: #74807c;
+  --gb-muted: #636d6a;
   --gb-disabled: #a9b3b0;
 
   /* ---- left nav ---- */
@@ -30,12 +30,12 @@
   --gb-nav-active: #3f524e;
 
   /* ---- status colours (ids of Redmine's Japanese default data) ---- */
-  --gb-st-1: #ed8077; /* 未対応 */
-  --gb-st-2: #4488c5; /* 処理中 */
-  --gb-st-3: #5eb5a6; /* 処理済み */
-  --gb-st-4: #f0a24a; /* フィードバック */
-  --gb-st-5: #a1af2f; /* 完了 */
-  --gb-st-6: #a5a5a5; /* 却下 */
+  --gb-st-1: #bc544e; /* 未対応 */
+  --gb-st-2: #3579b5; /* 処理中 */
+  --gb-st-3: #258275; /* 処理済み */
+  --gb-st-4: #ac6300; /* フィードバック */
+  --gb-st-5: #6f7b00; /* 完了 */
+  --gb-st-6: #757575; /* 却下 */
 
   /* ---- semantic ---- */
   --gb-danger: #d64545;  --gb-danger-hover: #b93636; --gb-danger-soft: #fdeceb; --gb-danger-border: #f3bcb8; --gb-danger-text: #8f2a2a;
@@ -46,10 +46,10 @@
   --gb-tooltip-bg: #2f3a37;
 
   /* ---- tracker badges (tracker id of the Japanese default data) ---- */
-  --gb-tr-1: #e0625b; /* バグ */
-  --gb-tr-2: #7fa32b; /* 機能 */
-  --gb-tr-3: #e09a2f; /* サポート */
-  --gb-tr-default: #6b8fb5;
+  --gb-tr-1: #c74b46; /* バグ */
+  --gb-tr-2: #5e8000; /* 機能 */
+  --gb-tr-3: #a86500; /* サポート */
+  --gb-tr-default: #55789d;
 
   /* ---- priority (text/arrow colour only) ---- */
   --gb-prio-low: #4488c5;

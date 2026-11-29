@@ -8,13 +8,13 @@
 :is(body.controller-documents, body.controller-files, body.controller-news, body.controller-boards, body.controller-messages) {
   --gbd-text: var(--gb-text, #2f3a37);
   --gbd-text-2: var(--gb-text-2, #55625e);
-  --gbd-muted: var(--gb-muted, #74807c);
+  --gbd-muted: var(--gb-muted, #636d6a);
   --gbd-border: var(--gb-border, #e0e5e3);
   --gbd-border-strong: var(--gb-border-strong, #c9d1ce);
   --gbd-surface-2: var(--gb-surface-2, #f7f9f8);
   --gbd-surface-3: var(--gb-surface-3, #eef1f0);
   --gbd-green: var(--gb-primary, #3fae8a);
-  --gbd-green-strong: var(--gb-primary-strong, #1a7f5e);
+  --gbd-green-strong: var(--gb-primary-strong, #197959);
   --gbd-green-hover: var(--gb-primary-hover, #146b4f);
   --gbd-green-soft: var(--gb-primary-soft, #e8f6f1);
   --gbd-green-softer: var(--gb-primary-softer, #f3faf7);

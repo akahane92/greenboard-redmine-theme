@@ -1105,6 +1105,8 @@
     btn.setAttribute('aria-haspopup', 'menu');
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', 'gb-user-menu');
+    // the name is hidden below the wide layout and the avatar is aria-hidden: name the button itself
+    btn.setAttribute('aria-label', 'ユーザーメニュー: ' + me.name);
     // first visit: the display name is not known yet -> neutral placeholder instead of the login initial
     var pending = !me.known;
     function pendingAvatar(size) {
@@ -1184,6 +1186,7 @@
     function applyName(name) {
       pending = false;
       nm.textContent = name;
+      btn.setAttribute('aria-label', 'ユーザーメニュー: ' + name);
       headName.textContent = name;
       av.replaceWith(av = GB.avatar(name, 28));
       headAv.replaceWith(headAv = GB.avatar(name, 36));
@@ -4656,6 +4659,186 @@
     decoratePreview();
   }
 
+  // ---- keyboard move: 「ステータスを変更」 menu on every card (refs #11) ----
+  // Drag & drop needs a pointer. This button lists the other status columns of the card's own row (the same
+  // targets a drop allows) and moves the card with the plugin's own request, so workflow checks and the
+  // re-render of the columns are exactly those of a drop.
+  var moveMenu = null;     // the open menu, if any
+  var moveFocus = null;    // issue id whose button gets focus back after the board re-renders
+
+  function statusCells(card) {
+    var td = card.closest('td.issue-card-receiver');
+    var row = td && td.parentNode;
+    if (!row) return [];
+    return Array.prototype.filter.call(row.children, function (c) {
+      return c.matches && c.matches('td.issue-card-receiver[data-status-id]');
+    });
+  }
+
+  function cellName(td) {
+    var n = td.querySelector(':scope > .gb-cell-head .gb-cell-head__name');
+    return n ? n.textContent.trim() : '';
+  }
+
+  function cardKey(card) {
+    var k = card.querySelector('a.gb-issue-key');
+    return k ? k.textContent.trim() : '#' + card.getAttribute('data-issue-id');
+  }
+
+  function announce(text) {
+    var live = document.getElementById('gb-board-live');
+    if (!live) {
+      live = document.createElement('div');
+      live.id = 'gb-board-live';
+      live.className = 'gb-sr-only';
+      live.setAttribute('role', 'status');
+      document.body.appendChild(live);
+    }
+    live.textContent = '';
+    setTimeout(function () { live.textContent = text; }, 50);
+  }
+
+  function closeMoveMenu(restore) {
+    if (!moveMenu) return;
+    var btn = moveMenu.gbButton;
+    moveMenu.remove();
+    moveMenu = null;
+    document.removeEventListener('mousedown', outsideMoveMenu, true);
+    window.removeEventListener('resize', closeMoveMenuNoFocus);
+    if (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+      if (restore) btn.focus();
+    }
+  }
+  function closeMoveMenuNoFocus() { closeMoveMenu(false); }
+  function outsideMoveMenu(e) {
+    if (moveMenu && !moveMenu.contains(e.target) && e.target !== moveMenu.gbButton && !moveMenu.gbButton.contains(e.target)) closeMoveMenu(false);
+  }
+
+  function moveCard(card, td) {
+    var data = { id: card.getAttribute('data-issue-id'), status_id: td.getAttribute('data-status-id') };
+    var pm = location.pathname.match(/\/projects\/([^/]+)\/issues_panel/);
+    if (pm) data.project_id = decodeURIComponent(pm[1]);
+    if (td.hasAttribute('data-group-key')) data.group_key = td.getAttribute('data-group-key');
+    if (td.hasAttribute('data-group-value')) data.group_value = td.getAttribute('data-group-value');
+    var key = cardKey(card), name = cellName(td), id = data.id;
+    // same URL the plugin's drop handler uses, below Redmine's sub-URI if there is one
+    var root = location.pathname.replace(/\/(?:projects\/[^/]+\/)?issues_panel\/?$/, '');
+    moveFocus = id;
+    jQuery.ajax({ url: root + '/move_issue_card.js', type: 'put', data: data, dataType: 'script' })
+      .done(function () {
+        var moved = document.getElementById('issue-card-' + id);
+        var ok = moved && moved.getAttribute('data-status-id') === data.status_id;
+        announce(ok ? key + ' を「' + name + '」に移動しました' : key + ' を移動できませんでした');
+      })
+      .fail(function () { announce(key + ' を移動できませんでした'); })
+      .always(function () {
+        // the plugin re-renders the cells; our ajaxComplete pass rebuilds the buttons, then focus returns
+        setTimeout(function () {
+          var btn = document.querySelector('#issue-card-' + id + ' .gb-card-move');
+          if (btn && moveFocus === id) btn.focus();
+          moveFocus = null;
+        }, 0);
+      });
+  }
+
+  function openMoveMenu(btn, card) {
+    closeMoveMenu(false);
+    var current = card.getAttribute('data-status-id');
+    var cells = statusCells(card);
+    var menu = document.createElement('div');
+    menu.className = 'gb-move-menu';
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('aria-label', cardKey(card) + ' のステータス');
+    menu.gbButton = btn;
+    var items = [];
+    cells.forEach(function (td) {
+      var sid = td.getAttribute('data-status-id');
+      var item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'gb-move-menu__item gb-col-st-' + sid;
+      item.setAttribute('role', 'menuitemradio');
+      item.setAttribute('aria-checked', sid === current ? 'true' : 'false');
+      item.tabIndex = -1;
+      var dot = document.createElement('span');
+      dot.className = 'gb-move-menu__dot';
+      dot.setAttribute('aria-hidden', 'true');
+      var label = document.createElement('span');
+      label.textContent = cellName(td);
+      item.appendChild(dot);
+      item.appendChild(label);
+      if (sid === current) {
+        var check = icon('checked', 'icon-svg gb-move-menu__check');
+        if (check) item.appendChild(check);
+      }
+      item.addEventListener('click', function () {
+        closeMoveMenu(sid === current);
+        if (sid !== current) moveCard(card, td);
+      });
+      menu.appendChild(item);
+      items.push(item);
+    });
+    if (!items.length) return;
+    menu.addEventListener('keydown', function (e) {
+      var i = items.indexOf(document.activeElement);
+      var next = null;
+      if (e.key === 'ArrowDown') next = items[(i + 1) % items.length];
+      else if (e.key === 'ArrowUp') next = items[(i - 1 + items.length) % items.length];
+      else if (e.key === 'Home') next = items[0];
+      else if (e.key === 'End') next = items[items.length - 1];
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMoveMenu(true); return; }
+      else if (e.key === 'Tab') { closeMoveMenu(false); return; }
+      if (next) { e.preventDefault(); next.focus(); }
+    });
+    document.body.appendChild(menu);
+    var r = btn.getBoundingClientRect();
+    var top = r.bottom + window.scrollY + 4;
+    var left = Math.min(r.right - menu.offsetWidth, window.innerWidth - menu.offsetWidth - 8) + window.scrollX;
+    if (r.bottom + menu.offsetHeight + 8 > window.innerHeight && r.top > menu.offsetHeight + 8) top = r.top + window.scrollY - menu.offsetHeight - 4;
+    menu.style.top = top + 'px';
+    menu.style.left = Math.max(8 + window.scrollX, left) + 'px';
+    moveMenu = menu;
+    btn.setAttribute('aria-expanded', 'true');
+    document.addEventListener('mousedown', outsideMoveMenu, true);
+    window.addEventListener('resize', closeMoveMenuNoFocus);
+    var start = items.filter(function (it) { return it.getAttribute('aria-checked') === 'true'; })[0] || items[0];
+    start.focus();
+  }
+
+  function addMoveButton(card, header) {
+    if (header.querySelector('.gb-card-move')) return;
+    if (statusCells(card).length < 2) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'gb-card-move';
+    btn.setAttribute('aria-haspopup', 'menu');
+    btn.setAttribute('aria-expanded', 'false');
+    var td = card.closest('td.issue-card-receiver');
+    btn.setAttribute('aria-label', 'ステータスを変更（現在: ' + (td ? cellName(td) : '') + '）');
+    var svg = icon('arrow-right', 'icon-svg');
+    if (svg) btn.appendChild(svg);
+    // keep the plugin's drag handle and context menu from treating the button as a card click
+    btn.addEventListener('mousedown', function (e) { e.stopPropagation(); });
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (moveMenu && moveMenu.gbButton === btn) closeMoveMenu(true);
+      else openMoveMenu(btn, card);
+    });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openMoveMenu(btn, card); }
+    });
+    var menuBtn = header.querySelector('.js-contextmenu');
+    header.insertBefore(btn, menuBtn || null);
+  }
+
+  function decorateMoveButtons() {
+    document.querySelectorAll('.issue-card[data-issue-id]').forEach(function (card) {
+      var header = card.querySelector('.card-content > .header');
+      if (header) addMoveButton(card, header);
+    });
+  }
+
   function run(root) {
     if (!isBoard()) return;
     (root || document).querySelectorAll('table.issues-panel').forEach(function (table) {
@@ -4676,6 +4859,7 @@
       decorated[id] = true;
     });
     cards.forEach(decorateCard);
+    decorateMoveButtons();
     loadDueDates(cards);
     watchPreview();
     sizeModal();
@@ -9895,5 +10079,91 @@
         else if (mq.addListener) mq.addListener(onChange);
       });
     }
+  });
+})();
+
+// === 97-a11y-labels.js ===
+// 97-a11y-labels — accessible names for Redmine core controls that have none (refs #11)
+// axe reports these as critical on the main pages. Only names are added; nothing visible changes and a
+// control that already has a name (aria-label, aria-labelledby or a <label>) is left alone.
+//   - filter rows: the operator select and value fields  → 「ステータスの条件」 / 「ステータスの値」
+//   - issue list: row checkboxes → 「DEMO-5 を選択」, the select-all box → its own title
+//   - editor textareas without a label (wiki page body)  → 「本文」
+//   - activity sidebar user select → the text in front of it (「ユーザー」)
+//   - reaction button (icon only) → 「リアクション」 / 「リアクションを取り消す」
+(function () {
+  var GB = window.GB;
+  if (!GB) return;
+
+  function hasName(el) {
+    if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')) return true;
+    if (el.labels && el.labels.length) return true;
+    return !!el.closest('label');
+  }
+
+  function name(el, text) {
+    text = (text || '').replace(/\s+/g, ' ').trim();
+    if (text && !hasName(el)) el.setAttribute('aria-label', text);
+  }
+
+  function labelFilters(root) {
+    root.querySelectorAll('#filters-table .filter, #filters-table tr.filter').forEach(function (row) {
+      var label = row.querySelector('.field label, td.field label');
+      var field = label ? label.textContent.trim() : '';
+      if (!field) return;
+      row.querySelectorAll('.operator select, td.operator select').forEach(function (s) { name(s, field + 'の条件'); });
+      row.querySelectorAll('.values :is(select, input:not([type=hidden])), td.values :is(select, input:not([type=hidden]))').forEach(function (s) {
+        name(s, field + 'の値');
+      });
+    });
+  }
+
+  function labelIssueRows(root) {
+    root.querySelectorAll('table.list tr.hascontextmenu td.checkbox input[type=checkbox]').forEach(function (cb) {
+      var row = cb.closest('tr');
+      var key = row.querySelector('td.id a, a.gb-issue-key');
+      var subject = row.querySelector('td.subject a, td.name a');
+      var text = key ? key.textContent : subject ? subject.textContent : '';
+      if (text) name(cb, text.trim() + ' を選択');
+    });
+    var all = root.querySelector('#check_all');
+    if (all) name(all, all.title || 'すべて選択');
+  }
+
+  function labelEditors(root) {
+    root.querySelectorAll('textarea.wiki-edit').forEach(function (t) { name(t, '本文'); });
+  }
+
+  function labelSidebarSelects(root) {
+    root.querySelectorAll('#sidebar p > select, #sidebar form select').forEach(function (s) {
+      var p = s.parentNode;
+      var text = Array.prototype.filter.call(p.childNodes, function (n) { return n.nodeType === 3; })
+        .map(function (n) { return n.nodeValue; }).join('');
+      name(s, text);
+    });
+  }
+
+  function labelReactions(root) {
+    root.querySelectorAll('a.reaction-button').forEach(function (a) {
+      // a link (data-method), so no aria-pressed: the name says what activating it does
+      a.setAttribute('aria-label', a.classList.contains('reacted') ? 'リアクションを取り消す' : 'リアクション');
+    });
+  }
+
+  function run() {
+    labelFilters(document);
+    labelIssueRows(document);
+    labelEditors(document);
+    labelSidebarSelects(document);
+    labelReactions(document);
+  }
+
+  GB.ready(run);
+  // core builds the filter rows in its own DOM-ready handler, which may run after ours
+  window.addEventListener('load', run);
+  GB.onAjax(run);
+  // 「フィルタを追加」 builds the new row synchronously in core's own change handler, outside any AJAX
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'add_filter_select') setTimeout(function () { labelFilters(document); }, 0);
   });
 })();

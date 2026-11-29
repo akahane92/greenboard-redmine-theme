@@ -7,7 +7,7 @@
 :root {
   /* ---- brand green ---- */
   --gb-primary: #3fae8a;         /* accents, active indicators, progress fill, focus ring base */
-  --gb-primary-strong: #1a7f5e;  /* filled-button bg, link text (4.9:1 on white) */
+  --gb-primary-strong: #197959;  /* filled-button bg, link text (5.4:1 on white, 4.8:1 on --gb-primary-soft) */
   --gb-primary-hover: #146b4f;   /* hover of filled buttons / links */
   --gb-primary-dark: #2c8f70;    /* borders/icons only, not text-on-fill */
   --gb-primary-soft: #e8f6f1;    /* selected rows, hover tint, soft buttons */
@@ -24,7 +24,7 @@
   --gb-border-hover: #aab5b1;
   --gb-text: #2f3a37;
   --gb-text-2: #55625e;
-  --gb-muted: #74807c;
+  --gb-muted: #636d6a;
   --gb-disabled: #a9b3b0;
 
   /* ---- left nav ---- */
@@ -33,12 +33,12 @@
   --gb-nav-active: #3f524e;
 
   /* ---- status colours (ids of Redmine's Japanese default data) ---- */
-  --gb-st-1: #ed8077; /* 未対応 */
-  --gb-st-2: #4488c5; /* 処理中 */
-  --gb-st-3: #5eb5a6; /* 処理済み */
-  --gb-st-4: #f0a24a; /* フィードバック */
-  --gb-st-5: #a1af2f; /* 完了 */
-  --gb-st-6: #a5a5a5; /* 却下 */
+  --gb-st-1: #bc544e; /* 未対応 */
+  --gb-st-2: #3579b5; /* 処理中 */
+  --gb-st-3: #258275; /* 処理済み */
+  --gb-st-4: #ac6300; /* フィードバック */
+  --gb-st-5: #6f7b00; /* 完了 */
+  --gb-st-6: #757575; /* 却下 */
 
   /* ---- semantic ---- */
   --gb-danger: #d64545;  --gb-danger-hover: #b93636; --gb-danger-soft: #fdeceb; --gb-danger-border: #f3bcb8; --gb-danger-text: #8f2a2a;
@@ -49,10 +49,10 @@
   --gb-tooltip-bg: #2f3a37;
 
   /* ---- tracker badges (tracker id of the Japanese default data) ---- */
-  --gb-tr-1: #e0625b; /* バグ */
-  --gb-tr-2: #7fa32b; /* 機能 */
-  --gb-tr-3: #e09a2f; /* サポート */
-  --gb-tr-default: #6b8fb5;
+  --gb-tr-1: #c74b46; /* バグ */
+  --gb-tr-2: #5e8000; /* 機能 */
+  --gb-tr-3: #a86500; /* サポート */
+  --gb-tr-default: #55789d;
 
   /* ---- priority (text/arrow colour only) ---- */
   --gb-prio-low: #4488c5;
@@ -197,6 +197,12 @@ input[type=button]:focus-visible, input[type=reset]:focus-visible {
 }
 input[type=checkbox]:focus-visible, input[type=radio]:focus-visible { outline: 2px solid var(--gb-primary); outline-offset: 1px; box-shadow: none; }
 
+/* visually hidden, still read by screen readers (live regions, extra labels) */
+.gb-sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
@@ -243,7 +249,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible { outline: 2
   padding: 16px;
   text-align: center;
 }
-#footer a, #footer a:link, #footer a:visited { color: var(--gb-text-2); }
+#footer a, #footer a:link, #footer a:visited { color: var(--gb-text-2); text-decoration: underline; text-underline-offset: 2px; } /* link inside a sentence: not by colour alone */
 #footer a:hover { color: var(--gb-primary-strong); }
 
 /* ---------- page title row + action bar (#content > .contextual) ---------- */
@@ -5549,7 +5555,7 @@ body.controller-issues.action-show :is(#issue_tree, #relations) table.list.issue
 /* ---------- private aliases (fall back to DESIGN §1 values) ---------- */
 #issue-form, #bulk_edit_form, #bulk-selection, #new-watcher-form,
 body.controller-issues #content > h2 {
-  --f-strong: var(--gb-primary-strong, #1a7f5e);
+  --f-strong: var(--gb-primary-strong, #197959);
   --f-hover: var(--gb-primary-hover, #146b4f);
   --f-soft: var(--gb-primary-soft, #e8f6f1);
   --f-softer: var(--gb-primary-softer, #f3faf7);
@@ -5558,7 +5564,7 @@ body.controller-issues #content > h2 {
   --f-s3: var(--gb-surface-3, #eef1f0);
   --f-bs: var(--gb-border-strong, #c9d1ce);
   --f-text2: var(--gb-text-2, #55625e);
-  --f-muted: var(--gb-muted, #74807c);
+  --f-muted: var(--gb-muted, #636d6a);
   --f-danger: var(--gb-danger, #d64545);
   --f-danger-soft: var(--gb-danger-soft, #fdeceb);
   --f-focus: var(--gb-focus, 0 0 0 3px rgba(63, 174, 138, .30));
@@ -5715,12 +5721,12 @@ body.controller-issues #content > h2 {
 
 /* tracker = 種別: coloured marker on the select */
 #issue-form #all_attributes > p:has(> #issue_tracker_id) select {
-  border-left: 4px solid var(--gbf-tracker, var(--gb-tr-default, #6b8fb5));
+  border-left: 4px solid var(--gbf-tracker, var(--gb-tr-default, #55789d));
   font-weight: 600;
 }
-#issue-form p[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #e0625b); }
-#issue-form p[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #7fa32b); }
-#issue-form p[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #e09a2f); }
+#issue-form p[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #c74b46); }
+#issue-form p[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #5e8000); }
+#issue-form p[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #a86500); }
 
 /* ---------- 2.2 題名 ---------- */
 #issue-form input#issue_subject {
@@ -5994,7 +6000,7 @@ body.controller-issues #content > h2 {
 }
 #new-watcher-form #users_for_watcher label:hover { background: var(--gb-primary-softer, #f3faf7); }
 #new-watcher-form #users_for_watcher label:has(input:checked) { background: var(--gb-primary-soft, #e8f6f1); font-weight: 500; }
-#new-watcher-form #users_for_watcher input[type=checkbox] { margin: 0; accent-color: var(--gb-primary-strong, #1a7f5e); }
+#new-watcher-form #users_for_watcher input[type=checkbox] { margin: 0; accent-color: var(--gb-primary-strong, #197959); }
 
 
 /* ==========================================================================
@@ -6449,12 +6455,12 @@ body.controller-issues #content > h2 .gb-form-tracker {
   font-size: 12px;
   font-weight: 600;
   color: #fff;
-  background: var(--gbf-tracker, var(--gb-tr-default, #6b8fb5));
+  background: var(--gbf-tracker, var(--gb-tr-default, #55789d));
   border-radius: 999px;
 }
-body.controller-issues #content > h2[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #e0625b); }
-body.controller-issues #content > h2[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #7fa32b); }
-body.controller-issues #content > h2[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #e09a2f); }
+body.controller-issues #content > h2[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #c74b46); }
+body.controller-issues #content > h2[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #5e8000); }
+body.controller-issues #content > h2[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #a86500); }
 body.controller-issues #content > h2 .gb-form-eyebrow {
   flex: 0 0 100%;
   font-size: 12px;
@@ -6499,12 +6505,12 @@ body.controller-issues #content > h2 .gb-form-key { color: var(--f-strong); font
   font-size: 12px;
   font-weight: 600;
   color: #fff;
-  background: var(--gbf-tracker, var(--gb-tr-default, #6b8fb5));
+  background: var(--gbf-tracker, var(--gb-tr-default, #55789d));
   border-radius: 999px;
 }
-#bulk-selection .gb-bulk-tracker[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #e0625b); }
-#bulk-selection .gb-bulk-tracker[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #7fa32b); }
-#bulk-selection .gb-bulk-tracker[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #e09a2f); }
+#bulk-selection .gb-bulk-tracker[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #c74b46); }
+#bulk-selection .gb-bulk-tracker[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #5e8000); }
+#bulk-selection .gb-bulk-tracker[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #a86500); }
 #bulk-selection a.issue { flex: none; font-weight: 500; color: var(--f-strong); font-variant-numeric: tabular-nums; }
 #bulk-selection .gb-bulk-subject { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--gb-text); }
 #bulk-selection .gb-bulk-more {
@@ -7007,11 +7013,11 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 /* ---------- watcher search modal: list starts on the search field's left edge */
 #new-watcher-form#new-watcher-form #users_for_watcher { column-gap: 24px; }
 #new-watcher-form#new-watcher-form #users_for_watcher label { padding: 0; background: transparent; }
-#new-watcher-form#new-watcher-form #users_for_watcher label:hover { color: var(--gb-primary-strong, #1a7f5e); }
+#new-watcher-form#new-watcher-form #users_for_watcher label:hover { color: var(--gb-primary-strong, #197959); }
 #new-watcher-form#new-watcher-form #users_for_watcher label:has(input:checked) { font-weight: 500; }
 
 /* ---------- sub-dialogs (新しいカテゴリ / 新しいマイルストーン …): same controls as the form body */
-#ajax-modal#ajax-modal input[type=date].gb-empty { color: var(--gb-muted, #74807c); }
+#ajax-modal#ajax-modal input[type=date].gb-empty { color: var(--gb-muted, #636d6a); }
 
 /* ---------- bulk edit ---------- */
 /* every field takes half the card (予定工数 is no longer a lone quarter-width box) */
@@ -7579,6 +7585,78 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   .controller-issues_panel #content .issue-card .card-content > .header .js-contextmenu { opacity: 1; }
 }
 
+/* 「ステータスを変更」 button (keyboard / pointer-free move, refs #11): same reveal as the … button, just before it */
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move {
+  order: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  min-width: 0;
+  margin: -2px 0 -2px auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--gb-radius-sm, 4px);
+  background: none;
+  box-shadow: none;
+  color: var(--gb-text-2);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--gb-dur-1, 120ms), background-color var(--gb-dur-1, 120ms);
+}
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move svg { width: 16px; height: 16px; margin: 0; stroke: currentColor; }
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move ~ .js-contextmenu { margin-left: 2px; }
+.controller-issues_panel #content .issue-card:hover .card-content > .header .gb-card-move,
+.controller-issues_panel #content .issue-card:focus-within .card-content > .header .gb-card-move,
+.controller-issues_panel #content .issue-card .context-menu-selection .card-content > .header .gb-card-move,
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move[aria-expanded="true"] { opacity: 1; }
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move:hover,
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move[aria-expanded="true"] { background: var(--gb-surface-3); color: var(--gb-text); }
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move:focus-visible { outline: none; opacity: 1; box-shadow: var(--gb-focus); }
+@media (hover: none) {
+  .controller-issues_panel #content .issue-card .card-content > .header .gb-card-move { opacity: 1; }
+}
+
+/* the status menu it opens: the shared menu card (§2.11), one row per status column of the card's row */
+.gb-move-menu {
+  position: absolute;
+  z-index: var(--gb-z-dropdown);
+  min-width: 180px;
+  max-width: 280px;
+  padding: 4px;
+  box-sizing: border-box;
+  background: var(--gb-surface);
+  border: 1px solid var(--gb-border);
+  border-radius: var(--gb-radius);
+  box-shadow: var(--gb-shadow-md);
+  color: var(--gb-text);
+}
+.gb-move-menu .gb-move-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 10px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--gb-radius-sm);
+  background: none;
+  box-shadow: none;
+  color: var(--gb-text);
+  font: var(--gb-fw-normal) var(--gb-fs-md)/1.3 var(--gb-font);
+  text-align: left;
+  cursor: pointer;
+}
+.gb-move-menu .gb-move-menu__item:hover, .gb-move-menu .gb-move-menu__item:focus-visible { background: var(--gb-primary-soft); color: var(--gb-text); }
+.gb-move-menu .gb-move-menu__item:focus-visible { outline: none; box-shadow: var(--gb-focus-ring-inset); }
+.gb-move-menu .gb-move-menu__item[aria-checked="true"] { font-weight: var(--gb-fw-bold); }
+.gb-move-menu__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gb-st-x, var(--gb-st-6)); }
+.gb-move-menu .gb-move-menu__item > span:not(.gb-move-menu__dot) { flex: 1 1 auto; min-width: 0; }
+.gb-move-menu__check { flex: none; width: 16px; height: 16px; stroke: var(--gb-primary-strong); }
+
 /* tracker badge (§2.7) */
 .controller-issues_panel .gb-tracker {
   display: inline-flex;
@@ -7911,7 +7989,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 /* same field decorations as the full issue form (55-issue-form.css): tracker colour bar, status dot
    (data-* set by 60-board.js; the muted 「未設定」 is C-form) */
 .controller-issues_panel #new-issue-card-modal #issue_tracker_id {
-  border-left: 4px solid var(--gb-card-tracker, var(--gb-tr-default, #6b8fb5));
+  border-left: 4px solid var(--gb-card-tracker, var(--gb-tr-default, #55789d));
   font-weight: var(--gb-fw-bold, 600);
 }
 .controller-issues_panel #new-issue-card-modal p[data-tracker="1"] { --gb-card-tracker: var(--gb-tr-1); }
@@ -10247,13 +10325,13 @@ html body.controller-wiki table.annotate tr.bloc-1 + tr.bloc-0 > th.line-num { b
 :is(body.controller-documents, body.controller-files, body.controller-news, body.controller-boards, body.controller-messages) {
   --gbd-text: var(--gb-text, #2f3a37);
   --gbd-text-2: var(--gb-text-2, #55625e);
-  --gbd-muted: var(--gb-muted, #74807c);
+  --gbd-muted: var(--gb-muted, #636d6a);
   --gbd-border: var(--gb-border, #e0e5e3);
   --gbd-border-strong: var(--gb-border-strong, #c9d1ce);
   --gbd-surface-2: var(--gb-surface-2, #f7f9f8);
   --gbd-surface-3: var(--gb-surface-3, #eef1f0);
   --gbd-green: var(--gb-primary, #3fae8a);
-  --gbd-green-strong: var(--gb-primary-strong, #1a7f5e);
+  --gbd-green-strong: var(--gb-primary-strong, #197959);
   --gbd-green-hover: var(--gb-primary-hover, #146b4f);
   --gbd-green-soft: var(--gb-primary-soft, #e8f6f1);
   --gbd-green-softer: var(--gb-primary-softer, #f3faf7);
@@ -20037,4 +20115,83 @@ html body #content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
     -webkit-mask-image: none;
     mask-image: none;
   }
+}
+
+/* === 97-forced-colors.css === */
+/* 97-forced-colors — Windows high contrast and other forced-colour modes (refs #11).
+   In forced colours the browser removes every box-shadow and swaps author colours for a few system colours.
+   The theme draws focus rings, the selected state, pills and dots with exactly those, so they would vanish.
+   This file brings each one back with outlines, borders and system colours (Highlight, CanvasText, ...).
+   Loaded last; nothing here applies outside forced-colours mode. */
+@media (forced-colors: active) {
+  /* ---- focus: every ring in the theme is a box-shadow, so draw a real outline instead ---- */
+  :focus-visible,
+  input:not([type=checkbox]):not([type=radio]):focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
+  /* fields and tabs sit inside clipped containers: keep the outline inside them */
+  :is(input, select, textarea):focus,
+  .tabs a:focus-visible,
+  .jstElements button:focus-visible,
+  #main-menu a:focus-visible,
+  table.list :focus-visible { outline-offset: -2px !important; }
+
+  /* ---- selected: issue rows and board cards picked for the context menu (was a pale green fill) ---- */
+  tr.context-menu-selection > td {
+    border-top: 2px solid Highlight !important;
+    border-bottom: 2px solid Highlight !important;
+  }
+  tr.context-menu-selection > td:first-child { border-left: 6px solid Highlight !important; }
+  .controller-issues_panel #content .issue-card:has(> .context-menu-selection),
+  .context-menu-selection:not(tr) { outline: 3px solid Highlight; outline-offset: -1px; }
+
+  /* ---- current page / tab / toggle: was a fill or a coloured underline ---- */
+  #main-menu > ul > li > a.selected,
+  #sidebar a.selected,
+  .tabs ul li a.selected,
+  .jstBlock .jstTabs.tabs li a.selected,
+  a[aria-current="page"],
+  button[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+    border-color: Highlight !important;
+  }
+  :is(#main-menu > ul > li > a.selected, #sidebar a.selected, .tabs ul li a.selected, a[aria-current="page"], button[aria-pressed="true"]) svg {
+    color: HighlightText !important;
+    stroke: HighlightText !important;
+  }
+
+  /* ---- pills and badges keep their outline (the fill colour carried the shape) ---- */
+  .gb-status, .gb-tracker, .badge, .gb-avatar, .gb-proj-avatar {
+    border: 1px solid CanvasText;
+  }
+
+  /* ---- icons: several are stroked white for filled buttons, which would vanish on Canvas ---- */
+  svg.icon-svg, #top-menu .gb-add-issue svg { stroke: currentColor !important; }
+  /* icons painted as a mask over a background colour: the background would be forced to Canvas */
+  div.flash::before, #errorExplanation::before, .conflict::before, div.warning::before, p.warning::before,
+  p.nodata::before, div.nodata::before, a.wiki-anchor::before, div.wiki a.external::after,
+  #content > h2:has(+ p#errorExplanation)::before {
+    forced-color-adjust: none;
+    background: CanvasText !important;
+  }
+
+  /* ---- buttons drawn by fill alone get a border ---- */
+  input[type=submit], button[type=submit], .gb-btn, .gb-btn--primary, .button-positive,
+  #top-menu a.gb-add-issue, #content > .contextual > a.icon-add, #new-object {
+    border: 1px solid ButtonText !important;
+  }
+
+  /* ---- colour dots and bars that sit next to their own label: keep the colour (decorative, never the only cue) ---- */
+  .gb-dot, .gb-move-menu__dot, table.issues-panel thead th::before, td.issue-card-receiver > .gb-cell-head::before,
+  table.progress td.closed, table.progress td.done, .ui-progressbar .ui-progressbar-value {
+    forced-color-adjust: none;
+  }
+  /* progress fill must stay visible against Canvas whatever the theme colour is */
+  table.progress td.closed, table.progress td.done, .ui-progressbar .ui-progressbar-value { background: Highlight !important; }
+  table.progress, .ui-progressbar { border: 1px solid CanvasText !important; }
 }

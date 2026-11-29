@@ -44,7 +44,7 @@ no raw hex in feature CSS except the tracker/priority colours listed here.
 :root {
   /* brand green */
   --gb-primary:        #3fae8a;  /* brand, accents, active indicators, progress fill, focus ring base (existing) */
-  --gb-primary-strong: #1a7f5e;  /* NEW filled-button bg, link text. 4.9:1 on white */
+  --gb-primary-strong: #197959;  /* NEW filled-button bg, link text. 5.4:1 on white, 4.8:1 on --gb-primary-soft (#11) */
   --gb-primary-hover:  #146b4f;  /* NEW hover of filled buttons / links */
   --gb-primary-dark:   #2c8f70;  /* existing; use only for borders/icons, not text-on-fill */
   --gb-primary-soft:   #e8f6f1;  /* existing; selected rows, hover tint, soft buttons */
@@ -60,16 +60,16 @@ no raw hex in feature CSS except the tracker/priority colours listed here.
   --gb-border-strong: #c9d1ce;  /* NEW input borders */
   --gb-text:   #2f3a37;  /* body (existing) */
   --gb-text-2: #55625e;  /* NEW secondary text, labels of meta. 6:1 */
-  --gb-muted:  #74807c;  /* existing; placeholder, timestamps ≥12px only */
+  --gb-muted:  #636d6a;  /* existing; placeholder, timestamps ≥12px only; 4.8:1 on --gb-bg (#11) */
   --gb-disabled: #a9b3b0; /* NEW */
 
   /* left nav (existing) */
   --gb-nav-bg: #2f3e3b; --gb-nav-text: #cfe0da; --gb-nav-active: #3f524e;
 
   /* status (existing ids; do not change values) */
-  --gb-st-1: #ed8077; /* 未対応 */  --gb-st-2: #4488c5; /* 処理中 */
-  --gb-st-3: #5eb5a6; /* 処理済み */ --gb-st-4: #f0a24a; /* フィードバック */
-  --gb-st-5: #a1af2f; /* 完了 */    --gb-st-6: #a5a5a5; /* 却下 */
+  --gb-st-1: #bc544e; /* 未対応 */  --gb-st-2: #3579b5; /* 処理中 */
+  --gb-st-3: #258275; /* 処理済み */ --gb-st-4: #ac6300; /* フィードバック */
+  --gb-st-5: #6f7b00; /* 完了 */    --gb-st-6: #757575; /* 却下 */
 
   /* semantic NEW */
   --gb-danger: #d64545;  --gb-danger-hover: #b93636; --gb-danger-soft: #fdeceb; --gb-danger-border: #f3bcb8;
@@ -78,8 +78,8 @@ no raw hex in feature CSS except the tracker/priority colours listed here.
   --gb-success: #1a7f5e; --gb-success-soft: #e8f6f1; --gb-success-border: #b9e0d2;
 
   /* tracker badge colours NEW (by tracker id of the Japanese default data) */
-  --gb-tr-1: #e0625b; /* バグ */  --gb-tr-2: #7fa32b; /* 機能 */  --gb-tr-3: #e09a2f; /* サポート */
-  --gb-tr-default: #6b8fb5;
+  --gb-tr-1: #c74b46; /* バグ */  --gb-tr-2: #5e8000; /* 機能 */  --gb-tr-3: #a86500; /* サポート */
+  --gb-tr-default: #55789d;
 
   /* priority NEW (text/arrow colour only, never row backgrounds) */
   --gb-prio-low: #4488c5; --gb-prio-normal: #74807c; --gb-prio-high: #e0625b; /* 高め/急いで/今すぐ all use high */
@@ -932,9 +932,17 @@ Acceptance — responsive
 4. Japanese copy: short, です/ます, no exclamation marks. Buttons are nouns/verbs without 「する」 where core does so
    (作成 / 保存 / キャンセル / 閉じる / 登録). New strings go through locale requests to project-pages
    (`config/locales_override/ja.yml`); JS-inserted text only as a fallback and listed in your report.
-5. Accessibility: contrast ≥ 4.5:1 for text (status pills exempt as branded colours, but keep 12px/600 white);
-   focus visible; hit targets ≥ 28px desktop; `aria-label` on icon-only buttons; no information by colour alone
-   (pills carry text, overdue has red + bold).
+5. Accessibility: contrast ≥ 4.5:1 for text, status and tracker pills included (12px/600 white on the `--gb-st-*` /
+   `--gb-tr-*` fills, which are dark enough for that since #11); focus visible; hit targets ≥ 28px desktop;
+   `aria-label` on icon-only buttons; no information by colour alone (pills carry text, overdue has red + bold).
+   - **Forced colours** (Windows high contrast): the browser drops `box-shadow` and author colours, so every focus
+     ring, selected state, pill outline and filled-button edge has a forced-colours fallback in `97-forced-colors.css`
+     (outline in `Highlight`, borders in `CanvasText` / `ButtonText`). A new component that shows state with a fill
+     or a shadow adds its rule there.
+   - **Pointer-free board**: each card has a 「ステータスを変更」 button (before 「…」) that opens a menu of the
+     status columns in the card's row; it moves the card with the plugin's own request (`60-board.js`).
+   - Core controls without a name (filter operators/values, row checkboxes, the wiki body, the reaction button)
+     are named by `97-a11y-labels.js`. Check with axe: no critical / serious violations on the main pages.
 6. Performance: no web fonts, no images except inline SVG data-URIs for chevrons/icons; JS decorations are idempotent,
    run on `GB.ready` and `GB.onAjax`, and never re-create form controls.
 7. Never break: form submission, CSRF tokens, `data-remote` links, drag & drop (board, dashboard blocks, attachments),
