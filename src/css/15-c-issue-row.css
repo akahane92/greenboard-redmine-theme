@@ -164,5 +164,4 @@ p[data-status] > select#issue_status_id {
   background-size: 8px 8px, 16px 16px;
   background-repeat: no-repeat;
 }
-/* the colour comes from the id map in 10-global.css; an unknown id must not inherit a colour from an ancestor */
-:where(p[data-status]) { --gb-st-x: initial; }
+/* the colour comes from the id map in 10-global.css */

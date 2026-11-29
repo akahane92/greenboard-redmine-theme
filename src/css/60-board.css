@@ -480,7 +480,7 @@
   padding: 0 8px;
   border-radius: var(--gb-radius-pill, 999px);
   background: var(--gb-tr-x, var(--gb-tr-default));
-  color: #fff;
+  color: var(--gb-tr-fg, #fff);
   font-size: 12px;
   font-weight: var(--gb-fw-bold, 600);
   line-height: 1;

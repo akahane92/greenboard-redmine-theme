@@ -784,7 +784,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   font-size: var(--gb-fs-xs);
   font-weight: var(--gb-fw-bold);
   line-height: 1;
-  color: #fff;
+  color: var(--gb-tr-fg, #fff);
   background: var(--gb-tr-x, var(--gb-tr-default));
   white-space: nowrap;
 }

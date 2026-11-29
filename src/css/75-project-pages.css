@@ -22,12 +22,11 @@
   font-size: var(--gb-fs-xs);
   font-weight: var(--gb-fw-bold);
   line-height: 1;
-  color: #fff;
   white-space: nowrap;
 }
-.controller-versions .gb-tracker, .controller-timelog .gb-tracker { background: var(--gb-tr-x, var(--gb-tr-default)); }
+.controller-versions .gb-tracker, .controller-timelog .gb-tracker { background: var(--gb-tr-x, var(--gb-tr-default)); color: var(--gb-tr-fg, #fff); }
 .controller-versions .gb-status { height: 22px; min-width: 64px; padding: 0 10px; font-size: var(--gb-fs-sm); }
-.controller-versions .gb-status { background: var(--gb-st-x, var(--gb-st-6)); }
+.controller-versions .gb-status { background: var(--gb-st-x, var(--gb-st-6)); color: var(--gb-st-fg, #fff); }
 
 /* prev / next pagination links as secondary sm buttons (activity, gantt) */
 .controller-activities #content > .pagination ul.pages,

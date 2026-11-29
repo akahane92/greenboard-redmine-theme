@@ -904,7 +904,7 @@ body.controller-issues #content > h2 .gb-form-tracker {
   padding: 0 10px;
   font-size: 12px;
   font-weight: 600;
-  color: #fff;
+  color: var(--gb-tr-fg, #fff);
   background: var(--gb-tr-x, var(--gb-tr-default));
   border-radius: 999px;
 }
@@ -951,7 +951,7 @@ body.controller-issues #content > h2 .gb-form-key { color: var(--f-strong); font
   padding: 0 8px;
   font-size: 12px;
   font-weight: 600;
-  color: #fff;
+  color: var(--gb-tr-fg, #fff);
   background: var(--gb-tr-x, var(--gb-tr-default));
   border-radius: 999px;
 }

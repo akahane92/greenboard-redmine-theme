@@ -54,6 +54,10 @@ docker compose -f docker/compose.example.yaml up -d --build
 
 `http://localhost:3000` を開き、管理者でログインしてテーマを選んでください。
 
+## ステータスとトラッカーの色
+
+ステータスとトラッカーの色は「管理 → プラグイン → Greenboard → 設定」で変えられます。あとから追加したステータスやトラッカーにも色を付けられます（`redmine_greenboard` プラグインの機能です。プラグインが無いときは Redmine の日本語の既定データの ID に合わせた色になります）。
+
 ## ほかのツールからの移行
 
 「管理 → 移行」で、Backlog・Jira・GitLab・Asana の課題を取り込んだり、各ツール向けの CSV を書き出したりできます（`redmine_greenboard` プラグインの機能です）。
