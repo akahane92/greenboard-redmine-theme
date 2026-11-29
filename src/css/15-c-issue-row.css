@@ -159,14 +159,10 @@ table.time-entries .gb-te-issue > .gb-te-subj {
    The row only carries data-status (55-issue-form.js, 60-board.js). ---------- */
 p[data-status] > select#issue_status_id {
   padding-left: 26px;
-  background-image: radial-gradient(circle closest-side, var(--gb-st-dot, var(--gb-st-6)) 92%, transparent 100%), var(--gb-chevron-down);
+  background-image: radial-gradient(circle closest-side, var(--gb-st-x, var(--gb-st-6)) 92%, transparent 100%), var(--gb-chevron-down);
   background-position: 10px 50%, right 10px center;
   background-size: 8px 8px, 16px 16px;
   background-repeat: no-repeat;
 }
-p[data-status="1"] { --gb-st-dot: var(--gb-st-1); }
-p[data-status="2"] { --gb-st-dot: var(--gb-st-2); }
-p[data-status="3"] { --gb-st-dot: var(--gb-st-3); }
-p[data-status="4"] { --gb-st-dot: var(--gb-st-4); }
-p[data-status="5"] { --gb-st-dot: var(--gb-st-5); }
-p[data-status="6"] { --gb-st-dot: var(--gb-st-6); }
+/* the colour comes from the id map in 10-global.css; an unknown id must not inherit a colour from an ancestor */
+:where(p[data-status]) { --gb-st-x: initial; }

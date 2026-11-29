@@ -25,17 +25,9 @@
   color: #fff;
   white-space: nowrap;
 }
-.controller-versions .gb-tracker, .controller-timelog .gb-tracker { background: var(--gb-tr-default); }
-.controller-versions .gb-tracker-1, .controller-timelog .gb-tracker-1 { background: var(--gb-tr-1); }
-.controller-versions .gb-tracker-2, .controller-timelog .gb-tracker-2 { background: var(--gb-tr-2); }
-.controller-versions .gb-tracker-3, .controller-timelog .gb-tracker-3 { background: var(--gb-tr-3); }
+.controller-versions .gb-tracker, .controller-timelog .gb-tracker { background: var(--gb-tr-x, var(--gb-tr-default)); }
 .controller-versions .gb-status { height: 22px; min-width: 64px; padding: 0 10px; font-size: var(--gb-fs-sm); }
-.controller-versions .gb-status { background: var(--gb-st-6); }
-.controller-versions .gb-status-1 { background: var(--gb-st-1); }
-.controller-versions .gb-status-2 { background: var(--gb-st-2); }
-.controller-versions .gb-status-3 { background: var(--gb-st-3); }
-.controller-versions .gb-status-4 { background: var(--gb-st-4); }
-.controller-versions .gb-status-5 { background: var(--gb-st-5); }
+.controller-versions .gb-status { background: var(--gb-st-x, var(--gb-st-6)); }
 
 /* prev / next pagination links as secondary sm buttons (activity, gantt) */
 .controller-activities #content > .pagination ul.pages,
@@ -601,7 +593,7 @@
   border: 0;
   border-radius: var(--gb-radius-sm);
   background: var(--gb-surface-2);
-  box-shadow: inset 3px 0 0 var(--gb-st-6);
+  box-shadow: inset 3px 0 0 var(--gb-st-x, var(--gb-st-6));
   font-size: var(--gb-fs-sm);
   line-height: 1.4;
   color: var(--gb-text);
@@ -612,11 +604,6 @@
   cursor: default;
 }
 .controller-calendars #content ul.cal div.issue:hover { background: var(--gb-primary-soft); }
-.controller-calendars #content ul.cal div.issue.status-1 { box-shadow: inset 3px 0 0 var(--gb-st-1); }
-.controller-calendars #content ul.cal div.issue.status-2 { box-shadow: inset 3px 0 0 var(--gb-st-2); }
-.controller-calendars #content ul.cal div.issue.status-3 { box-shadow: inset 3px 0 0 var(--gb-st-3); }
-.controller-calendars #content ul.cal div.issue.status-4 { box-shadow: inset 3px 0 0 var(--gb-st-4); }
-.controller-calendars #content ul.cal div.issue.status-5 { box-shadow: inset 3px 0 0 var(--gb-st-5); }
 .controller-calendars #content ul.cal div.issue.context-menu-selection { background: var(--gb-primary-soft); color: var(--gb-text); }
 .controller-calendars #content ul.cal div.issue > svg,
 .controller-calendars #content ul.cal div.version > svg {

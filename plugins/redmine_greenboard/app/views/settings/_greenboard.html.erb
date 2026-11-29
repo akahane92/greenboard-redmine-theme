@@ -1,0 +1,118 @@
+<%#
+  Administration → Plugins → Greenboard → Configure (RedmineGreenboard::Colors).
+  One row per status / tracker: a live preview badge, a colour picker (the submitted value) with its hex code,
+  and 「既定に戻す」. A colour equal to the theme default is not written to the page, so later theme updates still apply.
+%>
+<%
+  colors = RedmineGreenboard::Colors
+  groups = [
+    { kind: 'status_colors', title: l(:gb_colors_statuses), head: l(:field_status), badge: 'gb-status', var: '--gb-st-x',
+      items: IssueStatus.sorted.to_a, color: ->(o) { colors.status_color(o.id) }, theme: ->(o) { colors.theme_status(o.id) } },
+    { kind: 'tracker_colors', title: l(:gb_colors_trackers), head: l(:field_tracker), badge: 'gb-tracker', var: '--gb-tr-x',
+      items: Tracker.sorted.to_a, color: ->(o) { colors.tracker_color(o.id) }, theme: ->(o) { colors.theme_tracker(o.id) } }
+  ]
+%>
+<style>
+  .gb-colors-help { margin: 0 0 16px; color: var(--gb-text-2, #555); }
+  .gb-colors-group + .gb-colors-group { margin-top: 24px; }
+  .gb-colors-group > h3 { margin: 0 0 8px; }
+  /* both tables share one column grid, so the pickers line up across ステータス and トラッカー */
+  table.list.gb-colors { width: 100%; max-width: 640px; table-layout: fixed; }
+  table.list.gb-colors col.gb-colors-c-pick { width: 168px; }
+  table.list.gb-colors col.gb-colors-c-act { width: 120px; }
+  table.list.gb-colors th, table.list.gb-colors td { text-align: left; vertical-align: middle; }
+  table.list.gb-colors .gb-colors-act { text-align: right; white-space: nowrap; }
+  table.list.gb-colors .gb-colors-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+  table.list.gb-colors .gb-colors-name > :first-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .gb-colors-pick { display: inline-flex; align-items: center; gap: 8px; }
+  .gb-colors-pick input[type="color"] {
+    inline-size: 36px; block-size: 28px; padding: 2px; box-sizing: border-box; cursor: pointer;
+    border: 1px solid var(--gb-border, #ccc); border-radius: var(--gb-radius-sm, 4px); background: var(--gb-surface, #fff);
+  }
+  .gb-colors-pick input.gb-colors-hex { inline-size: 7.5em; font-family: var(--gb-font-mono, monospace); text-transform: lowercase; }
+  .gb-colors-pick input.gb-colors-hex:invalid { border-color: var(--gb-danger, #d64545); }
+  .gb-colors-modified { font-size: 12px; color: var(--gb-text-2, #555); white-space: nowrap; }
+  .gb-colors-modified[hidden] { display: none; }
+  /* phones: name on its own line, picker and 既定に戻す below it */
+  @media (max-width: 599px) {
+    table.list.gb-colors, table.list.gb-colors tbody { display: block; }
+    table.list.gb-colors colgroup, table.list.gb-colors thead { display: none; }
+    table.list.gb-colors tr { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 10px 0; }
+    table.list.gb-colors td { display: block; padding: 0; border: 0; }
+    table.list.gb-colors td:first-child { grid-column: 1 / -1; }
+  }
+</style>
+
+<div class="gb-colors-help"><%= l(:gb_colors_help) %></div>
+
+<% groups.each do |g| %>
+  <div class="gb-colors-group">
+    <h3><%= g[:title] %></h3>
+    <table class="list gb-colors">
+      <colgroup><col><col class="gb-colors-c-pick"><col class="gb-colors-c-act"></colgroup>
+      <thead>
+        <tr>
+          <th scope="col"><%= g[:head] %></th>
+          <th scope="col"><%= l(:gb_colors_color) %></th>
+          <th scope="col" class="gb-colors-act"><span class="hidden-for-sighted"><%= l(:gb_colors_reset) %></span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% g[:items].each do |o| %>
+          <% value = g[:color].call(o); theme = g[:theme].call(o); field_id = "gb_#{g[:kind]}_#{o.id}" %>
+          <tr data-gb-color-row data-default="<%= theme %>" data-var="<%= g[:var] %>">
+            <td>
+              <span class="gb-colors-name">
+              <span class="<%= g[:badge] %>" data-gb-color-preview style="<%= g[:var] %>: <%= value %>"><%= o.name %></span>
+              <span class="gb-colors-modified" data-gb-color-modified<%= ' hidden' if value == theme %>><%= l(:gb_colors_modified) %></span>
+              </span>
+            </td>
+            <td>
+              <span class="gb-colors-pick">
+                <%= color_field_tag "settings[#{g[:kind]}][#{o.id}]", value, id: field_id,
+                                    'aria-label': l(:gb_colors_pick_label, name: o.name), data: { gb_color_input: true } %>
+                <%= text_field_tag nil, value, class: 'gb-colors-hex', maxlength: 7, size: 7, spellcheck: false,
+                                   autocomplete: 'off', pattern: '#?[0-9a-fA-F]{6}',
+                                   'aria-label': l(:gb_colors_hex_label, name: o.name), data: { gb_color_hex: true } %>
+              </span>
+            </td>
+            <td class="gb-colors-act">
+              <button type="button" class="gb-colors-reset" data-gb-color-reset<%= ' disabled' if value == theme %>
+                      aria-label="<%= l(:gb_colors_reset_label, name: o.name) %>"><%= l(:gb_colors_reset) %></button>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
+<%= javascript_tag do %>
+(function () {
+  function sync(row, hex, from) {
+    var input = row.querySelector('[data-gb-color-input]');
+    var text = row.querySelector('[data-gb-color-hex]');
+    var def = row.getAttribute('data-default');
+    if (from !== 'input') input.value = hex;
+    if (from !== 'text') text.value = hex;
+    row.querySelector('[data-gb-color-preview]').style.setProperty(row.getAttribute('data-var'), hex);
+    var same = hex.toLowerCase() === def.toLowerCase();
+    row.querySelector('[data-gb-color-reset]').disabled = same;
+    row.querySelector('[data-gb-color-modified]').hidden = same;
+  }
+  document.querySelectorAll('[data-gb-color-row]').forEach(function (row) {
+    row.querySelector('[data-gb-color-input]').addEventListener('input', function () { sync(row, this.value, 'input'); });
+    row.querySelector('[data-gb-color-hex]').addEventListener('input', function () {
+      var v = this.value.trim();
+      if (/^[0-9a-f]{6}$/i.test(v)) v = '#' + v;
+      if (/^#[0-9a-f]{6}$/i.test(v)) sync(row, v.toLowerCase(), 'text');
+    });
+    row.querySelector('[data-gb-color-hex]').addEventListener('blur', function () {
+      this.value = row.querySelector('[data-gb-color-input]').value;
+    });
+    row.querySelector('[data-gb-color-reset]').addEventListener('click', function () {
+      sync(row, row.getAttribute('data-default'));
+    });
+  });
+})();
+<% end %>

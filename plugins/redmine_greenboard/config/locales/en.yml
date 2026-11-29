@@ -140,3 +140,12 @@ en:
   gb_all_users: All users
   gb_year_option: "%{year}"
   gb_period_from: from
+  gb_colors_help: "Choose the colours of statuses and trackers. They start with the theme colours; statuses you add later start grey and trackers blue, so give them a colour here."
+  gb_colors_statuses: Status colours
+  gb_colors_trackers: Tracker colours
+  gb_colors_color: Colour
+  gb_colors_reset: Reset
+  gb_colors_modified: Changed
+  gb_colors_pick_label: "Colour of %{name}"
+  gb_colors_hex_label: "Colour of %{name} (hex code)"
+  gb_colors_reset_label: "Reset the colour of %{name}"

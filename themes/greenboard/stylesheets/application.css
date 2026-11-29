@@ -1381,7 +1381,7 @@ div.modal { border-radius: var(--gb-radius-lg); padding: 0; }
   min-width: 64px;
   padding: 0 10px;
   border-radius: var(--gb-radius-pill);
-  background: var(--gb-st-x);
+  background: var(--gb-st-x, var(--gb-st-6));
   color: #fff;
   font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-bold);
@@ -1390,12 +1390,15 @@ div.modal { border-radius: var(--gb-radius-lg); padding: 0; }
   box-sizing: border-box;
   vertical-align: middle;
 }
-.gb-status-1 { --gb-st-x: var(--gb-st-1); }
-.gb-status-2 { --gb-st-x: var(--gb-st-2); }
-.gb-status-3 { --gb-st-x: var(--gb-st-3); }
-.gb-status-4 { --gb-st-x: var(--gb-st-4); }
-.gb-status-5 { --gb-st-x: var(--gb-st-5); }
-.gb-status-6 { --gb-st-x: var(--gb-st-6); }
+/* status id -> colour: every status-coloured part reads --gb-st-x, and this is the only place that maps an id to
+   it. The redmine_greenboard plugin repeats these selectors for every status with the colours chosen in its
+   settings (RedmineGreenboard::StatusColors), so statuses added later get a colour too. Unknown id -> --gb-st-6. */
+.gb-status-1, .gb-col-st-1, .gb-st-bg-1, [data-status="1"], .cal .issue.status-1 { --gb-st-x: var(--gb-st-1); }
+.gb-status-2, .gb-col-st-2, .gb-st-bg-2, [data-status="2"], .cal .issue.status-2 { --gb-st-x: var(--gb-st-2); }
+.gb-status-3, .gb-col-st-3, .gb-st-bg-3, [data-status="3"], .cal .issue.status-3 { --gb-st-x: var(--gb-st-3); }
+.gb-status-4, .gb-col-st-4, .gb-st-bg-4, [data-status="4"], .cal .issue.status-4 { --gb-st-x: var(--gb-st-4); }
+.gb-status-5, .gb-col-st-5, .gb-st-bg-5, [data-status="5"], .cal .issue.status-5 { --gb-st-x: var(--gb-st-5); }
+.gb-status-6, .gb-col-st-6, .gb-st-bg-6, [data-status="6"], .cal .issue.status-6 { --gb-st-x: var(--gb-st-6); }
 .gb-status--sm { height: 18px; min-width: 0; padding: 0 8px; font-size: var(--gb-fs-xs); }
 
 /* tracker badge */
@@ -1406,7 +1409,7 @@ div.modal { border-radius: var(--gb-radius-lg); padding: 0; }
   height: 20px;
   padding: 0 8px;
   border-radius: var(--gb-radius-pill);
-  background: var(--gb-tr-x);
+  background: var(--gb-tr-x, var(--gb-tr-default));
   color: #fff;
   font-size: var(--gb-fs-xs);
   font-weight: var(--gb-fw-bold);
@@ -1415,9 +1418,10 @@ div.modal { border-radius: var(--gb-radius-lg); padding: 0; }
   box-sizing: border-box;
   vertical-align: middle;
 }
-.gb-tracker-1 { --gb-tr-x: var(--gb-tr-1); }
-.gb-tracker-2 { --gb-tr-x: var(--gb-tr-2); }
-.gb-tracker-3 { --gb-tr-x: var(--gb-tr-3); }
+/* tracker id -> colour, same scheme as the status map above (--gb-tr-x; unknown id -> --gb-tr-default) */
+.gb-tracker-1, [data-tracker="1"] { --gb-tr-x: var(--gb-tr-1); }
+.gb-tracker-2, [data-tracker="2"] { --gb-tr-x: var(--gb-tr-2); }
+.gb-tracker-3, [data-tracker="3"] { --gb-tr-x: var(--gb-tr-3); }
 
 /* count badge */
 .gb-count, .badge-count, span.badge-issues-count {
@@ -2628,17 +2632,13 @@ table.time-entries .gb-te-issue > .gb-te-subj {
    The row only carries data-status (55-issue-form.js, 60-board.js). ---------- */
 p[data-status] > select#issue_status_id {
   padding-left: 26px;
-  background-image: radial-gradient(circle closest-side, var(--gb-st-dot, var(--gb-st-6)) 92%, transparent 100%), var(--gb-chevron-down);
+  background-image: radial-gradient(circle closest-side, var(--gb-st-x, var(--gb-st-6)) 92%, transparent 100%), var(--gb-chevron-down);
   background-position: 10px 50%, right 10px center;
   background-size: 8px 8px, 16px 16px;
   background-repeat: no-repeat;
 }
-p[data-status="1"] { --gb-st-dot: var(--gb-st-1); }
-p[data-status="2"] { --gb-st-dot: var(--gb-st-2); }
-p[data-status="3"] { --gb-st-dot: var(--gb-st-3); }
-p[data-status="4"] { --gb-st-dot: var(--gb-st-4); }
-p[data-status="5"] { --gb-st-dot: var(--gb-st-5); }
-p[data-status="6"] { --gb-st-dot: var(--gb-st-6); }
+/* the colour comes from the id map in 10-global.css; an unknown id must not inherit a colour from an ancestor */
+:where(p[data-status]) { --gb-st-x: initial; }
 
 /* === 15-c-timeline.css === */
 /* ==========================================================================
@@ -5715,12 +5715,9 @@ body.controller-issues #content > h2 {
 
 /* tracker = 種別: coloured marker on the select */
 #issue-form #all_attributes > p:has(> #issue_tracker_id) select {
-  border-left: 4px solid var(--gbf-tracker, var(--gb-tr-default, #6b8fb5));
+  border-left: 4px solid var(--gb-tr-x, var(--gb-tr-default));
   font-weight: 600;
 }
-#issue-form p[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #e0625b); }
-#issue-form p[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #7fa32b); }
-#issue-form p[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #e09a2f); }
 
 /* ---------- 2.2 題名 ---------- */
 #issue-form input#issue_subject {
@@ -6449,12 +6446,9 @@ body.controller-issues #content > h2 .gb-form-tracker {
   font-size: 12px;
   font-weight: 600;
   color: #fff;
-  background: var(--gbf-tracker, var(--gb-tr-default, #6b8fb5));
+  background: var(--gb-tr-x, var(--gb-tr-default));
   border-radius: 999px;
 }
-body.controller-issues #content > h2[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #e0625b); }
-body.controller-issues #content > h2[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #7fa32b); }
-body.controller-issues #content > h2[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #e09a2f); }
 body.controller-issues #content > h2 .gb-form-eyebrow {
   flex: 0 0 100%;
   font-size: 12px;
@@ -6499,12 +6493,9 @@ body.controller-issues #content > h2 .gb-form-key { color: var(--f-strong); font
   font-size: 12px;
   font-weight: 600;
   color: #fff;
-  background: var(--gbf-tracker, var(--gb-tr-default, #6b8fb5));
+  background: var(--gb-tr-x, var(--gb-tr-default));
   border-radius: 999px;
 }
-#bulk-selection .gb-bulk-tracker[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #e0625b); }
-#bulk-selection .gb-bulk-tracker[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #7fa32b); }
-#bulk-selection .gb-bulk-tracker[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #e09a2f); }
 #bulk-selection a.issue { flex: none; font-weight: 500; color: var(--f-strong); font-variant-numeric: tabular-nums; }
 #bulk-selection .gb-bulk-subject { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--gb-text); }
 #bulk-selection .gb-bulk-more {
@@ -7239,12 +7230,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   background: var(--gb-st-x, var(--gb-st-6));
   vertical-align: middle;
 }
-.controller-issues_panel .gb-col-st-1 { --gb-st-x: var(--gb-st-1); }
-.controller-issues_panel .gb-col-st-2 { --gb-st-x: var(--gb-st-2); }
-.controller-issues_panel .gb-col-st-3 { --gb-st-x: var(--gb-st-3); }
-.controller-issues_panel .gb-col-st-4 { --gb-st-x: var(--gb-st-4); }
-.controller-issues_panel .gb-col-st-5 { --gb-st-x: var(--gb-st-5); }
-.controller-issues_panel .gb-col-st-6 { --gb-st-x: var(--gb-st-6); }
+/* .gb-col-st-N (60-board.js) -> --gb-st-x: id map in 10-global.css */
 
 /* count badge (§2.7) */
 .controller-issues_panel #content table.issues-panel th .badge-count {
@@ -7587,7 +7573,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   height: 20px;
   padding: 0 8px;
   border-radius: var(--gb-radius-pill, 999px);
-  background: var(--gb-tr-default);
+  background: var(--gb-tr-x, var(--gb-tr-default));
   color: #fff;
   font-size: 12px;
   font-weight: var(--gb-fw-bold, 600);
@@ -7597,9 +7583,6 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.controller-issues_panel .gb-tracker-1 { background: var(--gb-tr-1); }
-.controller-issues_panel .gb-tracker-2 { background: var(--gb-tr-2); }
-.controller-issues_panel .gb-tracker-3 { background: var(--gb-tr-3); }
 
 /* line 2: subject */
 .controller-issues_panel #content .issue-card .card-content > .subject { margin: 6px 0 0; }
@@ -7911,12 +7894,9 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 /* same field decorations as the full issue form (55-issue-form.css): tracker colour bar, status dot
    (data-* set by 60-board.js; the muted 「未設定」 is C-form) */
 .controller-issues_panel #new-issue-card-modal #issue_tracker_id {
-  border-left: 4px solid var(--gb-card-tracker, var(--gb-tr-default, #6b8fb5));
+  border-left: 4px solid var(--gb-tr-x, var(--gb-tr-default));
   font-weight: var(--gb-fw-bold, 600);
 }
-.controller-issues_panel #new-issue-card-modal p[data-tracker="1"] { --gb-card-tracker: var(--gb-tr-1); }
-.controller-issues_panel #new-issue-card-modal p[data-tracker="2"] { --gb-card-tracker: var(--gb-tr-2); }
-.controller-issues_panel #new-issue-card-modal p[data-tracker="3"] { --gb-card-tracker: var(--gb-tr-3); }
 
 /* rows with a helper (＋ カテゴリ / ＋ マイルストーン / 自分に割り当て): the helper sits on the label line,
    right-aligned, and the control spans the full width below, so every select has the same width
@@ -11814,12 +11794,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   background: var(--gb-surface-3);
 }
 .gb-stackbar__seg { display: block; height: 100%; min-width: 4px; }
-.gb-st-bg-1 { background: var(--gb-st-1); }
-.gb-st-bg-2 { background: var(--gb-st-2); }
-.gb-st-bg-3 { background: var(--gb-st-3); }
-.gb-st-bg-4 { background: var(--gb-st-4); }
-.gb-st-bg-5 { background: var(--gb-st-5); }
-.gb-st-bg-6 { background: var(--gb-st-6); }
+[class*="gb-st-bg-"] { background: var(--gb-st-x, var(--gb-st-6)); } /* id map: 10-global.css */
 .gb-legend,
 .gb-milestones,
 .gb-categories { list-style: none; margin: 0; padding: 0; }
@@ -12081,12 +12056,9 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   font-weight: var(--gb-fw-bold);
   line-height: 1;
   color: #fff;
-  background: var(--gb-tr-default);
+  background: var(--gb-tr-x, var(--gb-tr-default));
   white-space: nowrap;
 }
-#my-page table.list td .gb-tracker-1 { background: var(--gb-tr-1); }
-#my-page table.list td .gb-tracker-2 { background: var(--gb-tr-2); }
-#my-page table.list td .gb-tracker-3 { background: var(--gb-tr-3); }
 /* the block's own width decides (sidebars and the 2-column grid change it, not only the viewport):
    below 560px the プロジェクト column folds into a muted second line under the subject, unless every issue of
    the block is in one project (table.gb-one-project, 70-dashboard-project-home.js; §6.7) */
@@ -12290,17 +12262,9 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   color: #fff;
   white-space: nowrap;
 }
-.controller-versions .gb-tracker, .controller-timelog .gb-tracker { background: var(--gb-tr-default); }
-.controller-versions .gb-tracker-1, .controller-timelog .gb-tracker-1 { background: var(--gb-tr-1); }
-.controller-versions .gb-tracker-2, .controller-timelog .gb-tracker-2 { background: var(--gb-tr-2); }
-.controller-versions .gb-tracker-3, .controller-timelog .gb-tracker-3 { background: var(--gb-tr-3); }
+.controller-versions .gb-tracker, .controller-timelog .gb-tracker { background: var(--gb-tr-x, var(--gb-tr-default)); }
 .controller-versions .gb-status { height: 22px; min-width: 64px; padding: 0 10px; font-size: var(--gb-fs-sm); }
-.controller-versions .gb-status { background: var(--gb-st-6); }
-.controller-versions .gb-status-1 { background: var(--gb-st-1); }
-.controller-versions .gb-status-2 { background: var(--gb-st-2); }
-.controller-versions .gb-status-3 { background: var(--gb-st-3); }
-.controller-versions .gb-status-4 { background: var(--gb-st-4); }
-.controller-versions .gb-status-5 { background: var(--gb-st-5); }
+.controller-versions .gb-status { background: var(--gb-st-x, var(--gb-st-6)); }
 
 /* prev / next pagination links as secondary sm buttons (activity, gantt) */
 .controller-activities #content > .pagination ul.pages,
@@ -12866,7 +12830,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   border: 0;
   border-radius: var(--gb-radius-sm);
   background: var(--gb-surface-2);
-  box-shadow: inset 3px 0 0 var(--gb-st-6);
+  box-shadow: inset 3px 0 0 var(--gb-st-x, var(--gb-st-6));
   font-size: var(--gb-fs-sm);
   line-height: 1.4;
   color: var(--gb-text);
@@ -12877,11 +12841,6 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   cursor: default;
 }
 .controller-calendars #content ul.cal div.issue:hover { background: var(--gb-primary-soft); }
-.controller-calendars #content ul.cal div.issue.status-1 { box-shadow: inset 3px 0 0 var(--gb-st-1); }
-.controller-calendars #content ul.cal div.issue.status-2 { box-shadow: inset 3px 0 0 var(--gb-st-2); }
-.controller-calendars #content ul.cal div.issue.status-3 { box-shadow: inset 3px 0 0 var(--gb-st-3); }
-.controller-calendars #content ul.cal div.issue.status-4 { box-shadow: inset 3px 0 0 var(--gb-st-4); }
-.controller-calendars #content ul.cal div.issue.status-5 { box-shadow: inset 3px 0 0 var(--gb-st-5); }
 .controller-calendars #content ul.cal div.issue.context-menu-selection { background: var(--gb-primary-soft); color: var(--gb-text); }
 .controller-calendars #content ul.cal div.issue > svg,
 .controller-calendars #content ul.cal div.version > svg {

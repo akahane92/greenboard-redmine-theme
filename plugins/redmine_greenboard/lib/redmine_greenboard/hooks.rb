@@ -33,13 +33,22 @@ module RedmineGreenboard
         }
       }
       json = ERB::Util.json_escape(data.to_json)
-      %(<script type="application/json" id="gb-data">#{json}</script>).html_safe
+      %(<script type="application/json" id="gb-data">#{json}</script>#{gb_colors_style}).html_safe
     rescue StandardError => e
       Rails.logger.warn("[greenboard] gb-data: #{e.message}")
       ''
     end
 
     private
+
+    # status / tracker colours from the plugin settings; Colors#css only emits integer ids and validated hex colours
+    def gb_colors_style
+      css = Colors.css
+      css.empty? ? '' : %(<style id="gb-colors">\n#{css}\n</style>)
+    rescue StandardError => e
+      Rails.logger.warn("[greenboard] gb-colors: #{e.message}")
+      ''
+    end
 
     def gb_visible_projects
       return [] unless User.current.logged?
