@@ -24,4 +24,9 @@ export default [
     files: ['tests/**/*.{js,mjs}', '*.config.{js,mjs}'],
     languageOptions: { globals: { ...globals.node } },
   },
+  {
+    // CommonJS scripts run by node; page.evaluate() callbacks inside them run in the browser
+    files: ['tests/**/*.cjs'],
+    languageOptions: { sourceType: 'commonjs', globals: { ...globals.node, ...globals.browser } },
+  },
 ];
