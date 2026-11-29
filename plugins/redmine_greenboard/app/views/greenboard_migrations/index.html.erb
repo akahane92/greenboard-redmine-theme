@@ -1,0 +1,135 @@
+<% html_title l(:gb_mig_menu) %>
+<%= render 'style' %>
+<h2><%= l(:gb_mig_menu) %></h2>
+
+<%= form_tag(greenboard_migrations_path, multipart: true, id: 'gb-mig-import') do %>
+  <fieldset class="box tabular">
+    <legend><%= l(:gb_mig_import) %></legend>
+    <p>
+      <label for="gb-mig-source"><%= l(:gb_mig_source) %></label>
+      <%= select_tag 'source', options_for_select(RedmineGreenboard::Migration::Sources::LIST.map { |k, v| [v[:name], k] }, params[:source]), id: 'gb-mig-source' %>
+    </p>
+    <p>
+      <label><%= l(:gb_mig_via) %></label>
+      <label class="inline"><%= radio_button_tag 'via', 'csv', true %> <%= l(:gb_mig_via_csv) %></label>
+      <label class="inline"><%= radio_button_tag 'via', 'api', false %> <%= l(:gb_mig_via_api) %></label>
+    </p>
+
+    <div class="gb-mig-csv">
+      <p>
+        <label for="gb-mig-file"><%= l(:gb_mig_file) %></label>
+        <%= file_field_tag 'file', accept: '.csv,text/csv', id: 'gb-mig-file' %>
+      </p>
+      <% RedmineGreenboard::Migration::Sources.keys.each do |key| %>
+        <p class="gb-mig-help" data-source="<%= key %>"><em class="info"><%= l(:"gb_mig_csv_help_#{key}") %></em></p>
+      <% end %>
+    </div>
+
+    <div class="gb-mig-api" hidden>
+      <p data-fields="url">
+        <label for="gb-mig-url"><%= l(:gb_mig_url) %></label>
+        <%= text_field_tag 'api[url]', '', id: 'gb-mig-url', size: 50, autocomplete: 'off' %>
+      </p>
+      <p data-fields="email">
+        <label for="gb-mig-email"><%= l(:field_mail) %></label>
+        <%= email_field_tag 'api[email]', '', id: 'gb-mig-email', size: 50, autocomplete: 'off' %>
+      </p>
+      <p data-fields="api_key">
+        <label for="gb-mig-key"><%= l(:gb_mig_api_key) %></label>
+        <%= password_field_tag 'api[api_key]', '', id: 'gb-mig-key', size: 50, autocomplete: 'new-password' %>
+      </p>
+      <p data-fields="project">
+        <label for="gb-mig-project"><%= l(:gb_mig_source_project) %></label>
+        <%= text_field_tag 'api[project]', '', id: 'gb-mig-project', size: 50, autocomplete: 'off' %>
+      </p>
+      <% RedmineGreenboard::Migration::Sources.keys.each do |key| %>
+        <p class="gb-mig-help" data-source="<%= key %>"><em class="info"><%= l(:"gb_mig_api_help_#{key}") %></em></p>
+      <% end %>
+      <p><em class="info"><%= l(:gb_mig_api_note) %></em></p>
+    </div>
+  </fieldset>
+  <p><%= submit_tag l(:label_next) %></p>
+<% end %>
+
+<%= form_tag(greenboard_migrations_export_path, method: :get, id: 'gb-mig-export') do %>
+  <fieldset class="box tabular">
+    <legend><%= l(:gb_mig_export) %></legend>
+    <p>
+      <label for="gb-mig-export-project"><%= l(:label_project) %></label>
+      <%= select_tag 'project_id', project_tree_options_for_select(@projects), id: 'gb-mig-export-project' %>
+    </p>
+    <p>
+      <label for="gb-mig-export-format"><%= l(:gb_mig_export_format) %></label>
+      <%= select_tag 'format_name', options_for_select(RedmineGreenboard::Migration::Exporter::FORMATS.map { |f| [RedmineGreenboard::Migration::Sources.name_of(f), f] }), id: 'gb-mig-export-format' %>
+    </p>
+    <p>
+      <label for="gb-mig-export-encoding"><%= l(:label_encoding) %></label>
+      <%= select_tag 'encoding', options_for_select([['UTF-8', 'UTF-8'], ['Shift_JIS', 'CP932']]), id: 'gb-mig-export-encoding' %>
+    </p>
+    <% RedmineGreenboard::Migration::Exporter::FORMATS.each do |key| %>
+      <p class="gb-mig-help" data-format="<%= key %>"><em class="info"><%= l(:"gb_mig_export_help_#{key}") %></em></p>
+    <% end %>
+  </fieldset>
+  <p><%= submit_tag l(:button_export) %></p>
+<% end %>
+
+<% if @runs.any? %>
+  <h3><%= l(:gb_mig_history) %></h3>
+  <div class="autoscroll">
+    <table class="list gb-mig-runs">
+      <thead>
+        <tr>
+          <th><%= l(:field_created_on) %></th>
+          <th><%= l(:gb_mig_source) %></th>
+          <th><%= l(:gb_mig_origin) %></th>
+          <th><%= l(:field_status) %></th>
+          <th><%= l(:label_issue_plural) %></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @runs.each do |run| %>
+          <tr>
+            <td><%= format_time(Time.zone.parse(run['created_at'].to_s)) if run['created_at'] %></td>
+            <td><%= RedmineGreenboard::Migration::Sources.name_of(run['source']) %>（<%= run['method'] == 'api' ? 'API' : 'CSV' %>）</td>
+            <td><%= run['origin'] %></td>
+            <td><%= link_to l(:"gb_mig_status_#{run.status}"), greenboard_migration_path(run.id) %></td>
+            <td><%= run['issue_count'] %></td>
+            <td class="buttons">
+              <%= link_to(sprite_icon('del', l(:button_delete)), greenboard_migration_path(run.id),
+                          method: :delete, data: { confirm: l(:text_are_you_sure) }, class: 'icon icon-del') unless run.busy? %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
+<%= javascript_tag do %>
+  (function () {
+    var API_FIELDS = <%= raw RedmineGreenboard::Migration::Sources::LIST.transform_values { |v| v[:api].map(&:to_s) }.to_json %>;
+    var form = document.getElementById('gb-mig-import');
+    function sync() {
+      var src = form.querySelector('#gb-mig-source').value;
+      var api = form.querySelector('input[name=via]:checked').value === 'api';
+      form.querySelector('.gb-mig-csv').hidden = api;
+      form.querySelector('.gb-mig-api').hidden = !api;
+      form.querySelectorAll('[data-fields]').forEach(function (p) {
+        var on = API_FIELDS[src].indexOf(p.getAttribute('data-fields')) >= 0;
+        p.hidden = !on;
+        p.querySelectorAll('input').forEach(function (i) { i.disabled = !on || !api; });
+      });
+      form.querySelectorAll('.gb-mig-help').forEach(function (p) { p.hidden = p.getAttribute('data-source') !== src; });
+    }
+    form.addEventListener('change', sync);
+    sync();
+    var ex = document.getElementById('gb-mig-export');
+    function syncExport() {
+      var f = ex.querySelector('#gb-mig-export-format').value;
+      ex.querySelectorAll('.gb-mig-help').forEach(function (p) { p.hidden = p.getAttribute('data-format') !== f; });
+    }
+    ex.addEventListener('change', syncExport);
+    syncExport();
+  })();
+<% end %>

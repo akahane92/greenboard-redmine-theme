@@ -1,4 +1,79 @@
 ja:
+  gb_mig_menu: 移行
+  gb_mig_import: ほかのツールから取り込む
+  gb_mig_source: 移行元
+  gb_mig_via: 取り込み方
+  gb_mig_via_csv: CSV ファイル
+  gb_mig_via_api: API でつなぐ（コメント・添付も移す）
+  gb_mig_file: CSV ファイル
+  gb_mig_csv_help_backlog: "Backlog の課題一覧で、検索結果を「CSV」で書き出したファイルを選びます。Shift_JIS と UTF-8 のどちらでも読めます。"
+  gb_mig_csv_help_jira: "Jira の課題検索で「エクスポート → CSV（すべてのフィールド）」を選んで書き出したファイルを選びます。コメントも取り込みます。"
+  gb_mig_csv_help_gitlab: "GitLab の課題一覧で「Export as CSV」を選び、メールで届いたファイルを選びます。GitLab の CSV にはコメントが入っていません。"
+  gb_mig_csv_help_asana: "Asana のプロジェクトで「エクスポート → CSV」を選んで書き出したファイルを選びます。セクションをステータスとして扱います。"
+  gb_mig_url: URL
+  gb_mig_api_key: API キー / トークン
+  gb_mig_source_project: 移行元のプロジェクト
+  gb_mig_api_help_backlog: "URL はスペースの URL（例: example.backlog.com）、プロジェクトはプロジェクトキー（例: SHOP）です。API キーは「個人設定 → API」で発行します。"
+  gb_mig_api_help_jira: "URL はサイトの URL（例: example.atlassian.net）、プロジェクトはプロジェクトキー（例: SHOP）です。メールアドレスと、id.atlassian.com で発行した API トークンを入れます。"
+  gb_mig_api_help_gitlab: "URL は GitLab の URL です（空欄なら gitlab.com）。プロジェクトはパス（例: group/project）です。トークンは read_api 権限のアクセストークンを使います。"
+  gb_mig_api_help_asana: "プロジェクトには、プロジェクトの URL か ID を入れます。トークンは Asana の開発者コンソールで発行した個人アクセストークンです。"
+  gb_mig_api_note: "API キーは読み込みのあいだだけ使い、Redmine には保存しません。読み込みにだけ使える権限のキーをおすすめします。"
+  gb_mig_export: ほかのツール向けに書き出す
+  gb_mig_export_format: 書き出す形式
+  gb_mig_export_help_backlog: "Backlog の「課題の一括登録」で読み込める CSV です。1 回に登録できるのは 250 件までなので、多いときはファイルを分けてください。ステータスは登録されず、すべて「未対応」になります。"
+  gb_mig_export_help_jira: "Jira の CSV インポートで読み込める CSV です。インポートのときに日付形式を yyyy-MM-dd HH:mm と指定してください。ユーザーはメールアドレスで書き出します。"
+  gb_mig_export_help_gitlab: "GitLab の課題の CSV インポートで読み込める CSV です。GitLab が受け付ける題名・説明・期日・マイルストーン以外の項目は、説明の末尾に書き出します。コメントは書き出せません。"
+  gb_mig_export_help_asana: "Asana の CSV インポートで読み込める CSV です。取り込むときに、Asana の画面で列の対応を選びます。"
+  gb_mig_history: これまでの取り込み
+  gb_mig_origin: 取り込んだもの
+  gb_mig_status_collecting: 読み込み中
+  gb_mig_status_ready: 対応付けの待ち
+  gb_mig_status_importing: 取り込み中
+  gb_mig_status_done: 完了
+  gb_mig_status_failed: 失敗
+  gb_mig_issue_count: "%{count} 件"
+  gb_mig_busy_collecting: "移行元からデータを読み込んでいます。この画面は自動で更新されます。"
+  gb_mig_busy_importing: "Redmine に取り込んでいます。この画面は自動で更新されます。"
+  gb_mig_done: 取り込みが終わりました。
+  gb_mig_result_issues: 課題
+  gb_mig_result_comments: コメント
+  gb_mig_result_attachments: 添付ファイル
+  gb_mig_result_versions: 作ったマイルストーン
+  gb_mig_result_categories: 作ったカテゴリー
+  gb_mig_result_members: 追加したメンバー
+  gb_mig_result_skipped: 取り込み済みのため飛ばした課題
+  gb_mig_result_failed: 取り込めなかった課題
+  gb_mig_open_issues: "%{project} の課題を見る"
+  gb_mig_failed: 取り込みに失敗しました
+  gb_mig_retry: 読み込んだデータは残っています。もう一度取り込めます（取り込み済みの課題は飛ばします）。
+  gb_mig_log: 記録
+  gb_mig_target: 取り込み先
+  gb_mig_target_help: "取り込む前に、テスト用のプロジェクトで試すことをおすすめします。メールの通知は送りません。"
+  gb_mig_from: 移行元
+  gb_mig_to: Redmine
+  gb_mig_default_value: （既定値）
+  gb_mig_users_help: "対応するユーザーがいない人の課題やコメントは、取り込みを行う管理者が作ったものとして登録し、本文の先頭に元の名前を書きます。"
+  gb_mig_no_user: （対応なし）
+  gb_mig_opt_record_key: "移行元の課題キーをカスタムフィールド「移行元キー」に記録する（同じ課題を二重に取り込まない）"
+  gb_mig_opt_versions: ないマイルストーンは作る
+  gb_mig_opt_categories: ないカテゴリーは作る（ラベルやコンポーネントの先頭の 1 つ）
+  gb_mig_opt_force_closed: 移行元で完了している課題は、完了のステータスにする
+  gb_mig_opt_append_source: 説明の末尾に、移行元の課題へのリンクを付ける
+  gb_mig_opt_member_role: 担当者がメンバーでないとき
+  gb_mig_opt_member_none: メンバーに追加せず、担当者を空にする
+  gb_mig_preview: 取り込む課題（先頭 10 件）
+  gb_mig_key: キー
+  gb_mig_start: 取り込む
+  gb_mig_start_confirm: 選んだプロジェクトに課題を取り込みます。よろしいですか？
+  gb_mig_error_source: 移行元を選んでください。
+  gb_mig_error_project: プロジェクトを選んでください。
+  gb_mig_error_busy: 処理中の取り込みは削除できません。
+  gb_mig_error_file: CSV ファイルを選んでください。
+  gb_mig_error_too_large: ファイルが大きすぎます（50MB まで）。
+  gb_mig_error_no_issues: ファイルに課題が見つかりませんでした。移行元と CSV の種類が合っているか確かめてください。
+  gb_mig_error_csv: "CSV を読めませんでした（%{message}）。移行元と CSV の種類が合っているか確かめてください。"
+  gb_mig_error_api_fields: 接続に必要な項目をすべて入れてください。
+  gb_mig_error_queue: "この Redmine はジョブをキュー（Redis や DB）に保存する設定のため、API キーを渡せません。CSV で取り込んでください。"
   label_my_page: ダッシュボード
   gb_projects: プロジェクト
   gb_open_issues: 未完了

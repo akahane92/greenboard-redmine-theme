@@ -1,0 +1,110 @@
+<% m = RedmineGreenboard::Migration::Mapper %>
+<% trackers = Tracker.sorted.to_a %>
+<% statuses = IssueStatus.sorted.to_a %>
+<% priorities = IssuePriority.active.to_a %>
+<% users = User.active.sorted.to_a %>
+
+<%= form_tag(run_greenboard_migration_path(@run.id), id: 'gb-mig-mapping') do %>
+  <fieldset class="box tabular">
+    <legend><%= l(:gb_mig_target) %></legend>
+    <p>
+      <label for="gb-mig-target"><%= l(:label_project) %> <span class="required">*</span></label>
+      <%= select_tag 'project_id', content_tag(:option, '', value: '') + project_tree_options_for_select(@projects), id: 'gb-mig-target', required: true %>
+    </p>
+    <p><em class="info"><%= l(:gb_mig_target_help) %></em></p>
+  </fieldset>
+
+  <% [['tracker', :type, trackers, :guess_tracker, l(:label_tracker)],
+      ['status', :status, statuses, :guess_status, l(:field_status)],
+      ['priority', :priority, priorities, :guess_priority, l(:field_priority)]].each do |kind, field, records, guesser, title| %>
+    <% values = @mapper.values(field.to_s) %>
+    <% next if values.empty? %>
+    <fieldset class="box">
+      <legend><%= title %></legend>
+      <table class="list gb-mig-map">
+        <thead><tr><th><%= l(:gb_mig_from) %></th><th><%= l(:gb_mig_to) %></th></tr></thead>
+        <tbody>
+          <% values.each_with_index do |(value, count), i| %>
+            <% guess = m.public_send(guesser, value) %>
+            <tr>
+              <td><%= value %> <span class="count">(<%= count %>)</span><%= hidden_field_tag "map[#{kind}][#{i}][from]", value %></td>
+              <td>
+                <%= select_tag "map[#{kind}][#{i}][to]",
+                               (kind == 'tracker' ? ''.html_safe : content_tag(:option, l(:gb_mig_default_value), value: '')) +
+                               options_from_collection_for_select(records, :id, :name, guess&.id) %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </fieldset>
+  <% end %>
+
+  <% people = @mapper.people %>
+  <% if people.any? %>
+    <fieldset class="box">
+      <legend><%= l(:label_user_plural) %></legend>
+      <p><em class="info"><%= l(:gb_mig_users_help) %></em></p>
+      <table class="list gb-mig-map">
+        <thead><tr><th><%= l(:gb_mig_from) %></th><th><%= l(:gb_mig_to) %></th></tr></thead>
+        <tbody>
+          <% people.each_with_index do |(key, person), i| %>
+            <% guess = m.guess_user(person) %>
+            <tr>
+              <td>
+                <% label = person['name'] || person['login'] || person['email'] %>
+                <%= label %>
+                <% extra = [person['email'], person['login']].compact.uniq - [label] %>
+                <% if extra.any? %><span class="count"><%= extra.join(' / ') %></span><% end %>
+                <%= hidden_field_tag "map[user][#{i}][from]", key %>
+              </td>
+              <td>
+                <%= select_tag "map[user][#{i}][to]",
+                               content_tag(:option, l(:gb_mig_no_user), value: '') +
+                               options_from_collection_for_select(users, :id, :name, guess&.id) %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </fieldset>
+  <% end %>
+
+  <fieldset class="box gb-mig-options">
+    <legend><%= l(:label_options) %></legend>
+    <p><label><%= check_box_tag 'options[record_key]', '1', true %> <span><%= l(:gb_mig_opt_record_key) %></span></label></p>
+    <p><label><%= check_box_tag 'options[create_versions]', '1', true %> <span><%= l(:gb_mig_opt_versions) %></span></label></p>
+    <p><label><%= check_box_tag 'options[create_categories]', '1', true %> <span><%= l(:gb_mig_opt_categories) %></span></label></p>
+    <p><label><%= check_box_tag 'options[force_closed]', '1', true %> <span><%= l(:gb_mig_opt_force_closed) %></span></label></p>
+    <p><label><%= check_box_tag 'options[append_source]', '1', true %> <span><%= l(:gb_mig_opt_append_source) %></span></label></p>
+    <p>
+      <label for="gb-mig-role"><%= l(:gb_mig_opt_member_role) %></label>
+      <%= select_tag 'options[member_role_id]', content_tag(:option, l(:gb_mig_opt_member_none), value: '') +
+                     options_from_collection_for_select(@roles, :id, :name), id: 'gb-mig-role' %>
+    </p>
+  </fieldset>
+
+  <% sample = Array(@run.data['issues']).first(10) %>
+  <% if sample.any? %>
+    <fieldset class="box">
+      <legend><%= l(:gb_mig_preview) %></legend>
+      <table class="list gb-mig-preview">
+        <thead><tr><th><%= l(:gb_mig_key) %></th><th><%= l(:field_subject) %></th><th><%= l(:label_tracker) %></th><th><%= l(:field_status) %></th><th><%= l(:label_comment_plural) %></th><th><%= l(:label_attachment_plural) %></th></tr></thead>
+        <tbody>
+          <% sample.each do |i| %>
+            <tr>
+              <td><%= i['key'] %></td>
+              <td class="subject"><%= i['subject'] %></td>
+              <td><%= i['type'] %></td>
+              <td><%= i['status'] %></td>
+              <td><%= Array(i['comments']).size %></td>
+              <td><%= Array(i['attachments']).size %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </fieldset>
+  <% end %>
+
+  <p><%= submit_tag l(:gb_mig_start), data: { confirm: l(:gb_mig_start_confirm) } %></p>
+<% end %>

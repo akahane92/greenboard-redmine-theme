@@ -1,0 +1,187 @@
+# frozen_string_literal: true
+
+module RedmineGreenboard
+  module Migration
+    module Sources
+      # Jira Cloud: "Export CSV (all fields)", or REST API v3 (email + API token).
+      class Jira
+        H = {
+          key: ['Issue key', 'Key'],
+          id: ['Issue id'],
+          subject: ['Summary'],
+          description: ['Description'],
+          type: ['Issue Type', 'Work type', 'Issuetype'],
+          status: ['Status'],
+          status_category: ['Status Category'],
+          priority: ['Priority'],
+          assignee: ['Assignee'],
+          assignee_id: ['Assignee Id'],
+          reporter: ['Reporter', 'Creator'],
+          reporter_id: ['Reporter Id'],
+          created: ['Created'],
+          updated: ['Updated'],
+          resolved: ['Resolved', 'Resolution date'],
+          due: ['Due Date', 'Due date'],
+          start: ['Start date', 'Start Date'],
+          estimate: ['Original Estimate', 'Original estimate'],
+          fix_version: ['Fix Version/s', 'Fix versions', 'Fix Version'],
+          component: ['Component/s', 'Components', 'Component'],
+          labels: ['Labels'],
+          parent: ['Parent', 'Parent id'],
+          parent_key: ['Parent key'],
+          comment: ['Comment', 'Comment Body']
+        }.freeze
+
+        def self.from_csv(table)
+          raise Table::Error, 'missing Summary column' unless table.has?(H[:subject])
+
+          id_to_key = table.rows.to_h { |r| [table.value(r, H[:id]), table.value(r, H[:key])] }
+          issues = table.rows.map do |row|
+            parent = table.value(row, H[:parent_key]) || id_to_key[table.value(row, H[:parent])] || table.value(row, H[:parent])
+            resolved = Base.time(table.value(row, H[:resolved]))
+            labels = table.values(row, H[:labels]).flat_map { |l| Base.list(l, ' ') }
+            Base.issue(
+              'key' => table.value(row, H[:key]),
+              'subject' => table.value(row, H[:subject]),
+              'description' => table.raw(row, H[:description]),
+              'type' => table.value(row, H[:type]),
+              'status' => table.value(row, H[:status]),
+              'closed' => table.value(row, H[:status_category]).to_s.casecmp?('done') || !resolved.nil?,
+              'priority' => table.value(row, H[:priority]),
+              'assignee' => Base.person(name: table.value(row, H[:assignee]), login: table.value(row, H[:assignee_id])),
+              'author' => Base.person(name: table.value(row, H[:reporter]), login: table.value(row, H[:reporter_id])),
+              'start_date' => Base.date(table.value(row, H[:start])),
+              'due_date' => Base.date(table.value(row, H[:due])),
+              'estimated_hours' => Base.seconds_to_hours(table.value(row, H[:estimate])),
+              'milestone' => table.values(row, H[:fix_version]).first,
+              'category' => table.values(row, H[:component]).first || labels.first,
+              'labels' => labels,
+              'parent_key' => parent,
+              'created_on' => Base.time(table.value(row, H[:created])),
+              'updated_on' => Base.time(table.value(row, H[:updated])),
+              'closed_on' => resolved,
+              'comments' => table.values(row, H[:comment]).filter_map { |c| csv_comment(c) }
+            )
+          end
+          { 'source' => 'jira', 'issues' => issues.reject { |i| i['subject'].blank? } }
+        end
+
+        # "29/Nov/26 10:15 AM;<accountId or name>;body" — the body may itself contain ';'
+        def self.csv_comment(cell)
+          date, author, body = cell.to_s.split(';', 3)
+          created = Base.time(date)
+          return { 'body' => cell.to_s.strip } if created.nil? || body.nil?
+          return nil if body.strip.empty?
+
+          { 'author' => Base.person(login: author), 'created_on' => created, 'body' => body.strip }
+        end
+
+        # --- REST API v3 ---
+
+        FIELDS = %w[
+          summary description issuetype status priority assignee reporter created updated duedate
+          resolutiondate labels fixVersions components parent attachment timeoriginalestimate comment
+        ].freeze
+
+        def initialize(params, run)
+          host = params[:url].to_s.strip.sub(%r{\Ahttps?://}, '').sub(%r{/.*\z}, '')
+          token = ["#{params[:email].to_s.strip}:#{params[:api_key].to_s.strip}"].pack('m0')
+          @http = Http.new("https://#{host}", headers: { 'Authorization' => "Basic #{token}" })
+          @project_key = params[:project].to_s.strip.upcase
+          @web = "https://#{host}"
+          @run = run
+        end
+
+        def collect
+          project = @http.get_json("/rest/api/3/project/#{URI.encode_www_form_component(@project_key)}")
+          milestones = Array(project['versions']).map do |v|
+            { 'name' => v['name'], 'description' => v['description'], 'due_date' => Base.date(v['releaseDate']),
+              'closed' => v['released'] || v['archived'] ? true : false }
+          end
+
+          raw = []
+          token = nil
+          loop do
+            body = { 'jql' => %(project = "#{@project_key}" ORDER BY created ASC), 'maxResults' => 100, 'fields' => FIELDS }
+            body['nextPageToken'] = token if token
+            page = @http.post_json('/rest/api/3/search/jql', body)
+            raw.concat(Array(page['issues']))
+            @run.log("Jira: #{raw.size} issues")
+            token = page['nextPageToken']
+            break if token.nil? || page['isLast']
+          end
+
+          issues = raw.each_with_index.map do |i, n|
+            @run.progress(n, raw.size)
+            issue(i)
+          end
+          { 'source' => 'jira', 'project' => project['name'], 'issues' => issues, 'milestones' => milestones }
+        end
+
+        private
+
+        def issue(raw)
+          f = raw['fields'] || {}
+          attachments = attachments(raw['key'], f['attachment'])
+          media = attachments.to_h { |a| [a['jira_id'].to_s, a['filename']] }
+          labels = Array(f['labels'])
+          Base.issue(
+            'key' => raw['key'], 'subject' => f['summary'],
+            'description' => Adf.to_markdown(f['description'], media),
+            'type' => f.dig('issuetype', 'name'), 'status' => f.dig('status', 'name'),
+            'closed' => f.dig('status', 'statusCategory', 'key') == 'done',
+            'priority' => f.dig('priority', 'name'),
+            'assignee' => api_person(f['assignee']), 'author' => api_person(f['reporter']),
+            'due_date' => Base.date(f['duedate']),
+            'estimated_hours' => Base.seconds_to_hours(f['timeoriginalestimate']),
+            'milestone' => Array(f['fixVersions']).first&.dig('name'),
+            'category' => Array(f['components']).first&.dig('name') || labels.first,
+            'labels' => labels,
+            'parent_key' => f.dig('parent', 'key'),
+            'created_on' => Base.time(f['created']), 'updated_on' => Base.time(f['updated']),
+            'closed_on' => Base.time(f['resolutiondate']),
+            'url' => "#{@web}/browse/#{raw['key']}",
+            'comments' => comments(raw['key'], media),
+            'attachments' => attachments.map { |a| a.except('jira_id') }
+          )
+        end
+
+        def api_person(u)
+          return nil unless u
+
+          Base.person(name: u['displayName'], email: u['emailAddress'], login: u['accountId'])
+        end
+
+        def comments(key, media)
+          all = []
+          start = 0
+          loop do
+            page = @http.get_json("/rest/api/3/issue/#{key}/comment", 'startAt' => start, 'maxResults' => 100, 'orderBy' => 'created')
+            list = Array(page['comments'])
+            all.concat(list)
+            start += list.size
+            break if list.empty? || start >= page['total'].to_i
+          end
+          all.filter_map do |c|
+            body = Adf.to_markdown(c['body'], media)
+            next if body.strip.empty?
+
+            { 'author' => api_person(c['author']), 'created_on' => Base.time(c['created']), 'body' => body }
+          end
+        end
+
+        def attachments(key, list)
+          Array(list).filter_map do |a|
+            file = "jira-#{a['id']}"
+            @http.download("/rest/api/3/attachment/content/#{a['id']}", File.join(@run.files_dir, file))
+            { 'jira_id' => a['id'], 'filename' => a['filename'], 'file' => file, 'author' => api_person(a['author']),
+              'created_on' => Base.time(a['created']) }
+          rescue Http::Error => e
+            @run.log("#{key}: attachment #{a['filename']} skipped (#{e.message})")
+            nil
+          end
+        end
+      end
+    end
+  end
+end

@@ -1,0 +1,55 @@
+<% html_title l(:gb_mig_menu) %>
+<% if @run.busy? %>
+  <% content_for :header_tags do %><meta http-equiv="refresh" content="3"><% end %>
+<% end %>
+<%= render 'style' %>
+
+<h2>
+  <%= link_to l(:gb_mig_menu), greenboard_migrations_path %> &#187;
+  <%= RedmineGreenboard::Migration::Sources.name_of(@run['source']) %>（<%= @run['method'] == 'api' ? 'API' : 'CSV' %>）
+</h2>
+
+<p class="gb-mig-meta">
+  <span class="badge"><%= l(:"gb_mig_status_#{@run.status}") %></span>
+  <% if @run['origin'].present? %><span><%= @run['origin'] %></span><% end %>
+  <% if @run['project_name'].present? %><span><%= @run['project_name'] %></span><% end %>
+  <% if @run['issue_count'] %><span><%= l(:gb_mig_issue_count, count: @run['issue_count']) %></span><% end %>
+</p>
+
+<% case @run.status %>
+<% when 'ready' %>
+  <%= render 'mapping' %>
+<% when 'collecting', 'importing' %>
+  <% pr = @run['progress'] || {} %>
+  <p><%= l(:"gb_mig_busy_#{@run.status}") %></p>
+  <% if pr['total'].to_i.positive? %>
+    <%= progress_bar((pr['done'].to_f / pr['total'].to_f * 100).round, legend: "#{pr['done']} / #{pr['total']}") %>
+  <% end %>
+<% when 'done' %>
+  <% res = @run['result'] || {} %>
+  <div class="flash notice"><%= l(:gb_mig_done) %></div>
+  <table class="list gb-mig-result">
+    <tbody>
+      <% %w[issues comments attachments versions categories members skipped failed].each do |k| %>
+        <% next unless res[k].to_i.positive? %>
+        <tr><th><%= l(:"gb_mig_result_#{k}") %></th><td><%= res[k] %></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+  <% if @run['project_identifier'] && (project = Project.find_by(identifier: @run['project_identifier'])) %>
+    <p><%= link_to l(:gb_mig_open_issues, project: project.name), project_issues_path(project, set_filter: 1, status_id: '*', sort: 'id') %></p>
+  <% end %>
+<% when 'failed' %>
+  <div class="flash error"><%= l(:gb_mig_failed) %>: <%= @run['error'] %></div>
+  <% if @mapper %>
+    <p><%= l(:gb_mig_retry) %></p>
+    <%= render 'mapping' %>
+  <% end %>
+<% end %>
+
+<% log = Array(@run['log']) %>
+<% if log.any? %>
+  <h3><%= l(:gb_mig_log) %></h3>
+  <pre class="gb-mig-log"><% log.last(200).each do |e| %><%= format_time(Time.zone.parse(e['t'].to_s)) %>  <%= e['m'] %>
+<% end %></pre>
+<% end %>
