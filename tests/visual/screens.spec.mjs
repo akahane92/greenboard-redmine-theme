@@ -27,7 +27,7 @@ for (const screen of SCREENS) {
     const response = await page.goto(screen.path);
     expect(response.status(), `${screen.path} should load`).toBe(200);
     await page.waitForLoadState('networkidle');
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate('document.fonts.ready');
     // The theme decorates the page from JS (some steps on a short timer); let those settle.
     await page.clock.runFor(4000);
     await page.waitForLoadState('networkidle');

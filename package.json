@@ -7,7 +7,7 @@
     "build": "sh src/build.sh",
     "lint": "npm run lint:css && npm run lint:js",
     "lint:css": "stylelint \"src/css/*.css\"",
-    "lint:js": "eslint src/js"
+    "lint:js": "eslint ."
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

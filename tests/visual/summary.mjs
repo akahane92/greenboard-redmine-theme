@@ -3,6 +3,7 @@
 // and the pull request comment.
 //   node tests/visual/summary.mjs <results.json> <artifact url>
 import fs from 'node:fs';
+import { stripVTControlCharacters } from 'node:util';
 
 const [resultsPath = 'test-results/results.json', artifactUrl = ''] = process.argv.slice(2);
 
@@ -22,7 +23,7 @@ function walk(suite) {
       total += 1;
       const result = t.results?.[t.results.length - 1];
       if (!result || result.status === 'passed' || result.status === 'skipped') continue;
-      const message = (result.error?.message || result.errors?.[0]?.message || '').replace(/\u001b\[[0-9;]*m/g, '');
+      const message = stripVTControlCharacters(result.error?.message || result.errors?.[0]?.message || '');
       const changed = /Screenshot comparison failed|screenshot/i.test(message);
       const pixels = message.match(/(\d+) pixels \(ratio ([\d.]+)/);
       const detail = changed
