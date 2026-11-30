@@ -113,7 +113,7 @@ body.controller-issues #content > h2 {
 #issue-form :is(input, select):not([type=checkbox]):not([type=radio]):not([type=file]):not(.filename):focus,
 #bulk_edit_form :is(input, select):not([type=checkbox]):not([type=radio]):focus {
   outline: none;
-  border-color: var(--gb-primary);
+  border-color: var(--gb-focus-color);
   box-shadow: var(--f-focus);
 }
 #issue-form :is(input, select):disabled,
@@ -520,8 +520,8 @@ body.controller-issues #content > h2 {
 }
 #issue-form .gb-drop__btn:hover { color: var(--f-link); border-color: var(--gb-primary); }
 #issue-form .gb-drop:has(> input.file_selector:focus-visible) .gb-drop__btn {
-  border-color: var(--gb-primary);
-  box-shadow: var(--f-focus);
+  border-color: var(--gb-focus-color);
+  box-shadow: var(--gb-focus-ring);
 }
 #issue-form .gb-drop__limit {
   flex: 0 0 100%;
@@ -581,7 +581,7 @@ body.controller-issues #content > h2 {
 }
 #issue-form .attachments_fields input.description::placeholder { color: var(--f-muted); }
 #issue-form .attachments_fields input.description:hover { border-color: var(--f-bs); }
-#issue-form .attachments_fields input.description:focus { outline: none; background: var(--gb-surface); border-color: var(--gb-primary); box-shadow: var(--f-focus); }
+#issue-form .attachments_fields input.description:focus { outline: none; background: var(--gb-surface); border-color: var(--gb-focus-color); box-shadow: var(--f-focus); }
 #issue-form .attachments_fields a.remove-upload {
   flex: none;
   display: inline-flex;
@@ -719,7 +719,7 @@ body.controller-issues #content > h2 {
 }
 #issue-form fieldset.gb-collapsible.gb-collapsed > legend::before { transform: rotate(-45deg); margin-bottom: 0; }
 #issue-form fieldset.gb-collapsible > legend:hover { color: var(--f-link); }
-#issue-form fieldset.gb-collapsible > legend:focus-visible { outline: none; box-shadow: var(--f-focus); }
+#issue-form fieldset.gb-collapsible > legend:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 #issue-form fieldset.gb-collapsible > legend .gb-legend-hint { font-size: 12px; font-weight: 400; color: var(--f-muted); }
 #issue-form#issue-form fieldset.gb-collapsible.gb-collapsed > :not(legend) { display: none; }
 #issue-form fieldset.gb-collapsible.gb-collapsed > legend { margin-bottom: 0; }
@@ -778,7 +778,7 @@ body.controller-issues #content > h2 {
 #issue-form .gb-form-actions input[type=submit]:hover,
 #bulk_edit_form .gb-form-actions input[type=submit]:hover { background-color: var(--f-hover); border-color: var(--f-hover); }
 #issue-form .gb-form-actions input[type=submit]:focus-visible,
-#bulk_edit_form .gb-form-actions input[type=submit]:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--gb-surface), 0 0 0 4px var(--gb-primary); }
+#bulk_edit_form .gb-form-actions input[type=submit]:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 /* secondary submit (連続作成) */
 #issue-form .gb-form-actions input[type=submit][name=continue] {
   color: var(--gb-text);

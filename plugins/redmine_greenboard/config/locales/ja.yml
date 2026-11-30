@@ -158,6 +158,7 @@ ja:
   gb_colors_color: 色
   gb_colors_reset: 元の色に戻す
   gb_colors_modified: 変更済み
+  gb_colors_low_contrast: 文字が読みにくい色です
   gb_colors_pick_label: "%{name} の色"
   gb_colors_hex_label: "%{name} のカラーコード（例: #4488c5）"
   gb_colors_reset_label: "%{name} の色を元に戻す"

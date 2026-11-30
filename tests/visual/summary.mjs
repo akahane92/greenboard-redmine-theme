@@ -7,6 +7,16 @@ import { stripVTControlCharacters } from 'node:util';
 
 const [resultsPath = 'test-results/results.json', artifactUrl = ''] = process.argv.slice(2);
 
+// Playwright project name (tests/visual/playwright.config.mjs) -> the 幅・配色 column.
+const PROJECT_LABELS = {
+  phone: '375px',
+  tablet: '768px',
+  laptop: '1024px',
+  desktop: '1280px',
+  'phone-dark': '375px ダーク',
+  'desktop-dark': '1280px ダーク',
+};
+
 const rows = [];
 let total = 0;
 let report = null;
@@ -24,12 +34,15 @@ function walk(suite) {
       const result = t.results?.[t.results.length - 1];
       if (!result || result.status === 'passed' || result.status === 'skipped') continue;
       const message = stripVTControlCharacters(result.error?.message || result.errors?.[0]?.message || '');
+      const missing = /A snapshot doesn't exist/.test(message);
       const changed = /Screenshot comparison failed|screenshot/i.test(message);
       const pixels = message.match(/(\d+) pixels \(ratio ([\d.]+)/);
-      const detail = changed
+      const detail = missing
+        ? '基準画像がありません（update baselines で作成してください）'
+        : changed
         ? (pixels ? `見た目が変わりました（${pixels[1]} px、${(Number(pixels[2]) * 100).toFixed(2)}%）` : '見た目が変わりました')
         : message.split('\n')[0].slice(0, 160);
-      rows.push(`| ${spec.title} | ${t.projectName === 'phone' ? '375px' : '1280px'} | ${detail} |`);
+      rows.push(`| ${spec.title} | ${PROJECT_LABELS[t.projectName] || t.projectName} | ${detail} |`);
     }
   }
   for (const child of suite.suites || []) walk(child);
@@ -42,7 +55,7 @@ if (!report) {
 } else if (rows.length === 0) {
   lines.push(`主要画面 ${total} 枚に見た目の変化はありません。`);
 } else {
-  lines.push(`主要画面 ${total} 枚のうち ${rows.length} 枚に変化がありました。`, '', '| 画面 | 幅 | 内容 |', '|---|---|---|', ...rows, '');
+  lines.push(`主要画面 ${total} 枚のうち ${rows.length} 枚に変化がありました。`, '', '| 画面 | 幅・配色 | 内容 |', '|---|---|---|', ...rows, '');
   lines.push(
     artifactUrl
       ? `比較画像（基準・今回・差分）は [visual-report](${artifactUrl}) をダウンロードし、\`index.html\` を開くと確認できます。`

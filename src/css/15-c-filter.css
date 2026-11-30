@@ -260,7 +260,7 @@
 #query_form_with_buttons > p.buttons > a.icon-edit:hover { background: var(--gb-primary-soft); }
 #query_form_with_buttons > p.buttons > a.icon-del { color: var(--gb-danger); }
 #query_form_with_buttons > p.buttons > a.icon-del:hover { background: var(--gb-danger-soft); }
-#query_form_with_buttons > p.buttons > a:focus-visible { outline: none; box-shadow: var(--gb-focus); }
+#query_form_with_buttons > p.buttons > a:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 
 /* ---------- 600–899px: filter rows wrap (label row, then operator / values) ---------- */
 @media screen and (max-width: 899.98px) {
