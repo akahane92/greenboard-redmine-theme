@@ -1,0 +1,19 @@
+---
+# English counterpart of ja.yml's wording: the theme and the plugin call Redmine's versions
+# "milestones", so the core labels follow (refs #26). Same keys as the version lines in ja.yml.
+en:
+  field_fixed_version: Milestone
+  field_default_version: Default milestone
+  label_version: Milestone
+  label_version_new: New milestone
+  label_version_plural: Milestones
+  label_close_versions: Close completed milestones
+  label_show_completed_versions: Show completed milestones
+  label_completed_versions: Completed milestones
+  label_attribute_of_fixed_version: "Milestone's %{name}"
+  label_version_and_files: Milestones (%{count}) and Files
+  label_issue_fixed_version_updated: Milestone updated
+  notice_unable_delete_version: Unable to delete milestone.
+  permission_manage_versions: Manage milestones
+  error_can_not_reopen_issue_on_closed_version: 'An issue assigned to a closed milestone cannot be reopened'
+  label_roadmap_no_issues: No issues for this milestone
