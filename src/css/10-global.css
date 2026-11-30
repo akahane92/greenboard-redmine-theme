@@ -970,7 +970,9 @@ div + .drdn-items { border-top: 1px solid var(--gb-border); margin-top: 6px; pad
 }
 .drdn-content .autocomplete:focus { border-color: var(--gb-primary); background: var(--gb-surface); }
 
-/* context menu (right click on issue rows): position, z-index and font size are core context_menu.css's */
+/* context menu (right click on issue rows): position and font size are core context_menu.css's; core's
+   z-index 40 would put it under the nav (100) and the top bar (110), so it sits at the dropdown level */
+#context-menu { z-index: var(--gb-z-dropdown); }
 body #context-menu ul { width: 200px; padding: 4px; box-sizing: border-box; }
 body #context-menu li {
   border: 0;
@@ -1039,7 +1041,7 @@ body #context-menu hr, body #context-menu li.separator { height: 1px; background
 /* tooltips */
 .ui-tooltip, .ui-tooltip.ui-widget-content {
   background: var(--gb-tooltip-bg);
-  color: var(--gb-on-accent);
+  color: var(--gb-on-tooltip);
   font-size: var(--gb-fs-sm);
   line-height: 1.5;
   border: 0;

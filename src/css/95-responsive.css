@@ -161,7 +161,7 @@
     overscroll-behavior: contain;
     /* a quiet scrollbar that belongs to the dark panel (the default light track stood out) */
     scrollbar-width: thin;
-    scrollbar-color: var(--gb-nav-tint-22) transparent;
+    scrollbar-color: var(--gb-nav-scrollbar) transparent;
     padding: 0 0 24px;
     background: var(--gb-nav-bg);
     color: var(--gb-nav-text);
@@ -234,7 +234,7 @@
     gap: 10px;
     margin-top: 8px;
     padding: 8px 16px;
-    border-top: 1px solid var(--gb-nav-tint-08);
+    border-top: 1px solid var(--gb-nav-divider);
   }
   html body .flyout-menu .flyout-menu__avatar a { height: auto; line-height: 1.4; }
   html body .flyout-menu .flyout-menu__avatar a:first-child { width: auto; line-height: 0; }
@@ -289,7 +289,7 @@
   html body .flyout-menu .flyout-menu__sidebar #sidebar-wrapper {
     margin: 8px 0 0;
     padding: 0 16px 8px;
-    border-top: 1px solid var(--gb-nav-tint-08);
+    border-top: 1px solid var(--gb-nav-divider);
     border-radius: 0;
     background: transparent;
     color: var(--gb-nav-text);
@@ -437,12 +437,12 @@
   html body .flyout-menu #sidebar-wrapper a { border: 0; }
   html body .flyout-menu #sidebar-wrapper h3 :is(.gb-wiki-tree-count, .gb-wiki-count, .gb-count) {
     margin-left: 6px;
-    background: var(--gb-nav-tint-12);
+    background: var(--gb-nav-fill);
     color: var(--gb-nav-text);
   }
   /* wiki page tree (65-wiki): dark rows like the menu, current page marked like the selected menu item */
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section { margin: 4px 0 0; padding: 0; border: 0; }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree { border-color: var(--gb-nav-tint-12); }
+  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree { border-color: var(--gb-nav-fill); }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row {
     display: flex;
     align-items: center;
@@ -482,7 +482,7 @@
     background: transparent;
     color: var(--gb-nav-text);
   }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-toggle:hover { background: var(--gb-nav-tint-08); }
+  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-toggle:hover { background: var(--gb-nav-divider); }
   html body .flyout-menu .contextual { float: none; }
   /* sections whose menu ended up empty (the profile links live in the top bar's user menu);
      marked by 95-responsive.js because :has() cannot be nested */
@@ -1500,7 +1500,7 @@
     border: 0;
     border-radius: 12px 12px 0 0;
     background: var(--gb-surface);
-    box-shadow: 0 -8px 32px var(--gb-shade-sheet);
+    box-shadow: 0 -8px 32px var(--gb-shadow-color-sheet);
     overscroll-behavior: contain;
   }
   html body #content #update.gb-compact #issue-form .box {

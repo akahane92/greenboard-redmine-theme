@@ -244,7 +244,7 @@ table.list.issues > tbody > tr.group > td.buttons { background: var(--gb-surface
 .autoscroll.gb-hscroll > table.list.issues > thead > tr > th.buttons,
 .autoscroll.gb-hscroll > table.list.issues > tbody > tr > td.buttons {
   border-left: 1px solid var(--gb-border);
-  box-shadow: -8px 0 8px -8px var(--gb-shade-row);
+  box-shadow: -8px 0 8px -8px var(--gb-shadow-color-edge);
 }
 .autoscroll.gb-hscroll.gb-hscroll-end > table.list.issues > thead > tr > th.buttons,
 .autoscroll.gb-hscroll.gb-hscroll-end > table.list.issues > tbody > tr > td.buttons { box-shadow: none; }

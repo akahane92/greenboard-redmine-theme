@@ -55,39 +55,47 @@
   --gb-overlay: rgba(20, 30, 27, .45);
   --gb-tooltip-bg: #2f3a37;
 
-  /* ---- added for #10: every colour the feature files used to write raw (stylelint bans raw colours outside this file) ---- */
-  --gb-on-accent: #fff;              /* text / icons on a filled colour: primary & danger buttons, avatars, pills, tooltips */
-  --gb-nav-hover: #283633;           /* dark nav: hover behind the brand and the collapse toggle */
-  --gb-nav-text-active: #fff;        /* dark nav: hovered / current item text */
-  --gb-nav-text-muted: rgba(207, 224, 218, .62); /* dark nav: section labels (nav text at 62%) */
-  --gb-nav-tint-04: rgba(255, 255, 255, .04); /* white tints over the dark nav (hover fills, dividers, scrollbars) */
-  --gb-nav-tint-06: rgba(255, 255, 255, .06);
-  --gb-nav-tint-08: rgba(255, 255, 255, .08);
-  --gb-nav-tint-12: rgba(255, 255, 255, .12);
-  --gb-nav-tint-20: rgba(255, 255, 255, .2);
-  --gb-nav-tint-22: rgba(255, 255, 255, .22);
-  --gb-tooltip-underline: rgba(255, 255, 255, .5);
-  --gb-selection: rgba(63, 174, 138, .25);       /* ::selection */
-  --gb-toast-hover: rgba(20, 85, 63, .08);
-  --gb-surface-glass: rgba(255, 255, 255, .96);  /* sticky action bar over a blurred form */
+  --gb-on-accent: #fff;  /* text / icons on a filled colour: primary & danger buttons, avatars, pills */
+  --gb-on-tooltip: var(--gb-on-accent); /* text on --gb-tooltip-bg */
+  --gb-tooltip-underline: color-mix(in srgb, var(--gb-on-tooltip) 50%, transparent);
+  --gb-selection: color-mix(in srgb, var(--gb-primary) 25%, transparent); /* ::selection */
+  --gb-toast-hover: color-mix(in srgb, var(--gb-success-text) 8%, transparent);
+  --gb-surface-glass: color-mix(in srgb, var(--gb-surface) 96%, transparent); /* sticky action bar over a blurred form */
+
+  /* ---- dark navigation (left nav, top-bar brand, phone drawer) ---- */
+  --gb-nav-hover: #283633;            /* hover behind the brand and the collapse toggle */
+  --gb-nav-text-active: #fff;         /* hovered / current item text */
+  --gb-nav-text-muted: color-mix(in srgb, var(--gb-nav-text) 62%, transparent); /* section labels */
+  --gb-nav-hover-subtle: rgba(255, 255, 255, .04); /* project row hover */
+  --gb-nav-hover-bg: rgba(255, 255, 255, .06);     /* item hover */
+  --gb-nav-divider: rgba(255, 255, 255, .08);
+  --gb-nav-fill: rgba(255, 255, 255, .12);         /* drawer search field, tree frame */
+  --gb-nav-scrollbar: rgba(255, 255, 255, .2);
+
+  /* ---- shadow colours (composed into box-shadow / gradient fades) ---- */
+  --gb-shadow-color-sticky: rgba(15, 23, 42, .22); /* shadow cast by a sticky table column */
+  --gb-shadow-color-scroll: rgba(20, 40, 34, .10); /* scroll fades, lifted board column */
+  --gb-shadow-color-edge: rgba(0, 0, 0, .12);      /* sticky list column, editor toolbar fade */
+  --gb-shadow-color-raised: rgba(0, 0, 0, .06);
+  --gb-shadow-color-sheet: rgba(20, 30, 27, .18);  /* bottom sheet on phones */
+  --gb-mask: #000;                                 /* mask-image gradients: only the alpha counts */
+
+  /* ---- page-specific surfaces ---- */
   --gb-cal-nonworking: #fbfcfc;
-  --gb-gantt-progress-bg: rgba(68, 136, 197, .30);
-  --gb-shade-edge: rgba(15, 23, 42, .22);   /* shadow cast by a sticky table column */
-  --gb-shade-scroll: rgba(20, 40, 34, .10); /* scroll fades, lifted board column */
-  --gb-shade-row: rgba(0, 0, 0, .12);
-  --gb-shade-xs: rgba(0, 0, 0, .06);
-  --gb-shade-sheet: rgba(20, 30, 27, .18);  /* bottom sheet on phones */
-  --gb-mask: #000;                          /* mask-image gradients: only the alpha counts */
-  /* diff / search highlight */
+  --gb-gantt-progress-bg: color-mix(in srgb, var(--gb-st-2) 30%, transparent);
+
+  /* ---- diff / search highlight ---- */
   --gb-diff-ins-bg: #dff5ea;
   --gb-diff-del-bg: #fde4e1;
-  --gb-diff-del-line: rgba(143, 42, 42, .5);
-  /* code: inline code text and the syntax highlight palette */
+  --gb-diff-del-line: color-mix(in srgb, var(--gb-danger-text) 50%, transparent);
+
+  /* ---- code: inline code text and the syntax highlight palette ---- */
   --gb-code-inline: #b3404a;
   --gb-code-keyword: #8250df;
   --gb-code-string: #0a6e4f;
   --gb-code-number: #b35900;
-  --gb-code-name: #2f6fb0;
+  --gb-code-name: var(--gb-info);
+
   /* print: always black on white paper */
   --gb-print-paper: #fff;
   --gb-print-ink: #000;
@@ -227,7 +235,7 @@ a.wiki-anchor:hover { color: var(--gb-text) !important; }
 
 /* core: `.tooltip span.tip a { color: #169 !important }` — tooltips are dark cards in the theme */
 .controller-calendars #content ul.cal .tooltip:hover span.tip a,
-.controller-gantts #content .tooltip:hover span.tip a { color: var(--gb-on-accent) !important; }
+.controller-gantts #content .tooltip:hover span.tip a { color: var(--gb-on-tooltip) !important; }
 
 /* core responsive.css: the gantt subject column is forced to 60% (!important) on phones */
 @media screen and (max-width: 480px) {
@@ -1210,7 +1218,9 @@ div + .drdn-items { border-top: 1px solid var(--gb-border); margin-top: 6px; pad
 }
 .drdn-content .autocomplete:focus { border-color: var(--gb-primary); background: var(--gb-surface); }
 
-/* context menu (right click on issue rows): position, z-index and font size are core context_menu.css's */
+/* context menu (right click on issue rows): position and font size are core context_menu.css's; core's
+   z-index 40 would put it under the nav (100) and the top bar (110), so it sits at the dropdown level */
+#context-menu { z-index: var(--gb-z-dropdown); }
 body #context-menu ul { width: 200px; padding: 4px; box-sizing: border-box; }
 body #context-menu li {
   border: 0;
@@ -1279,7 +1289,7 @@ body #context-menu hr, body #context-menu li.separator { height: 1px; background
 /* tooltips */
 .ui-tooltip, .ui-tooltip.ui-widget-content {
   background: var(--gb-tooltip-bg);
-  color: var(--gb-on-accent);
+  color: var(--gb-on-tooltip);
   font-size: var(--gb-fs-sm);
   line-height: 1.5;
   border: 0;
@@ -2091,7 +2101,7 @@ label.error + * .jstBlock:focus-within { box-shadow: var(--gb-focus-danger); }
   align-self: stretch;
   width: 6px;
   margin: -6px -6px -6px 0;
-  background: linear-gradient(to right, var(--gb-shade-row), transparent);
+  background: linear-gradient(to right, var(--gb-shadow-color-edge), transparent);
   pointer-events: none;
 }
 
@@ -3497,7 +3507,7 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
     overflow-x: hidden;
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: var(--gb-nav-tint-20) transparent;
+    scrollbar-color: var(--gb-nav-scrollbar) transparent;
     z-index: var(--gb-z-nav);
     box-sizing: border-box;
   }
@@ -3517,11 +3527,11 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
     font-size: var(--gb-fs-md);
     line-height: 1.35;
     text-decoration: none;
-    border-bottom: 1px solid var(--gb-nav-tint-08);
+    border-bottom: 1px solid var(--gb-nav-divider);
     box-sizing: border-box;
     white-space: nowrap;
   }
-  #main-menu a.gb-nav-project:hover { background: var(--gb-nav-tint-04); color: var(--gb-nav-text-active); text-decoration: none; }
+  #main-menu a.gb-nav-project:hover { background: var(--gb-nav-hover-subtle); color: var(--gb-nav-text-active); text-decoration: none; }
   #main-menu a.gb-nav-project:focus-visible { box-shadow: var(--gb-focus-ring-inset); border-radius: 0; }
   #main-menu .gb-proj-avatar { width: 28px; height: 28px; border-radius: 6px; font-size: 14px; }
   #main-menu .gb-nav-project .gb-label { overflow: hidden; text-overflow: ellipsis; }
@@ -3576,7 +3586,7 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
     opacity: .85;
   }
   #main-menu > ul > li > a .gb-label { overflow: hidden; text-overflow: ellipsis; }
-  #main-menu > ul > li > a:hover { background: var(--gb-nav-tint-06); color: var(--gb-nav-text-active); text-decoration: none; }
+  #main-menu > ul > li > a:hover { background: var(--gb-nav-hover-bg); color: var(--gb-nav-text-active); text-decoration: none; }
   #main-menu > ul > li > a:focus-visible { box-shadow: var(--gb-focus-ring); }
   #main-menu > ul > li > a.selected,
   #main-menu > ul > li > a.selected:hover {
@@ -3684,7 +3694,7 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
     background: var(--gb-nav-bg);
     color: var(--gb-nav-text);
     border: 0;
-    border-top: 1px solid var(--gb-nav-tint-08);
+    border-top: 1px solid var(--gb-nav-divider);
     border-radius: 0;
     font-size: var(--gb-fs-sm);
     font-weight: var(--gb-fw-medium);
@@ -4167,7 +4177,7 @@ table.list.issues > tbody > tr.group > td.buttons { background: var(--gb-surface
 .autoscroll.gb-hscroll > table.list.issues > thead > tr > th.buttons,
 .autoscroll.gb-hscroll > table.list.issues > tbody > tr > td.buttons {
   border-left: 1px solid var(--gb-border);
-  box-shadow: -8px 0 8px -8px var(--gb-shade-row);
+  box-shadow: -8px 0 8px -8px var(--gb-shadow-color-edge);
 }
 .autoscroll.gb-hscroll.gb-hscroll-end > table.list.issues > thead > tr > th.buttons,
 .autoscroll.gb-hscroll.gb-hscroll-end > table.list.issues > tbody > tr > td.buttons { box-shadow: none; }
@@ -5413,7 +5423,7 @@ body.controller-issues.action-show div#sticky-issue-header {
   border: 0;
   border-bottom: 1px solid var(--gb-border);
   border-radius: 0;
-  box-shadow: 0 2px 4px var(--gb-shade-xs);
+  box-shadow: 0 2px 4px var(--gb-shadow-color-raised);
   font-size: var(--gb-fs-md);
 }
 body.controller-issues.action-show div#sticky-issue-header .issue-heading { display: inline-flex; align-items: center; gap: 8px; margin-right: 4px; color: var(--gb-text-2); font-size: 13px; font-weight: var(--gb-fw-medium); }
@@ -7639,8 +7649,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .subject .value a { --gb-sel-link: var(--gb-text); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-foot,
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due,
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-project,
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-project a { color: var(--gb-text-2); }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-project { color: var(--gb-text-2); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-today { color: var(--gb-warning); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-overdue { color: var(--gb-danger); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio { color: var(--gb-text); }
@@ -8170,11 +8179,11 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 }
 .controller-issues_panel #content form.gb-board-frame::before {
   left: calc(-1 * var(--gb-board-gap));
-  background: linear-gradient(to right, var(--gb-shade-scroll), transparent);
+  background: linear-gradient(to right, var(--gb-shadow-color-scroll), transparent);
 }
 .controller-issues_panel #content form.gb-board-frame::after {
   right: calc(-1 * var(--gb-board-gap));
-  background: linear-gradient(to left, var(--gb-shade-scroll), transparent);
+  background: linear-gradient(to left, var(--gb-shadow-color-scroll), transparent);
 }
 .controller-issues_panel #content form.gb-board-frame--more-left::before,
 .controller-issues_panel #content form.gb-board-frame--more-right::after { opacity: 1; }
@@ -8291,7 +8300,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
     background: var(--gb-surface-2);
     border: 1px solid var(--gb-border);
     border-radius: var(--gb-radius);
-    box-shadow: inset 0 3px 0 var(--gb-st-x, var(--gb-st-6)), 0 2px 6px var(--gb-shade-scroll);
+    box-shadow: inset 0 3px 0 var(--gb-st-x, var(--gb-st-6)), 0 2px 6px var(--gb-shadow-color-scroll);
     color: var(--gb-text);
     font-size: 13px;
     font-weight: var(--gb-fw-bold);
@@ -13051,11 +13060,11 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   border: 0;
   border-radius: var(--gb-radius);
   background: var(--gb-tooltip-bg);
-  color: var(--gb-on-accent);
+  color: var(--gb-on-tooltip);
   box-shadow: var(--gb-shadow-md);
 }
 .controller-calendars #content ul.cal .tooltip:hover span.tip a { text-decoration: underline; text-decoration-color: var(--gb-tooltip-underline); text-underline-offset: 2px; } /* link colour: 05-core-important.css (core sets #169 !important) */
-.controller-calendars #content ul.cal .tooltip:hover span.tip strong { color: var(--gb-on-accent); font-weight: var(--gb-fw-bold); }
+.controller-calendars #content ul.cal .tooltip:hover span.tip strong { color: var(--gb-on-tooltip); font-weight: var(--gb-fw-bold); }
 .controller-calendars #content ul.cal .tooltip:hover span.tip .avatar { display: none; }
 /* legend */
 .controller-calendars #content p.legend.cal {
@@ -13203,11 +13212,11 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   border: 0;
   border-radius: var(--gb-radius);
   background: var(--gb-tooltip-bg);
-  color: var(--gb-on-accent);
+  color: var(--gb-on-tooltip);
   box-shadow: var(--gb-shadow-md);
 }
 .controller-gantts #content .tooltip:hover span.tip a { text-decoration: underline; text-decoration-color: var(--gb-tooltip-underline); text-underline-offset: 2px; } /* link colour: 05-core-important.css (core sets #169 !important) */
-.controller-gantts #content .tooltip:hover span.tip strong { color: var(--gb-on-accent); }
+.controller-gantts #content .tooltip:hover span.tip strong { color: var(--gb-on-tooltip); }
 .controller-gantts #content .tooltip:hover span.tip .avatar { display: none; }
 /* relation arrows keep core geometry; only tone them down */
 .controller-gantts #content #gantt_draw_area path { stroke-opacity: .7; }
@@ -13766,7 +13775,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 .controller-timelog .gb-report-scroll { padding-left: 0; padding-right: 0; }
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report th.total,
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report td:last-child {
-  box-shadow: inset 1px 0 0 var(--gb-border), -10px 0 10px -6px var(--gb-shade-edge);
+  box-shadow: inset 1px 0 0 var(--gb-border), -10px 0 10px -6px var(--gb-shadow-color-sticky);
 }
 .controller-timelog #time-report.gb-report--c2 th:first-child,
 .controller-timelog #time-report.gb-report--c2 td:first-child {
@@ -13793,12 +13802,12 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 .controller-timelog #time-report.gb-report--c2 thead th:nth-child(2) { background: var(--gb-surface-2); }
 .controller-timelog .gb-report-scroll.gb-scrolled #time-report.gb-report--c2 th:nth-child(2),
 .controller-timelog .gb-report-scroll.gb-scrolled #time-report.gb-report--c2 td:nth-child(2) {
-  box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-shade-edge);
+  box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-shadow-color-sticky);
 }
 
 .controller-timelog .gb-report-scroll.gb-scrolled #time-report:not(.gb-report--c2) th:first-child,
 .controller-timelog .gb-report-scroll.gb-scrolled #time-report:not(.gb-report--c2) td:first-child {
-  box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-shade-edge);
+  box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-shadow-color-sticky);
 }
 
 /* gantt: label of an issue without a bar (no dates) reads as secondary */
@@ -14201,11 +14210,11 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-timelog #time-report tr.total td:last-child { box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2); }
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report th.total,
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report td:last-child {
-  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px var(--gb-shade-edge);
+  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px var(--gb-shadow-color-sticky);
 }
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report thead th.total,
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report tr.total td:last-child {
-  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px var(--gb-shade-edge);
+  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px var(--gb-shadow-color-sticky);
 }
 /* phones: the pinned user column is wide enough for a full name (「プレビュー 確認用」 was cut) */
 @media screen and (max-width: 599px) {
@@ -14300,7 +14309,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   .controller-timelog #content #time-report.gb-report--grp tr.total td:nth-child(2) { background: var(--gb-surface-2); }
   .controller-timelog #content #time-report.gb-report--grp tr.subtotal td:nth-child(2) { background: var(--gb-surface); }
   .controller-timelog .gb-report-scroll.gb-scrolled #time-report.gb-report--grp :is(th, td):nth-child(2) {
-    box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-shade-edge);
+    box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-shadow-color-sticky);
   }
   .controller-timelog #time-report.gb-report--grp .gb-report-grp { display: inline; }
   .controller-timelog #time-report.gb-report--grp td.gb-report-grp-cell { white-space: normal; }
@@ -14323,7 +14332,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
     right: 0;
     z-index: 2;
     box-sizing: border-box;
-    width: 56px;
+    width: 56px !important; /* beats the inline width:20% and `#time-report th.total { width: auto !important }` */
     min-width: 56px;
     max-width: 56px;
     padding-left: 4px;
@@ -14335,11 +14344,11 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   .controller-timelog #content #time-report.gb-report--grp tr.total td:last-child { box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2); }
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp th.total,
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp td:last-child {
-    box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px var(--gb-shade-edge);
+    box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px var(--gb-shadow-color-sticky);
   }
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp thead th.total,
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp tr.total td:last-child {
-    box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px var(--gb-shade-edge);
+    box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px var(--gb-shadow-color-sticky);
   }
 }
 
@@ -18601,7 +18610,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
     overscroll-behavior: contain;
     /* a quiet scrollbar that belongs to the dark panel (the default light track stood out) */
     scrollbar-width: thin;
-    scrollbar-color: var(--gb-nav-tint-22) transparent;
+    scrollbar-color: var(--gb-nav-scrollbar) transparent;
     padding: 0 0 24px;
     background: var(--gb-nav-bg);
     color: var(--gb-nav-text);
@@ -18674,7 +18683,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
     gap: 10px;
     margin-top: 8px;
     padding: 8px 16px;
-    border-top: 1px solid var(--gb-nav-tint-08);
+    border-top: 1px solid var(--gb-nav-divider);
   }
   html body .flyout-menu .flyout-menu__avatar a { height: auto; line-height: 1.4; }
   html body .flyout-menu .flyout-menu__avatar a:first-child { width: auto; line-height: 0; }
@@ -18729,7 +18738,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
   html body .flyout-menu .flyout-menu__sidebar #sidebar-wrapper {
     margin: 8px 0 0;
     padding: 0 16px 8px;
-    border-top: 1px solid var(--gb-nav-tint-08);
+    border-top: 1px solid var(--gb-nav-divider);
     border-radius: 0;
     background: transparent;
     color: var(--gb-nav-text);
@@ -18877,12 +18886,12 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
   html body .flyout-menu #sidebar-wrapper a { border: 0; }
   html body .flyout-menu #sidebar-wrapper h3 :is(.gb-wiki-tree-count, .gb-wiki-count, .gb-count) {
     margin-left: 6px;
-    background: var(--gb-nav-tint-12);
+    background: var(--gb-nav-fill);
     color: var(--gb-nav-text);
   }
   /* wiki page tree (65-wiki): dark rows like the menu, current page marked like the selected menu item */
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section { margin: 4px 0 0; padding: 0; border: 0; }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree { border-color: var(--gb-nav-tint-12); }
+  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree { border-color: var(--gb-nav-fill); }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row {
     display: flex;
     align-items: center;
@@ -18922,7 +18931,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
     background: transparent;
     color: var(--gb-nav-text);
   }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-toggle:hover { background: var(--gb-nav-tint-08); }
+  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-toggle:hover { background: var(--gb-nav-divider); }
   html body .flyout-menu .contextual { float: none; }
   /* sections whose menu ended up empty (the profile links live in the top bar's user menu);
      marked by 95-responsive.js because :has() cannot be nested */
@@ -19940,7 +19949,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
     border: 0;
     border-radius: 12px 12px 0 0;
     background: var(--gb-surface);
-    box-shadow: 0 -8px 32px var(--gb-shade-sheet);
+    box-shadow: 0 -8px 32px var(--gb-shadow-color-sheet);
     overscroll-behavior: contain;
   }
   html body #content #update.gb-compact #issue-form .box {

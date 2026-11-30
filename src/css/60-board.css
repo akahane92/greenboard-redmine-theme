@@ -403,8 +403,7 @@
 .controller-issues_panel #content .issue-card > div.context-menu-selection .subject .value a { --gb-sel-link: var(--gb-text); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-foot,
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due,
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-project,
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-project a { color: var(--gb-text-2); }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-project { color: var(--gb-text-2); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-today { color: var(--gb-warning); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-overdue { color: var(--gb-danger); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio { color: var(--gb-text); }
@@ -934,11 +933,11 @@
 }
 .controller-issues_panel #content form.gb-board-frame::before {
   left: calc(-1 * var(--gb-board-gap));
-  background: linear-gradient(to right, var(--gb-shade-scroll), transparent);
+  background: linear-gradient(to right, var(--gb-shadow-color-scroll), transparent);
 }
 .controller-issues_panel #content form.gb-board-frame::after {
   right: calc(-1 * var(--gb-board-gap));
-  background: linear-gradient(to left, var(--gb-shade-scroll), transparent);
+  background: linear-gradient(to left, var(--gb-shadow-color-scroll), transparent);
 }
 .controller-issues_panel #content form.gb-board-frame--more-left::before,
 .controller-issues_panel #content form.gb-board-frame--more-right::after { opacity: 1; }
@@ -1055,7 +1054,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
     background: var(--gb-surface-2);
     border: 1px solid var(--gb-border);
     border-radius: var(--gb-radius);
-    box-shadow: inset 0 3px 0 var(--gb-st-x, var(--gb-st-6)), 0 2px 6px var(--gb-shade-scroll);
+    box-shadow: inset 0 3px 0 var(--gb-st-x, var(--gb-st-6)), 0 2px 6px var(--gb-shadow-color-scroll);
     color: var(--gb-text);
     font-size: 13px;
     font-weight: var(--gb-fw-bold);

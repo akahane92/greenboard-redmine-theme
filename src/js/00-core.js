@@ -15,14 +15,24 @@
   // unlayered, it would beat every theme layer. This script runs in <head> before the first paint, so it swaps
   // that <link> for an @import into the "redmine" layer (same file, same position). Without JavaScript no
   // jQuery UI widget exists, so the link left in place then styles nothing.
-  (function layerJqueryUiStylesheet() {
-    var link = document.querySelector('link[rel="stylesheet"][href*="/jquery-ui"]');
-    if (!link || !link.parentNode) return;
-    var style = document.createElement('style');
-    style.setAttribute('data-gb-layered', link.getAttribute('href'));
-    // the @layer statement keeps gb-core-important ahead of redmine (layer order = first mention)
-    style.textContent = '@layer gb-core-important, redmine;\n@import url("' + link.href.replace(/"/g, '%22') + '") layer(redmine);';
-    link.parentNode.replaceChild(style, link);
+  // Right-to-left languages get core rtl.css (linked before this script) and context_menu_rtl.css (linked
+  // later in the page's header tags, so swapped again once the document is parsed) the same way.
+  (function layerCoreStylesheets() {
+    var CORE_RE = /\/(?:jquery-ui-\d[^\/]*|(?:context_menu_)?rtl(?:-[0-9a-f]{6,})?\.css(?:[?#]|$))/;
+    function layer() {
+      var links = document.querySelectorAll('link[rel="stylesheet"]');
+      for (var i = 0; i < links.length; i++) {
+        var link = links[i], href = link.getAttribute('href') || '';
+        if (!link.parentNode || !CORE_RE.test(href)) continue;
+        var style = document.createElement('style');
+        style.setAttribute('data-gb-layered', href);
+        // the @layer statement keeps gb-core-important ahead of redmine (layer order = first mention)
+        style.textContent = '@layer gb-core-important, redmine;\n@import url("' + link.href.replace(/"/g, '%22') + '") layer(redmine);';
+        link.parentNode.replaceChild(style, link);
+      }
+    }
+    layer();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', layer);
   })();
 
   GB.ready = function (fn) { if (isReady) fn(); else readyFns.push(fn); };

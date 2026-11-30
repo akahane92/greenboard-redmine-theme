@@ -20,7 +20,7 @@
     overflow-x: hidden;
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: var(--gb-nav-tint-20) transparent;
+    scrollbar-color: var(--gb-nav-scrollbar) transparent;
     z-index: var(--gb-z-nav);
     box-sizing: border-box;
   }
@@ -40,11 +40,11 @@
     font-size: var(--gb-fs-md);
     line-height: 1.35;
     text-decoration: none;
-    border-bottom: 1px solid var(--gb-nav-tint-08);
+    border-bottom: 1px solid var(--gb-nav-divider);
     box-sizing: border-box;
     white-space: nowrap;
   }
-  #main-menu a.gb-nav-project:hover { background: var(--gb-nav-tint-04); color: var(--gb-nav-text-active); text-decoration: none; }
+  #main-menu a.gb-nav-project:hover { background: var(--gb-nav-hover-subtle); color: var(--gb-nav-text-active); text-decoration: none; }
   #main-menu a.gb-nav-project:focus-visible { box-shadow: var(--gb-focus-ring-inset); border-radius: 0; }
   #main-menu .gb-proj-avatar { width: 28px; height: 28px; border-radius: 6px; font-size: 14px; }
   #main-menu .gb-nav-project .gb-label { overflow: hidden; text-overflow: ellipsis; }
@@ -99,7 +99,7 @@
     opacity: .85;
   }
   #main-menu > ul > li > a .gb-label { overflow: hidden; text-overflow: ellipsis; }
-  #main-menu > ul > li > a:hover { background: var(--gb-nav-tint-06); color: var(--gb-nav-text-active); text-decoration: none; }
+  #main-menu > ul > li > a:hover { background: var(--gb-nav-hover-bg); color: var(--gb-nav-text-active); text-decoration: none; }
   #main-menu > ul > li > a:focus-visible { box-shadow: var(--gb-focus-ring); }
   #main-menu > ul > li > a.selected,
   #main-menu > ul > li > a.selected:hover {
@@ -207,7 +207,7 @@
     background: var(--gb-nav-bg);
     color: var(--gb-nav-text);
     border: 0;
-    border-top: 1px solid var(--gb-nav-tint-08);
+    border-top: 1px solid var(--gb-nav-divider);
     border-radius: 0;
     font-size: var(--gb-fs-sm);
     font-weight: var(--gb-fw-medium);

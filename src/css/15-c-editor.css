@@ -249,7 +249,7 @@ label.error + * .jstBlock:focus-within { box-shadow: var(--gb-focus-danger); }
   align-self: stretch;
   width: 6px;
   margin: -6px -6px -6px 0;
-  background: linear-gradient(to right, var(--gb-shade-row), transparent);
+  background: linear-gradient(to right, var(--gb-shadow-color-edge), transparent);
   pointer-events: none;
 }
 

@@ -860,7 +860,7 @@ body.controller-issues.action-show div#sticky-issue-header {
   border: 0;
   border-bottom: 1px solid var(--gb-border);
   border-radius: 0;
-  box-shadow: 0 2px 4px var(--gb-shade-xs);
+  box-shadow: 0 2px 4px var(--gb-shadow-color-raised);
   font-size: var(--gb-fs-md);
 }
 body.controller-issues.action-show div#sticky-issue-header .issue-heading { display: inline-flex; align-items: center; gap: 8px; margin-right: 4px; color: var(--gb-text-2); font-size: 13px; font-weight: var(--gb-fw-medium); }

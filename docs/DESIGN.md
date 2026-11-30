@@ -1228,7 +1228,19 @@ Rules:
 2. **Selected rows and cards** (`.context-menu-selection`) take their colours from custom properties, so pages never
    need their own `!important`: `--gb-sel-bg`, `--gb-sel-fg`, `--gb-sel-link`, `--gb-sel-icon` (set with a normal
    declaration on the selected element or a descendant; defaults are soft green, text and green links).
+   A plain `color` on a link inside a selected element is ignored — set `--gb-sel-link` instead:
+   `table.list.issues tr.issue.context-menu-selection td a.gb-issue-key { --gb-sel-link: var(--gb-primary-strong); }`.
+   Non-link text (`span`, `div`) keeps its own `color` as usual.
 3. **No raw colours outside `00-tokens.css`.** `npx stylelint@16.26.1 "src/css/**/*.css"` (config `.stylelintrc.json`,
    also run by the Lint workflow) rejects hex colours, colour functions and named colours in every other file.
    `transparent` and `currentColor` are fine. Token names are add-only (§1).
+4. **`60-board.css` is unlayered**, so it beats every layer — `greenboard` and `gb-print` included — whatever the
+   specificity. Every board rule, responsive and print ones included, lives in `60-board.css`; another file cannot
+   override it.
+5. **Dark mode** (or any other token override) goes in `@media screen` only, so print keeps the light tokens.
+   Derived colours (`--gb-selection`, `--gb-nav-text-muted`, `--gb-surface-glass` …) are `color-mix()` of their base
+   token, so they follow an override of that token automatically.
+6. Known gap: a few inline SVG data-URIs (chevrons and icons in `15-c-editor`, `20-header`, `55-issue-form`,
+   `90-admin-settings`, `95-responsive`) still carry their colour as `%23rrggbb`. stylelint cannot see them; move them
+   to `mask-image` + `background-color: var(--token)` (as `10-global.css` does for the toast icon) when they need to theme.
 

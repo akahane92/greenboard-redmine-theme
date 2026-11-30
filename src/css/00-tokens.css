@@ -45,39 +45,47 @@
   --gb-overlay: rgba(20, 30, 27, .45);
   --gb-tooltip-bg: #2f3a37;
 
-  /* ---- added for #10: every colour the feature files used to write raw (stylelint bans raw colours outside this file) ---- */
-  --gb-on-accent: #fff;              /* text / icons on a filled colour: primary & danger buttons, avatars, pills, tooltips */
-  --gb-nav-hover: #283633;           /* dark nav: hover behind the brand and the collapse toggle */
-  --gb-nav-text-active: #fff;        /* dark nav: hovered / current item text */
-  --gb-nav-text-muted: rgba(207, 224, 218, .62); /* dark nav: section labels (nav text at 62%) */
-  --gb-nav-tint-04: rgba(255, 255, 255, .04); /* white tints over the dark nav (hover fills, dividers, scrollbars) */
-  --gb-nav-tint-06: rgba(255, 255, 255, .06);
-  --gb-nav-tint-08: rgba(255, 255, 255, .08);
-  --gb-nav-tint-12: rgba(255, 255, 255, .12);
-  --gb-nav-tint-20: rgba(255, 255, 255, .2);
-  --gb-nav-tint-22: rgba(255, 255, 255, .22);
-  --gb-tooltip-underline: rgba(255, 255, 255, .5);
-  --gb-selection: rgba(63, 174, 138, .25);       /* ::selection */
-  --gb-toast-hover: rgba(20, 85, 63, .08);
-  --gb-surface-glass: rgba(255, 255, 255, .96);  /* sticky action bar over a blurred form */
+  --gb-on-accent: #fff;  /* text / icons on a filled colour: primary & danger buttons, avatars, pills */
+  --gb-on-tooltip: var(--gb-on-accent); /* text on --gb-tooltip-bg */
+  --gb-tooltip-underline: color-mix(in srgb, var(--gb-on-tooltip) 50%, transparent);
+  --gb-selection: color-mix(in srgb, var(--gb-primary) 25%, transparent); /* ::selection */
+  --gb-toast-hover: color-mix(in srgb, var(--gb-success-text) 8%, transparent);
+  --gb-surface-glass: color-mix(in srgb, var(--gb-surface) 96%, transparent); /* sticky action bar over a blurred form */
+
+  /* ---- dark navigation (left nav, top-bar brand, phone drawer) ---- */
+  --gb-nav-hover: #283633;            /* hover behind the brand and the collapse toggle */
+  --gb-nav-text-active: #fff;         /* hovered / current item text */
+  --gb-nav-text-muted: color-mix(in srgb, var(--gb-nav-text) 62%, transparent); /* section labels */
+  --gb-nav-hover-subtle: rgba(255, 255, 255, .04); /* project row hover */
+  --gb-nav-hover-bg: rgba(255, 255, 255, .06);     /* item hover */
+  --gb-nav-divider: rgba(255, 255, 255, .08);
+  --gb-nav-fill: rgba(255, 255, 255, .12);         /* drawer search field, tree frame */
+  --gb-nav-scrollbar: rgba(255, 255, 255, .2);
+
+  /* ---- shadow colours (composed into box-shadow / gradient fades) ---- */
+  --gb-shadow-color-sticky: rgba(15, 23, 42, .22); /* shadow cast by a sticky table column */
+  --gb-shadow-color-scroll: rgba(20, 40, 34, .10); /* scroll fades, lifted board column */
+  --gb-shadow-color-edge: rgba(0, 0, 0, .12);      /* sticky list column, editor toolbar fade */
+  --gb-shadow-color-raised: rgba(0, 0, 0, .06);
+  --gb-shadow-color-sheet: rgba(20, 30, 27, .18);  /* bottom sheet on phones */
+  --gb-mask: #000;                                 /* mask-image gradients: only the alpha counts */
+
+  /* ---- page-specific surfaces ---- */
   --gb-cal-nonworking: #fbfcfc;
-  --gb-gantt-progress-bg: rgba(68, 136, 197, .30);
-  --gb-shade-edge: rgba(15, 23, 42, .22);   /* shadow cast by a sticky table column */
-  --gb-shade-scroll: rgba(20, 40, 34, .10); /* scroll fades, lifted board column */
-  --gb-shade-row: rgba(0, 0, 0, .12);
-  --gb-shade-xs: rgba(0, 0, 0, .06);
-  --gb-shade-sheet: rgba(20, 30, 27, .18);  /* bottom sheet on phones */
-  --gb-mask: #000;                          /* mask-image gradients: only the alpha counts */
-  /* diff / search highlight */
+  --gb-gantt-progress-bg: color-mix(in srgb, var(--gb-st-2) 30%, transparent);
+
+  /* ---- diff / search highlight ---- */
   --gb-diff-ins-bg: #dff5ea;
   --gb-diff-del-bg: #fde4e1;
-  --gb-diff-del-line: rgba(143, 42, 42, .5);
-  /* code: inline code text and the syntax highlight palette */
+  --gb-diff-del-line: color-mix(in srgb, var(--gb-danger-text) 50%, transparent);
+
+  /* ---- code: inline code text and the syntax highlight palette ---- */
   --gb-code-inline: #b3404a;
   --gb-code-keyword: #8250df;
   --gb-code-string: #0a6e4f;
   --gb-code-number: #b35900;
-  --gb-code-name: #2f6fb0;
+  --gb-code-name: var(--gb-info);
+
   /* print: always black on white paper */
   --gb-print-paper: #fff;
   --gb-print-ink: #000;
