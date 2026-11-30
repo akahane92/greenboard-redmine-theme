@@ -962,7 +962,8 @@ Acceptance — responsive
    Regexes that read core's own Japanese wording (journal details, 「[なし]」 …) must also accept the English form or
    only reshape Japanese text.
 5. Accessibility: contrast ≥ 4.5:1 for text, status and tracker pills included (12px/600 white on the `--gb-st-*` /
-   `--gb-tr-*` fills, which are dark enough for that since #11); focus visible; hit targets ≥ 28px desktop;
+   `--gb-tr-*` fills, which are dark enough for that since #11; colours picked in the plugin settings get white or
+   `#1f2d2a` text, whichever has the higher contrast, and the settings page warns when neither reaches 4.5:1); focus visible; hit targets ≥ 28px desktop;
    `aria-label` on icon-only buttons; no information by colour alone (pills carry text, overdue has red + bold).
    - **Forced colours** (Windows high contrast): the browser drops `box-shadow` and author colours, so every focus
      ring, selected state, pill outline and filled-button edge has a forced-colours fallback in `97-forced-colors.css`
