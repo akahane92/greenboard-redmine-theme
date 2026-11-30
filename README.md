@@ -48,6 +48,9 @@ OS の設定がダークのときは、自動で暗い配色になります。�
 
 ## インストール
 
+リリース（[Releases](https://github.com/nerosui/greenboard-redmine-theme/releases) の `greenboard-x.y.z.zip`、またはタグ `vx.y.z`）から取得すると、
+動作を確かめた版をそろって入れられます。変更点は [CHANGELOG.md](CHANGELOG.md) にあります。
+
 1. `themes/greenboard` を Redmine の `themes/` に、`plugins/redmine_greenboard` を `plugins/` にコピーします。
 2. （ボードを使う場合）`redmine_issues_panel` を `plugins/` に入れます。
 3. Redmine を再起動します（プラグインのマイグレーションは不要です）。
