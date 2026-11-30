@@ -125,6 +125,10 @@ npm ci            # 初回のみ（圧縮に使う esbuild を入れます。Nod
 共通部品（`15-c-*`）は 1 か所にだけ実装し、ページごとのファイルではレイアウトだけを指定する方針です（`docs/COMPONENTS.md`）。
 `src/` を直したら、ビルドした `themes/greenboard/` も一緒にコミットしてください。
 
+ファビコン（`themes/greenboard/favicon/favicon.ico`、16・32・48px 入り）は `src/favicon/` の SVG から作ります。
+SVG を直したら `node src/favicon/build.cjs` で作り直し、ico も一緒にコミットしてください（`npx playwright install chromium` 済みであること）。
+Redmine はテーマの `favicon/` にあるファイルを 1 つだけ使うため、ここには `favicon.ico` だけを置きます。
+
 ## 自動チェック（CI）
 
 プルリクエストごとに GitHub Actions（`.github/workflows/ci.yml`）で次を確かめます。
