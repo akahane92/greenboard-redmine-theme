@@ -226,7 +226,7 @@ table.list.issues td.done_ratio p.percent {
 /* the track stays visible on hovered / selected rows (soft green would swallow a grey-on-grey track) */
 table.list.issues tr.issue.context-menu-selection td.done_ratio table.progress,
 table.list.issues tr.issue.context-menu-selection td.done_ratio table.progress td.todo { background: var(--gb-surface); }
-table.list.issues tr.overdue:not(.context-menu-selection) td.due_date { color: var(--gb-danger); font-weight: var(--gb-fw-bold); }
+table.list.issues tr.overdue:not(.context-menu-selection) td.due_date { color: var(--gb-danger-fg); font-weight: var(--gb-fw-bold); }
 
 /* closed issues: muted subject, struck key */
 
