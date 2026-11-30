@@ -24,7 +24,7 @@ body.controller-account #content:has(#login-form), body.controller-account #cont
   box-sizing: border-box;
 }
 /* phones: the card fills the column (as core's responsive.css does) */
-@media (max-width: 599px) { #login-form { width: 100%; } }
+@media screen and (max-width: 599.98px) { #login-form { width: 100%; } }
 #login-form form { display: block; }
 #login-form::before {
   content: "";
@@ -180,7 +180,7 @@ body.controller-my #sidebar pre { white-space: pre-wrap; font-size: var(--gb-fs-
   padding: 0;
   line-height: 1.4;
 }
-#projects-index ul.projects div.root > a.project:hover { color: var(--gb-primary-strong); }
+#projects-index ul.projects div.root > a.project:hover { color: var(--gb-link); }
 #projects-index ul.projects div.root > a.project svg { display: none; }
 #projects-index ul.projects div.root > a.project::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 #projects-index ul.projects div.root > span.my-project {
@@ -197,7 +197,7 @@ body.controller-my #sidebar pre { white-space: pre-wrap; font-size: var(--gb-fs-
   gap: 4px;
   border-radius: var(--gb-radius-sm);
   background: var(--gb-primary-soft);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-bold);
   cursor: default;
@@ -248,7 +248,7 @@ body.controller-my #sidebar pre { white-space: pre-wrap; font-size: var(--gb-fs-
   border-radius: var(--gb-radius-sm);
   font-size: 13px;
   font-weight: var(--gb-fw-medium);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 #projects-index ul.projects div.root > .gb-proj-links a:hover { background: var(--gb-primary-soft); text-decoration: none; }
 #projects-index ul.projects div.root > .gb-proj-links svg { width: 16px; height: 16px; stroke: currentColor; }
@@ -297,7 +297,7 @@ body.controller-projects.action-index table.list.projects td.name > span:not(.gb
 body.controller-projects.action-index table.list.projects td.name > a { vertical-align: middle; }
 body.controller-projects.action-index table.list.projects td.name > span.gb-proj-avatar { display: inline-flex; justify-content: center; align-items: center; vertical-align: middle; margin: -2px 8px 0 0; }
 body.controller-projects.action-index table.list.projects td.name a { font-weight: var(--gb-fw-medium); color: var(--gb-text); }
-body.controller-projects.action-index table.list.projects td.name a:hover { color: var(--gb-primary-strong); }
+body.controller-projects.action-index table.list.projects td.name a:hover { color: var(--gb-link); }
 body.controller-projects.action-index table.list.projects td.short_description { color: var(--gb-text-2); font-size: 13px; }
 body.controller-projects.action-index table.list.projects td.identifier { font-family: var(--gb-font-mono); font-size: 13px; color: var(--gb-text-2); }
 body.controller-projects.action-index table.list.projects tr.archived td, body.controller-projects.action-index table.list.projects tr.closed td { color: var(--gb-muted); }
@@ -349,7 +349,7 @@ body.controller-search #search-results-counts a {
   font-size: 13px;
   font-weight: var(--gb-fw-medium);
 }
-body.controller-search #search-results-counts a:hover { background: var(--gb-primary-soft); color: var(--gb-primary-strong); text-decoration: none; }
+body.controller-search #search-results-counts a:hover { background: var(--gb-primary-soft); color: var(--gb-link); text-decoration: none; }
 body.controller-search #search-results-counts a.selected { background: var(--gb-primary-strong); color: var(--gb-on-accent); }
 body.controller-search #content > h3 { font-size: 13px; color: var(--gb-text-2); font-weight: var(--gb-fw-bold); margin: 16px 0 4px; }
 
@@ -376,10 +376,10 @@ dl#search-results dt > svg.icon-svg {
   box-sizing: border-box;
   border-radius: var(--gb-radius-sm);
   background: var(--gb-primary-soft);
-  stroke: var(--gb-primary-strong);
+  stroke: var(--gb-link);
 }
 dl#search-results dt a { color: var(--gb-text); min-width: 0; }
-dl#search-results dt a:hover { color: var(--gb-primary-strong); }
+dl#search-results dt a:hover { color: var(--gb-link); }
 dl#search-results dt span.project { color: var(--gb-text-2); font-size: var(--gb-fs-sm); font-weight: var(--gb-fw-normal); flex: none; }
 dl#search-results dd {
   margin: 0;
@@ -460,7 +460,7 @@ body.controller-users.action-show .splitcontentleft > h3 a,
 body.controller-users.action-show .splitcontentright > h3 a,
 body.controller-users.action-show .splitcontentright > h3 a:visited { color: var(--gb-text); text-decoration: none; }
 body.controller-users.action-show .splitcontentleft > h3 a:hover,
-body.controller-users.action-show .splitcontentright > h3 a:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+body.controller-users.action-show .splitcontentright > h3 a:hover { color: var(--gb-link); text-decoration: underline; }
 body.controller-users.action-show .splitcontentright > p.other-formats { border-top: 1px solid var(--gb-border); padding-top: 8px; }
 
 /* ---------- home (/) ---------- */
@@ -550,7 +550,7 @@ body.gb-error-page #main #content {
   height: var(--gb-control-h);
   padding: 0 12px;
   border-radius: var(--gb-radius-sm);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-weight: var(--gb-fw-medium);
   text-decoration: none;
 }
@@ -572,9 +572,9 @@ body.controller-search #search-form fieldset.box {
 body.controller-search #search-form fieldset.box > legend { float: left; width: auto; margin: 0; padding: 0; }
 body.controller-search #search-form fieldset.box > legend a.icon-checked {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 28px; padding: 0 8px; margin-right: 8px;
-  border-radius: var(--gb-radius-sm); color: var(--gb-primary-strong); font-size: 13px; font-weight: var(--gb-fw-medium); text-decoration: none;
+  border-radius: var(--gb-radius-sm); color: var(--gb-link); font-size: 13px; font-weight: var(--gb-fw-medium); text-decoration: none;
 }
-body.controller-search #search-form fieldset.box > legend a.icon-checked:hover { background: var(--gb-primary-soft); color: var(--gb-primary-strong); text-decoration: none; }
+body.controller-search #search-form fieldset.box > legend a.icon-checked:hover { background: var(--gb-primary-soft); color: var(--gb-link); text-decoration: none; }
 body.controller-search #search-form fieldset.box > legend a.icon-checked svg { width: 16px; height: 16px; stroke: currentColor; margin: 0; }
 /* options: a plain disclosure row, no rule through the legend */
 body.controller-search #search-form fieldset.collapsible,
@@ -583,7 +583,7 @@ body.controller-search #search-form fieldset.collapsible > legend { float: none;
 body.controller-search #search-form fieldset.collapsible > legend:hover { background: var(--gb-surface-3); color: var(--gb-text); }
 body.controller-search #search-form p#search-types { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
 body.controller-search #search-form p#search-types label a, body.controller-search #search-form p#search-types label a:link { color: var(--gb-text); text-decoration: none; }
-body.controller-search #search-form p#search-types label a:hover { color: var(--gb-primary-strong); }
+body.controller-search #search-form p#search-types label a:hover { color: var(--gb-link); }
 body.controller-search #search-form fieldset.collapsible { margin-top: 8px; padding-top: 8px; }
 body.controller-search #search-form fieldset.collapsible > legend { margin: 0; font-size: 13px; font-weight: var(--gb-fw-bold); color: var(--gb-text-2); cursor: pointer; }
 body.controller-search #search-form #options-content { padding: 8px 0 0; }
@@ -597,7 +597,7 @@ body.controller-search #search-form .gb-search-bar input[type=submit] { flex: no
 /* 検索対象: caption + plain text button on their own line, checkboxes below */
 body.controller-search #search-form fieldset.box > legend { float: left; width: 100%; display: flex; align-items: center; gap: 0; margin: 0 0 4px; }
 body.controller-search #search-form .gb-search-types__caption { font-size: 13px; font-weight: var(--gb-fw-bold); color: var(--gb-text-2); padding-right: 12px; margin-right: 4px; border-right: 1px solid var(--gb-border); line-height: 16px; }
-body.controller-search #search-form fieldset.box > legend a.gb-toggle-all { display: inline-flex; align-items: center; height: 28px; padding: 0 8px; margin: 0; font-size: 13px; font-weight: var(--gb-fw-normal); color: var(--gb-primary-strong); }
+body.controller-search #search-form fieldset.box > legend a.gb-toggle-all { display: inline-flex; align-items: center; height: 28px; padding: 0 8px; margin: 0; font-size: 13px; font-weight: var(--gb-fw-normal); color: var(--gb-link); }
 body.controller-search #search-form fieldset.box > legend a.gb-toggle-all:hover { text-decoration: underline; background: transparent; }
 body.controller-search #search-form fieldset.box > p#search-types { clear: both; width: 100%; }
 /* zero hits */
@@ -634,7 +634,7 @@ body.controller-users.action-show table.list.projects td:last-child,
 body.controller-users.action-show table.list.projects th,
 body.controller-users.action-show table.list.issue-report td.name,
 body.controller-users.action-show table.list.issue-report th { white-space: nowrap; }
-@media screen and (max-width: 1150px) {
+@media screen and (max-width: 1279.98px) {
   body.controller-users.action-show #content > .splitcontent { flex-direction: column; gap: 24px; }
   body.controller-users.action-show #content > .splitcontent > .splitcontentleft,
   body.controller-users.action-show #content > .splitcontent > .splitcontentright { flex: none; width: 100%; box-sizing: border-box; }
@@ -668,7 +668,7 @@ body.controller-welcome a.gb-welcome__link:focus-visible { outline: none; box-sh
 body.controller-welcome svg.gb-welcome__icon {
   width: 36px; height: 36px; padding: 8px; box-sizing: border-box;
   border-radius: var(--gb-radius-sm); background: var(--gb-primary-soft);
-  stroke: var(--gb-primary-strong); fill: none;
+  stroke: var(--gb-link); fill: none;
 }
 body.controller-welcome .gb-welcome__body { display: flex; flex-direction: column; min-width: 0; }
 body.controller-welcome .gb-welcome__title { font-size: var(--gb-fs-md); font-weight: var(--gb-fw-bold); line-height: 1.5; }
@@ -682,7 +682,7 @@ body.controller-welcome .gb-home-news__head { display: flex; align-items: baseli
 body.controller-welcome a.gb-home-news__title,
 body.controller-welcome a.gb-home-news__title:link,
 body.controller-welcome a.gb-home-news__title:visited { font-size: var(--gb-fs-md); font-weight: var(--gb-fw-bold); color: var(--gb-text); line-height: 1.5; min-width: 0; }
-body.controller-welcome a.gb-home-news__title:hover { color: var(--gb-primary-strong); }
+body.controller-welcome a.gb-home-news__title:hover { color: var(--gb-link); }
 body.controller-welcome .gb-home-news__comments {
   flex: none; display: inline-flex; align-items: center; gap: 3px; height: 18px; padding: 0 6px;
   border-radius: var(--gb-radius-pill); background: var(--gb-surface-3); color: var(--gb-text-2);
@@ -743,7 +743,7 @@ body.controller-my.action-account fieldset.box p:has(> input[type=checkbox]) > l
 #content > p#errorExplanation { text-align: center; }
 
 /* ---------- phones ---------- */
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   /* projects list: stacked rows (name / identifier · description) instead of a squeezed 3-column table */
   body.controller-projects.action-index table.list.projects,
   body.controller-projects.action-index table.list.projects tbody { display: block; width: 100%; }
@@ -823,7 +823,7 @@ body.action-login #login-form > form::before {
    ========================================================================== */
 body.controller-search #content > p.buttons { margin: 4px 0 12px; }
 
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   /* mobile submit = lg (44px), the same height as the 44px inputs beside / above it */
   body.controller-search #wrapper #search-form .gb-search-bar input[type=submit],
   body.controller-my:is(.action-account, .action-password) #wrapper #content form input[type=submit] {
@@ -871,7 +871,7 @@ body.controller-search #content > p.buttons { margin: 4px 0 12px; }
    ========================================================================== */
 /* search 「オプション」: geometry and colour come from the shared disclosure-legend rule in 10-global.css */
 
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   /* search: the scope select spans the full row, the same edges as the input + 検索 row above */
   body.controller-search #wrapper #search-form .box > p > select#scope { flex: 1 1 100%; width: 100%; max-width: none; }
   /* search: 検索対象 in two even columns instead of a ragged 3/2/2 wrap */
@@ -902,7 +902,7 @@ body.controller-search #content > p.buttons { margin: 4px 0 12px; }
 .gb-issue-title > .gb-tracker { min-width: 64px; justify-content: center; }
 .gb-issue-title > a { min-width: 0; order: 1; }
 .gb-issue-title > .gb-status { order: 2; }
-.gb-issue-title > a .gb-key { color: var(--gb-primary-strong); }
+.gb-issue-title > a .gb-key { color: var(--gb-link); }
 dl#search-results dt > .gb-issue-title { grid-column: 2 / span 2; grid-row: 2; }
 dl#search-results dt:not(:has(> span.project)) > .gb-issue-title { grid-row: 1; grid-column: 2; }
 
@@ -913,7 +913,7 @@ body.controller-users.action-show table.list.issue-report td:not(.name) { width:
 body.controller-users.action-show table.list.issue-report th:first-child,
 body.controller-users.action-show table.list.issue-report td.name { width: auto; white-space: nowrap; }
 
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   /* search rows: project and date share one centred line (no 5px step between them) */
   html body #wrapper #content dl#search-results > dt > svg.icon-svg { margin-top: 0; }
   html body #wrapper #content dl#search-results > dt > .gb-search-date { align-self: center; line-height: 20px; }

@@ -2,7 +2,7 @@
 
 紹介ページ: https://nerosui.github.io/greenboard-redmine-theme/
 
-Redmine 6 を、すっきりした緑基調のカード型 UI に作り替えるテーマです。
+Redmine 6 / 7 を、すっきりした緑基調のカード型 UI に作り替えるテーマです。
 課題の追加・編集をシンプルなフォームにし、コメントは編集モードに入らずに書けます。
 カンバン（ボード）、ダッシュボード、プロジェクトホームも使いやすく整えています。
 
@@ -18,6 +18,12 @@ Redmine 6 を、すっきりした緑基調のカード型 UI に作り替える
 | ![](docs/screenshots/new-issue.webp) | ![](docs/screenshots/wiki.webp) |
 
 画面の見本データはすべて架空です。スマホ幅（375px）にも対応しています（`docs/screenshots/phone-issues.webp`、`phone-board.webp`）。
+
+## ダークモード
+
+OS の設定がダークのときは、自動で暗い配色になります。マイアカウント → 設定 の「配色」で「自動 / ライト / ダーク」を選べます。
+`redmine_greenboard` プラグインがあるとアカウントに保存され、ほかの端末でも同じ配色になります。プラグインが無いときは、ブラウザごとに覚えます。
+印刷はいつも明るい配色です。
 
 ## 構成
 
@@ -35,7 +41,7 @@ Redmine 6 を、すっきりした緑基調のカード型 UI に作り替える
 
 ## 必要なもの
 
-- Redmine 6.0 以上（6.1 で確認）
+- Redmine 6.0 以上（6.1 と 7.0 で確認）
 - ボード（カンバン）を使う場合: [redmine_issues_panel](https://github.com/redmica/redmine_issues_panel)（v1.2.2 で確認）
 - テーマだけでも見た目は変わりますが、ダッシュボードのブロックや用語の言い換え（チケット→課題、バージョン→マイルストーン など）は
   `redmine_greenboard` プラグインが必要です
@@ -55,6 +61,11 @@ docker compose -f docker/compose.example.yaml up -d --build
 ```
 
 `http://localhost:3000` を開き、管理者でログインしてテーマを選んでください。
+既定では Redmine 7 で起動します。Redmine 6 で試すときは `docker compose -f docker/compose.example.yaml build --build-arg REDMINE_IMAGE=redmine:6` でビルドしてください。
+
+## ステータスとトラッカーの色
+
+ステータスとトラッカーの色は「管理 → プラグイン → Greenboard → 設定」で変えられます。あとから追加したステータスやトラッカーにも色を付けられます（`redmine_greenboard` プラグインの機能です。プラグインが無いときは Redmine の日本語の既定データの ID に合わせた色になります）。
 
 ## ほかのツールからの移行
 

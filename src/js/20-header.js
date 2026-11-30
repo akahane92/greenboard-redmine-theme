@@ -19,6 +19,8 @@
     btn.setAttribute('aria-haspopup', 'menu');
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', 'gb-user-menu');
+    // the name is hidden below the wide layout and the avatar is aria-hidden: name the button itself
+    btn.setAttribute('aria-label', GB.t('header.userMenu', { name: me.name }));
     // first visit: the display name is not known yet -> neutral placeholder instead of the login initial
     var pending = !me.known;
     function pendingAvatar(size) {
@@ -53,11 +55,15 @@
       if (ic && !a.querySelector('svg')) a.insertBefore(ic, a.firstChild);
       menu.appendChild(a);
     }
-    var profile = el('a', '', GB.t('header.profile'));
+    // Redmine 7 has its own プロフィール link in the dropdown: move it here instead of leaving it behind
+    // (core would copy the leftover into the phone drawer)
+    var profile = account.querySelector('a.my-profile') || el('a', '', GB.t('header.profile'));
+    profile.textContent = GB.t('header.profile');
     profile.href = loggedAs.getAttribute('href');
     item(profile, 'user');
     var logout = null;
     account.querySelectorAll('a').forEach(function (a) {
+      if (a === profile || a.classList.contains('dropdown-trigger')) return; // Redmine 7
       if (a.classList.contains('logout')) { logout = a; return; }
       item(a, a.classList.contains('my-account') ? 'settings' : 'link');
     });
@@ -98,6 +104,7 @@
     function applyName(name) {
       pending = false;
       nm.textContent = name;
+      btn.setAttribute('aria-label', GB.t('header.userMenu', { name: name }));
       headName.textContent = name;
       av.replaceWith(av = GB.avatar(name, 28));
       headAv.replaceWith(headAv = GB.avatar(name, 36));
@@ -229,14 +236,18 @@
   // global links: core only marks some of them; mark the current section (admin, dashboard, home)
   var ADMIN_CONTROLLERS = ['admin', 'settings', 'users', 'groups', 'roles', 'trackers', 'issue_statuses', 'workflows',
     'custom_fields', 'enumerations', 'auth_sources', 'ldap_auth_sources', 'imports', 'oauth2_applications', 'issue_relations'];
+  // Redmine 6: #top-menu > ul; Redmine 7: #top-menu .general-menu .top-menu__links > ul
+  function globalLinks(top, suffix) {
+    return ':scope > ul > li > a' + suffix + ', :scope > .general-menu > .top-menu__links > ul > li > a' + suffix;
+  }
   function markActiveGlobalLink(top) {
-    var links = top.querySelectorAll(':scope > ul > li > a');
-    var current = top.querySelector(':scope > ul > li > a.selected');
+    var links = top.querySelectorAll(globalLinks(top, ''));
+    var current = top.querySelector(globalLinks(top, '.selected'));
     var body = document.body;
     var inProject = !!document.querySelector('#header .current-project');
     // admin pages (incl. /admin/projects, which core marks as プロジェクト) belong to 管理
     if (body.classList.contains('controller-admin')) {
-      var adminLink = top.querySelector(':scope > ul > li > a.administration');
+      var adminLink = top.querySelector(globalLinks(top, '.administration'));
       if (adminLink) {
         if (current && current !== adminLink) current.classList.remove('selected');
         adminLink.classList.add('selected');
@@ -251,7 +262,7 @@
       else if (ctrl === 'my' && act === 'page') cls = 'my-page';
       else if (ctrl === 'welcome') cls = 'home';
       else if (!inProject && ctrl === 'projects' && act === 'index') cls = 'projects';
-      if (cls) current = top.querySelector(':scope > ul > li > a.' + cls);
+      if (cls) current = top.querySelector(globalLinks(top, '.' + cls));
       if (current) current.classList.add('selected');
     }
     links.forEach(function (a) { if (a === current) a.setAttribute('aria-current', 'page'); });

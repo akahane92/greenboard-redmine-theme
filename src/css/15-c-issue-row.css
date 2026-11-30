@@ -29,7 +29,7 @@ table.list.issues td.subject a {
   color: var(--gb-text);
   text-decoration: none;
 }
-table.list.issues td.subject a:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+table.list.issues td.subject a:hover { color: var(--gb-link); text-decoration: underline; }
 table.list.issues tr.closed td.subject a { color: var(--gb-text-2); text-decoration: none; }
 table.list.issues td.subject > a {
   display: -webkit-box;
@@ -64,7 +64,7 @@ table.list.issues td.subject > a {
   font-weight: var(--gb-fw-medium);
   color: var(--gb-text);
 }
-#my-page .mypage-box table.list td.subject > .gb-subj > a:hover { color: var(--gb-primary-strong); }
+#my-page .mypage-box table.list td.subject > .gb-subj > a:hover { color: var(--gb-link); }
 /* L6: wherever the キー column is shown (block ≥ 420px), the tracker badge sits under the key
    (copy made by 15-c-issue-row.js), so the subject gets the full cell width: short subjects stay on one
    line and 「[UIテスト] …」 does not break right after the prefix. Phones keep the badge in front of the
@@ -133,7 +133,7 @@ table.time-entries .gb-te-issue > .gb-te-subj {
   line-height: 1.5;
   text-decoration: none;
 }
-.issue-card .card-content > .subject .value a:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.issue-card .card-content > .subject .value a:hover { color: var(--gb-link); text-decoration: underline; }
 .issue-card .closed .card-content > .subject .value a { color: var(--gb-text-2); }
 
 /* ---------- calendar chips: subject, 2 lines at every width ---------- */
@@ -159,14 +159,9 @@ table.time-entries .gb-te-issue > .gb-te-subj {
    The row only carries data-status (55-issue-form.js, 60-board.js). ---------- */
 p[data-status] > select#issue_status_id {
   padding-left: 26px;
-  background-image: radial-gradient(circle closest-side, var(--gb-st-dot, var(--gb-st-6)) 92%, transparent 100%), var(--gb-chevron-down);
+  background-image: radial-gradient(circle closest-side, var(--gb-st-x, var(--gb-st-6)) 92%, transparent 100%), var(--gb-chevron-down);
   background-position: 10px 50%, right 10px center;
   background-size: 8px 8px, 16px 16px;
   background-repeat: no-repeat;
 }
-p[data-status="1"] { --gb-st-dot: var(--gb-st-1); }
-p[data-status="2"] { --gb-st-dot: var(--gb-st-2); }
-p[data-status="3"] { --gb-st-dot: var(--gb-st-3); }
-p[data-status="4"] { --gb-st-dot: var(--gb-st-4); }
-p[data-status="5"] { --gb-st-dot: var(--gb-st-5); }
-p[data-status="6"] { --gb-st-dot: var(--gb-st-6); }
+/* the colour comes from the id map in 10-global.css */

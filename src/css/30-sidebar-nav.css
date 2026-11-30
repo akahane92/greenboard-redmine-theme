@@ -66,6 +66,8 @@
     padding: 0;
     border: 0;
   }
+  /* Redmine 7: core pads the 「+」 item (#main-menu li:has(a#new-object)) to space it from the tabs */
+  #main-menu > ul > li:has(> a#new-object) { padding: 0; }
   #main-menu > ul > li > a,
   #main-menu > ul > li > a:link,
   #main-menu > ul > li > a:visited {
@@ -182,10 +184,10 @@
   }
   #main-menu li ul.menu-children li a:hover,
   #main-menu li ul.menu-children li a:focus-visible { background: var(--gb-primary-soft); color: var(--gb-text); box-shadow: none; }
-  #main-menu li ul.menu-children li a.new-issue-sub { font-weight: var(--gb-fw-bold); color: var(--gb-primary-strong); }
+  #main-menu li ul.menu-children li a.new-issue-sub { font-weight: var(--gb-fw-bold); color: var(--gb-link); }
   #main-menu li ul.menu-children li a { gap: 8px; }
   #main-menu li ul.menu-children li a svg.gb-nav-subicon { flex: none; width: 16px; height: 16px; stroke: var(--gb-text-2); fill: none; stroke-width: 1.6; }
-  #main-menu li ul.menu-children li a.new-issue-sub svg.gb-nav-subicon { stroke: var(--gb-primary-strong); }
+  #main-menu li ul.menu-children li a.new-issue-sub svg.gb-nav-subicon { stroke: var(--gb-link); }
   html.gb-nav-collapsed #main-menu li ul.menu-children { top: 0; left: calc(100% + 8px); right: auto; min-width: 200px; }
 
   #main-menu .tabs-buttons { display: none !important; }
@@ -337,7 +339,7 @@
     box-sizing: border-box;
   }
   #main.collapsedsidebar #sidebar a#sidebar-switch-button svg { width: 14px; height: 14px; }
-  #main.collapsedsidebar #sidebar a#sidebar-switch-button:hover { border-color: var(--gb-primary); color: var(--gb-primary-strong); background: var(--gb-surface); }
+  #main.collapsedsidebar #sidebar a#sidebar-switch-button:hover { border-color: var(--gb-primary); color: var(--gb-link); background: var(--gb-surface); }
   #sidebar a#sidebar-switch-button:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 }
 
@@ -354,7 +356,7 @@
 }
 #sidebar-wrapper > h3:first-child, #sidebar-wrapper > :first-child h3:first-child, #sidebar h3:first-child { margin-top: 0; }
 #sidebar h3 a, #sidebar h3 a:link, #sidebar h3 a:visited { color: inherit; }
-#sidebar h3 a:hover { color: var(--gb-primary-strong); }
+#sidebar h3 a:hover { color: var(--gb-link); }
 /* h4 (e.g. 個人設定 → Atomアクセスキー) is a section caption like h3, never a bigger/darker heading */
 #sidebar h4, #sidebar-wrapper h4 {
   margin: 20px 0 6px;
@@ -399,8 +401,8 @@
 #sidebar-wrapper > ul > li > a:first-child:hover,
 #sidebar-wrapper > div > ul > li > a:first-child:hover,
 #sidebar ul.queries > li > a:hover,
-#sidebar #admin-menu ul li a:hover { background: var(--gb-primary-soft); color: var(--gb-primary-strong); text-decoration: none; }
-#sidebar a { color: var(--gb-primary-strong); }
+#sidebar #admin-menu ul li a:hover { background: var(--gb-primary-soft); color: var(--gb-link); text-decoration: none; }
+#sidebar a { color: var(--gb-link); }
 #sidebar a.selected, #sidebar a.selected:link, #sidebar a.selected:visited, #sidebar a.selected:hover {
   display: flex;
   align-items: center;
@@ -409,10 +411,11 @@
   margin: 0 -8px;
   padding: 2px 8px;
   background: var(--gb-primary-soft);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-weight: var(--gb-fw-bold);
   border-radius: var(--gb-radius-sm);
   box-sizing: border-box;
+  box-shadow: none; /* Redmine 7 marks it with an inset bar */
 }
 #sidebar .query.default { font-weight: var(--gb-fw-bold); }
 #sidebar a.icon-only svg { opacity: .55; margin: 0; }

@@ -171,13 +171,24 @@
     html: 'text-html', htm: 'text-html', css: 'text-css', xml: 'text-xml', js: 'application-javascript',
     rb: 'text-x-ruby', java: 'text-x-java', php: 'text-x-php', c: 'text-x-c', cs: 'text-x-csharp'
   };
+  // Redmine 7 renamed the image icons and added Office / audio / video ones (icon_for_mime_type)
+  var EXT_ICON_7 = {
+    png: 'photo', jpg: 'photo', jpeg: 'photo', gif: 'photo', tif: 'photo', tiff: 'photo', webp: 'photo', svg: 'photo',
+    docx: 'file-type-docx', xlsx: 'file-type-xls', pptx: 'file-type-ppt',
+    mp3: 'file-music', wav: 'file-music', ogg: 'file-music', m4a: 'file-music',
+    mp4: 'movie', mov: 'movie', webm: 'movie', avi: 'movie'
+  };
+  function extIcon(ext) {
+    if (GB.isRedmine7 && GB.isRedmine7() && EXT_ICON_7[ext]) return EXT_ICON_7[ext];
+    return EXT_ICON[ext] || 'file';
+  }
   function filesIndex() {
     $all('table.list.files td.filename').forEach(function (td) {
       if (!once(td, 'fn')) return;
       var a = td.querySelector('a');
       var ext = a ? (a.textContent.split('.').pop() || '').toLowerCase() : '';
       var wrap = el('span', 'gbd-file-icon');
-      wrap.appendChild(icon(EXT_ICON[ext] || 'file'));
+      wrap.appendChild(icon(extIcon(ext)));
       td.insertBefore(wrap, td.firstChild);
     });
     $all('table.list.files').forEach(function (table) {

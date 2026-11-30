@@ -77,10 +77,36 @@
     else el.appendChild(document.createTextNode(dir === 'prev' ? '‹' : '›'));
     return el;
   }
+  // Redmine 7 renders the pager as span.pagination > ul.pages > li (previous / position / next).
+  // Turn it back into the Redmine 6 shape (« link, span.position, » link, plain text when disabled)
+  // so the buttons below are built the same way on both versions.
+  function flattenPagination(nav) {
+    var pages = nav.querySelector(':scope > .pagination > ul.pages');
+    if (!pages) return;
+    var prevLi = pages.querySelector(':scope > li.previous');
+    var posLi = pages.querySelector(':scope > li.position');
+    var nextLi = pages.querySelector(':scope > li.next');
+    function take(li) {
+      if (!li) return;
+      var a = li.querySelector('a');
+      nav.appendChild(a || document.createTextNode(li.textContent.trim()));
+    }
+    nav.textContent = '';
+    take(prevLi);
+    if (posLi) {
+      var pos = document.createElement('span');
+      pos.className = 'position';
+      var link = posLi.querySelector('a');
+      pos.appendChild(link || document.createTextNode(posLi.textContent.trim()));
+      nav.appendChild(pos);
+    }
+    take(nextLi);
+  }
   function decoratePrevNext(issue) {
     var nav = issue.querySelector(':scope > .next-prev-links');
     if (!nav || nav.dataset.gbNav) return;
     nav.dataset.gbNav = '1';
+    flattenPagination(nav);
     var pos = nav.querySelector(':scope > .position');
     var prev = null, next = null, prevSeen = false, nextSeen = false;
     Array.prototype.slice.call(nav.childNodes).forEach(function (n) {
@@ -101,7 +127,7 @@
     if (pos) nav.classList.add('gb-np--has-pos');
   }
   // phones: the pager joins the author line (left of the like button) instead of an orphan row of its own
-  var npInlineMq = window.matchMedia ? window.matchMedia('(max-width: 480px)') : null;
+  var npInlineMq = GB.media('phone');
   function placePrevNext(issue) {
     var nav = issue.querySelector(':scope > .next-prev-links');
     if (!nav) return;

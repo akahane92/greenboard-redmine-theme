@@ -22,20 +22,11 @@
   font-size: var(--gb-fs-xs);
   font-weight: var(--gb-fw-bold);
   line-height: 1;
-  color: var(--gb-on-accent);
   white-space: nowrap;
 }
-.controller-versions .gb-tracker, .controller-timelog .gb-tracker { background: var(--gb-tr-default); }
-.controller-versions .gb-tracker-1, .controller-timelog .gb-tracker-1 { background: var(--gb-tr-1); }
-.controller-versions .gb-tracker-2, .controller-timelog .gb-tracker-2 { background: var(--gb-tr-2); }
-.controller-versions .gb-tracker-3, .controller-timelog .gb-tracker-3 { background: var(--gb-tr-3); }
+.controller-versions .gb-tracker, .controller-timelog .gb-tracker { background: var(--gb-tr-x, var(--gb-tr-default)); color: var(--gb-tr-fg, var(--gb-on-accent)); }
 .controller-versions .gb-status { height: 22px; min-width: 64px; padding: 0 10px; font-size: var(--gb-fs-sm); }
-.controller-versions .gb-status { background: var(--gb-st-6); }
-.controller-versions .gb-status-1 { background: var(--gb-st-1); }
-.controller-versions .gb-status-2 { background: var(--gb-st-2); }
-.controller-versions .gb-status-3 { background: var(--gb-st-3); }
-.controller-versions .gb-status-4 { background: var(--gb-st-4); }
-.controller-versions .gb-status-5 { background: var(--gb-st-5); }
+.controller-versions .gb-status { background: var(--gb-st-x, var(--gb-st-6)); color: var(--gb-st-fg, var(--gb-on-accent)); }
 
 /* prev / next pagination links as secondary sm buttons (activity, gantt) */
 .controller-activities #content > .pagination ul.pages,
@@ -73,7 +64,7 @@
 .gb-cal-nav__btn:hover {
   background: var(--gb-surface-2);
   border-color: var(--gb-primary);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   text-decoration: none;
 }
 
@@ -130,7 +121,7 @@
 .controller-activities #activity_scope_form ul li label a,
 .controller-activities #activity_scope_form ul li label a:link,
 .controller-activities #activity_scope_form ul li label a:visited { color: var(--gb-text); font-size: 13px; text-decoration: none; }
-.controller-activities #activity_scope_form ul li label a:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.controller-activities #activity_scope_form ul li label a:hover { color: var(--gb-link); text-decoration: underline; }
 .controller-activities #activity_scope_form input[type="submit"] { width: 100%; }
 
 /* ==========================================================================
@@ -162,14 +153,16 @@
   box-shadow: var(--gb-shadow);
   min-width: 0;
 }
-.controller-versions.action-index #roadmap article.version-article > .contextual {
+.controller-versions.action-index #roadmap article.version-article > .contextual,
+.controller-versions.action-index #roadmap article.version-article > header > .contextual {
   position: absolute;
   top: 16px;
   right: 16px;
   margin: 0;
   float: none;
 }
-.controller-versions.action-index #roadmap article.version-article > .contextual a.icon-only {
+.controller-versions.action-index #roadmap article.version-article > .contextual a.icon-only,
+.controller-versions.action-index #roadmap article.version-article > header > .contextual a.icon-only {
   display: inline-grid;
   place-items: center;
   width: 28px;
@@ -179,8 +172,10 @@
   border-radius: var(--gb-radius-sm);
   color: var(--gb-text-2);
 }
-.controller-versions.action-index #roadmap article.version-article > .contextual a.icon-only:hover { background: var(--gb-surface-3); color: var(--gb-text); }
-.controller-versions.action-index #roadmap article.version-article > .contextual svg { width: 16px; height: 16px; stroke: currentColor; }
+.controller-versions.action-index #roadmap article.version-article > .contextual a.icon-only:hover,
+.controller-versions.action-index #roadmap article.version-article > header > .contextual a.icon-only:hover { background: var(--gb-surface-3); color: var(--gb-text); }
+.controller-versions.action-index #roadmap article.version-article > .contextual svg,
+.controller-versions.action-index #roadmap article.version-article > header > .contextual svg { width: 16px; height: 16px; stroke: currentColor; }
 .controller-versions.action-index #roadmap article header {
   display: flex;
   align-items: center;
@@ -210,7 +205,7 @@
 .controller-versions.action-index #roadmap article header h3 a,
 .controller-versions.action-index #roadmap article header h3 a:link,
 .controller-versions.action-index #roadmap article header h3 a:visited { color: var(--gb-text); text-decoration: none; }
-.controller-versions.action-index #roadmap article header h3 a:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.controller-versions.action-index #roadmap article header h3 a:hover { color: var(--gb-link); text-decoration: underline; }
 
 /* version state tag (進行中 / ロック中 / 終了) — both pages */
 .controller-versions #roadmap .badge {
@@ -234,6 +229,13 @@
 
 /* overview: due, progress, counts — both pages */
 .controller-versions .version-overview { margin: 0 0 16px; max-width: 640px; }
+/* Redmine 7 indents the overview, wiki and related-issue form of each roadmap card by 1.5rem; the theme lines them
+   up with the card title */
+.controller-versions #roadmap article.version-article :is(.version-overview, .wiki, form) { padding-inline-start: 0; }
+.controller-versions #roadmap article.version-article > header { padding-block: 0; }
+.controller-versions #roadmap article.version-article > header:target { background-color: transparent; }
+.controller-versions #roadmap article.version-article .version-overview > p:last-child { margin-block-end: 8px; }
+.controller-versions #roadmap article.version-article .version-overview > p.progress-info:last-child { margin-block-end: 0; }
 .controller-versions .version-overview > p { margin: 0 0 8px; font-size: 13px; color: var(--gb-text-2); font-variant-numeric: tabular-nums; }
 .controller-versions .version-overview > p:empty { display: none; }
 .controller-versions .version-overview > p strong { color: var(--gb-text); font-weight: var(--gb-fw-bold); }
@@ -329,7 +331,7 @@
   flex: none;
   font-size: 13px;
   font-weight: var(--gb-fw-medium);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-variant-numeric: tabular-nums;
 }
 .controller-versions #roadmap table.related-issues .gb-rel__subject { color: var(--gb-text); }
@@ -347,7 +349,7 @@
   border: 0;
   border-radius: var(--gb-radius-sm);
   background: none;
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font: inherit;
   font-size: 13px;
   font-weight: var(--gb-fw-medium);
@@ -431,7 +433,7 @@
 .controller-versions.action-show #version-summary .time-tracking tr:last-child th,
 .controller-versions.action-show #version-summary .time-tracking tr:last-child td { border-bottom: 0; }
 .controller-versions.action-show #version-summary .time-tracking td a { color: var(--gb-text); font-weight: var(--gb-fw-bold); font-size: var(--gb-fs-md); }
-.controller-versions.action-show #version-summary .time-tracking td a:hover { color: var(--gb-primary-strong); }
+.controller-versions.action-show #version-summary .time-tracking td a:hover { color: var(--gb-link); }
 .controller-versions.action-show #version-summary .time-tracking .hours-dec,
 .controller-versions.action-show #version-summary .time-tracking .hours-int { font-size: inherit; }
 .controller-versions.action-show #version-summary .time-tracking td a .gb-unit {
@@ -451,7 +453,7 @@
 .controller-versions.action-show #status_by table tr { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 8px; }
 .controller-versions.action-show #status_by table td:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .controller-versions.action-show #status_by table td:first-child a { color: var(--gb-text); }
-.controller-versions.action-show #status_by table td:first-child a:hover { color: var(--gb-primary-strong); }
+.controller-versions.action-show #status_by table td:first-child a:hover { color: var(--gb-link); }
 .controller-versions.action-show #status_by table td:last-child { display: flex; align-items: center; gap: 8px; }
 .controller-versions.action-show #status_by table.progress {
   flex: 1;
@@ -559,7 +561,7 @@
   padding: 6px;
   vertical-align: top;
 }
-.controller-calendars #content ul.cal > li.calbody.nwday { background: var(--gb-cal-nonworking); }
+.controller-calendars #content ul.cal > li.calbody.nwday { background: var(--gb-nonwork-bg); }
 .controller-calendars #content ul.cal > li.calbody.odd,
 .controller-calendars #content ul.cal > li.calbody:not(.this-month) { background: var(--gb-surface-2); }
 .controller-calendars #content ul.cal p.day-num,
@@ -579,6 +581,10 @@
   font-variant-numeric: tabular-nums;
 }
 .controller-calendars #content ul.cal p.day-num .abbr-day { display: none; }
+/* Redmine 7 wraps the number in span.day-value and draws its own 「today」 circle on it; the theme draws the circle
+   on p.day-num, so the span is plain text here */
+:is(.controller-calendars #content, .mypage-box) ul.cal p.day-num .day-value { display: inline; position: static; width: auto; height: auto; color: inherit; }
+:is(.controller-calendars #content, .mypage-box) ul.cal p.day-num .day-value::before { content: none; }
 .controller-calendars #content ul.cal > li.calbody:not(.this-month) p.day-num { color: var(--gb-disabled); }
 .controller-calendars #content ul.cal > li.today { background: var(--gb-primary-softer); }
 .controller-calendars #content ul.cal > li.today p.day-num {
@@ -601,7 +607,7 @@
   border: 0;
   border-radius: var(--gb-radius-sm);
   background: var(--gb-surface-2);
-  box-shadow: inset 3px 0 0 var(--gb-st-6);
+  box-shadow: inset 3px 0 0 var(--gb-st-x, var(--gb-st-6));
   font-size: var(--gb-fs-sm);
   line-height: 1.4;
   color: var(--gb-text);
@@ -612,11 +618,6 @@
   cursor: default;
 }
 .controller-calendars #content ul.cal div.issue:hover { background: var(--gb-primary-soft); }
-.controller-calendars #content ul.cal div.issue.status-1 { box-shadow: inset 3px 0 0 var(--gb-st-1); }
-.controller-calendars #content ul.cal div.issue.status-2 { box-shadow: inset 3px 0 0 var(--gb-st-2); }
-.controller-calendars #content ul.cal div.issue.status-3 { box-shadow: inset 3px 0 0 var(--gb-st-3); }
-.controller-calendars #content ul.cal div.issue.status-4 { box-shadow: inset 3px 0 0 var(--gb-st-4); }
-.controller-calendars #content ul.cal div.issue.status-5 { box-shadow: inset 3px 0 0 var(--gb-st-5); }
 .controller-calendars #content ul.cal div.issue.context-menu-selection { background: var(--gb-primary-soft); color: var(--gb-text); }
 .controller-calendars #content ul.cal div.issue > svg,
 .controller-calendars #content ul.cal div.version > svg {
@@ -630,13 +631,13 @@
 .controller-calendars #content ul.cal div.version > a {
   flex: none;
   font-weight: var(--gb-fw-medium);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 .controller-calendars #content ul.cal div.issue.closed > a { color: var(--gb-muted); text-decoration: line-through; }
 .controller-calendars #content ul.cal div.version {
   background: var(--gb-surface);
   box-shadow: inset 0 0 0 1px var(--gb-primary-border);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-weight: var(--gb-fw-medium);
 }
 /* §: the chip shows one line — icon, #id, subject with ellipsis (the tooltip has everything).
@@ -707,7 +708,7 @@
 .controller-gantts #content #gantt_area .gantt_hdr a,
 .controller-gantts #content #gantt_area .gantt_hdr a:link,
 .controller-gantts #content #gantt_area .gantt_hdr a:visited { color: var(--gb-text-2); font-weight: var(--gb-fw-bold); text-decoration: none; }
-.controller-gantts #content #gantt_area .gantt_hdr a:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.controller-gantts #content #gantt_area .gantt_hdr a:hover { color: var(--gb-link); text-decoration: underline; }
 .controller-gantts #content #gantt_area .gantt_hdr small { font-size: 12px; color: var(--gb-muted); font-variant-numeric: tabular-nums; }
 .controller-gantts #content #gantt_area .gantt_hdr.nwday { background: var(--gb-surface-2); }
 .controller-gantts #content .gantt_hdr_selected_column_name { font-size: var(--gb-fs-sm); color: var(--gb-text-2); }
@@ -724,7 +725,7 @@
 .controller-gantts #content .gantt_subjects .icon svg { width: 14px; height: 14px; color: var(--gb-muted); stroke: currentColor; vertical-align: -2px; }
 .controller-gantts #content .gantt_subjects .project-name a,
 .controller-gantts #content .gantt_subjects .version-name a { color: var(--gb-text); font-weight: var(--gb-fw-bold); }
-.controller-gantts #content .gantt_subjects .issue-subject a.issue { color: var(--gb-primary-strong); font-weight: var(--gb-fw-medium); }
+.controller-gantts #content .gantt_subjects .issue-subject a.issue { color: var(--gb-link); font-weight: var(--gb-fw-medium); }
 .controller-gantts #content .gantt_subjects .issue-closed a.issue { color: var(--gb-muted); text-decoration: line-through; }
 .controller-gantts #content .gantt_subjects .issue-overdue a.issue { color: var(--gb-danger); }
 .controller-gantts #content .gantt_subjects div.issue-subject:hover,
@@ -753,7 +754,7 @@
   margin-top: 3px;
   border: 0;
   border-radius: 3px;
-  background: var(--gb-gantt-progress-bg);
+  background: var(--gb-gantt-todo);
 }
 .controller-gantts #content .task_late {
   height: 12px;
@@ -1029,7 +1030,7 @@
 .controller-timelog .box.tabular > p > label { white-space: nowrap; }
 .controller-timelog form.new_time_entry > input[type="submit"],
 .controller-timelog form.edit_time_entry > input[type="submit"] { margin-right: 8px; }
-@media screen and (max-width: 640px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog form.new_time_entry > .box.tabular,
   .controller-timelog form.edit_time_entry > .box.tabular { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; }
   .controller-timelog .box.tabular #time_entry_spent_on,
@@ -1038,7 +1039,7 @@
   .controller-timelog .box.tabular #time_entry_activity_id,
   .controller-timelog .box.tabular #time_entry_project_id { max-width: 100%; }
 }
-@media screen and (max-width: 400px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog form.new_time_entry > .box.tabular,
   .controller-timelog form.edit_time_entry > .box.tabular { grid-template-columns: minmax(0, 1fr); }
   .controller-timelog .box.tabular > p:has(> #time_entry_spent_on),
@@ -1139,7 +1140,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
   font-size: var(--gb-fs-sm);
   color: var(--gb-text-2);
 }
-.controller-versions .gb-filter-note__link { margin-left: 4px; font-weight: var(--gb-fw-medium); color: var(--gb-primary-strong); }
+.controller-versions .gb-filter-note__link { margin-left: 4px; font-weight: var(--gb-fw-medium); color: var(--gb-link); }
 
 /* calendar: the chip layout follows the calendar's own width (sidebars change it, not only the viewport).
    Days narrower than ~140px get a two-line chip: #id on top, the subject below (2-line clamp). */
@@ -1173,20 +1174,20 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
   font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-medium);
   line-height: 1.5;
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   text-align: left;
   cursor: pointer;
 }
 .controller-calendars #content ul.cal .gb-cal-more:hover { background: var(--gb-primary-soft); }
 .controller-calendars #content ul.cal .gb-cal-more:focus-visible { outline: none; box-shadow: var(--gb-focus); }
 /* tablet widths: keep each day >= ~96px wide and scroll sideways instead of squeezing */
-@media screen and (min-width: 900px) and (max-width: 1199px) {
+@media screen and (min-width: 900px) and (max-width: 1279.98px) {
   .controller-calendars .gb-cal-scroll { overflow-x: auto; padding-bottom: 4px; }
   .controller-calendars .gb-cal-scroll > ul.cal { min-width: 720px; }
 }
 /* phones (core stacks the days as a list below 900px): an agenda — one row per day, 「11/22（日）」 label
    on the left, full-width chips on the right; days without issues collapse to a slim 32px row */
-@media screen and (max-width: 899px) {
+@media screen and (max-width: 899.98px) {
   .controller-calendars .gb-cal-scroll > ul.cal { min-width: 0; }
   .controller-calendars #content ul.cal { display: block; overflow: hidden; border-top: 0; background: var(--gb-surface); }
   .controller-calendars #content ul.cal > li.calhead,
@@ -1223,10 +1224,10 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
     border-radius: 0;
     background: none;
   }
-  .controller-calendars #content ul.cal > li.calbody.today > p.day-num .gb-cal-date { color: var(--gb-primary-strong); }
+  .controller-calendars #content ul.cal > li.calbody.today > p.day-num .gb-cal-date { color: var(--gb-link); }
   .controller-calendars #content ul.cal > li.calbody.gb-cal-empty { padding-top: 5px; padding-bottom: 5px; min-height: 32px; }
   .controller-calendars #content ul.cal > li.calbody.gb-cal-empty > p.day-num .gb-cal-date { font-weight: var(--gb-fw-medium); color: var(--gb-disabled); }
-  .controller-calendars #content ul.cal > li.calbody.gb-cal-empty.today > p.day-num .gb-cal-date { color: var(--gb-primary-strong); }
+  .controller-calendars #content ul.cal > li.calbody.gb-cal-empty.today > p.day-num .gb-cal-date { color: var(--gb-link); }
   .controller-calendars #content ul.cal > li.calbody:not(.this-month).gb-cal-empty { display: none; }
   .controller-calendars #content ul.cal > li.calbody div.issue,
   .controller-calendars #content ul.cal > li.calbody div.version { margin: 0 0 4px; }
@@ -1375,7 +1376,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 .controller-timelog .gb-report-scroll { padding-left: 0; padding-right: 0; }
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report th.total,
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report td:last-child {
-  box-shadow: inset 1px 0 0 var(--gb-border), -10px 0 10px -6px var(--gb-shadow-color-sticky);
+  box-shadow: inset 1px 0 0 var(--gb-border), -10px 0 10px -6px var(--gb-sticky-shade);
 }
 .controller-timelog #time-report.gb-report--c2 th:first-child,
 .controller-timelog #time-report.gb-report--c2 td:first-child {
@@ -1402,17 +1403,17 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 .controller-timelog #time-report.gb-report--c2 thead th:nth-child(2) { background: var(--gb-surface-2); }
 .controller-timelog .gb-report-scroll.gb-scrolled #time-report.gb-report--c2 th:nth-child(2),
 .controller-timelog .gb-report-scroll.gb-scrolled #time-report.gb-report--c2 td:nth-child(2) {
-  box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-shadow-color-sticky);
+  box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-sticky-shade);
 }
 
 .controller-timelog .gb-report-scroll.gb-scrolled #time-report:not(.gb-report--c2) th:first-child,
 .controller-timelog .gb-report-scroll.gb-scrolled #time-report:not(.gb-report--c2) td:first-child {
-  box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-shadow-color-sticky);
+  box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-sticky-shade);
 }
 
 /* gantt: label of an issue without a bar (no dates) reads as secondary */
 .controller-gantts #content .task.label.gb-task-label--nobar { color: var(--gb-muted); }
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog #time-report.gb-report--c2 th:nth-child(2),
   .controller-timelog #time-report.gb-report--c2 td:nth-child(2) { position: static; width: 160px; min-width: 160px; max-width: 160px; box-shadow: none; }
   .controller-timelog #time-report.gb-report--c2 th:first-child,
@@ -1441,7 +1442,7 @@ body.controller-versions #content a.gb-form-cancel {
   margin-left: 8px;
   padding: 0 10px;
   border-radius: var(--gb-radius-sm);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-weight: var(--gb-fw-medium);
   vertical-align: middle;
   text-decoration: none;
@@ -1461,7 +1462,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 @container gb-version (max-width: 480px) {
   .controller-versions.action-show #roadmap table.related-issues td.subject > .gb-tracker { display: inline-block; }
 }
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   /* two ids: beats 95-responsive's one-line ellipsis for related-issue subjects */
   body.controller-versions #content #roadmap table.list.related-issues td.subject {
     white-space: normal;
@@ -1502,7 +1503,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-versions.action-show #content > .contextual > a.icon-edit:hover {
   border-color: var(--gb-primary);
   background: var(--gb-surface-2);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 .controller-versions.action-show #content > .contextual > a.icon-edit svg { width: 16px; height: 16px; color: currentColor; stroke: currentColor; }
 
@@ -1527,7 +1528,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-calendars #content ul.cal div.version > a { display: block; }
 /* phones (agenda): a month of empty rows before the first issue was a wall of grey dates —
    only days with issues (and today) are listed */
-@media screen and (max-width: 899px) {
+@media screen and (max-width: 899.98px) {
   .controller-calendars #content ul.cal > li.calbody.gb-cal-empty:not(.today) { display: none; }
 }
 
@@ -1574,7 +1575,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   line-height: 16px;
   white-space: nowrap;
 }
-.controller-calendars #content ul.cal > li.calbody > span.icon-package > svg { flex: none; width: 12px; height: 12px; color: var(--gb-primary-strong); stroke: currentColor; }
+.controller-calendars #content ul.cal > li.calbody > span.icon-package > svg { flex: none; width: 12px; height: 12px; color: var(--gb-link); stroke: currentColor; }
 .controller-calendars #content ul.cal > li.calbody > span.icon-package > a {
   flex: 1 1 auto;
   min-width: 0;
@@ -1582,7 +1583,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   text-overflow: ellipsis;
   white-space: nowrap;
   font-weight: var(--gb-fw-medium);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 
 /* ==========================================================================
@@ -1659,7 +1660,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-timelog.action-report #query_form > p:has(#columns) > a.icon-reload { margin: 0; flex: none; }
 /* phones: no pinned 合計 column (it covered the month columns); the table scrolls as a whole and only
    the first (user) column stays pinned */
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog #time-report th.total,
   .controller-timelog #time-report td:last-child,
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report th.total,
@@ -1676,7 +1677,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 /* roadmap / version related issues on phones: row 1 = avatar, tracker, key … status, …;
    row 2 = the subject (up to 2 lines) — the same two-tier row as the dashboard.
    Three ids: this replaces the generic phone layout of 95-responsive for these rows. */
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-versions #wrapper #main #content table.list.related-issues tr {
     grid-template-columns: 24px auto auto minmax(0, 1fr) auto 28px;
     column-gap: 8px;
@@ -1763,7 +1764,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-gantts #query_form_with_buttons > p.contextual > span:last-child > a:hover {
   background: var(--gb-surface-2);
   border-color: var(--gb-primary);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   text-decoration: none;
 }
 @container (max-width: 640px) {
@@ -1810,18 +1811,18 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-timelog #time-report tr.total td:last-child { box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2); }
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report th.total,
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report td:last-child {
-  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px var(--gb-shadow-color-sticky);
+  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px var(--gb-sticky-shade);
 }
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report thead th.total,
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report tr.total td:last-child {
-  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px var(--gb-shadow-color-sticky);
+  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px var(--gb-sticky-shade);
 }
 /* phones: the pinned user column is wide enough for a full name (「プレビュー 確認用」 was cut) */
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog #content #time-report.gb-report--c2 th:first-child,
   .controller-timelog #content #time-report.gb-report--c2 td:first-child { width: 136px; min-width: 136px; max-width: 136px; padding-left: 8px; padding-right: 8px; }
 }
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog #time-report th.total,
   .controller-timelog #time-report td:last-child,
   .controller-timelog #time-report thead th.total,
@@ -1833,13 +1834,13 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 }
 /* phones: toolbar = two full rows, 「詳細 [日]」 and 「追加 [項目を追加] クリア」 (no lone クリア row); the
    selects fill the row and start on one edge (both labels are two characters) */
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog.action-report #query_form > p:has(#columns) > .gb-report-pair { flex: 1 1 0; min-width: 0; }
   .controller-timelog.action-report #query_form > p:has(#columns) > .gb-report-pair:first-child { flex-basis: 100%; }
   .controller-timelog.action-report #query_form > p:has(#columns) > .gb-report-pair > select { flex: 1 1 auto; min-width: 0; }
 }
 /* phones: issue cell = DEMO-1 件名 in up to 2 lines; the tracker badge gives way (it stays in the title) */
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog #content #time-report.gb-report--c2 th:nth-child(2),
   .controller-timelog #content #time-report.gb-report--c2 td:nth-child(2) { width: 160px; min-width: 160px; max-width: 160px; padding-left: 8px; padding-right: 8px; }
   .controller-timelog #time-report td.name:has(> .gb-report-issue) { white-space: normal; }
@@ -1851,9 +1852,10 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-versions table.related-issues td.subject > .gb-tracker { box-sizing: border-box; min-width: 64px; justify-content: center; }
 /* phones: roadmap cards use the same 12px inner gutter as every other card, so their text starts on
    the page heading's left edge (21px) */
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 599.98px) {
   .controller-versions.action-index #roadmap article.version-article { padding: 16px 12px; }
-  .controller-versions.action-index #roadmap article.version-article > .contextual { top: 12px; right: 8px; }
+  .controller-versions.action-index #roadmap article.version-article > .contextual,
+  .controller-versions.action-index #roadmap article.version-article > header > .contextual { top: 12px; right: 8px; }
 }
 /* time entries: one tracker badge width, so the keys line up; phones: the subject fills each line
    (phrase-aware breaking left 「[UIテスト]」 alone on line 1 and cut the rest) */
@@ -1885,7 +1887,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 /* time report, two criteria: on phones the first column (ユーザー) folds into the second as a group
    heading row (75-project-pages.js); 課題 is pinned on the left, 合計 on the right */
 .controller-timelog #time-report .gb-report-grp { display: none; }
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog .gb-report-scroll:has(> #time-report.gb-report--grp) {
     scroll-snap-type: x proximity;
     scroll-padding-left: 128px;
@@ -1909,7 +1911,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   .controller-timelog #content #time-report.gb-report--grp tr.total td:nth-child(2) { background: var(--gb-surface-2); }
   .controller-timelog #content #time-report.gb-report--grp tr.subtotal td:nth-child(2) { background: var(--gb-surface); }
   .controller-timelog .gb-report-scroll.gb-scrolled #time-report.gb-report--grp :is(th, td):nth-child(2) {
-    box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-shadow-color-sticky);
+    box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-sticky-shade);
   }
   .controller-timelog #time-report.gb-report--grp .gb-report-grp { display: inline; }
   .controller-timelog #time-report.gb-report--grp td.gb-report-grp-cell { white-space: normal; }
@@ -1944,17 +1946,17 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   .controller-timelog #content #time-report.gb-report--grp tr.total td:last-child { box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2); }
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp th.total,
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp td:last-child {
-    box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px var(--gb-shadow-color-sticky);
+    box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px var(--gb-sticky-shade);
   }
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp thead th.total,
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp tr.total td:last-child {
-    box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px var(--gb-shadow-color-sticky);
+    box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px var(--gb-sticky-shade);
   }
 }
 
 /* gantt on phones: the subject column (160px, 75-project-pages.js) shows avatar + key only — the subject
    is in the row / link title — so the chart gets the rest of the width */
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 599.98px) {
   /* width: 160px is in 05-core-important.css (core's responsive.css forces 60% with !important) */
   html body.controller-gantts #content table.gantt-table td.gantt_subjects_column { min-width: 160px; }
   .controller-gantts #content .gantt_subjects .issue-subject > span { font-size: 0; }

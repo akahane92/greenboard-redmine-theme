@@ -1,0 +1,8 @@
+<%# ダークモード (issue #4): 自動 / ライト / ダーク, saved with the other preferences %>
+<p>
+  <%= label_tag 'pref_gb_theme', l(:gb_theme) %>
+  <%= select_tag 'pref[gb_theme]',
+                 options_for_select(RedmineGreenboard::UserPreferencePatch::GB_THEMES.map { |v| [l(:"gb_theme_#{v}"), v] },
+                                    user.pref.gb_theme),
+                 id: 'pref_gb_theme' %>
+</p>

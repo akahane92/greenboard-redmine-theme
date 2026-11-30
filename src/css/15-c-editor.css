@@ -4,7 +4,7 @@
 
    Public API for page files (the only things a page may set around the unit):
      --gb-editor-min   min height of the textarea and the preview   (default 240px)
-     --gb-editor-max   height at which the textarea stops growing  (default min(70vh, 720px); < 768px: 60vh)
+     --gb-editor-max   height at which the textarea stops growing  (default min(70vh, 720px); < 600px: 60vh)
      width / margin / grid placement of .jstBlock
    Custom properties inherit, so a page may set them on any ancestor (form, fieldset, #content).
 
@@ -22,7 +22,7 @@
   --gb-editor-min: 240px;
   --gb-editor-max: min(70vh, 720px);
 }
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   :root { --gb-editor-max: 60vh; }
 }
 
@@ -107,13 +107,16 @@ label.error + * .jstBlock:focus-within { box-shadow: var(--gb-focus-danger); }
 #content .jstBlock .jstTabs.tabs li a:hover { color: var(--gb-text); border-bottom-color: var(--gb-border-strong); background: transparent; }
 #content .jstBlock .jstTabs.tabs li a.selected,
 #content .jstBlock .jstTabs.tabs li a.selected:hover {
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-weight: 600;
   background: transparent;
   border: 0;
   border-bottom: 2px solid var(--gb-primary);
   box-shadow: none;
 }
+/* keyboard focus: the tabs reset box-shadow above, so the inset ring is restated here */
+#content .jstBlock .jstTabs.tabs li a:focus-visible,
+.jstBlock .jstTabs.tabs li a:focus-visible { outline: none; box-shadow: var(--gb-focus-ring-inset); }
 #content .jstBlock .jstTabs.tabs li.hidden { display: none; }
 
 /* toolbar cell: a 1px separator after the tabs, then the buttons */
@@ -172,6 +175,18 @@ label.error + * .jstBlock:focus-within { box-shadow: var(--gb-focus-danger); }
   background-size: 16px 16px;
 }
 .jstBlock .jstElements .jstb_pre::before { color: var(--gb-text-2); }
+/* dark mode: core's toolbar icons are black SVG backgrounds. Paint the same shape on top in
+   --gb-core-glyph (transparent in light mode, so nothing changes there). */
+.jstBlock .jstElements button { position: relative; }
+.jstBlock .jstElements button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gb-core-glyph);
+  -webkit-mask: var(--gb-jstb-icon, linear-gradient(transparent, transparent)) center / 16px 16px no-repeat;
+  mask: var(--gb-jstb-icon, linear-gradient(transparent, transparent)) center / 16px 16px no-repeat;
+  pointer-events: none;
+}
 .jstBlock .jstElements .jstSpacer {
   display: inline-block;
   flex: none;
@@ -234,7 +249,7 @@ label.error + * .jstBlock:focus-within { box-shadow: var(--gb-focus-danger); }
   min-width: 28px;
   margin: -6px 0 -6px calc(-1 * var(--gb-jst-cover, 28px));
   background:
-    var(--gb-chevron-right, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2355625e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E")) right 8px center / 12px 12px no-repeat,
+    var(--gb-chevron-right) right 8px center / 12px 12px no-repeat,
     linear-gradient(to right, transparent, var(--gb-surface-2) 3px); /* fade ends before the 4px spacer margin */
   pointer-events: none;
 }
@@ -249,7 +264,7 @@ label.error + * .jstBlock:focus-within { box-shadow: var(--gb-focus-danger); }
   align-self: stretch;
   width: 6px;
   margin: -6px -6px -6px 0;
-  background: linear-gradient(to right, var(--gb-shadow-color-edge), transparent);
+  background: linear-gradient(to right, var(--gb-edge-shade), transparent);
   pointer-events: none;
 }
 

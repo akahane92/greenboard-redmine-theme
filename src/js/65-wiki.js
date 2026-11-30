@@ -587,7 +587,7 @@
       if (v === '1') return true;
       if (v === '0') return false;
     } catch (e) { /* storage unavailable */ }
-    return window.innerWidth >= 1200;
+    return !!(window.matchMedia && window.matchMedia(GB.mq.wide).matches);
   }
   function saveSplitPref(on) {
     try { localStorage.setItem(SPLIT_KEY, on ? '1' : '0'); } catch (e) { /* ignore */ }
@@ -717,7 +717,7 @@
     // switching to the preview tab while split is on is not possible (tab hidden); keep state sane anyway
     pTab.addEventListener('click', function () { if (on()) setSplit(false, false); });
     GB.observe(pv, { childList: true }, function () { if (!on()) untabbable(); });
-    if (splitPref() && window.matchMedia('(min-width: 1024px)').matches) setSplit(true, false);
+    if (splitPref() && window.matchMedia(GB.mq.desktop).matches) setSplit(true, false);
   }
 
   function editForm() {

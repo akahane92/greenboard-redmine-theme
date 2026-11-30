@@ -729,7 +729,7 @@
     sync();
 
     // one column when the panel (not just the viewport) is too narrow for editor + 280px fields
-    var stackMq = window.matchMedia('(max-width: 1000px)');
+    var stackMq = window.matchMedia(GB.mq.mobile);
     function syncStack() {
       var w = update.clientWidth;
       if (!w) return;

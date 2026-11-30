@@ -24,15 +24,16 @@ html.gb-header-ready #quick-search #project-jump input#projects-quick-search,
   background-color: var(--gb-sel-bg, var(--gb-primary-soft)) !important;
   color: var(--gb-sel-fg, var(--gb-text)) !important;
 }
-.context-menu-selection a { color: var(--gb-sel-link, var(--gb-primary-strong)) !important; }
+.context-menu-selection a { color: var(--gb-sel-link, var(--gb-link)) !important; }
 .context-menu-selection svg.icon-svg { stroke: var(--gb-sel-icon, var(--gb-text-2)) !important; }
 
 /* core: `#project-jump .drdn-items > * { color: #555 !important }` */
 #project-jump .drdn-items > *, #project-jump .drdn-items > a { color: var(--gb-text) !important; }
-#project-jump .drdn-items.all-projects > a { color: var(--gb-primary-strong) !important; }
+#project-jump .drdn-items.all-projects > a { color: var(--gb-link) !important; }
 
 /* core: `#sidebar a.selected svg.icon-svg { stroke: #fff !important }` */
-#sidebar a.selected svg.icon-svg { stroke: var(--gb-primary-strong) !important; }
+/* --gb-sidebar-sel-icon: set by 97-forced-colors.css, where the selected item is a Highlight fill */
+#sidebar a.selected svg.icon-svg { stroke: var(--gb-sidebar-sel-icon, var(--gb-link)) !important; }
 
 /* core: `.tabular input.filename { max-width: 75% !important }` */
 #issue-form .attachments_fields input.filename,
@@ -47,6 +48,6 @@ a.wiki-anchor:hover { color: var(--gb-text) !important; }
 .controller-gantts #content .tooltip:hover span.tip a { color: var(--gb-on-tooltip) !important; }
 
 /* core responsive.css: the gantt subject column is forced to 60% (!important) on phones */
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-gantts #content table.gantt-table td.gantt_subjects_column { width: 160px !important; }
 }
