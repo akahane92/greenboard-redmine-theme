@@ -110,8 +110,14 @@
   }
   /* a Highlight hover outline would vanish on the Highlight fill: draw it in HighlightText, inside the fill */
   .ui-datepicker .ui-state-active:is(:hover, .ui-state-hover) { outline-color: HighlightText; outline-offset: -4px; }
-  /* the chosen day can sit in another month's cell (selectOtherMonths): keep HighlightText on its fill */
-  .ui-datepicker .ui-datepicker-other-month :is(a, span):not(.ui-state-active) { color: GrayText; }
+  /* today keeps its CanvasText ring under the hover outline */
+  .ui-datepicker .ui-state-highlight:not(.ui-state-active):is(:hover, .ui-state-hover) { outline-offset: -4px; }
+  /* other-month days stay links (Redmine sets selectOtherMonths); GrayText is only for days that cannot be picked */
+  .ui-datepicker td.ui-state-disabled { opacity: 1; }
+  .ui-datepicker td.ui-state-disabled :is(a, span) { color: GrayText; }
+  /* prev / next lost their hover fill; the pane buttons are drawn by fill alone */
+  .ui-datepicker :is(.ui-datepicker-prev-hover, .ui-datepicker-next-hover) { outline: 2px solid Highlight; outline-offset: -2px; }
+  .ui-datepicker .ui-datepicker-buttonpane button { border: 1px solid ButtonText; }
 
   /* ---- wiki task list: the box is drawn by the theme (white tick as a data-URI on a green fill);
           the native checkbox already follows the system colours, so hand it back ---- */
