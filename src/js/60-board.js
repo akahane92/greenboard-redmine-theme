@@ -975,8 +975,131 @@
     });
   }
 
+  // ---- 「完了も表示」: the plugin shows a column per status the status filter lets through, and the default
+  // filter is 未完了 (operator o), so closed statuses never get a column. The checkbox flips that filter between
+  // 未完了 and すべて (*) and applies the form like 適用 does; Redmine keeps the query in the session, so the choice
+  // sticks for this project until it is changed or cleared. Any other status filter (= / ! / c) is the user's own
+  // choice and the checkbox stays out of the way.
+  // The state comes from the filter the server rendered this board with (core's inline `addFilter("status_id", …)`),
+  // not from the form: Back can restore an edited operator into the form while the board still shows the old one.
+  // The form is only the fallback when that script is not found.
+  function renderedStatusOp() {
+    var found;
+    Array.prototype.some.call(document.scripts, function (sc) {
+      if (sc.src || sc.text.indexOf('initFilters') < 0) return false;
+      var m = /addFilter\(\s*["']status_id["']\s*,\s*["']([^"']*)["']/.exec(sc.text);
+      found = m ? m[1] : '';  // initFilters without a status row: no status filter
+      return true;
+    });
+    return found;
+  }
+
+  function statusFilterState(form) {
+    var op = renderedStatusOp();
+    if (op === undefined) {
+      var cb = form.querySelector('#cb_status_id');
+      var sel = form.querySelector('#operators_status_id');
+      op = cb && cb.checked ? (sel ? sel.value : null) : '';
+    }
+    if (op === '' || op === '*') return 'all';  // no status filter / すべて: every status already has a column
+    if (op === 'o') return 'open';
+    return null;
+  }
+
+  var statusBefore = null;  // the status row as it was before the checkbox last changed it
+
+  function removeStatusFields(form) {
+    form.querySelectorAll('input.gb-board-closed-field').forEach(function (h) { h.remove(); });
+  }
+
+  function setStatusFilter(form, op) {
+    var cb = form.querySelector('#cb_status_id');
+    var sel = form.querySelector('#operators_status_id');
+    if (!cb || !sel) {
+      // no status row yet: core's addFilter fetches the status list first (async), so send the filter as plain fields
+      // (drop any left by an earlier try, e.g. a page restored from the back/forward cache, so no stale op wins)
+      removeStatusFields(form);
+      [['f[]', 'status_id'], ['op[status_id]', op]].forEach(function (nv) {
+        var h = document.createElement('input');
+        h.type = 'hidden';
+        h.className = 'gb-board-closed-field';
+        h.name = nv[0];
+        h.value = nv[1];
+        form.appendChild(h);
+      });
+      return true;
+    }
+    statusBefore = { checked: cb.checked, op: sel.value };  // put back if Back restores this page (pageshow below)
+    cb.checked = true;
+    sel.value = op;
+    if (typeof window.toggleFilter === 'function') window.toggleFilter('status_id');  // enables the row's inputs
+    if (typeof window.toggleOperator === 'function') window.toggleOperator('status_id');
+    return sel.value === op;
+  }
+
+  function closedToggle() {
+    var form = document.getElementById('query_form');
+    var bar = form && form.querySelector('#query_form_with_buttons > p.buttons');
+    if (!bar) return;
+    var state = statusFilterState(form);
+    var wrap = bar.querySelector(':scope > .gb-board-closed');
+    if (!state) { if (wrap) wrap.remove(); return; }
+    if (!wrap) {
+      wrap = document.createElement('label');
+      wrap.className = 'gb-board-closed';
+      wrap.title = GB.t('board.closedTitle');
+      var input = document.createElement('input');
+      input.type = 'checkbox';
+      input.id = 'gb-board-closed';
+      // not a query field: without a name it is never submitted
+      wrap.appendChild(input);
+      var text = document.createElement('span');
+      text.textContent = GB.t('board.closedToggle');
+      wrap.appendChild(text);
+      bar.appendChild(wrap);
+      input.addEventListener('change', function () {
+        if (!setStatusFilter(form, input.checked ? '*' : 'o')) { input.checked = !input.checked; return; }
+        input.disabled = true;
+        if (window.jQuery) window.jQuery(form).trigger('submit');
+        else form.submit();
+      });
+    }
+    wrap.querySelector('input').checked = state === 'all';
+  }
+
+  // core builds the filter rows in a jQuery ready handler registered after this script: read them once it ran
+  // (until then an AJAX re-run must not read the half-built form: no status row would read as すべて)
+  var closedQueued = false, closedReady = false;
+  function queueClosedToggle() {
+    if (closedQueued) { if (closedReady) closedToggle(); return; }
+    closedQueued = true;
+    var later = function () { window.setTimeout(function () { closedReady = true; closedToggle(); }, 0); };
+    if (window.jQuery) window.jQuery(later); else later();
+  }
+
+  // Back / Forward can restore the page from the bfcache with the checkbox still disabled mid-submit: re-enable it,
+  // drop the hidden fields that submit added and read the (restored) form again
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted || !isBoard()) return;
+    var form = document.getElementById('query_form');
+    if (form) removeStatusFields(form);
+    var cb = form && form.querySelector('#cb_status_id');
+    var sel = form && form.querySelector('#operators_status_id');
+    if (statusBefore && cb && sel) {
+      // the board on screen still shows the old filter: put the row back so the checkbox reads it again
+      cb.checked = statusBefore.checked;
+      sel.value = statusBefore.op;
+      if (typeof window.toggleFilter === 'function') window.toggleFilter('status_id');
+    }
+    statusBefore = null;
+    var input = document.getElementById('gb-board-closed');
+    if (input) input.disabled = false;
+    if (closedReady) closedToggle();
+  });
+
   function run(root) {
     if (!isBoard()) return;
+    queueClosedToggle();
     (root || document).querySelectorAll('table.issues-panel').forEach(function (table) {
       decorateHeaders(table);
       decorateGroups(table);
