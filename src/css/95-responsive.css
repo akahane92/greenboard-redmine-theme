@@ -924,6 +924,15 @@
     }
   }
 }
+/* cards narrower than ~572px (viewport 600–687px with the icon rail): the columns above still need 390px + 180px,
+   so the tracker pill goes (the key and the status still identify the row) and the subject may go down to 160px;
+   otherwise the sticky ⋯ column covers the assignee before any scrolling (refs #34) */
+@media screen and (min-width: 600px) {
+  @container gb-issue-list (max-width: 571px) {
+    html body.controller-issues.action-index #content table.list.issues :is(th, td).tracker { display: none; }
+    html body.controller-issues.action-index #content table.list.issues td.subject { min-width: 160px; }
+  }
+}
 
 /* tablet (600–899) top bar: 課題の追加 is the icon-only square already (as on phones) and the search pill gives way,
    so the project jump keeps its full label instead of being squeezed under the add button */
