@@ -111,8 +111,7 @@ a.gb-box-link {
 }
 
 /* ---------- avatars (same component as GB.avatar, §2.9) ---------- */
-.gb-members .gb-avatar,
-.gb-proj-avatar {
+.gb-members .gb-avatar {
   display: inline-grid;
   place-items: center;
   flex: none;
@@ -125,15 +124,13 @@ a.gb-box-link {
 .gb-members .gb-avatar { border-radius: 50%; }
 .gb-members .gb-avatar--20 { width: 20px; height: 20px; font-size: 12px; }
 .gb-members .gb-avatar--anon { background: var(--gb-surface-3); color: var(--gb-text-2); }
-.gb-members .gb-avatar[data-av="1"], .gb-proj-avatar[data-av="1"] { background: var(--gb-av-1); }
-.gb-members .gb-avatar[data-av="2"], .gb-proj-avatar[data-av="2"] { background: var(--gb-av-2); }
-.gb-members .gb-avatar[data-av="3"], .gb-proj-avatar[data-av="3"] { background: var(--gb-av-3); }
-.gb-members .gb-avatar[data-av="4"], .gb-proj-avatar[data-av="4"] { background: var(--gb-av-4); }
-.gb-members .gb-avatar[data-av="5"], .gb-proj-avatar[data-av="5"] { background: var(--gb-av-5); }
-.gb-members .gb-avatar[data-av="6"], .gb-proj-avatar[data-av="6"] { background: var(--gb-av-6); }
-.gb-members .gb-avatar[data-av="7"], .gb-proj-avatar[data-av="7"] { background: var(--gb-av-7); }
-.gb-proj-avatar { border-radius: 8px; }
-.gb-proj-avatar--36 { width: 36px; height: 36px; font-size: 16px; }
+.gb-members .gb-avatar[data-av="1"] { background: var(--gb-av-1); }
+.gb-members .gb-avatar[data-av="2"] { background: var(--gb-av-2); }
+.gb-members .gb-avatar[data-av="3"] { background: var(--gb-av-3); }
+.gb-members .gb-avatar[data-av="4"] { background: var(--gb-av-4); }
+.gb-members .gb-avatar[data-av="5"] { background: var(--gb-av-5); }
+.gb-members .gb-avatar[data-av="6"] { background: var(--gb-av-6); }
+.gb-members .gb-avatar[data-av="7"] { background: var(--gb-av-7); }
 
 /* ==========================================================================
    Dashboard (/my/page)

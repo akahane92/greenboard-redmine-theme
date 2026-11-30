@@ -23,6 +23,8 @@ body.controller-account #content:has(#login-form), body.controller-account #cont
   box-shadow: var(--gb-shadow);
   box-sizing: border-box;
 }
+/* phones: the card fills the column (as core's responsive.css does) */
+@media (max-width: 599px) { #login-form { width: 100%; } }
 #login-form form { display: block; }
 #login-form::before {
   content: "";

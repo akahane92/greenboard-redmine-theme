@@ -1,6 +1,13 @@
-@import url(/application.css);
+@layer gb-core-important, redmine, greenboard, gb-print;
+@import url(/tribute-5.1.3.css) layer(redmine);
+@import url(/application.css) layer(redmine);
+@import url(/responsive.css) layer(redmine);
+@import url(/context_menu.css) layer(redmine) screen;
+@import url(/jstoolbar.css) layer(redmine) screen;
+@import url(/scm.css) layer(redmine) screen;
 
 /* === 00-tokens.css === */
+@layer greenboard {
 /* Greenboard - a light, card-based Redmine theme with a left project sidebar.
    Design tokens (DESIGN.md §1). Names are a public API: add, never rename/remove. */
 
@@ -133,7 +140,67 @@
   :root { --gb-dur-1: 0ms; --gb-dur-2: 0ms; }
 }
 
+}
+
+/* === 05-core-important.css === */
+@layer gb-core-important {
+/* Greenboard — the only answers to Redmine core's own !important declarations (DESIGN.md §7).
+   Built into the cascade layer "gb-core-important", declared BEFORE the "redmine" layer. For !important
+   declarations the layer order is reversed, so an !important here beats core's !important, which no later
+   theme layer can do. For normal declarations this layer is the weakest of all: put nothing but the
+   !important declarations listed here, each next to the core rule it answers. Everything else about these
+   elements stays in its owner's file without !important. */
+
+/* core: `.tabular label.inline { margin-left: 5px !important }` — the theme spaces labels with margin-right / gap */
+.tabular label.inline { margin-left: 0 !important; }
+
+/* core: `.drdn-content .quick-search input.autocomplete { padding-inline-start: 24px !important }` and
+   `input.autocomplete { padding-left: 20px !important }` — the theme insets text past its own search icon */
+.drdn-content .autocomplete, .drdn-content .quick-search input.autocomplete,
+html.gb-header-ready #quick-search #project-jump input#projects-quick-search,
+.controller-timelog .box.tabular #time_entry_issue_id,
+#new-watcher-form #user_search { padding-left: 32px !important; }
+
+/* core context_menu.css: `.context-menu-selection { background-color: #507AAA !important; color: #f8f8f8 !important }`,
+   the same on :hover and in the gantt, white links and a white icon stroke (all !important). An !important here beats
+   every one of them whatever its specificity, so one declaration per property answers them all. Selected rows and
+   cards stay soft green; a page that wants other colours sets these custom properties with a normal declaration in
+   its own file: --gb-sel-bg, --gb-sel-fg (the selected element), --gb-sel-link (its links), --gb-sel-icon (icon stroke). */
+.context-menu-selection {
+  background-color: var(--gb-sel-bg, var(--gb-primary-soft)) !important;
+  color: var(--gb-sel-fg, var(--gb-text)) !important;
+}
+.context-menu-selection a { color: var(--gb-sel-link, var(--gb-primary-strong)) !important; }
+.context-menu-selection svg.icon-svg { stroke: var(--gb-sel-icon, var(--gb-text-2)) !important; }
+
+/* core: `#project-jump .drdn-items > * { color: #555 !important }` */
+#project-jump .drdn-items > *, #project-jump .drdn-items > a { color: var(--gb-text) !important; }
+#project-jump .drdn-items.all-projects > a { color: var(--gb-primary-strong) !important; }
+
+/* core: `#sidebar a.selected svg.icon-svg { stroke: #fff !important }` */
+#sidebar a.selected svg.icon-svg { stroke: var(--gb-primary-strong) !important; }
+
+/* core: `.tabular input.filename { max-width: 75% !important }` */
+#issue-form .attachments_fields input.filename,
+.controller-wiki .attachments_fields input.filename { max-width: 45% !important; }
+#update.gb-compact .attachments_fields input.filename { max-width: 200px !important; }
+
+/* core: `a.wiki-anchor:hover { color: #aaa !important }` */
+a.wiki-anchor:hover { color: var(--gb-text) !important; }
+
+/* core: `.tooltip span.tip a { color: #169 !important }` — tooltips are dark cards in the theme */
+.controller-calendars #content ul.cal .tooltip:hover span.tip a,
+.controller-gantts #content .tooltip:hover span.tip a { color: #fff !important; }
+
+/* core responsive.css: the gantt subject column is forced to 60% (!important) on phones */
+@media screen and (max-width: 480px) {
+  html body.controller-gantts #content table.gantt-table td.gantt_subjects_column { width: 160px !important; }
+}
+
+}
+
 /* === 10-global.css === */
+@layer greenboard {
 /* ==========================================================================
    10-global.css — base, layout frame and generic components (DESIGN.md §1–§2)
    owner: global-shell. Feature files (40+) load later and may refine per page.
@@ -301,6 +368,8 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible { outline: 2
 
 /* ---------- icons ---------- */
 svg.icon-svg { stroke: var(--gb-text-2); }
+/* core's green check (boolean columns): the redmine layer's stroke shows through */
+span.icon-checked:has(:not(a svg.icon-svg)) svg.icon-svg { stroke: revert-layer; }
 a.icon .icon-svg, a.icon-only .icon-svg, span.icon-actions .icon-svg { stroke: currentColor; }
 a.icon:hover .icon-svg, a.icon-only:hover .icon-svg, span.icon-actions:hover .icon-svg { stroke: currentColor; }
 a.icon .icon-svg-filled, a.icon-only .icon-svg-filled { fill: currentColor; }
@@ -358,6 +427,9 @@ button, input[type=button], input[type=reset], a.button, .gb-btn, .gb-btn:link, 
   text-decoration: none;
   transition: background-color var(--gb-dur-1) var(--gb-ease), border-color var(--gb-dur-1) var(--gb-ease), color var(--gb-dur-1) var(--gb-ease), box-shadow var(--gb-dur-1) var(--gb-ease);
 }
+/* jsToolbar buttons draw their icon with core jstoolbar.css's background-image: let the redmine layer's
+   image, position and repeat through the shorthand above */
+.jstElements button { background-image: revert-layer; background-position: revert-layer; background-repeat: revert-layer; background-size: revert-layer; }
 input[type=button], input[type=reset] { display: inline-block; line-height: calc(var(--gb-control-h) - 2px); }
 button:hover, input[type=button]:hover, input[type=reset]:hover, a.button:hover, .gb-btn:hover {
   background: var(--gb-surface-2);
@@ -603,7 +675,7 @@ html > body .tabular p { overflow: visible; }
   display: inline-flex;
   align-items: center;
   width: auto;
-  margin: 0 16px 0 0 !important;
+  margin: 0 16px 0 0;
   min-height: 28px;
   font-size: var(--gb-fs-md);
   font-weight: var(--gb-fw-normal);
@@ -781,15 +853,7 @@ table.list caption { text-align: left; padding: 0 0 8px; font-weight: var(--gb-f
 table.list tbody tr:last-child td { border-bottom: 1px solid var(--gb-border); }
 table.list table.progress td { height: auto; padding: 0; border: 0; }
 table.list td .icon-svg { width: 16px; height: 16px; }
-/* selected row: soft green, dark text (core forces white-on-blue with !important) */
-table.list tr.context-menu-selection, tr.context-menu-selection, .context-menu-selection,
-table.list tr.context-menu-selection:hover, .context-menu-selection:hover {
-  background-color: var(--gb-primary-soft) !important;
-  color: var(--gb-text) !important;
-}
-.context-menu-selection a, .context-menu-selection a:hover { color: var(--gb-primary-strong) !important; }
-.context-menu-selection td.subject a, .context-menu-selection td.name a { color: var(--gb-text) !important; }
-.context-menu-selection svg.icon-svg { stroke: var(--gb-text-2) !important; }
+/* selected row: soft green, dark text — in 05-core-important.css (core forces white-on-blue with !important) */
 /* wide tables scroll inside their own box, never the page */
 .autoscroll { overflow-x: auto; max-width: 100%; }
 div.autoscroll > table.list { margin-bottom: 0; }
@@ -1060,13 +1124,15 @@ p.other-formats a, p.other-formats a:link, p.other-formats a:visited {
 p.other-formats a:hover { background: var(--gb-primary-soft); text-decoration: none; }
 
 /* ---------- dropdown menus (menu card) ---------- */
-.drdn-content, #context-menu ul, .ui-autocomplete, .ui-menu, .tribute-container ul {
+.drdn-content, .ui-autocomplete, .ui-menu, .tribute-container ul {
   background: var(--gb-surface);
   border: 1px solid var(--gb-border);
   border-radius: var(--gb-radius);
   box-shadow: var(--gb-shadow-md);
   color: var(--gb-text);
 }
+/* the context menu keeps core context_menu.css's border, radius and background */
+#context-menu ul { box-shadow: var(--gb-shadow-md); color: var(--gb-text); }
 .drdn-content { top: calc(100% + 4px); min-width: 180px; padding: 6px; z-index: var(--gb-z-dropdown); box-sizing: border-box; }
 .contextual .drdn-content, .journal-actions .drdn-content { top: calc(100% + 4px); }
 .drdn-items { max-height: 400px; overflow: auto; }
@@ -1103,12 +1169,11 @@ div + .drdn-items { border-top: 1px solid var(--gb-border); margin-top: 6px; pad
 .drdn-content .quick-search { margin: 0 0 6px; position: relative; }
 .drdn-content .quick-search svg { position: absolute; left: 10px; margin: 0; width: 16px; height: 16px; stroke: var(--gb-muted); }
 .drdn-content .autocomplete, .drdn-content .quick-search input.autocomplete {
-  height: 32px; padding-left: 32px !important; background: var(--gb-surface-2); border-color: var(--gb-border);
+  height: 32px; background: var(--gb-surface-2); border-color: var(--gb-border);
 }
 .drdn-content .autocomplete:focus { border-color: var(--gb-primary); background: var(--gb-surface); }
 
-/* context menu (right click on issue rows) — context_menu.css loads after the theme */
-#context-menu { font-size: var(--gb-fs-md); z-index: var(--gb-z-dropdown); }
+/* context menu (right click on issue rows): position, z-index and font size are core context_menu.css's */
 body #context-menu ul { width: 200px; padding: 4px; box-sizing: border-box; }
 body #context-menu li {
   border: 0;
@@ -1192,7 +1257,7 @@ body #context-menu hr, body #context-menu li.separator { height: 1px; background
   width: 264px;
   padding: 10px;
   background: var(--gb-surface);
-  border: 1px solid var(--gb-border) !important;
+  border: 1px solid var(--gb-border);
   border-radius: var(--gb-radius);
   box-shadow: var(--gb-shadow-md);
   z-index: 1050 !important;
@@ -1353,12 +1418,13 @@ div.modal { border-radius: var(--gb-radius-lg); padding: 0; }
   flex: none;
   width: 28px;
   height: 28px;
-  border-radius: 6px;
-  background: var(--gb-primary);
+  border-radius: 8px;
+  background: var(--gb-av-0);
   color: #fff;
   font-size: 14px;
   font-weight: var(--gb-fw-bold);
   line-height: 1;
+  user-select: none;
 }
 .gb-proj-avatar[data-av="0"] { background: var(--gb-av-0); }
 .gb-proj-avatar[data-av="1"] { background: var(--gb-av-1); }
@@ -1674,7 +1740,10 @@ div.modal p.buttons > a:not(.icon-only):hover { background: var(--gb-primary-sof
   font-feature-settings: "palt";
 }
 
+}
+
 /* === 15-c-comment.css === */
+@layer greenboard {
 /* ==========================================================================
    C-comment — collapsed comment entry row (DESIGN §6.10, ACCEPTANCE K1)
    One row for /issues/:id 「コメントを追加…」, /news/:id 「コメントを追加…」 and
@@ -1730,7 +1799,10 @@ div.modal p.buttons > a:not(.icon-only):hover { background: var(--gb-primary-sof
   .gb-comment-cta > .gb-comment-cta__btn { transition: none; }
 }
 
+}
+
 /* === 15-c-editor.css === */
+@layer greenboard {
 /* ==========================================================================
    15-c-editor — the editor unit: jsToolbar + textarea (DESIGN §3.2.3, §6.11; ACCEPTANCE E1 / E2).
    The ONE implementation for every .jstBlock (issue, wiki, documents, news, forums, settings).
@@ -2059,7 +2131,10 @@ body.textarea-monospace .jstBlock .jstEditor textarea.wiki-edit {
   contain: size;
 }
 
+}
+
 /* === 15-c-filter.css === */
+@layer greenboard {
 /* ==========================================================================
    C-filter — filter bar `#query_form` (DESIGN §6.9, ACCEPTANCE Q1)
    The ONE implementation of the query filter panel on issues, board, time entries, calendar, gantt,
@@ -2408,7 +2483,10 @@ body.textarea-monospace .jstBlock .jstEditor textarea.wiki-edit {
   #list-definition label.inline { margin-right: 12px; }
 }
 
+}
+
 /* === 15-c-form.css === */
+@layer greenboard {
 /* ==========================================================================
    C-form — form primitives (DESIGN §6.2 – §6.4, ACCEPTANCE F1 – F4)
    The ONLY place that styles: the required marker 「*」, the checkbox / radio box, and the muted
@@ -2466,7 +2544,10 @@ input[type=radio] + label { margin-left: 6px; }
 select.gb-unset { color: var(--gb-muted); }
 select.gb-unset option { color: var(--gb-text); }
 
+}
+
 /* === 15-c-issue-row.css === */
+@layer greenboard {
 /* ==========================================================================
    C-issue-row — issue subject in lists, cards, chips and gantt rows; key column; assignee slot;
    status-dot select row (DESIGN §6.6 – §6.8). One implementation: page files set only the layout around it
@@ -2640,7 +2721,10 @@ p[data-status="4"] { --gb-st-dot: var(--gb-st-4); }
 p[data-status="5"] { --gb-st-dot: var(--gb-st-5); }
 p[data-status="6"] { --gb-st-dot: var(--gb-st-6); }
 
+}
+
 /* === 15-c-timeline.css === */
+@layer greenboard {
 /* ==========================================================================
    C-timeline — activity / timeline item (DESIGN §6.5, §6.7 「Timelines」)
    One DOM for dashboard 最近の更新, project home 最近の更新 (greenboard/_timeline.html.erb), /activity,
@@ -2813,7 +2897,10 @@ p[data-status="6"] { --gb-st-dot: var(--gb-st-6); }
   font-variant-numeric: tabular-nums;
 }
 
+}
+
 /* === 15-c-wrap.css === */
+@layer greenboard {
 /* ==========================================================================
    C-wrap — text wrapping, one policy per element type (DESIGN §6.1)
    This is the ONLY file that declares text-wrap / word-break / line-break / overflow-wrap.
@@ -2948,7 +3035,10 @@ pre.text-diff {
   overflow-wrap: anywhere;
 }
 
+}
+
 /* === 20-header.css === */
+@layer greenboard {
 /* ==========================================================================
    20-header.css — top bar (#top-menu, built by 20-header.js) and the project
    title bar (#header). owner: global-shell
@@ -3102,7 +3192,7 @@ html.gb-header-ready #project-jump.drdn { width: auto; max-width: 200px; display
   width: auto;
   max-width: 200px;
   height: 32px;
-  margin: 0 !important;
+  margin: 0;
   padding: 0 32px 0 12px;
   border: 1px solid var(--gb-border-strong);
   border-radius: var(--gb-radius-sm);
@@ -3126,7 +3216,7 @@ html.gb-header-ready #quick-search #project-jump input#projects-quick-search,
 html.gb-header-ready #quick-search #project-jump input#projects-quick-search:focus {
   width: 100%;
   height: 32px;
-  padding: 0 10px 0 32px !important;
+  padding: 0 10px 0 32px;
   border-radius: var(--gb-radius-sm);
   background-image: none;
   box-sizing: border-box;
@@ -3134,9 +3224,9 @@ html.gb-header-ready #quick-search #project-jump input#projects-quick-search:foc
 html.gb-header-ready #quick-search #project-jump input#projects-quick-search:focus { box-shadow: var(--gb-focus); }
 #project-jump .drdn-content .quick-search { display: flex; align-items: center; }
 #project-jump .drdn-content .quick-search svg { top: 50%; transform: translateY(-50%); pointer-events: none; }
-#project-jump .drdn-items > *, #project-jump .drdn-items > a { color: var(--gb-text) !important; font-weight: var(--gb-fw-normal); }
-#project-jump .drdn-items > a:hover { background: var(--gb-primary-soft); color: var(--gb-text) !important; }
-#project-jump .drdn-items.all-projects > a { color: var(--gb-primary-strong) !important; font-weight: var(--gb-fw-medium); }
+#project-jump .drdn-items > *, #project-jump .drdn-items > a { font-weight: var(--gb-fw-normal); }
+#project-jump .drdn-items > a:hover { background: var(--gb-primary-soft); }
+#project-jump .drdn-items.all-projects > a { font-weight: var(--gb-fw-medium); }
 
 /* add issue (primary, 32px) */
 #top-menu a.gb-add-issue, #top-menu a.gb-add-issue:link, #top-menu a.gb-add-issue:visited {
@@ -3344,7 +3434,10 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
   html.gb-nav-collapsed body:has(#main-menu) #header > h1 > .gb-proj-avatar { display: none; }
 }
 
+}
+
 /* === 30-sidebar-nav.css === */
+@layer greenboard {
 /* ==========================================================================
    30-sidebar-nav.css — left project nav (#main-menu) and right #sidebar card
    owner: global-shell
@@ -3402,7 +3495,7 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
     padding: 12px 10px;
     white-space: normal;
     overflow: visible;
-    width: auto !important;
+    width: auto;
     position: static;
   }
   #main-menu > ul > li {
@@ -3761,7 +3854,6 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
   border-radius: var(--gb-radius-sm);
   box-sizing: border-box;
 }
-#sidebar a.selected svg.icon-svg { stroke: var(--gb-primary-strong) !important; }
 #sidebar .query.default { font-weight: var(--gb-fw-bold); }
 #sidebar a.icon-only svg { opacity: .55; margin: 0; }
 #sidebar a.icon-only:hover svg { opacity: 1; }
@@ -3788,7 +3880,10 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
 /* nav icons are outline icons wherever the menu is shown (incl. the phone drawer, which copies the menu) */
 svg.gb-nav-icon, svg.gb-nav-subicon { fill: none; stroke: currentColor; }
 
+}
+
 /* === 40-issue-list.css === */
+@layer greenboard {
 /* ==========================================================================
    40 issue-list — owner: issue-list-detail
    1. issue atoms (key, priority, mini status pill, user chip) — pills/avatars are global
@@ -4130,19 +4225,18 @@ body.controller-issues p.query-totals > span {
 }
 body.controller-issues p.query-totals .value { color: var(--gb-text); font-weight: var(--gb-fw-bold); font-variant-numeric: tabular-nums; }
 
-/* ---------- 4. selected rows: core's context_menu.css loads after the theme and forces
-   white-on-blue with !important at the same specificity as the generic rule, so the issue
-   table needs a more specific override (DESIGN §2.5). ---------- */
-table.list.issues tr.issue.context-menu-selection,
-table.list.issues tr.issue.context-menu-selection:hover { background-color: var(--gb-primary-soft) !important; color: var(--gb-text) !important; }
-table.list.issues tr.issue.context-menu-selection td a,
-table.list.issues tr.issue.context-menu-selection td a:hover { color: var(--gb-text) !important; }
-table.list.issues tr.issue.context-menu-selection td a.gb-issue-key { color: var(--gb-primary-strong) !important; }
-table.list.issues tr.issue.context-menu-selection td.id a.gb-issue-key { color: var(--gb-primary-strong) !important; }
-table.list.issues tr.issue.closed.context-menu-selection td.id a { color: var(--gb-muted) !important; }
-table.list.issues tr.issue.context-menu-selection svg.icon-svg { stroke: var(--gb-text-2) !important; }
+/* ---------- 4. selected rows (DESIGN §2.5): core's context_menu.css forces white-on-blue with !important;
+   the colour answers live in 05-core-important.css ---------- */
+/* (the selected row's colours are in 05-core-important.css) */
 table.list.issues tr.issue.context-menu-selection > td { border-bottom-color: var(--gb-primary-border); }
 table.list.issues > tbody > tr.issue.context-menu-selection > td.buttons { background: var(--gb-primary-soft); }
+/* selected rows (05-core-important.css answers core's white-on-blue): subject and other links stay text-coloured,
+   the issue key stays green, a closed issue's key stays muted */
+.context-menu-selection td.subject a, .context-menu-selection td.name a { --gb-sel-link: var(--gb-text); }
+table.list.issues tr.issue.context-menu-selection td { --gb-sel-link: var(--gb-text); }
+table.list.issues tr.issue.context-menu-selection td a.gb-issue-key { --gb-sel-link: var(--gb-primary-strong); }
+table.list.issues tr.issue.context-menu-selection td.id a.gb-issue-key { --gb-sel-link: var(--gb-primary-strong); }
+table.list.issues tr.issue.closed.context-menu-selection td.id a { --gb-sel-link: var(--gb-muted); }
 
 /* ---------- 5. issues report ---------- */
 /* one grid for both core columns: cards pair up row by row (トラッカー | バージョン, 優先度 | カテゴリ, 担当者 | 作成者)
@@ -4416,7 +4510,10 @@ body.controller-reports #content .gb-sr-only {
 /* context menu open (40-issue-list.js sets body.gb-cm-open): hide the trigger's 「操作」 tooltip so it does not sit on the menu */
 body.controller-issues.gb-cm-open .ui-tooltip { display: none; }
 
+}
+
 /* === 50-issue-detail.css === */
+@layer greenboard {
 /* ==========================================================================
    50 issue-detail — owner: issue-list-detail   (/issues/:id)
    header · action bar · attributes panel · description · files · subtasks/relations ·
@@ -5372,9 +5469,6 @@ body.controller-issues.action-show #watchers ul.watchers li a.delete:hover { bac
 body.controller-issues.action-show #watchers ul.watchers li a.delete svg { width: 14px; height: 14px; }
 
 /* print: keep the issue readable */
-@media print {
-  body.controller-issues.action-show div.issue > div.attributes { background: none; padding: 0; }
-}
 
 /* export links under the issue: no "|" separators */
 body.controller-issues.action-show p.other-formats span + span::before,
@@ -5538,7 +5632,10 @@ body.controller-issues.action-show #history .journal .journal-meta > a.icon-only
 /* no row of the table has a due date: the 期日 column shrinks to 40px (blank) and the subject gets the width */
 body.controller-issues.action-show :is(#issue_tree, #relations) table.list.issues[data-gb-no-due] > tbody > tr > td.due_date { width: 40px; padding-left: 8px; padding-right: 8px; text-align: center; }
 
+}
+
 /* === 55-issue-form.css === */
+@layer greenboard {
 /* ==========================================================================
    55-issue-form — issue new / copy / edit / inline edit / compact comment
    panel / bulk edit. The editor unit is C-editor: 15-c-editor.css.
@@ -5704,7 +5801,7 @@ body.controller-issues #content > h2 {
   align-items: center;
   width: auto;
   min-height: 0;
-  margin: 0 !important; /* beats core `.tabular label.inline {margin-left:5px !important}` */
+  margin: 0;
   font-size: 13px;
   font-weight: 600;
   color: var(--f-text2);
@@ -5858,7 +5955,7 @@ body.controller-issues #content > h2 {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin: 0 0 6px !important; /* beats core `.tabular label.inline` !important margin */
+  margin: 0 0 6px;
   font-weight: 500;
   color: var(--f-text2);
   cursor: pointer;
@@ -5944,7 +6041,6 @@ body.controller-issues #content > h2 {
   float: none;
   width: auto;
   min-height: 32px;
-  margin: 0;
   padding: 0 8px;
   font-size: 14px;
   font-weight: 400;
@@ -6001,7 +6097,7 @@ body.controller-issues #content > h2 {
    3. Attachments dropzone + file list (DESIGN §2.12)
    ========================================================================== */
 #issue-form span.attachments_form { display: block; }
-#issue-form #new-attachments { display: block !important; /* core writes inline-block */ width: 100%; }
+#issue-form #new-attachments { display: block !important; /* core writes style="display:inline-block" */ width: 100%; }
 #issue-form span.add_attachment.gb-drop {
   position: relative;
   box-sizing: border-box;
@@ -6097,7 +6193,6 @@ body.controller-issues #content > h2 {
   flex: 0 1 auto;
   width: auto;
   min-width: 80px;
-  max-width: 45% !important; /* beats core `.tabular input.filename` !important */
   height: 28px;
   padding: 0;
   font-size: 14px;
@@ -6552,7 +6647,7 @@ body.controller-issues #content > h2 .gb-form-key { color: var(--f-strong); font
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 12px 0 0 !important; /* beats core `.tabular label.inline` !important margin */
+  margin: 12px 0 0;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -6679,7 +6774,7 @@ body.controller-issues.action-show #update:not(.gb-compact) > h3 {
   border: 0;
   border-radius: 999px;
 }
-#update.gb-compact .attachments_fields input.filename { max-width: 200px !important; height: 26px; font-size: 12px; }
+#update.gb-compact .attachments_fields input.filename { height: 26px; font-size: 12px; }
 #update.gb-compact .attachments_fields input.description { display: none !important; /* core writes display:inline-flex inline */ }
 #update.gb-compact .attachments_fields a.remove-upload { width: 24px; height: 24px; border-radius: 50%; }
 #update.gb-compact .attachments_fields div.ui-progressbar { flex-basis: 48px; }
@@ -6749,7 +6844,7 @@ body.controller-issues.action-show #update:not(.gb-compact) > h3 {
 #issue-form #attributes p > a.icon-add { margin: 0 0 6px; }
 /* 「私が担当」 hides while the issue is already mine (core .hidden / [hidden]; beats inline-flex above) */
 #issue-form #attributes p > .assign-to-me-link:is(.hidden, [hidden]) { display: none; }
-#bulk_edit_form .attributes p > label.inline { margin: 0 0 6px !important; /* beats core `.tabular label.inline` !important margin */ }
+#bulk_edit_form .attributes p > label.inline { margin: 0 0 6px; }
 
 /* bulk 予定工数: same Pattern S grid as 親課題 — label + 「クリア」 on the label line,
    96px input + 「時間」 below (no `order`, DOM order is kept) */
@@ -6802,7 +6897,6 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
 /* watcher search modal (＋ ウォッチャーを検索して追加) */
 #new-watcher-form #user_search {
   height: var(--gb-control-h, 36px);
-  padding-left: 32px !important; /* beats core `input.autocomplete` !important padding */
   background-position: 10px 50%;
 }
 #new-watcher-form #users_for_watcher { gap: 0 12px; align-content: start; }
@@ -7100,6 +7194,8 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 #bulk_edit_form fieldset > label.inline > #issue_private_notes { margin: 0; }
 #bulk_edit_form fieldset:has(> label.inline > #issue_private_notes) > .jstBlock + * { margin-top: 0; }
 
+}
+
 /* === 60-board.css === */
 /* ==========================================================================
    60-board — kanban board (redmine_issues_panel), DESIGN.md §3.4
@@ -7349,7 +7445,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   background: var(--gb-surface-3);
 }
 .controller-issues_panel #content table.issues-panel td.issue-card-receiver.ui-droppable-hover {
-  background: var(--gb-primary-softer) !important;
+  background: var(--gb-primary-softer);
   border-color: var(--gb-primary) !important; /* plugin: 2px dashed #aaa !important */
   box-shadow: inset 0 0 0 1px var(--gb-primary);
 }
@@ -7375,14 +7471,14 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 }
 .controller-issues_panel #content table.issues-panel tr.group > td {
   z-index: 2; /* below the column headers (3), above the cards */
-  padding: 16px 4px 8px !important;
+  padding: 16px 4px 8px;
   background: var(--gb-surface);
-  border: 0 !important;
+  border: 0;
   text-align: left;
   white-space: nowrap;
 }
 .controller-issues_panel #content table.issues-panel tr.group > td > * { vertical-align: middle; }
-.controller-issues_panel #content table.issues-panel tbody tr.group:first-child > td { padding-top: 12px !important; }
+.controller-issues_panel #content table.issues-panel tbody tr.group:first-child > td { padding-top: 12px; }
 .controller-issues_panel #content table.issues-panel tr.group .expander {
   display: inline-flex;
   align-items: center;
@@ -7438,7 +7534,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 /* ---------- card ---------- */
 .controller-issues_panel #content .issue-card {
   box-sizing: border-box;
-  margin: 0 !important; /* plugin .issue-card-1-1 margin; spacing comes from the flex gap */
+  margin: 0; /* plugin .issue-card-1-1 margin; spacing comes from the flex gap */
   background: var(--gb-surface);
   border: 1px solid var(--gb-border);
   border-radius: var(--gb-radius);
@@ -7478,51 +7574,43 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   background: var(--gb-primary-softer);
   pointer-events: none;
 }
-.controller-issues_panel #content .issue-card.ui-draggable-dragging { z-index: 10 !important; }
+.controller-issues_panel #content .issue-card.ui-draggable-dragging { z-index: 10; }
 /* the lifted shadow must beat the card :hover shadow (the pointer stays over the dragged card) */
 .controller-issues_panel #content .issue-card.ui-draggable-dragging,
 .controller-issues_panel #content .issue-card.ui-draggable-dragging:not(.add-issue-card):hover {
   border-color: var(--gb-primary-border);
-  box-shadow: var(--gb-shadow-md) !important;
+  box-shadow: var(--gb-shadow-md);
 }
 
 /* inner wrapper carries context-menu / priority / closed / overdue classes */
 .controller-issues_panel #content .issue-card > div.hascontextmenu {
   border-radius: calc(var(--gb-radius) - 1px);
   background: transparent;
-  box-shadow: none !important; /* plugin: coloured priority stripes (priority is the arrow now) */
+  box-shadow: none; /* plugin: coloured priority stripes (priority is the arrow now) */
   color: inherit;
-}
-.controller-issues_panel #content .issue-card > div.hascontextmenu.context-menu-selection {
-  background: var(--gb-primary-soft) !important; /* core: white-on-blue selection */
-  color: var(--gb-text) !important;
 }
 .controller-issues_panel #content .issue-card:has(> .context-menu-selection) {
   border-color: var(--gb-primary);
   box-shadow: 0 0 0 1px var(--gb-primary);
 }
-.controller-issues_panel #content .issue-card > div.context-menu-selection a { color: inherit !important; }
-.controller-issues_panel #content .issue-card > div.context-menu-selection a.gb-issue-key { color: var(--gb-primary-strong) !important; }
-/* core paints everything inside a selection white; restore the card's own colours on the soft-green background */
+/* a selected card keeps its own colours on the soft-green background (05-core-important.css answers core's
+   white-on-blue !important); its icons stay at full opacity */
+.controller-issues_panel #content .issue-card > div.context-menu-selection svg.icon-svg { opacity: 1; }
+/* links take the card's own colours (the key stays green); icons follow their own text colour */
+.controller-issues_panel #content .issue-card > div.context-menu-selection { --gb-sel-link: currentColor; --gb-sel-icon: currentColor; }
+.controller-issues_panel #content .issue-card > div.context-menu-selection a.gb-issue-key { --gb-sel-link: var(--gb-primary-strong); }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .subject .value a { --gb-sel-link: var(--gb-text); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-foot,
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due,
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-project,
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-project a,
-.controller-issues_panel #content .issue-card > div.context-menu-selection .js-contextmenu { color: var(--gb-text-2) !important; }
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-today { color: var(--gb-warning) !important; }
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-overdue { color: var(--gb-danger) !important; }
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio { color: var(--gb-text) !important; }
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio--high .gb-prio__arrow { color: var(--gb-prio-high) !important; }
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio--normal .gb-prio__arrow { color: var(--gb-prio-normal) !important; }
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio--low .gb-prio__arrow { color: var(--gb-prio-low) !important; }
-.controller-issues_panel #content .issue-card > div.context-menu-selection .subject .value a { color: var(--gb-text) !important; }
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-avatar { color: #fff !important; }
-/* core context_menu.css paints every icon in a selection white (stroke #fff !important) and loads after the
-   theme; the card's icons follow their own text colour instead, at full opacity */
-.controller-issues_panel #content .issue-card > div.context-menu-selection svg.icon-svg {
-  stroke: currentColor !important;
-  opacity: 1;
-}
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-project a { color: var(--gb-text-2); }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-today { color: var(--gb-warning); }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-overdue { color: var(--gb-danger); }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio { color: var(--gb-text); }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio--high .gb-prio__arrow { color: var(--gb-prio-high); }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio--normal .gb-prio__arrow { color: var(--gb-prio-normal); }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio--low .gb-prio__arrow { color: var(--gb-prio-low); }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-avatar { color: #fff; }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-prio,
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due,
 .controller-issues_panel #content .issue-card > div.context-menu-selection .card-content > .header .js-contextmenu { opacity: 1; }
@@ -7565,7 +7653,8 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   height: 24px;
   margin: -2px -6px -2px auto;
   border-radius: var(--gb-radius-sm, 4px);
-  color: var(--gb-text-2) !important; /* core link / selection colours made it faint */
+  color: var(--gb-text-2);
+  --gb-sel-link: var(--gb-text-2); /* a selected card's links take --gb-sel-link (05-core-important.css) */
   opacity: 0;
   transition: opacity var(--gb-dur-1, 120ms), background-color var(--gb-dur-1, 120ms);
 }
@@ -7573,7 +7662,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 .controller-issues_panel #content .issue-card:hover .card-content > .header .js-contextmenu,
 .controller-issues_panel #content .issue-card:focus-within .card-content > .header .js-contextmenu,
 .controller-issues_panel #content .issue-card .context-menu-selection .card-content > .header .js-contextmenu { opacity: 1; }
-.controller-issues_panel #content .issue-card .card-content > .header .js-contextmenu:hover { background: var(--gb-surface-3); color: var(--gb-text) !important; }
+.controller-issues_panel #content .issue-card .card-content > .header .js-contextmenu:hover { background: var(--gb-surface-3); color: var(--gb-text); --gb-sel-link: var(--gb-text); }
 .controller-issues_panel #content .issue-card .card-content > .header .js-contextmenu:focus-visible { outline: none; opacity: 1; box-shadow: var(--gb-focus); }
 @media (hover: none) {
   .controller-issues_panel #content .issue-card .card-content > .header .js-contextmenu { opacity: 1; }
@@ -7655,7 +7744,8 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 /* §6.8: the footer row exists only for an assignee, a priority other than 通常 or a due date (no placeholder) */
 .controller-issues_panel #content .gb-card-foot:not(:has(> .gb-avatar, > .gb-card-due, .gb-prio--high, .gb-prio--low)) { display: none; }
 
-.controller-issues_panel .gb-avatar {
+/* card avatars only: the top bar's user avatar keeps its global size (this file is unlayered, see build.sh) */
+.controller-issues_panel .gb-avatar:where(:not(#top-menu *)) {
   display: inline-grid;
   place-items: center;
   flex: none;
@@ -7699,7 +7789,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.controller-issues_panel .gb-card-due__icon { width: 14px; height: 14px; }
+/* the due icon is 16px: the global `table.list td .icon-svg` size applies inside the board table */
 .controller-issues_panel .gb-card-due.is-today { color: var(--gb-warning); font-weight: var(--gb-fw-bold, 600); }
 .controller-issues_panel .gb-card-due.is-overdue { color: var(--gb-danger); font-weight: var(--gb-fw-bold, 600); }
 .controller-issues_panel #content .issue-card .closed .gb-card-due { color: var(--gb-muted); font-weight: var(--gb-fw-normal, 400); }
@@ -7718,7 +7808,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   justify-content: center;
   box-sizing: border-box;
   height: 32px;
-  margin: 0 !important;
+  margin: 0;
   padding: 0;
   background: transparent;
   border: 1px dashed var(--gb-border-strong);
@@ -7905,7 +7995,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 .controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft > p > input[type=text] {
   box-sizing: border-box;
   width: 100%;
-  max-width: 100% !important; /* plugin: max-width 85% on some selects */
+  max-width: 100%; /* plugin: max-width 85% on some selects */
   min-height: var(--gb-control-h, 36px);
 }
 /* same field decorations as the full issue form (55-issue-form.css): tracker colour bar, status dot
@@ -7999,7 +8089,6 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
     display: flex;
     flex-direction: column;
     flex: 1 1 auto;
-    min-height: 0 !important; /* 95-responsive: same value with !important */
     padding: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -8231,9 +8320,9 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
   .controller-issues_panel #content table.issues-panel.gb-board--grouped tr.group > td {
     position: static;
     height: auto;
-    padding: 24px 0 12px !important;
+    padding: 24px 0 12px;
   }
-  .controller-issues_panel #content table.issues-panel.gb-board--grouped tbody tr.group:first-child > td { padding-top: 4px !important; }
+  .controller-issues_panel #content table.issues-panel.gb-board--grouped tbody tr.group:first-child > td { padding-top: 4px; }
   html body.controller-issues_panel #content table.issues-panel.gb-board--grouped tr.group > td > .gb-m-lane {
     position: static;
     display: flex;
@@ -8298,6 +8387,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
 
 
 /* === 65-wiki.css === */
+@layer greenboard {
 /* 65-wiki.css — owner: wiki (DESIGN.md §3.5)
    1. Rendered .wiki prose, site-wide (issue descriptions, journals, news, documents, forums, previews)
    2. Syntax highlighting (Rouge .syntaxhl classes)
@@ -8460,7 +8550,7 @@ div.wiki h2 > a.wiki-anchor { top: calc(50% - 3px); }
 div.wiki-page .gb-wiki-has-sedit > a.wiki-anchor { right: 32px; }
 :is(h1, h2, h3, h4, h5, h6):is(:hover, :focus-within) > a.wiki-anchor,
 a.wiki-anchor:focus-visible { opacity: 1; }
-a.wiki-anchor:hover { background: var(--gb-surface-3); color: var(--gb-text) !important; }
+a.wiki-anchor:hover { background: var(--gb-surface-3); }
 @media (hover: none) {
   a.wiki-anchor { opacity: .6; }
 }
@@ -9198,7 +9288,7 @@ li.gb-collapsed > .gb-wiki-tree-row .gb-wiki-tree-toggle .icon-svg { transform: 
 .controller-wiki #wiki_form .jstBlock { margin: 0 0 24px; }
 
 /* split view: textarea | live preview (toggle injected by 65-wiki.js) */
-.gb-wiki-split-item { margin-left: auto !important; display: flex; align-items: center; padding: 0 4px; list-style: none; }
+.gb-wiki-split-item { margin-left: auto; display: flex; align-items: center; padding: 0 4px; list-style: none; }
 button.gb-wiki-split-toggle {
   display: inline-flex;
   align-items: center;
@@ -9233,7 +9323,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
 #content .jstBlock.gb-wiki-split .jstTabs.tabs li:has(> a.tab-edit),
 #content .jstBlock.gb-wiki-split .jstTabs.tabs li:has(> a.tab-preview) { display: none; }
 .jstBlock.gb-wiki-split .jstTabs .tab-elements,
-.jstBlock.gb-wiki-split .jstElements.hidden { display: flex !important; }
+.jstBlock.gb-wiki-split .jstElements.hidden { display: flex; }
 .jstBlock.gb-wiki-split .jstEditor {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -9241,13 +9331,13 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
 }
 .jstBlock.gb-wiki-split .jstEditor > textarea.wiki-edit,
 .jstBlock.gb-wiki-split .jstEditor > textarea.wiki-edit.hidden {
-  display: block !important;
+  display: block;
   grid-column: 1;
   grid-row: 1;
 }
 .jstBlock.gb-wiki-split .jstEditor > .wiki-preview,
 .jstBlock.gb-wiki-split .jstEditor > .wiki-preview.hidden {
-  display: block !important;
+  display: block;
   grid-column: 2;
   grid-row: 1;
 }
@@ -9270,9 +9360,9 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
 }
 .gb-wiki-preview-status.is-busy { opacity: 1; }
 @media (max-width: 1023px) {
-  .gb-wiki-split-item { display: none !important; }
+  .gb-wiki-split-item { display: none !important; } /* beats the tab-list item rules of 10-global */
   .jstBlock.gb-wiki-split .jstEditor { display: block; }
-  .jstBlock.gb-wiki-split .jstEditor > .wiki-preview { display: none !important; }
+  .jstBlock.gb-wiki-split .jstEditor > .wiki-preview { display: none; }
 }
 
 /* files section in the edit form */
@@ -9294,12 +9384,11 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
   color: var(--gb-text);
 }
 .controller-wiki #wiki_form .box.tabular > fieldset > legend + * { clear: both; }
-.controller-wiki #wiki_form #new-attachments { display: block !important; }
 
 /* attachments dropzone on wiki pages — mirrors the shared §2.12 look (markup .gb-drop is added by 66-*.js).
    Remove once global-shell ships one unscoped .gb-drop implementation. */
 .controller-wiki span.attachments_form { display: block; }
-.controller-wiki #new-attachments { display: block !important; width: 100%; }
+.controller-wiki #new-attachments { display: block !important; width: 100%; } /* core writes style="display:inline-block" */
 .controller-wiki span.add_attachment.gb-drop {
   position: relative;
   box-sizing: border-box;
@@ -9377,7 +9466,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
 .controller-wiki .attachments_fields > span:last-child { border-bottom: 0; }
 .controller-wiki .attachments_fields > span > svg { flex: none; width: 16px; height: 16px; }
 .controller-wiki .attachments_fields input.filename {
-  flex: 0 1 auto; width: auto; min-width: 80px; max-width: 45% !important;
+  flex: 0 1 auto; width: auto; min-width: 80px;
   height: 28px; padding: 0; border: 0; background: transparent; box-shadow: none;
   font-size: 14px; font-weight: var(--gb-fw-medium);
 }
@@ -9824,12 +9913,6 @@ pre.text-diff,
   .controller-wiki:is(.action-edit, .action-update, .action-new, .action-create) #wrapper { overflow-x: clip; overflow-y: visible; }
 }
 
-/* print: clean prose */
-@media print {
-  div.wiki { --gbw-fs: 11pt; color: #000; max-width: none !important; }
-  div.wiki pre { white-space: pre-wrap; }
-  .gb-wiki-tree-section, .gb-wiki-split-item, div.pre-wrapper a.copy-pre-content-link { display: none !important; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   div.pre-wrapper a.copy-pre-content-link,
@@ -10236,7 +10319,10 @@ html body.controller-wiki table.annotate tr.bloc-1 + tr.bloc-0 > th.line-num { b
 /* annotate: 「リビジョン n/総数」 pill on top of the meta card, like the old version view */
 .controller-wiki.action-annotate #content > h2 + p.gb-wiki-revinfo .gb-wiki-oldrev-head { justify-content: flex-start; }
 
+}
+
 /* === 66-documents-files-news-forums.css === */
+@layer greenboard {
 /* 66-documents-files-news-forums.css — 文書 / ファイル / ニュース / フォーラム (DESIGN.md §3.6)
    Generic buttons, inputs, tables, tabs, editor unit and dropzone come from the shared files;
    this file only adds page layout for these four modules. Tokens carry fallbacks so the pages stay
@@ -11288,7 +11374,10 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
   #content > .gbd-add-panel > h2 { margin-bottom: 12px; }
 }
 
+}
+
 /* === 70-dashboard-project-home.css === */
+@layer greenboard {
 /* ==========================================================================
    70 — Dashboard (/my/page) + project home (/projects/:id)   owner: project-pages
    DESIGN.md §3.7, §2.6 cards, §2.17 timeline
@@ -11402,8 +11491,7 @@ a.gb-box-link {
 }
 
 /* ---------- avatars (same component as GB.avatar, §2.9) ---------- */
-.gb-members .gb-avatar,
-.gb-proj-avatar {
+.gb-members .gb-avatar {
   display: inline-grid;
   place-items: center;
   flex: none;
@@ -11416,15 +11504,13 @@ a.gb-box-link {
 .gb-members .gb-avatar { border-radius: 50%; }
 .gb-members .gb-avatar--20 { width: 20px; height: 20px; font-size: 12px; }
 .gb-members .gb-avatar--anon { background: var(--gb-surface-3); color: var(--gb-text-2); }
-.gb-members .gb-avatar[data-av="1"], .gb-proj-avatar[data-av="1"] { background: var(--gb-av-1); }
-.gb-members .gb-avatar[data-av="2"], .gb-proj-avatar[data-av="2"] { background: var(--gb-av-2); }
-.gb-members .gb-avatar[data-av="3"], .gb-proj-avatar[data-av="3"] { background: var(--gb-av-3); }
-.gb-members .gb-avatar[data-av="4"], .gb-proj-avatar[data-av="4"] { background: var(--gb-av-4); }
-.gb-members .gb-avatar[data-av="5"], .gb-proj-avatar[data-av="5"] { background: var(--gb-av-5); }
-.gb-members .gb-avatar[data-av="6"], .gb-proj-avatar[data-av="6"] { background: var(--gb-av-6); }
-.gb-members .gb-avatar[data-av="7"], .gb-proj-avatar[data-av="7"] { background: var(--gb-av-7); }
-.gb-proj-avatar { border-radius: 8px; }
-.gb-proj-avatar--36 { width: 36px; height: 36px; font-size: 16px; }
+.gb-members .gb-avatar[data-av="1"] { background: var(--gb-av-1); }
+.gb-members .gb-avatar[data-av="2"] { background: var(--gb-av-2); }
+.gb-members .gb-avatar[data-av="3"] { background: var(--gb-av-3); }
+.gb-members .gb-avatar[data-av="4"] { background: var(--gb-av-4); }
+.gb-members .gb-avatar[data-av="5"] { background: var(--gb-av-5); }
+.gb-members .gb-avatar[data-av="6"] { background: var(--gb-av-6); }
+.gb-members .gb-avatar[data-av="7"] { background: var(--gb-av-7); }
 
 /* ==========================================================================
    Dashboard (/my/page)
@@ -12262,7 +12348,10 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   #my-page .mypage-box table.list.issues :is(th, td).buttons { width: 36px; }
 }
 
+}
+
 /* === 75-project-pages.css === */
+@layer greenboard {
 /* ==========================================================================
    75 — Project pages: activity, roadmap / version, calendar, gantt, time entries
    owner: project-pages   DESIGN.md §3.7, §2.17
@@ -12707,9 +12796,9 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 }
 .controller-versions.action-show #version-summary .time-tracking td a { font-size: var(--gb-fs-lg); }
 .controller-versions.action-show #status_by table td {
-  width: auto !important;
+  width: auto !important; /* beats the inline style="width:130px; text-align:right" */
   padding: 4px 0;
-  text-align: left !important;
+  text-align: left !important; /* ditto */
   vertical-align: middle;
   font-size: 13px;
 }
@@ -12928,7 +13017,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   color: #fff;
   box-shadow: var(--gb-shadow-md);
 }
-.controller-calendars #content ul.cal .tooltip:hover span.tip a { color: #fff !important; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 2px; } /* core sets #169 !important */
+.controller-calendars #content ul.cal .tooltip:hover span.tip a { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 2px; } /* core sets #169 !important */
 .controller-calendars #content ul.cal .tooltip:hover span.tip strong { color: #fff; font-weight: var(--gb-fw-bold); }
 .controller-calendars #content ul.cal .tooltip:hover span.tip .avatar { display: none; }
 /* legend */
@@ -12962,7 +13051,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 .controller-gantts #content table.gantt-table td.gantt_selected_column { border-right: 1px solid var(--gb-border); }
 /* header cells: core writes background:#eee inline */
 .controller-gantts #content .gantt_hdr {
-  border-color: var(--gb-border) !important;
+  border-color: var(--gb-border);
   background: transparent;
   color: var(--gb-text-2);
   font-size: var(--gb-fs-sm);
@@ -12995,8 +13084,6 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 .controller-gantts #content .gantt_subjects div.issue-subject:hover,
 .controller-gantts #content .gantt_subjects div.version-name:hover,
 .controller-gantts #content .gantt_subjects div.project-name:hover { background: var(--gb-primary-softer); }
-.controller-gantts #content .gantt_subjects .context-menu-selection { background: var(--gb-primary-soft) !important; }
-.controller-gantts #content .gantt_subjects .context-menu-selection a { color: var(--gb-primary-strong) !important; }
 .controller-gantts #content .gantt_subjects .expander svg { color: var(--gb-text-2); }
 /* the row's own ellipsis only works on inline content: core's inline-flex .icon wrapper would be cut hard */
 .controller-gantts #content .gantt_subjects div > span.icon { display: inline; }
@@ -13012,7 +13099,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   line-height: 14px;
   vertical-align: top;
 }
-.controller-gantts #content .gantt_selected_column_content > div { color: var(--gb-text-2); font-size: var(--gb-fs-sm) !important; line-height: 20px; }
+.controller-gantts #content .gantt_selected_column_content > div { color: var(--gb-text-2); font-size: var(--gb-fs-sm); line-height: 20px; }
 /* bars */
 .controller-gantts #content .task { font-size: var(--gb-fs-sm); }
 .controller-gantts #content .task_todo {
@@ -13082,7 +13169,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   color: #fff;
   box-shadow: var(--gb-shadow-md);
 }
-.controller-gantts #content .tooltip:hover span.tip a { color: #fff !important; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 2px; } /* core sets #169 !important */
+.controller-gantts #content .tooltip:hover span.tip a { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 2px; } /* core sets #169 !important */
 .controller-gantts #content .tooltip:hover span.tip strong { color: #fff; }
 .controller-gantts #content .tooltip:hover span.tip .avatar { display: none; }
 /* relation arrows keep core geometry; only tone them down */
@@ -13325,7 +13412,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 .controller-timelog.action-report #query_form > p:has(#columns) select {
   height: var(--gb-control-h-sm);
   font-size: 13px;
-  width: auto !important;
+  width: auto !important; /* beats the inline width: 200px of the criteria select */
   min-width: 120px;
 }
 .controller-timelog.action-report #query_form > p:has(#columns) label { font-weight: var(--gb-fw-medium); color: var(--gb-text-2); }
@@ -13339,7 +13426,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   text-align: left;
 }
 .controller-timelog #time-report th.period,
-.controller-timelog #time-report th.total { text-align: right; width: auto !important; min-width: 96px; }
+.controller-timelog #time-report th.total { text-align: right; width: auto !important; min-width: 96px; } /* beats the inline width:20% */
 .controller-timelog #time-report td { white-space: nowrap; }
 .controller-timelog #time-report td.hours {
   text-align: right;
@@ -13355,6 +13442,9 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 }
 .controller-timelog #time-report thead th:first-child { background: var(--gb-surface-2); }
 .controller-timelog #time-report tbody tr { background: var(--gb-surface); }
+/* core keeps the grey total row and its tighter hour columns (redmine layer) */
+.controller-timelog #time-report tbody tr.total { background: revert-layer; }
+table#time-report td.hours, table#time-report th.period, table#time-report th.total { padding-right: revert-layer; }
 .controller-timelog #time-report tr.subtotal td { font-weight: var(--gb-fw-bold); background: var(--gb-surface); }
 .controller-timelog #time-report tr.last-level td { color: var(--gb-text-2); }
 .controller-timelog #time-report tr.last-level td.hours { color: var(--gb-text); }
@@ -13815,7 +13905,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-timelog #content table.time-entries td.user { min-width: 0; }
 
 /* new time entry: the search icon inside 課題 gets the same inset as the text */
-.controller-timelog .box.tabular #time_entry_issue_id { padding-left: 32px !important; background-position: 10px center; } /* beats core `input.autocomplete` !important padding */
+.controller-timelog .box.tabular #time_entry_issue_id { background-position: 10px center; }
 .controller-timelog #content table.time-entries .gb-te-day-avatar { display: none; }
 @container (max-width: 560px) {
   .controller-timelog #content table.time-entries th.user,
@@ -14196,7 +14286,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
     right: 0;
     z-index: 2;
     box-sizing: border-box;
-    width: 56px !important;
+    width: 56px;
     min-width: 56px;
     max-width: 56px;
     padding-left: 4px;
@@ -14219,8 +14309,8 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 /* gantt on phones: the subject column (160px, 75-project-pages.js) shows avatar + key only — the subject
    is in the row / link title — so the chart gets the rest of the width */
 @media screen and (max-width: 480px) {
-  /* core's responsive.css forces 60% with !important; one step above it */
-  html body.controller-gantts #content table.gantt-table td.gantt_subjects_column { width: 160px !important; min-width: 160px; }
+  /* width: 160px is in 05-core-important.css (core's responsive.css forces 60% with !important) */
+  html body.controller-gantts #content table.gantt-table td.gantt_subjects_column { min-width: 160px; }
   .controller-gantts #content .gantt_subjects .issue-subject > span { font-size: 0; }
   .controller-gantts #content .gantt_subjects .issue-subject > span > a.issue { font-size: 13px; }
   .controller-gantts #content .gantt_subjects :is(.project-name, .version-name) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -14248,7 +14338,14 @@ html body.controller-versions #content table.related-issues td.gb-rel__status .g
   .controller-calendars #content ul.cal div.issue:has(> svg) > .gb-cal-chip__subject { grid-column: 1 / -1; }
 }
 
+/* gantt toolbar: core's compact zoom links and the narrow months field (redmine layer) stay */
+#query_form_with_buttons > p.contextual { font-size: revert-layer; }
+input#months { width: revert-layer; }
+
+}
+
 /* === 80-account-search-misc.css === */
+@layer greenboard {
 /* ==========================================================================
    80-account-search-misc.css — login, my account / password, projects index,
    search, user profile, home, error pages. owner: global-shell (DESIGN §3.1)
@@ -14274,6 +14371,8 @@ body.controller-account #content:has(#login-form), body.controller-account #cont
   box-shadow: var(--gb-shadow);
   box-sizing: border-box;
 }
+/* phones: the card fills the column (as core's responsive.css does) */
+@media (max-width: 599px) { #login-form { width: 100%; } }
 #login-form form { display: block; }
 #login-form::before {
   content: "";
@@ -15258,7 +15357,10 @@ html body dl#search-results > dt > .gb-issue-title .gb-key { white-space: nowrap
 /* the same geometry as the timelines: 28px lead column + 12px gap */
 html body dl#search-results > dt { column-gap: 12px; }
 
+}
+
 /* === 90-admin-settings.css === */
+@layer greenboard {
 /* 90-admin-settings.css — Administration pages + project settings (DESIGN.md §3.8)
    Scopes
      ADMIN  = body:has(#admin-menu)                   every page rendered with Redmine's admin layout
@@ -15535,7 +15637,6 @@ body.controller-projects.action-settings #content label.floating {
   float: none;
   width: auto;
   min-height: 36px;
-  margin: 0;
   padding: 6px 12px;
   box-sizing: border-box;
   border: 1px solid var(--gb-border);
@@ -16727,7 +16828,7 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.inline 
   align-items: center;
   gap: 6px;
   min-height: 32px;
-  margin: 0 !important; /* beats core `.tabular label.inline { margin-left: 5px !important }` and the global 16px gutter */
+  margin: 0;
   white-space: nowrap;
 }
 body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.inline > input[type=checkbox]) > label.inline input { margin: 0; }
@@ -16755,7 +16856,7 @@ body:has(#admin-menu) #content .splitcontent :is(.tabular, fieldset.box) p:has(>
 body:has(#admin-menu) #content .splitcontent :is(.tabular, fieldset.box) p > label.block:not(:first-child),
 body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > label.block:not(:first-child) {
   min-height: 28px;
-  margin: 0 !important; /* beats the global label.block 16px right gutter (!important); the grid gap spaces columns */
+  margin: 0; /* the grid gap spaces columns, not the global label.block 16px right gutter */
   padding: 0;
   gap: 8px;
 }
@@ -17922,7 +18023,7 @@ body.controller-settings:has(#admin-menu) #content p > #common_mark_info > label
   gap: 8px;
   width: auto;
   min-height: 24px;
-  margin: 0 !important; /* beats the global label.block 16px gutter (also !important) */
+  margin: 0; /* not the global label.block 16px gutter */
   padding: 0;
   font-size: var(--gb-fs-md);
   font-weight: var(--gb-fw-normal);
@@ -18296,7 +18397,10 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
   html body.controller-enumerations.action-index:has(#admin-menu) #content table.list.enumerations > tbody > tr > td.gb-col-bool:nth-child(3) { box-sizing: border-box; width: 48px; min-width: 48px; }
 }
 
+}
+
 /* === 95-responsive.css === */
+@layer greenboard {
 /* ==========================================================================
    95-responsive.css — narrow widths (DESIGN.md §3.9). owner: responsive
    Layout overrides only, no new visual language. Everything sits inside
@@ -19919,13 +20023,6 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
   }
 }
 
-/* ---------- print ---------- */
-@media print {
-  #top-menu, #header .mobile-toggle-button, #main-menu, #sidebar, .flyout-menu, #footer,
-  .gb-form-actions, #content > .contextual { display: none !important; }
-  #main, #content { padding: 0 !important; margin: 0 !important; border: 0 !important; box-shadow: none !important; max-width: none !important; }
-  body, #main { background: #fff !important; }
-}
 
 /* ==========================================================================
    Round 7 (strict review round 4, 2026-11-24)
@@ -20037,4 +20134,30 @@ html body #content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
     -webkit-mask-image: none;
     mask-image: none;
   }
+}
+
+}
+
+/* === 98-print.css === */
+@layer gb-print {
+/* Greenboard — print (DESIGN.md §7). Built into the cascade layer "gb-print", declared after "greenboard",
+   so these rules beat every screen rule of the theme without !important (inline styles still win).
+   Core's own print rules sit in the "redmine" layer, where the theme's display rules would undo them;
+   the ones the theme relies on are restated here. */
+@media print {
+  /* shell: no navigation, no actions (core application.css print, plus the theme's own chrome) */
+  #top-menu, #header .mobile-toggle-button, #main-menu, #sidebar, .flyout-menu, #footer,
+  .gb-form-actions, #content > .contextual { display: none; }
+  #main, #content { padding: 0; margin: 0; border: 0; box-shadow: none; max-width: none; }
+  body, #main { background: #fff; }
+
+  /* issue page */
+  body.controller-issues.action-show div.issue > div.attributes { background: none; padding: 0; }
+
+  /* wiki: clean prose */
+  div.wiki { --gbw-fs: 11pt; color: #000; max-width: none; }
+  div.wiki pre { white-space: pre-wrap; }
+  .gb-wiki-tree-section, .gb-wiki-split-item, div.pre-wrapper a.copy-pre-content-link { display: none; }
+}
+
 }

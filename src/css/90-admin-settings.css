@@ -274,7 +274,6 @@ body.controller-projects.action-settings #content label.floating {
   float: none;
   width: auto;
   min-height: 36px;
-  margin: 0;
   padding: 6px 12px;
   box-sizing: border-box;
   border: 1px solid var(--gb-border);
@@ -1466,7 +1465,7 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.inline 
   align-items: center;
   gap: 6px;
   min-height: 32px;
-  margin: 0 !important; /* beats core `.tabular label.inline { margin-left: 5px !important }` and the global 16px gutter */
+  margin: 0;
   white-space: nowrap;
 }
 body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.inline > input[type=checkbox]) > label.inline input { margin: 0; }
@@ -1494,7 +1493,7 @@ body:has(#admin-menu) #content .splitcontent :is(.tabular, fieldset.box) p:has(>
 body:has(#admin-menu) #content .splitcontent :is(.tabular, fieldset.box) p > label.block:not(:first-child),
 body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > label.block:not(:first-child) {
   min-height: 28px;
-  margin: 0 !important; /* beats the global label.block 16px right gutter (!important); the grid gap spaces columns */
+  margin: 0; /* the grid gap spaces columns, not the global label.block 16px right gutter */
   padding: 0;
   gap: 8px;
 }
@@ -2661,7 +2660,7 @@ body.controller-settings:has(#admin-menu) #content p > #common_mark_info > label
   gap: 8px;
   width: auto;
   min-height: 24px;
-  margin: 0 !important; /* beats the global label.block 16px gutter (also !important) */
+  margin: 0; /* not the global label.block 16px gutter */
   padding: 0;
   font-size: var(--gb-fs-md);
   font-weight: var(--gb-fw-normal);

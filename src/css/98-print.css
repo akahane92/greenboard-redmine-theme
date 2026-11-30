@@ -1,0 +1,19 @@
+/* Greenboard — print (DESIGN.md §7). Built into the cascade layer "gb-print", declared after "greenboard",
+   so these rules beat every screen rule of the theme without !important (inline styles still win).
+   Core's own print rules sit in the "redmine" layer, where the theme's display rules would undo them;
+   the ones the theme relies on are restated here. */
+@media print {
+  /* shell: no navigation, no actions (core application.css print, plus the theme's own chrome) */
+  #top-menu, #header .mobile-toggle-button, #main-menu, #sidebar, .flyout-menu, #footer,
+  .gb-form-actions, #content > .contextual { display: none; }
+  #main, #content { padding: 0; margin: 0; border: 0; box-shadow: none; max-width: none; }
+  body, #main { background: #fff; }
+
+  /* issue page */
+  body.controller-issues.action-show div.issue > div.attributes { background: none; padding: 0; }
+
+  /* wiki: clean prose */
+  div.wiki { --gbw-fs: 11pt; color: #000; max-width: none; }
+  div.wiki pre { white-space: pre-wrap; }
+  .gb-wiki-tree-section, .gb-wiki-split-item, div.pre-wrapper a.copy-pre-content-link { display: none; }
+}

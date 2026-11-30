@@ -11,6 +11,20 @@
   var GB = window.GB = window.GB || {};
   var readyFns = [], ajaxFns = [], isReady = false;
 
+  // Cascade layers (DESIGN.md §7). Redmine links jQuery UI's stylesheet with its own <link> before the theme;
+  // unlayered, it would beat every theme layer. This script runs in <head> before the first paint, so it swaps
+  // that <link> for an @import into the "redmine" layer (same file, same position). Without JavaScript no
+  // jQuery UI widget exists, so the link left in place then styles nothing.
+  (function layerJqueryUiStylesheet() {
+    var link = document.querySelector('link[rel="stylesheet"][href*="/jquery-ui"]');
+    if (!link || !link.parentNode) return;
+    var style = document.createElement('style');
+    style.setAttribute('data-gb-layered', link.getAttribute('href'));
+    // the @layer statement keeps gb-core-important ahead of redmine (layer order = first mention)
+    style.textContent = '@layer gb-core-important, redmine;\n@import url("' + link.href.replace(/"/g, '%22') + '") layer(redmine);';
+    link.parentNode.replaceChild(style, link);
+  })();
+
   GB.ready = function (fn) { if (isReady) fn(); else readyFns.push(fn); };
   GB.onAjax = function (fn) { ajaxFns.push(fn); };
 

@@ -55,7 +55,7 @@
     padding: 12px 10px;
     white-space: normal;
     overflow: visible;
-    width: auto !important;
+    width: auto;
     position: static;
   }
   #main-menu > ul > li {
@@ -414,7 +414,6 @@
   border-radius: var(--gb-radius-sm);
   box-sizing: border-box;
 }
-#sidebar a.selected svg.icon-svg { stroke: var(--gb-primary-strong) !important; }
 #sidebar .query.default { font-weight: var(--gb-fw-bold); }
 #sidebar a.icon-only svg { opacity: .55; margin: 0; }
 #sidebar a.icon-only:hover svg { opacity: 1; }

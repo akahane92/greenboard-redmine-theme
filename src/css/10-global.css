@@ -165,6 +165,8 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible { outline: 2
 
 /* ---------- icons ---------- */
 svg.icon-svg { stroke: var(--gb-text-2); }
+/* core's green check (boolean columns): the redmine layer's stroke shows through */
+span.icon-checked:has(:not(a svg.icon-svg)) svg.icon-svg { stroke: revert-layer; }
 a.icon .icon-svg, a.icon-only .icon-svg, span.icon-actions .icon-svg { stroke: currentColor; }
 a.icon:hover .icon-svg, a.icon-only:hover .icon-svg, span.icon-actions:hover .icon-svg { stroke: currentColor; }
 a.icon .icon-svg-filled, a.icon-only .icon-svg-filled { fill: currentColor; }
@@ -222,6 +224,9 @@ button, input[type=button], input[type=reset], a.button, .gb-btn, .gb-btn:link, 
   text-decoration: none;
   transition: background-color var(--gb-dur-1) var(--gb-ease), border-color var(--gb-dur-1) var(--gb-ease), color var(--gb-dur-1) var(--gb-ease), box-shadow var(--gb-dur-1) var(--gb-ease);
 }
+/* jsToolbar buttons draw their icon with core jstoolbar.css's background-image: let the redmine layer's
+   image, position and repeat through the shorthand above */
+.jstElements button { background-image: revert-layer; background-position: revert-layer; background-repeat: revert-layer; background-size: revert-layer; }
 input[type=button], input[type=reset] { display: inline-block; line-height: calc(var(--gb-control-h) - 2px); }
 button:hover, input[type=button]:hover, input[type=reset]:hover, a.button:hover, .gb-btn:hover {
   background: var(--gb-surface-2);
@@ -467,7 +472,7 @@ html > body .tabular p { overflow: visible; }
   display: inline-flex;
   align-items: center;
   width: auto;
-  margin: 0 16px 0 0 !important;
+  margin: 0 16px 0 0;
   min-height: 28px;
   font-size: var(--gb-fs-md);
   font-weight: var(--gb-fw-normal);
@@ -645,15 +650,7 @@ table.list caption { text-align: left; padding: 0 0 8px; font-weight: var(--gb-f
 table.list tbody tr:last-child td { border-bottom: 1px solid var(--gb-border); }
 table.list table.progress td { height: auto; padding: 0; border: 0; }
 table.list td .icon-svg { width: 16px; height: 16px; }
-/* selected row: soft green, dark text (core forces white-on-blue with !important) */
-table.list tr.context-menu-selection, tr.context-menu-selection, .context-menu-selection,
-table.list tr.context-menu-selection:hover, .context-menu-selection:hover {
-  background-color: var(--gb-primary-soft) !important;
-  color: var(--gb-text) !important;
-}
-.context-menu-selection a, .context-menu-selection a:hover { color: var(--gb-primary-strong) !important; }
-.context-menu-selection td.subject a, .context-menu-selection td.name a { color: var(--gb-text) !important; }
-.context-menu-selection svg.icon-svg { stroke: var(--gb-text-2) !important; }
+/* selected row: soft green, dark text — in 05-core-important.css (core forces white-on-blue with !important) */
 /* wide tables scroll inside their own box, never the page */
 .autoscroll { overflow-x: auto; max-width: 100%; }
 div.autoscroll > table.list { margin-bottom: 0; }
@@ -924,13 +921,15 @@ p.other-formats a, p.other-formats a:link, p.other-formats a:visited {
 p.other-formats a:hover { background: var(--gb-primary-soft); text-decoration: none; }
 
 /* ---------- dropdown menus (menu card) ---------- */
-.drdn-content, #context-menu ul, .ui-autocomplete, .ui-menu, .tribute-container ul {
+.drdn-content, .ui-autocomplete, .ui-menu, .tribute-container ul {
   background: var(--gb-surface);
   border: 1px solid var(--gb-border);
   border-radius: var(--gb-radius);
   box-shadow: var(--gb-shadow-md);
   color: var(--gb-text);
 }
+/* the context menu keeps core context_menu.css's border, radius and background */
+#context-menu ul { box-shadow: var(--gb-shadow-md); color: var(--gb-text); }
 .drdn-content { top: calc(100% + 4px); min-width: 180px; padding: 6px; z-index: var(--gb-z-dropdown); box-sizing: border-box; }
 .contextual .drdn-content, .journal-actions .drdn-content { top: calc(100% + 4px); }
 .drdn-items { max-height: 400px; overflow: auto; }
@@ -967,12 +966,11 @@ div + .drdn-items { border-top: 1px solid var(--gb-border); margin-top: 6px; pad
 .drdn-content .quick-search { margin: 0 0 6px; position: relative; }
 .drdn-content .quick-search svg { position: absolute; left: 10px; margin: 0; width: 16px; height: 16px; stroke: var(--gb-muted); }
 .drdn-content .autocomplete, .drdn-content .quick-search input.autocomplete {
-  height: 32px; padding-left: 32px !important; background: var(--gb-surface-2); border-color: var(--gb-border);
+  height: 32px; background: var(--gb-surface-2); border-color: var(--gb-border);
 }
 .drdn-content .autocomplete:focus { border-color: var(--gb-primary); background: var(--gb-surface); }
 
-/* context menu (right click on issue rows) — context_menu.css loads after the theme */
-#context-menu { font-size: var(--gb-fs-md); z-index: var(--gb-z-dropdown); }
+/* context menu (right click on issue rows): position, z-index and font size are core context_menu.css's */
 body #context-menu ul { width: 200px; padding: 4px; box-sizing: border-box; }
 body #context-menu li {
   border: 0;
@@ -1056,7 +1054,7 @@ body #context-menu hr, body #context-menu li.separator { height: 1px; background
   width: 264px;
   padding: 10px;
   background: var(--gb-surface);
-  border: 1px solid var(--gb-border) !important;
+  border: 1px solid var(--gb-border);
   border-radius: var(--gb-radius);
   box-shadow: var(--gb-shadow-md);
   z-index: 1050 !important;
@@ -1217,12 +1215,13 @@ div.modal { border-radius: var(--gb-radius-lg); padding: 0; }
   flex: none;
   width: 28px;
   height: 28px;
-  border-radius: 6px;
-  background: var(--gb-primary);
+  border-radius: 8px;
+  background: var(--gb-av-0);
   color: #fff;
   font-size: 14px;
   font-weight: var(--gb-fw-bold);
   line-height: 1;
+  user-select: none;
 }
 .gb-proj-avatar[data-av="0"] { background: var(--gb-av-0); }
 .gb-proj-avatar[data-av="1"] { background: var(--gb-av-1); }
