@@ -159,7 +159,8 @@ legend summaries. One look on issues, board, time entries, calendar, gantt, `/pr
 | `js/95-query-summary.js:1-46` (whole file) | third copy, issues only | **Delete the file** |
 
 **Page files may only**: add their own toolbar row *after* `p.buttons` (gantt zoom / month, calendar month nav,
-time-report 詳細 / 追加 selects — `75-project-pages.js:591, 692, 848, 892, 964, 1014` stay) and set the panel's
+time-report 詳細 / 追加 selects — `75-project-pages.js:591, 692, 848, 892, 964, 1014` stay), put one right-aligned
+page control at the end of `p.buttons` (gantt period, board 「完了も表示」 checkbox in `60-board.css`) and set the panel's
 outer margin. `js/60-board.js:530-542` (re-measure the board after the panel changes height) stays.
 
 **Done check**: `grep -nE '#query_form|#filters|#options\b|filters-table|add_filter|gb-opt-summary|icon-save' src/css/[2-9]*.css`

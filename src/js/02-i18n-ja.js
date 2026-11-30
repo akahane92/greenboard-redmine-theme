@@ -28,6 +28,8 @@
     'admin.group.users': 'ユーザーと権限',
     'admin.noAuthSources': '認証方式はまだ登録されていません',
     'board.assignee': '担当者: %{name}',
+    'board.closedTitle': '完了ステータスの列も表示します（ステータスのフィルタを「すべて」にして適用します。他の条件の変更も一緒に適用されます）',
+    'board.closedToggle': '完了も表示',
     'board.collapse': '折りたたみ',
     'board.due': '期限日: %{date}',
     'board.enterField': '%{field}を入力',
