@@ -344,14 +344,13 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
 
 /* fit the top bar on one row at narrower desktop widths (no horizontal scroll at 1024px) */
 .gb-user__name, .gb-user__chev { display: none; }
-@media screen and (min-width: 1440px) {
+@media screen and (min-width: 1280px) {
   .gb-user__name, .gb-user__chev { display: inline-block; }
 }
-@media screen and (min-width: 900px) and (max-width: 1279px) {
-  html.gb-header-ready #quick-search input#q, html.gb-header-ready #quick-search input#q:focus { width: 180px; }
-  html.gb-header-ready #project-jump.drdn, #project-jump.drdn .drdn-trigger { max-width: 160px; }
-}
-@media screen and (min-width: 900px) and (max-width: 1100px) {
+@media screen and (min-width: 900px) and (max-width: 1279.98px) {
+  /* search and project jump give way just above the 900px boundary (the bar was ~90px too wide at 900) */
+  html.gb-header-ready #quick-search input#q, html.gb-header-ready #quick-search input#q:focus { width: clamp(96px, calc(100vw - 820px), 180px); }
+  html.gb-header-ready #project-jump.drdn, #project-jump.drdn .drdn-trigger { max-width: clamp(120px, calc(100vw - 790px), 160px); }
   html.gb-header-ready #top-menu > ul > li > a, html.gb-header-ready #top-menu > ul > li > a:link,
   html.gb-header-ready #top-menu > ul > li > a:visited { padding: 0 10px; }
   #top-menu a.gb-add-issue { width: 32px; padding: 0; justify-content: center; }

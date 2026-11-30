@@ -8,7 +8,7 @@
 /* ---------- private aliases (fall back to DESIGN §1 values) ---------- */
 #issue-form, #bulk_edit_form, #bulk-selection, #new-watcher-form,
 body.controller-issues #content > h2 {
-  --f-strong: var(--gb-primary-strong, #1a7f5e);
+  --f-strong: var(--gb-primary-strong, #197959);
   --f-hover: var(--gb-primary-hover, #146b4f);
   --f-link: var(--gb-link, #1a7f5e);
   --f-link-hover: var(--gb-link-hover, #146b4f);
@@ -19,8 +19,8 @@ body.controller-issues #content > h2 {
   --f-s3: var(--gb-surface-3, #eef1f0);
   --f-bs: var(--gb-border-strong, #c9d1ce);
   --f-text2: var(--gb-text-2, #55625e);
-  --f-muted: var(--gb-muted, #74807c);
-  --f-danger: var(--gb-danger, #d64545);
+  --f-muted: var(--gb-muted, #636d6a);
+  --f-danger: var(--gb-danger, #c73639);
   --f-danger-soft: var(--gb-danger-soft, #fdeceb);
   --f-focus: var(--gb-focus, 0 0 0 3px rgba(63, 174, 138, .30));
   --f-focus-danger: 0 0 0 3px rgba(214, 69, 69, .2);
@@ -176,12 +176,9 @@ body.controller-issues #content > h2 {
 
 /* tracker = 種別: coloured marker on the select */
 #issue-form #all_attributes > p:has(> #issue_tracker_id) select {
-  border-left: 4px solid var(--gbf-tracker, var(--gb-tr-default, #6b8fb5));
+  border-left: 4px solid var(--gb-tr-x, var(--gb-tr-default));
   font-weight: 600;
 }
-#issue-form p[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #e0625b); }
-#issue-form p[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #7fa32b); }
-#issue-form p[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #e09a2f); }
 
 /* ---------- 2.2 題名 ---------- */
 #issue-form input#issue_subject {
@@ -455,7 +452,7 @@ body.controller-issues #content > h2 {
 }
 #new-watcher-form #users_for_watcher label:hover { background: var(--gb-primary-softer, #f3faf7); }
 #new-watcher-form #users_for_watcher label:has(input:checked) { background: var(--gb-primary-soft, #e8f6f1); font-weight: 500; }
-#new-watcher-form #users_for_watcher input[type=checkbox] { margin: 0; accent-color: var(--gb-primary-strong, #1a7f5e); }
+#new-watcher-form #users_for_watcher input[type=checkbox] { margin: 0; accent-color: var(--gb-primary-strong, #197959); }
 
 
 /* ==========================================================================
@@ -909,13 +906,10 @@ body.controller-issues #content > h2 .gb-form-tracker {
   padding: 0 10px;
   font-size: 12px;
   font-weight: 600;
-  color: #fff;
-  background: var(--gbf-tracker, var(--gb-tr-default, #6b8fb5));
+  color: var(--gb-tr-fg, #fff);
+  background: var(--gb-tr-x, var(--gb-tr-default));
   border-radius: 999px;
 }
-body.controller-issues #content > h2[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #e0625b); }
-body.controller-issues #content > h2[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #7fa32b); }
-body.controller-issues #content > h2[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #e09a2f); }
 body.controller-issues #content > h2 .gb-form-eyebrow {
   flex: 0 0 100%;
   font-size: 12px;
@@ -959,13 +953,10 @@ body.controller-issues #content > h2 .gb-form-key { color: var(--f-link); font-v
   padding: 0 8px;
   font-size: 12px;
   font-weight: 600;
-  color: #fff;
-  background: var(--gbf-tracker, var(--gb-tr-default, #6b8fb5));
+  color: var(--gb-tr-fg, #fff);
+  background: var(--gb-tr-x, var(--gb-tr-default));
   border-radius: 999px;
 }
-#bulk-selection .gb-bulk-tracker[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #e0625b); }
-#bulk-selection .gb-bulk-tracker[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #7fa32b); }
-#bulk-selection .gb-bulk-tracker[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #e09a2f); }
 #bulk-selection a.issue { flex: none; font-weight: 500; color: var(--f-link); font-variant-numeric: tabular-nums; }
 #bulk-selection .gb-bulk-subject { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--gb-text); }
 #bulk-selection .gb-bulk-more {
@@ -1285,8 +1276,8 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
 /* ==========================================================================
    10. Narrow widths
    ========================================================================== */
-/* compact panel, single column (.gb-stack — 55-issue-form.js sets it when the viewport is ≤ 1000px
-   OR the panel itself is narrower than 680px, e.g. 1001–1200px with both sidebars open, where two
+/* compact panel, single column (.gb-stack — 55-issue-form.js sets it below the desktop tier (< 900px)
+   OR when the panel itself is narrower than 680px, e.g. 900–1200px with both sidebars open, where two
    columns left the editor ~110px wide): no inner scroll trap, the panel just flows */
 #update.gb-compact.gb-stack { position: static; max-height: none; overflow: visible; }
 #update.gb-compact.gb-stack #issue-form .box {
@@ -1302,7 +1293,7 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
 #update.gb-compact.gb-stack #attributes .splitcontentleft,
 #update.gb-compact.gb-stack #attributes .splitcontentright { display: contents; }
 #update.gb-compact.gb-stack #attributes .splitcontent p { margin: 0; }
-@media screen and (max-width: 899px) {
+@media screen and (max-width: 899.98px) {
   #issue-form #attributes .splitcontent,
   #bulk_edit_form .attributes .splitcontent { grid-template-columns: minmax(0, 1fr); }
   #issue-form #attributes { padding: 16px 16px 4px; }
@@ -1313,7 +1304,7 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
   #issue-form .gb-kbd-hint,
   #bulk_edit_form .gb-kbd-hint { display: none; }
 }
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   #issue-form #all_attributes > p:has(> #issue_project_id),
   #issue-form #all_attributes > p:has(> #issue_tracker_id) { flex: 1 1 100%; }
   #issue-form #all_attributes > #issue_is_private_wrap { margin-left: 0; padding-left: 0; }
@@ -1425,14 +1416,14 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 16px;
 }
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   /* phones — 2 tracks: regular fields full width, dates / hours / % side by side */
   #issue-form#issue-form #attributes .splitcontent,
   #bulk_edit_form#bulk_edit_form .attributes .splitcontent { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
   /* bulk 予定工数 has no 進捗率 partner: full width instead of a lone half */
   #bulk_edit_form#bulk_edit_form .attributes .splitcontent p:has(> #issue_estimated_hours):not(:has(~ p > #issue_done_ratio)) { grid-column: 1 / -1; }
 }
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   /* トラッカー and プライベート share the first row (no lone checkbox row) */
   #issue-form #all_attributes > p:has(> #issue_tracker_id) { flex: 1 1 0; }
   #issue-form #all_attributes > #issue_is_private_wrap {
@@ -1468,11 +1459,11 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 /* ---------- watcher search modal: list starts on the search field's left edge */
 #new-watcher-form#new-watcher-form #users_for_watcher { column-gap: 24px; }
 #new-watcher-form#new-watcher-form #users_for_watcher label { padding: 0; background: transparent; }
-#new-watcher-form#new-watcher-form #users_for_watcher label:hover { color: var(--gb-link, #1a7f5e); }
+#new-watcher-form#new-watcher-form #users_for_watcher label:hover { color: var(--gb-link, #197959); }
 #new-watcher-form#new-watcher-form #users_for_watcher label:has(input:checked) { font-weight: 500; }
 
 /* ---------- sub-dialogs (新しいカテゴリ / 新しいマイルストーン …): same controls as the form body */
-#ajax-modal#ajax-modal input[type=date].gb-empty { color: var(--gb-muted, #74807c); }
+#ajax-modal#ajax-modal input[type=date].gb-empty { color: var(--gb-muted, #636d6a); }
 
 /* ---------- bulk edit ---------- */
 /* every field takes half the card (予定工数 is no longer a lone quarter-width box) */
@@ -1497,7 +1488,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   #issue-form .gb-drop .gb-drop__text { display: none; }
 }
 
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   /* compact panel footer divider spans the content width, as on desktop */
   #content #update.gb-compact #issue-form .gb-form-actions { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
   /* watcher search modal: one column, full names */
@@ -1507,7 +1498,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   /* sub-dialog dates are as wide as every other field */
   .ui-dialog #ajax-modal#ajax-modal input[type=date] { width: 100%; }
 }
-@media screen and (max-width: 899px) {
+@media screen and (max-width: 899.98px) {
   /* bulk attribute card: same inner padding as the issue form's card on narrow screens */
   #bulk_edit_form .box > fieldset.attributes .splitcontent { padding: 16px 16px 4px; }
 }
@@ -1537,7 +1528,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   line-height: 16px;
   vertical-align: bottom;
 }
-@media screen and (max-width: 899px) {
+@media screen and (max-width: 899.98px) {
   #issue-form fieldset#log_time > p:has(#time_entry_comments) { margin-top: 16px; } /* same row gap as the attribute grid */
 }
 

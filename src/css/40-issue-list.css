@@ -157,10 +157,10 @@ table.list.issues > thead > tr > th:is(.assigned_to, .author, .last_updated_by),
 /* inline-flex: the chip sizes the column to the name instead of filling a fixed 150px cell */
 table.list.issues td:is(.assigned_to, .author, .last_updated_by) .gb-user-chip { display: inline-flex; align-items: center; max-width: 200px; min-width: 0; }
 /* desktop: full names (題名 absorbs the rest); ellipsis only when the window gets narrow */
-@media screen and (min-width: 1100px) {
+@media screen and (min-width: 1280px) {
   table.list.issues td.assigned_to { max-width: none; overflow: visible; }
 }
-@media screen and (max-width: 1099px) {
+@media screen and (max-width: 1279.98px) {
   table.list.issues td:is(.assigned_to, .author, .last_updated_by) .gb-user-chip { max-width: 106px; }
 }
 table.list.issues td:is(.assigned_to, .author, .last_updated_by) .gb-user-chip > a { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -504,7 +504,7 @@ body.controller-reports .gb-report-scroll > table.list > tbody > tr:hover > td:f
 body.controller-reports #content .issue-report-graph { position: relative; width: 100%; max-width: none; height: 320px; margin: 24px 0 0; }
 body.controller-reports #content .issue-report-graph canvas { max-width: 100%; }
 body.controller-reports #content .gb-report-br { display: none; }
-@media (max-width: 1000px) {
+@media screen and (max-width: 899.98px) {
   body.controller-reports .splitcontent { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -529,7 +529,7 @@ body.controller-issues #context-menu > ul > li > a.submenu { padding-left: 34px;
    At 1273px the default columns + a project column leave 題名 ~256px; the key prefix (WEBSITE-11) and this
    line already name the project, so the separate column is hidden on desktop and 題名 gets >= 320px. */
 table.list.issues .gb-subj-proj { display: none; }
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 600px) {
   table.list.issues:has(> thead th.project) > thead > tr > th.project,
   table.list.issues:has(> thead th.project) > tbody > tr > td.project { display: none; }
   table.list.issues:has(> thead th.project) td.subject { min-width: 320px; }
@@ -549,7 +549,7 @@ table.list.issues .gb-subj-proj { display: none; }
   }
 }
 /* phones (cards from 95-responsive.css): project chip at the start of the meta line, before the assignee */
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.project:not(:empty) {
     display: block;
     order: 6;
@@ -599,7 +599,7 @@ body.controller-reports #content .gb-sr-only {
 }
 /* phones: shorter charts; the detailed table's number columns are narrower so 未対応・処理中・処理済み fit beside the
    pinned name column (the rest scrolls); summary cards never scroll — their tables fit the card */
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   body.controller-reports #content .issue-report-graph { height: 300px; }
   body.controller-reports .gb-report-scroll > table.list > thead > tr > th:not(:first-child),
   body.controller-reports .gb-report-scroll > table.list > :is(tbody, tfoot) > tr > td:not(:first-child) { min-width: 56px; padding-left: 8px; padding-right: 8px; }
@@ -616,7 +616,7 @@ body.controller-reports #content .gb-sr-only {
 
 /* issue list (desktop/tablet table): one rhythm between columns — every cell 8px left/right, so the text of
    neighbouring columns is always >= 16px apart (キー→種別 was 8px, 担当者→更新日 12px); 題名 gives up ~30px */
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 600px) {
   body.controller-issues.action-index table.list.issues > thead > tr > th:is(.id, .tracker, .status, .priority, .subject, .assigned_to, .author, .last_updated_by, .project, .category, .fixed_version, .updated_on, .created_on, .closed_on, .start_date, .due_date, .done_ratio, .estimated_hours, .spent_hours, .total_spent_hours, .total_estimated_hours, .estimated_remaining_hours),
   body.controller-issues.action-index table.list.issues > tbody > tr > td:is(.id, .tracker, .status, .priority, .subject, .assigned_to, .author, .last_updated_by, .project, .category, .fixed_version, .updated_on, .created_on, .closed_on, .start_date, .due_date, .done_ratio, .estimated_hours, .spent_hours, .total_spent_hours, .total_estimated_hours, .estimated_remaining_hours) { padding-left: 8px; padding-right: 8px; }
   body.controller-issues.action-index table.list.issues > tbody > tr > td:is(.assigned_to, .author, .last_updated_by):empty { padding-left: 8px; padding-right: 8px; }

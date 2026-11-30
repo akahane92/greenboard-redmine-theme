@@ -13,9 +13,9 @@
   --gb-board-gap: 12px;
 }
 .controller-issues_panel #content table.issues-panel.gb-board--many { --gb-board-col-min: 260px; }
-/* phones: one column at a time, snapping (DESIGN.md §4). From 768px up the 260px minimum stays,
+/* phones: one column at a time, snapping (DESIGN.md §4). From 600px up the 260px minimum stays,
    so the board shows as many columns as the scroller can fit and scrolls sideways for the rest. */
-@media (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   .controller-issues_panel #content,
   .controller-issues_panel #content table.issues-panel.gb-board--many { --gb-board-col-min: 84vw; }
   .controller-issues_panel #content form[data-cm-url] > .autoscroll {
@@ -45,7 +45,7 @@
 }
 /* phones: no inner vertical scroll (it nested a short scroller inside the page and cut cards under the sticky
    lane titles); the page scrolls, the board only scrolls sideways column by column */
-@media (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   .controller-issues_panel #content form[data-cm-url] > .autoscroll {
     max-height: none;
     min-height: 0;
@@ -136,12 +136,7 @@
   background: var(--gb-st-x, var(--gb-st-6));
   vertical-align: middle;
 }
-.controller-issues_panel .gb-col-st-1 { --gb-st-x: var(--gb-st-1); }
-.controller-issues_panel .gb-col-st-2 { --gb-st-x: var(--gb-st-2); }
-.controller-issues_panel .gb-col-st-3 { --gb-st-x: var(--gb-st-3); }
-.controller-issues_panel .gb-col-st-4 { --gb-st-x: var(--gb-st-4); }
-.controller-issues_panel .gb-col-st-5 { --gb-st-x: var(--gb-st-5); }
-.controller-issues_panel .gb-col-st-6 { --gb-st-x: var(--gb-st-6); }
+/* .gb-col-st-N (60-board.js) -> --gb-st-x: id map in 10-global.css */
 
 /* count badge (§2.7) */
 .controller-issues_panel #content table.issues-panel th .badge-count {
@@ -476,6 +471,78 @@
   .controller-issues_panel #content .issue-card .card-content > .header .js-contextmenu { opacity: 1; }
 }
 
+/* 「ステータスを変更」 button (keyboard / pointer-free move, refs #11): same reveal as the … button, just before it */
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move {
+  order: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  min-width: 0;
+  margin: -2px 0 -2px auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--gb-radius-sm, 4px);
+  background: none;
+  box-shadow: none;
+  color: var(--gb-text-2);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--gb-dur-1, 120ms), background-color var(--gb-dur-1, 120ms);
+}
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move svg { width: 16px; height: 16px; margin: 0; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move ~ .js-contextmenu { margin-left: 2px; }
+.controller-issues_panel #content .issue-card:hover .card-content > .header .gb-card-move,
+.controller-issues_panel #content .issue-card:focus-within .card-content > .header .gb-card-move,
+.controller-issues_panel #content .issue-card .context-menu-selection .card-content > .header .gb-card-move,
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move[aria-expanded="true"] { opacity: 1; }
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move:hover,
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move[aria-expanded="true"] { background: var(--gb-surface-3); color: var(--gb-text); }
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move:focus-visible { outline: none; opacity: 1; box-shadow: var(--gb-focus); }
+@media (hover: none) {
+  .controller-issues_panel #content .issue-card .card-content > .header .gb-card-move { opacity: 1; }
+}
+
+/* the status menu it opens: the shared menu card (§2.11), one row per status column of the card's row */
+.gb-move-menu {
+  position: absolute;
+  z-index: var(--gb-z-dropdown);
+  min-width: 180px;
+  max-width: 280px;
+  padding: 4px;
+  box-sizing: border-box;
+  background: var(--gb-surface);
+  border: 1px solid var(--gb-border);
+  border-radius: var(--gb-radius);
+  box-shadow: var(--gb-shadow-md);
+  color: var(--gb-text);
+}
+.gb-move-menu .gb-move-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 10px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--gb-radius-sm);
+  background: none;
+  box-shadow: none;
+  color: var(--gb-text);
+  font: var(--gb-fw-normal) var(--gb-fs-md)/1.3 var(--gb-font);
+  text-align: left;
+  cursor: pointer;
+}
+.gb-move-menu .gb-move-menu__item:hover, .gb-move-menu .gb-move-menu__item:focus-visible { background: var(--gb-primary-soft); color: var(--gb-text); }
+.gb-move-menu .gb-move-menu__item:focus-visible { outline: none; box-shadow: var(--gb-focus-ring-inset); }
+.gb-move-menu .gb-move-menu__item[aria-checked="true"] { font-weight: var(--gb-fw-bold); }
+.gb-move-menu__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gb-st-x, var(--gb-st-6)); }
+.gb-move-menu .gb-move-menu__item > span:not(.gb-move-menu__dot) { flex: 1 1 auto; min-width: 0; }
+.gb-move-menu__check { flex: none; width: 16px; height: 16px; stroke: var(--gb-link); }
+
 /* tracker badge (§2.7) */
 .controller-issues_panel .gb-tracker {
   display: inline-flex;
@@ -484,8 +551,8 @@
   height: 20px;
   padding: 0 8px;
   border-radius: var(--gb-radius-pill, 999px);
-  background: var(--gb-tr-default);
-  color: #fff;
+  background: var(--gb-tr-x, var(--gb-tr-default));
+  color: var(--gb-tr-fg, #fff);
   font-size: 12px;
   font-weight: var(--gb-fw-bold, 600);
   line-height: 1;
@@ -494,9 +561,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.controller-issues_panel .gb-tracker-1 { background: var(--gb-tr-1); }
-.controller-issues_panel .gb-tracker-2 { background: var(--gb-tr-2); }
-.controller-issues_panel .gb-tracker-3 { background: var(--gb-tr-3); }
 
 /* line 2: subject */
 .controller-issues_panel #content .issue-card .card-content > .subject { margin: 6px 0 0; }
@@ -693,7 +757,7 @@
 }
 /* from 600px: a centred 720px dialog with 16px room on each side (JS sizes and centres it). Below 600px it is
    the shared full-screen sheet of 95-responsive.css (left 0, 100vw, square corners), so no cap here. */
-@media (min-width: 600px) {
+@media screen and (min-width: 600px) {
   .controller-issues_panel .ui-dialog.gb-card-modal,
   .controller-issues_panel .ui-dialog:has(#new-issue-card-modal) {
     max-width: calc(100vw - 32px);
@@ -808,12 +872,9 @@
 /* same field decorations as the full issue form (55-issue-form.css): tracker colour bar, status dot
    (data-* set by 60-board.js; the muted 「未設定」 is C-form) */
 .controller-issues_panel #new-issue-card-modal #issue_tracker_id {
-  border-left: 4px solid var(--gb-card-tracker, var(--gb-tr-default, #6b8fb5));
+  border-left: 4px solid var(--gb-tr-x, var(--gb-tr-default));
   font-weight: var(--gb-fw-bold, 600);
 }
-.controller-issues_panel #new-issue-card-modal p[data-tracker="1"] { --gb-card-tracker: var(--gb-tr-1); }
-.controller-issues_panel #new-issue-card-modal p[data-tracker="2"] { --gb-card-tracker: var(--gb-tr-2); }
-.controller-issues_panel #new-issue-card-modal p[data-tracker="3"] { --gb-card-tracker: var(--gb-tr-3); }
 
 /* rows with a helper (＋ カテゴリ / ＋ マイルストーン / 自分に割り当て): the helper sits on the label line,
    right-aligned, and the control spans the full width below, so every select has the same width
@@ -885,13 +946,13 @@
 .controller-issues_panel #new-issue-card-modal form > p.buttons > a:hover { background: var(--gb-primary-soft); }
 .controller-issues_panel #new-issue-card-modal form > p.buttons > input[type=submit] { min-width: 96px; }
 
-@media (max-width: 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft { grid-template-columns: minmax(0, 1fr); }
 }
 /* phones: the dialog is the full-screen sheet of 95-responsive.css. The sheet body scrolls (the rule above
    sets overflow: visible for the centred dialog) and the form fills it, so [キャンセル] [作成] sit on the sheet's
    bottom edge however short the form is, and stay pinned there while a long form scrolls under them. */
-@media (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-issues_panel .ui-dialog.ui-widget > #new-issue-card-modal.ui-dialog-content {
     display: flex;
     flex-direction: column;
@@ -949,7 +1010,7 @@
 }
 .controller-issues_panel #content form.gb-board-frame--more-left::before,
 .controller-issues_panel #content form.gb-board-frame--more-right::after { opacity: 1; }
-@media (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   .controller-issues_panel #content form.gb-board-frame::before,
   .controller-issues_panel #content form.gb-board-frame::after { content: none; }
 }
@@ -998,7 +1059,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
    column reaches the bottom of the board, as tall as the longest one: no white area under a short column.
    Grouped: the lanes stack their statuses (see the end of this file); there the cell is transparent and the
    card list carries the column look, so each status box is only as tall as its own cards. */
-@media (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   .controller-issues_panel #content table.gb-board--grouped tr[class^="issue-card-receivers"] td.issue-card-receiver {
     height: auto;
     padding: 0 !important;
@@ -1028,7 +1089,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
 /* ---------- phones: pinned copy of the column headers (60-board.js) ----------
    Shown only once the real header row has gone under the top bar; slides sideways with the board. */
 .controller-issues_panel #content .gb-board-heads { display: none; }
-@media (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   .controller-issues_panel #content .gb-board-heads {
     display: block;
     position: sticky;
@@ -1104,7 +1165,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
    lane title, then 「未対応 2」 heading + its cards, 「処理中 1」 + cards … Statuses without cards in that lane
    are left out, except the one holding the plugin's 「新しい課題」 button (the lane's assignee filled in).
    The header row and its pinned copy are not shown: every cell carries its own heading. */
-@media (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   .controller-issues_panel #content form[data-cm-url]:has(table.gb-board--grouped) > .autoscroll {
     width: 100%;
     margin: 0;

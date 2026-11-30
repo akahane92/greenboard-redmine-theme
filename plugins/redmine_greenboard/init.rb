@@ -1,5 +1,6 @@
 require File.expand_path('lib/redmine_greenboard/my_page_patch', __dir__)
 require File.expand_path('lib/redmine_greenboard/view_helper', __dir__)
+require File.expand_path('lib/redmine_greenboard/colors', __dir__)
 require File.expand_path('lib/redmine_greenboard/hooks', __dir__)
 require File.expand_path('lib/redmine_greenboard/locale_override', __dir__)
 require File.expand_path('lib/redmine_greenboard/query_name_patch', __dir__)
@@ -14,6 +15,9 @@ Redmine::Plugin.register :redmine_greenboard do
   description 'Greenboard テーマ用のダッシュボードブロックと既定値を提供します。'
   version '0.4.1'
   requires_redmine version_or_higher: '6.0'
+
+  # Administration → Plugins → Greenboard → Configure: status / tracker colours (RedmineGreenboard::Colors)
+  settings default: { 'status_colors' => {}, 'tracker_colors' => {} }, partial: 'settings/greenboard'
 
   menu :admin_menu, :greenboard_migrations, { controller: 'greenboard_migrations', action: 'index' },
        caption: :gb_mig_menu, icon: 'import', html: { class: 'icon icon-import' }

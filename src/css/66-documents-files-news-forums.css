@@ -8,13 +8,13 @@
 :is(body.controller-documents, body.controller-files, body.controller-news, body.controller-boards, body.controller-messages) {
   --gbd-text: var(--gb-text, #2f3a37);
   --gbd-text-2: var(--gb-text-2, #55625e);
-  --gbd-muted: var(--gb-muted, #74807c);
+  --gbd-muted: var(--gb-muted, #636d6a);
   --gbd-border: var(--gb-border, #e0e5e3);
   --gbd-border-strong: var(--gb-border-strong, #c9d1ce);
   --gbd-surface-2: var(--gb-surface-2, #f7f9f8);
   --gbd-surface-3: var(--gb-surface-3, #eef1f0);
   --gbd-green: var(--gb-primary, #3fae8a);
-  --gbd-green-strong: var(--gb-primary-strong, #1a7f5e);
+  --gbd-green-strong: var(--gb-primary-strong, #197959);
   --gbd-green-hover: var(--gb-primary-hover, #146b4f);
   --gbd-link: var(--gb-link, #1a7f5e);
   --gbd-link-hover: var(--gb-link-hover, #146b4f);
@@ -178,7 +178,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
 #content .gbd-title-row > .contextual > a.icon-edit:hover { background: var(--gbd-green-hover); color: #fff; }
 #content .gbd-title-row > .contextual > a.icon-edit:focus-visible { outline: none; box-shadow: var(--gbd-focus); }
 #content .gbd-title-row > .contextual > a.icon-edit .icon-svg { width: 16px; height: 16px; stroke: #fff; }
-@media (max-width: 640px) {
+@media screen and (max-width: 599.98px) {
   #content .gbd-title-row > h2 { font-size: 20px; }
   #content .gbd-title-row > .contextual { gap: 0; margin-right: -6px; }
   #content .gbd-title-row > .contextual > a:not(.icon-edit) { padding: 0 6px; }
@@ -186,7 +186,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
 }
 /* very narrow (topic, news, document detail alike): only 編集 keeps its label; every other action
    (ウォッチ / ウォッチをやめる / 引用 / 削除) is a 32px icon button — label stays for screen readers + tooltip */
-@media (max-width: 420px) {
+@media screen and (max-width: 599.98px) {
   #content .gbd-title-row:not(.gbd-title-row--list) > .contextual > a:not(.icon-edit) { width: 32px; height: 32px; padding: 0; justify-content: center; }
   #content .gbd-title-row:not(.gbd-title-row--list) > .contextual > a:not(.icon-edit) > .icon-label {
     position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
@@ -212,7 +212,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
 #content .gbd-title-row--list > .contextual > a.icon-add:hover { background: var(--gbd-green-hover); color: #fff; }
 #content .gbd-title-row--list > .contextual > a.icon-add:focus-visible { outline: none; box-shadow: var(--gbd-focus); }
 #content .gbd-title-row--list > .contextual > a.icon-add .icon-svg { stroke: #fff; }
-@media (max-width: 640px) {
+@media screen and (max-width: 599.98px) {
   /* next to the create button, secondary actions (ウォッチ / 設定) become 32px icon buttons */
   #content .gbd-title-row--list > .contextual:has(> a.icon-add) > a:not(.icon-add) { width: 32px; height: 32px; padding: 0; justify-content: center; }
   #content .gbd-title-row--list > .contextual:has(> a.icon-add) > a:not(.icon-add) > .icon-label {
@@ -287,11 +287,11 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
 /* (invalid editor outline: C-editor, 15-c-editor.css) */
 /* server-side errors on these forms: red label + red field, one message without a bullet */
 :is(.controller-documents, .controller-news, .controller-files) #content .tabular p > label.error:first-child,
-#message-form label.error { color: var(--gb-danger, #d64545); }
+#message-form label.error { color: var(--gb-danger, #c73639); }
 :is(.controller-documents, .controller-news, .controller-files) #content .tabular label.error + :is(input, select, textarea),
-#message-form [aria-invalid=true]:is(input, select) { border-color: var(--gb-danger, #d64545); }
+#message-form [aria-invalid=true]:is(input, select) { border-color: var(--gb-danger, #c73639); }
 :is(.controller-documents, .controller-news, .controller-files) #content .tabular label.error + :is(input, select, textarea):focus,
-#message-form [aria-invalid=true]:is(input, select):focus { border-color: var(--gb-danger, #d64545); box-shadow: var(--gb-focus-danger, 0 0 0 3px rgba(214, 69, 69, .25)); }
+#message-form [aria-invalid=true]:is(input, select):focus { border-color: var(--gb-danger, #c73639); box-shadow: var(--gb-focus-danger, 0 0 0 3px rgba(214, 69, 69, .25)); }
 :is(.controller-documents, .controller-news, .controller-files, .controller-messages, .controller-boards) #content #errorExplanation,
 .controller-files:is(.action-new, .action-create) #content > div.flash {
   max-width: var(--gb-form-max, 960px); box-sizing: border-box; margin-bottom: 20px;
@@ -301,15 +301,15 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
 }
 /* inline message from the empty reply / comment guard (JS) — same look as the issue form's field errors */
 #content p.gbd-field-error {
-  display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: 12px; font-weight: 500; color: var(--gb-danger, #d64545);
+  display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: 12px; font-weight: 500; color: var(--gb-danger, #c73639);
 }
 #content p.gbd-field-error::before {
   content: "!"; display: inline-flex; align-items: center; justify-content: center; flex: none;
-  width: 14px; height: 14px; border-radius: 50%; background: var(--gb-danger, #d64545);
+  width: 14px; height: 14px; border-radius: 50%; background: var(--gb-danger, #c73639);
   color: #fff; font-size: 10px; font-weight: 700; line-height: 1;
 }
 #content p.gbd-field-error[hidden] { display: none; }
-#message-form .gbd-mform > p:has(:is(textarea, input)[aria-invalid=true]) > label:first-child { color: var(--gb-danger, #d64545); }
+#message-form .gbd-mform > p:has(:is(textarea, input)[aria-invalid=true]) > label:first-child { color: var(--gb-danger, #c73639); }
 
 /* attachments dropzone + upload list (mirrors the issue form's §2.12 implementation, scoped to these modules) */
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content span.attachments_form { display: block; max-width: var(--gb-form-max, 960px); }
@@ -373,7 +373,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
   border-radius: var(--gbd-radius-sm); color: var(--gbd-text-2);
 }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields a.remove-upload:hover {
-  background: var(--gb-danger-soft, #fdeceb); color: var(--gb-danger, #d64545);
+  background: var(--gb-danger-soft, #fdeceb); color: var(--gb-danger, #c73639);
 }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields div.ui-progressbar {
   flex: 0 0 96px; height: 4px; margin: 0; background: var(--gbd-surface-3); border: 0; border-radius: 999px; overflow: hidden;
@@ -519,7 +519,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
   border-radius: var(--gbd-radius-sm); color: var(--gbd-text-2); vertical-align: middle;
 }
 .gbd-files-section .attachments a.icon-download:hover { background: var(--gbd-surface-3); color: var(--gbd-text); }
-.gbd-files-section .attachments a.icon-del:hover { background: var(--gb-danger-soft, #fdeceb); color: var(--gb-danger, #d64545); }
+.gbd-files-section .attachments a.icon-del:hover { background: var(--gb-danger-soft, #fdeceb); color: var(--gb-danger, #c73639); }
 .gbd-files-section .attachments .thumbnails { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
 .gbd-files-section .attachments .thumbnails img { width: 120px; height: auto; border: 1px solid var(--gbd-border); border-radius: 4px; }
 .controller-documents.action-show #add_attachment_form .box { margin: 0 0 12px; padding: 0; border: 0; background: transparent; }
@@ -559,7 +559,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
   border-radius: var(--gbd-radius-sm); color: var(--gbd-text-2); vertical-align: middle;
 }
 .controller-files.action-index table.list.files td.buttons a:hover { background: var(--gbd-surface-3); color: var(--gbd-text); }
-.controller-files.action-index table.list.files td.buttons a.icon-del:hover { background: var(--gb-danger-soft, #fdeceb); color: var(--gb-danger, #d64545); }
+.controller-files.action-index table.list.files td.buttons a.icon-del:hover { background: var(--gb-danger-soft, #fdeceb); color: var(--gb-danger, #c73639); }
 .controller-files.action-index table.list.files tr.gbd-group > th {
   height: 38px; padding: 8px 12px; text-align: left; background: var(--gbd-surface-2);
   font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--gbd-text);
@@ -670,7 +670,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
   border-radius: var(--gbd-radius-sm); color: var(--gbd-text-2);
 }
 .gbd-tl-item .journal-meta a:hover { background: var(--gbd-surface-3); color: var(--gbd-text); text-decoration: none; }
-.gbd-tl-item .journal-meta a.icon-del:hover { background: var(--gb-danger-soft, #fdeceb); color: var(--gb-danger, #d64545); }
+.gbd-tl-item .journal-meta a.icon-del:hover { background: var(--gb-danger-soft, #fdeceb); color: var(--gb-danger, #c73639); }
 .gbd-tl-item .journal-meta .icon-label.hidden { display: none; }
 .gbd-tl-item .journal-content.wiki {
   margin: 6px 0 0 40px; padding: 0; font-size: 14px; line-height: 1.7; max-width: none;
@@ -786,7 +786,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
 .gbd-last-line .gbd-last-name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .gbd-last-line .gbd-last-sep { color: var(--gbd-muted); }
 .gbd-last-line .gbd-last-time { flex: none; }
-@media (max-width: 1180px) {
+@media screen and (max-width: 1279.98px) {
   .controller-boards.action-show table.list.messages :is(td.last_message, thead th:nth-child(5)) { display: none; }
   /* …and let the date / headers wrap instead of pushing the action buttons out of the card */
   .controller-files.action-index table.list.files td.filename { min-width: 120px; }
@@ -856,7 +856,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
 .gbd-tl-item .journal-meta .reaction-button-wrapper a.reaction-button { border-color: transparent; }
 
 /* ================= narrow widths ================= */
-@media (max-width: 900px) {
+@media screen and (max-width: 899.98px) {
   .controller-documents.action-index .document-item {
     grid-template-columns: 32px minmax(0, 1fr);
     grid-template-areas: "icon title" "icon desc" "icon date";
@@ -868,7 +868,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
   .gbd-tl-item .journal-content.wiki,
   .controller-messages.action-show #replies .gbd-post--reply .journal-content.wiki { margin-left: 0; }
 }
-@media (max-width: 640px) {
+@media screen and (max-width: 599.98px) {
   /* reply / comment headers (forum replies + news comments, one rule): a single non-wrapping row —
      author block shrinks (its "さんが…前に追加" text wraps inside it), the action icons stay on the author row */
   .gbd-tl-item h4.journal-header { flex-wrap: nowrap; gap: 8px; }
@@ -996,9 +996,9 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
 :is(.controller-files, .controller-boards) #content table.list thead th a svg:has(use[href$="#icon--"]) { display: none; }
 
 /* ファイル追加 submitted without a file: the dropzone and its label carry the error state */
-.controller-files.action-create #content:has(#errorExplanation, div.flash.error) .tabular p:has(.gb-drop) > label:first-child { color: var(--gb-danger, #d64545); }
+.controller-files.action-create #content:has(#errorExplanation, div.flash.error) .tabular p:has(.gb-drop) > label:first-child { color: var(--gb-danger, #c73639); }
 .controller-files.action-create #content:has(#errorExplanation, div.flash.error) .attachments_form:not(:has(.attachments_fields > span)) span.add_attachment.gb-drop {
-  border-color: var(--gb-danger, #d64545); background: var(--gb-danger-soft, #fdeceb);
+  border-color: var(--gb-danger, #c73639); background: var(--gb-danger-soft, #fdeceb);
 }
 
 /* sidebar watchers (topic / forum / news / document pages): same card as the issue page (50-issue-detail.css) —
@@ -1043,7 +1043,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
 #sidebar #sidebar-wrapper > #watchers.gbd-watchers:first-child { padding-right: 0; }
 #sidebar #sidebar-wrapper > #watchers.gbd-watchers:first-child > h3 { min-height: 28px; margin-top: -6px; padding-right: 92px; }
 #sidebar #sidebar-wrapper > #watchers.gbd-watchers:first-child > .contextual { top: 0; right: 26px; display: flex; align-items: center; height: 28px; }
-@media (max-width: 640px) {
+@media screen and (max-width: 599.98px) {
   /* in-page panels (reply / comment / news edit / add): 16px inner padding on phones */
   #content > .gbd-add-panel,
   .controller-news.action-show #content > #edit-news,
