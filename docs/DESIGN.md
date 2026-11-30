@@ -89,7 +89,7 @@ no raw colour in feature CSS (hex, `rgb()`/`rgba()`, `hsl()`, named colours). Tr
 
   /* avatar palette NEW (8 colours, white text >= 4.5:1 in light and dark; dark values in 00-tokens.css) */
   --gb-av-0:#3d8166; --gb-av-1:#3879b4; --gb-av-2:#a96427; --gb-av-3:#8665b5;
-  --gb-av-4:#c34b70; --gb-av-5:#347e90; --gb-av-6:#6f7b25; --gb-av-7:#af5f44;
+  --gb-av-4:#c34b70; --gb-av-5:#347e90; --gb-av-6:#6f7b25; --gb-av-7:#8c4c36;
 }
 ```
 
