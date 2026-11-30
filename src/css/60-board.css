@@ -187,7 +187,7 @@
 }
 .controller-issues_panel #content table.issues-panel th a.add-issue-card:focus-visible {
   outline: none;
-  box-shadow: var(--gb-focus);
+  box-shadow: var(--gb-focus-ring);
 }
 
 /* ---------- column body (droppable cells) ---------- */
@@ -289,7 +289,7 @@
   background: none;
 }
 .controller-issues_panel #content table.issues-panel tr.group .expander:hover { background: var(--gb-surface-3); color: var(--gb-text); }
-.controller-issues_panel #content table.issues-panel tr.group .expander:focus-visible { outline: none; box-shadow: var(--gb-focus); }
+.controller-issues_panel #content table.issues-panel tr.group .expander:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 .controller-issues_panel #content table.issues-panel tr.group .expander svg { width: 16px; height: 16px; margin: 0; }
 .controller-issues_panel #content table.issues-panel tr.group .name {
   display: inline-flex;
@@ -399,8 +399,8 @@
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-foot,
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due,
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-project { color: var(--gb-text-2); }
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-today { color: var(--gb-warning); }
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-overdue { color: var(--gb-danger); }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-today { color: var(--gb-warning-text); }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-overdue { color: var(--gb-danger-fg); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio { color: var(--gb-text); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio--high .gb-prio__arrow { color: var(--gb-prio-high); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio--normal .gb-prio__arrow { color: var(--gb-prio-normal); }
@@ -458,7 +458,7 @@
 .controller-issues_panel #content .issue-card:focus-within .card-content > .header .js-contextmenu,
 .controller-issues_panel #content .issue-card .context-menu-selection .card-content > .header .js-contextmenu { opacity: 1; }
 .controller-issues_panel #content .issue-card .card-content > .header .js-contextmenu:hover { background: var(--gb-surface-3); color: var(--gb-text); --gb-sel-link: var(--gb-text); }
-.controller-issues_panel #content .issue-card .card-content > .header .js-contextmenu:focus-visible { outline: none; opacity: 1; box-shadow: var(--gb-focus); }
+.controller-issues_panel #content .issue-card .card-content > .header .js-contextmenu:focus-visible { outline: none; opacity: 1; box-shadow: var(--gb-focus-ring); }
 @media (hover: none) {
   .controller-issues_panel #content .issue-card .card-content > .header .js-contextmenu { opacity: 1; }
 }
@@ -492,7 +492,7 @@
 .controller-issues_panel #content .issue-card .card-content > .header .gb-card-move[aria-expanded="true"] { opacity: 1; }
 .controller-issues_panel #content .issue-card .card-content > .header .gb-card-move:hover,
 .controller-issues_panel #content .issue-card .card-content > .header .gb-card-move[aria-expanded="true"] { background: var(--gb-surface-3); color: var(--gb-text); }
-.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move:focus-visible { outline: none; opacity: 1; box-shadow: var(--gb-focus); }
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move:focus-visible { outline: none; opacity: 1; box-shadow: var(--gb-focus-ring); }
 @media (hover: none) {
   .controller-issues_panel #content .issue-card .card-content > .header .gb-card-move { opacity: 1; }
 }
@@ -654,9 +654,13 @@
   white-space: nowrap;
 }
 /* the due icon is 16px: the global `table.list td .icon-svg` size applies inside the board table */
-.controller-issues_panel .gb-card-due.is-today { color: var(--gb-warning); font-weight: var(--gb-fw-bold); }
-.controller-issues_panel .gb-card-due.is-overdue { color: var(--gb-danger); font-weight: var(--gb-fw-bold); }
+.controller-issues_panel .gb-card-due.is-today { color: var(--gb-warning-text); font-weight: var(--gb-fw-bold); }
+.controller-issues_panel .gb-card-due.is-overdue { color: var(--gb-danger-fg); font-weight: var(--gb-fw-bold); }
 .controller-issues_panel #content .issue-card .closed .gb-card-due { color: var(--gb-muted); font-weight: var(--gb-fw-normal); }
+/* the clock icon carries the fill colour (>= 3:1 as an icon), so the state does not rely on the text colour alone */
+.controller-issues_panel #content .gb-card-due.is-today .gb-card-due__icon { stroke: var(--gb-warning); }
+.controller-issues_panel #content .gb-card-due.is-overdue .gb-card-due__icon { stroke: var(--gb-danger); }
+.controller-issues_panel #content .issue-card .closed .gb-card-due .gb-card-due__icon { stroke: currentColor; }
 
 /* closed cards */
 .controller-issues_panel #content .issue-card:has(> .closed) { background: var(--gb-surface); }
@@ -702,7 +706,7 @@
 .controller-issues_panel #content .issue-cards > .add-issue-card a:focus-visible {
   outline: none;
   border-radius: var(--gb-radius-sm);
-  box-shadow: var(--gb-focus);
+  box-shadow: var(--gb-focus-ring);
 }
 
 /* ---------- description preview on subject hover (#issue_panel_issue_description) ---------- */
@@ -789,7 +793,7 @@
   background: transparent;
 }
 .controller-issues_panel .ui-dialog:has(#new-issue-card-modal) .ui-dialog-titlebar-close:hover { background: var(--gb-surface-3); }
-.controller-issues_panel .ui-dialog:has(#new-issue-card-modal) .ui-dialog-titlebar-close:focus-visible { outline: none; box-shadow: var(--gb-focus); }
+.controller-issues_panel .ui-dialog:has(#new-issue-card-modal) .ui-dialog-titlebar-close:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 
 .controller-issues_panel #new-issue-card-modal {
   box-sizing: border-box;

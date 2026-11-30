@@ -38,7 +38,7 @@
   transition: border-color var(--gb-dur-1), box-shadow var(--gb-dur-1);
 }
 .jstBlock:hover { border-color: var(--gb-border-hover); }
-.jstBlock:focus-within { border-color: var(--gb-primary); box-shadow: var(--gb-focus); }
+.jstBlock:focus-within { border-color: var(--gb-focus-color); box-shadow: var(--gb-focus); }
 /* invalid (client check sets aria-invalid; server errors put label.error before the field) */
 .jstBlock:has(textarea.wiki-edit[aria-invalid=true]),
 .jstBlock:has(textarea.wiki-edit[aria-invalid=true]):focus-within,
@@ -167,7 +167,7 @@ label.error + * .jstBlock:focus-within { box-shadow: var(--gb-focus-danger); }
   border: 0;
   opacity: 1;
 }
-.jstBlock .jstElements button:focus-visible { outline: none; box-shadow: var(--gb-focus); }
+.jstBlock .jstElements button:focus-visible { outline: none; box-shadow: var(--gb-focus-ring-inset); }
 .jstBlock .jstElements button:is(:hover, :focus-visible, :active) {
   background-image: var(--gb-jstb-icon, none);
   background-repeat: no-repeat;
