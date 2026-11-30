@@ -1,0 +1,64 @@
+# Starts Greenboard on several Redmine versions and opens the main pages (tests/redmine-versions/).
+# Released versions must pass. The development version (master) and the newest redmine_issues_panel
+# are reported but do not fail the run: they change without notice and are an early warning.
+name: Redmine versions
+on:
+  pull_request:
+    paths:
+      - "themes/**"
+      - "plugins/**"
+      - "src/**"
+      - "tests/redmine-versions/**"
+      - ".github/workflows/redmine-versions.yml"
+  push:
+    branches: [main]
+    paths:
+      - "themes/**"
+      - "plugins/**"
+      - "src/**"
+      - "tests/redmine-versions/**"
+      - ".github/workflows/redmine-versions.yml"
+  schedule:
+    - cron: "0 18 * * 0" # Monday 03:00 JST: catches changes in Redmine master
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: redmine-versions-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  smoke:
+    name: Redmine ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: "6.0", experimental: false }
+          - { target: "6.1", experimental: false }
+          - { target: "7.0", experimental: false }
+          - { target: "master", experimental: true }
+          - { target: "7.0-panel-master", experimental: true }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install Playwright
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Run the smoke test
+        run: ./tests/redmine-versions/run.sh "${{ matrix.target }}"
+      - name: Upload screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: redmine-${{ matrix.target }}
+          path: test-results/${{ matrix.target }}
+          retention-days: 14

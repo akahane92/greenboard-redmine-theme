@@ -18,7 +18,7 @@ body.controller-issues #content > h2 {
   --f-bs: var(--gb-border-strong, #c9d1ce);
   --f-text2: var(--gb-text-2, #55625e);
   --f-muted: var(--gb-muted, #636d6a);
-  --f-danger: var(--gb-danger, #d64545);
+  --f-danger: var(--gb-danger, #c73639);
   --f-danger-soft: var(--gb-danger-soft, #fdeceb);
   --f-focus: var(--gb-focus, 0 0 0 3px rgba(63, 174, 138, .30));
   --f-focus-danger: 0 0 0 3px rgba(214, 69, 69, .2);

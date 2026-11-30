@@ -38,7 +38,7 @@
   --gb-st-6: #757575; /* 却下 */
 
   /* ---- semantic ---- */
-  --gb-danger: #d64545;  --gb-danger-hover: #b93636; --gb-danger-soft: #fdeceb; --gb-danger-border: #f3bcb8; --gb-danger-text: #8f2a2a;
+  --gb-danger: #c73639;  --gb-danger-hover: #b93636; --gb-danger-soft: #fdeceb; --gb-danger-border: #f3bcb8; --gb-danger-text: #8f2a2a;
   --gb-warning: #b7791f; --gb-warning-soft: #fff6e0; --gb-warning-border: #f1d99a; --gb-warning-text: #7a5211;
   --gb-info: #2f6fb0;    --gb-info-soft: #eaf3fb;    --gb-info-border: #bcd6ee;
   --gb-success: #1a7f5e; --gb-success-soft: #e8f6f1; --gb-success-border: #b9e0d2; --gb-success-text: #14553f;

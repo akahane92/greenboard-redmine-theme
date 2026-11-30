@@ -133,7 +133,7 @@
     }
     var overdue = inner && inner.classList.contains('overdue');
     if (overdue) due.classList.add('is-overdue');
-    due.title = '期限日: ' + text + (overdue && text === dateText ? '（期限切れ）' : '');
+    due.title = GB.t('board.due', { date: text }) + (overdue && text === dateText ? GB.t('board.overdue') : '');
     var ic = icon('time', 'icon-svg gb-card-due__icon');
     if (ic) due.appendChild(ic);
     var label = document.createElement('span');
@@ -199,7 +199,7 @@
     var menu = header.querySelector('.js-contextmenu');
     if (menu) {
       // aria-label only: a title tooltip would stay open over the context menu this button opens
-      menu.setAttribute('aria-label', menu.getAttribute('title') || '操作');
+      menu.setAttribute('aria-label', menu.getAttribute('title') || GB.t('common.actions'));
       menu.removeAttribute('title');
     }
 
@@ -209,7 +209,7 @@
     if (project) {
       project.classList.add('gb-card-project');
       var pv = project.querySelector('.value');
-      if (pv) project.title = 'プロジェクト: ' + pv.textContent.trim();
+      if (pv) project.title = GB.t('board.project', { name: pv.textContent.trim() });
       if (subjectRow) subjectRow.insertAdjacentElement('afterend', project);
     }
 
@@ -228,7 +228,7 @@
     var name = userLink ? userLink.textContent.trim() : fieldValue(content, 'assigned_to');
     // grouped by 担当者: the swimlane title already shows who it is; unassigned = no avatar at all (§6.8)
     if (content.querySelector(':scope > .assigned_to') && groupBy() !== 'assigned_to' && name && name !== '-') {
-      foot.appendChild(avatar(name, '担当者: ' + name));
+      foot.appendChild(avatar(name, GB.t('board.assignee', { name: name })));
     }
     var cls = inner ? inner.className : '';
     var prio = fieldValue(content, 'priority');
@@ -236,7 +236,7 @@
     if (prio && prio !== '-') {
       var p = document.createElement('span');
       p.className = 'gb-card-prio';
-      p.title = '優先度: ' + prio;
+      p.title = GB.t('board.priority', { name: prio });
       p.textContent = prio;
       prioChip(p, level);
       foot.appendChild(p);
@@ -261,8 +261,8 @@
       th.removeAttribute('style'); // older builds wrote the colour inline
       var add = th.querySelector('a.add-issue-card');
       if (add) {
-        add.setAttribute('aria-label', '新しい課題');
-        add.title = '新しい課題';
+        add.setAttribute('aria-label', GB.t('board.newIssue'));
+        add.title = GB.t('board.newIssue');
       }
     });
     table.classList.add('gb-board');
@@ -319,10 +319,10 @@
       } else if (name && groupBy() === 'assigned_to') {
         // unassigned lane: core prints "(空)"; use the cards' wording
         Array.prototype.forEach.call(name.childNodes, function (n) {
-          if (n.nodeType === 3 && /[(（]\s*空\s*[)）]/.test(n.nodeValue)) {
+          if (n.nodeType === 3 && /[(（]\s*(空|blank)\s*[)）]/i.test(n.nodeValue)) {
             var t = document.createElement('span');
             t.className = 'gb-lane-empty';
-            t.textContent = '担当者なし';
+            t.textContent = GB.t('issues.noAssignee');
             name.replaceChild(t, n);
           }
         });
@@ -332,7 +332,7 @@
       if (exp && !exp.hasAttribute('role')) {
         exp.setAttribute('role', 'button');
         exp.setAttribute('tabindex', '0');
-        exp.setAttribute('aria-label', '折りたたみ');
+        exp.setAttribute('aria-label', GB.t('board.collapse'));
         exp.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); exp.click(); }
         });
@@ -363,7 +363,7 @@
       subject.dataset.gbSubject = '1';
       var label = content.querySelector('label[for="issue_subject"]');
       var word = label ? label.textContent.replace(/[*＊\s]/g, '') : '';
-      subject.setAttribute('placeholder', (word || '題名') + 'を入力');
+      subject.setAttribute('placeholder', GB.t('board.enterField', { field: word || GB.t('board.subject') }));
       // the plugin posts to the full issue form on errors; catch the common empty-subject case here
       subject.setAttribute('required', 'required');
     }
@@ -741,9 +741,9 @@
   // the plugin fills the preview box outside jQuery's ajax events, so watch the box itself
   function watchPreview() {
     var holder = document.getElementById('issue_panel_issue_description');
-    if (!holder || holder.dataset.gbWatch || !window.MutationObserver) return;
+    if (!holder || holder.dataset.gbWatch) return;
     holder.dataset.gbWatch = '1';
-    new MutationObserver(decoratePreview).observe(holder, { childList: true });
+    GB.observe(holder, { childList: true }, decoratePreview);
     decoratePreview();
   }
 
@@ -754,7 +754,6 @@
   var moveMenu = null;     // the open menu, if any
   var moveFocus = null;    // issue id whose button gets focus back after the board re-renders
 
-  var MOVE_TITLE = 'ステータスを変更';
   // ⇄ (Tabler "arrows-left-right", same stroke style as Redmine's sprite): "move between columns", unlike the
   // → that marks 通常 priority on the same card
   function moveIcon() {
@@ -827,7 +826,7 @@
     document.removeEventListener('scroll', closeMoveMenuNoFocus, true);
     if (btn) {
       btn.setAttribute('aria-expanded', 'false');
-      btn.title = MOVE_TITLE;
+      btn.title = GB.t('board.moveTitle');
       if (restore) btn.focus();
     }
   }
@@ -855,12 +854,11 @@
         // is simply gone, which is still a successful move (a refused one is put back in its old cell)
         var ok = moved ? cardStatus(moved) === data.status_id : true;
         // a refusal the server explains (workflow, permissions) already shows the plugin's own alert
-        announce(ok ? key + ' を「' + name + '」に移動しました' : key + ' を移動できませんでした');
+        announce(ok ? GB.t('board.moved', { key: key, status: name }) : GB.t('board.moveFailed', { key: key }));
       })
       .fail(function () {
-        var msg = key + ' を移動できませんでした';
-        announce(msg);
-        window.alert(msg + '。ページを再読み込みしてからもう一度お試しください。'); // same feedback as the plugin's drop
+        announce(GB.t('board.moveFailed', { key: key }));
+        window.alert(GB.t('board.moveFailedReload', { key: key })); // same feedback as the plugin's drop
       })
       .always(function () {
         // the plugin re-renders the cells; our ajaxComplete pass rebuilds the buttons, then focus returns
@@ -882,7 +880,7 @@
     var menu = document.createElement('div');
     menu.className = 'gb-move-menu';
     menu.setAttribute('role', 'menu');
-    menu.setAttribute('aria-label', cardKey(card) + ' のステータス');
+    menu.setAttribute('aria-label', GB.t('board.moveMenu', { key: cardKey(card) }));
     menu.gbButton = btn;
     var items = [];
     cells.forEach(function (td) {
@@ -950,8 +948,8 @@
     btn.setAttribute('aria-haspopup', 'menu');
     btn.setAttribute('aria-expanded', 'false');
     var td = card.closest('td.issue-card-receiver');
-    btn.setAttribute('aria-label', 'ステータスを変更（現在: ' + (td ? cellName(td) : '') + '）');
-    btn.title = MOVE_TITLE; // sighted mouse users learn the button from its tooltip (removed while the menu is open)
+    btn.setAttribute('aria-label', GB.t('board.moveLabel', { status: td ? cellName(td) : '' }));
+    btn.title = GB.t('board.moveTitle'); // sighted mouse users learn the button from its tooltip (removed while the menu is open)
     btn.appendChild(moveIcon());
     // keep the plugin's drag handle and context menu from treating the button as a card click
     btn.addEventListener('mousedown', function (e) { e.stopPropagation(); });

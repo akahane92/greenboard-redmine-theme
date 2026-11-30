@@ -26,11 +26,11 @@
       var label = row.querySelector('.field label, td.field label');
       var field = label ? label.textContent.trim() : '';
       if (!field) return;
-      row.querySelectorAll('.operator select, td.operator select').forEach(function (s) { name(s, field + 'の条件'); });
+      row.querySelectorAll('.operator select, td.operator select').forEach(function (s) { name(s, GB.t('a11y.filterOperator', { field: field })); });
       var values = row.querySelectorAll('.values :is(select, input:not([type=hidden])), td.values :is(select, input:not([type=hidden]))');
       // 「の間」 (between) has two fields: number them so each one has its own name
       values.forEach(function (s, i) {
-        name(s, field + 'の値' + (values.length > 1 ? '（' + (i + 1) + '）' : ''));
+        name(s, values.length > 1 ? GB.t('a11y.filterValueN', { field: field, n: i + 1 }) : GB.t('a11y.filterValue', { field: field }));
       });
     });
   }
@@ -41,14 +41,14 @@
       var key = row.querySelector('td.id a, a.gb-issue-key');
       var subject = row.querySelector('td.subject a, td.name a');
       var text = key ? key.textContent : subject ? subject.textContent : '';
-      if (text) name(cb, text.trim() + ' を選択');
+      if (text) name(cb, GB.t('a11y.selectRow', { key: text.trim() }));
     });
     var all = root.querySelector('#check_all');
-    if (all) name(all, all.title || 'すべて選択');
+    if (all) name(all, all.title || GB.t('a11y.selectAll'));
   }
 
   function labelEditors(root) {
-    root.querySelectorAll('textarea.wiki-edit').forEach(function (t) { name(t, '本文'); });
+    root.querySelectorAll('textarea.wiki-edit').forEach(function (t) { name(t, GB.t('a11y.body')); });
   }
 
   function labelSidebarSelects(root) {
@@ -65,7 +65,7 @@
       // a link (data-method), so no aria-pressed: the name says what activating it does. aria-label replaces
       // the link's content, so the visible count is kept in the name
       var count = (a.textContent || '').replace(/\s+/g, ' ').trim();
-      var label = a.classList.contains('reacted') ? 'リアクションを取り消す' : 'リアクション';
+      var label = GB.t(a.classList.contains('reacted') ? 'a11y.unreact' : 'a11y.reaction');
       a.setAttribute('aria-label', count ? label + ' ' + count : label);
     });
   }
