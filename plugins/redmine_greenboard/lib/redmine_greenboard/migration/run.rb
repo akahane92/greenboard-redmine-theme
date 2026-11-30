@@ -102,9 +102,12 @@ module RedmineGreenboard
 
       # The job that works on this run now. Its id is kept in the state, so a job that was
       # given up on can tell that a newer one (a retry) took over.
-      def own!(job_id)
+      # +expect+ is the status the job's phase needs (a duplicate job on a done run must not
+      # import everything again).
+      def own!(job_id, expect: nil)
         reload_state
         raise Aborted, 'the run was marked failed' if status == 'failed'
+        raise Aborted, "the run is #{status}, not #{expect}" if expect && status != expect
 
         @owner = job_id.to_s
         state['job'] = @owner

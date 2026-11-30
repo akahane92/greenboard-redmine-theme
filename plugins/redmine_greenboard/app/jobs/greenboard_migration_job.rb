@@ -9,7 +9,7 @@ class GreenboardMigrationJob < ApplicationJob
 
   def perform(run_id, phase, credentials = {})
     run = RedmineGreenboard::Migration::Run.find(run_id) or return
-    run.own!(job_id)
+    run.own!(job_id, expect: { 'collect' => 'collecting', 'import' => 'importing' }[phase])
 
     case phase
     when 'collect' then collect(run, credentials.symbolize_keys)
@@ -20,7 +20,12 @@ class GreenboardMigrationJob < ApplicationJob
     # it is, so a failed run does not turn into done and a retry is not overwritten
     run&.log("job stopped: #{e.message}")
   rescue StandardError => e
-    run&.fail!(e) if run&.owner?
+    if run&.owner?
+      run.fail!(e)
+    else
+      # the run is no longer this job's: keep the error in the server log only
+      Rails.logger.warn("GreenboardMigrationJob #{run_id} stopped by #{e.class}: #{e.message}")
+    end
   ensure
     User.current = nil
   end

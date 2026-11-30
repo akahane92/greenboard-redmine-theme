@@ -101,4 +101,10 @@ class GreenboardMigrationRunTest < ActiveSupport::TestCase
     assert_not old.owner?
     assert_raises(Run::Aborted) { old.progress(1, 2) }
   end
+
+  def test_a_job_only_takes_a_run_in_the_status_of_its_phase
+    @run.update('status' => 'done')
+    assert_raises(Run::Aborted) { Run.find(@run.id).own!('dup-job', expect: 'importing') }
+    assert_nil Run.find(@run.id)['job']
+  end
 end
