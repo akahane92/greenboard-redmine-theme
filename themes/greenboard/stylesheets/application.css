@@ -3299,10 +3299,9 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
   .gb-user__name, .gb-user__chev { display: inline-block; }
 }
 @media screen and (900px <= width < 1280px) {
-  html.gb-header-ready #quick-search input#q, html.gb-header-ready #quick-search input#q:focus { width: 180px; }
-  html.gb-header-ready #project-jump.drdn, #project-jump.drdn .drdn-trigger { max-width: 160px; }
-}
-@media screen and (900px <= width < 1280px) {
+  /* search and project jump give way just above the 900px boundary (the bar was ~90px too wide at 900) */
+  html.gb-header-ready #quick-search input#q, html.gb-header-ready #quick-search input#q:focus { width: clamp(96px, calc(100vw - 820px), 180px); }
+  html.gb-header-ready #project-jump.drdn, #project-jump.drdn .drdn-trigger { max-width: clamp(120px, calc(100vw - 790px), 160px); }
   html.gb-header-ready #top-menu > ul > li > a, html.gb-header-ready #top-menu > ul > li > a:link,
   html.gb-header-ready #top-menu > ul > li > a:visited { padding: 0 10px; }
   #top-menu a.gb-add-issue { width: 32px; padding: 0; justify-content: center; }
@@ -15271,6 +15270,11 @@ html body dl#search-results > dt { column-gap: 12px; }
 /* Pattern T geometry: ONE label column for every admin form (settings, trackers, roles, users, custom fields …)
    so paging between forms never shifts the fields; long labels wrap to two lines. label + 16px gap = control column */
 body:has(#admin-menu) { --gb-form-label-w: 240px; --gb-t-label: var(--gb-form-label-w); --gb-t-col: calc(var(--gb-form-label-w) + 16px); }
+/* just above the 900px tier boundary the card next to the left nav and the admin menu is only ~350px wide:
+   the label column gives way (240px from ~1000px up) so label + 200px control still fit on one row */
+@media screen and (900px <= width < 1280px) {
+  body:has(#admin-menu) { --gb-form-label-w: clamp(136px, calc(100vw - 764px), 240px); }
+}
 
 /* =====================================================================
    1. Admin shell — the admin menu becomes a left settings-nav card

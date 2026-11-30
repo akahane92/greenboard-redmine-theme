@@ -10,6 +10,11 @@
 /* Pattern T geometry: ONE label column for every admin form (settings, trackers, roles, users, custom fields …)
    so paging between forms never shifts the fields; long labels wrap to two lines. label + 16px gap = control column */
 body:has(#admin-menu) { --gb-form-label-w: 240px; --gb-t-label: var(--gb-form-label-w); --gb-t-col: calc(var(--gb-form-label-w) + 16px); }
+/* just above the 900px tier boundary the card next to the left nav and the admin menu is only ~350px wide:
+   the label column gives way (240px from ~1000px up) so label + 200px control still fit on one row */
+@media screen and (900px <= width < 1280px) {
+  body:has(#admin-menu) { --gb-form-label-w: clamp(136px, calc(100vw - 764px), 240px); }
+}
 
 /* =====================================================================
    1. Admin shell — the admin menu becomes a left settings-nav card
