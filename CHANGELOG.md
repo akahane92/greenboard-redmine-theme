@@ -3,6 +3,7 @@
 Greenboard（テーマ `themes/greenboard` とプラグイン `plugins/redmine_greenboard`）の変更点です。
 テーマとプラグインは同じバージョン番号で一緒にリリースします（番号はプラグインの `init.rb` にあります）。
 リリースの手順は [docs/RELEASE.md](docs/RELEASE.md) にあります。
+括弧内の番号は Redmine の課題番号です。
 
 ## [0.5.0] - 未リリース
 
@@ -17,7 +18,6 @@ Greenboard（テーマ `themes/greenboard` とプラグイン `plugins/redmine_g
 - テーマ内の文言の英語表示（#8）。英語でも本体の Version を Milestone にそろえました（#26）
 - テーマにファビコンを同梱しました（#36）
 - 移行機能: Backlog／Jira／GitLab／Asana からの取り込み（CSV または API）と、それぞれ向けの CSV 書き出し。作業時間・関連・Wiki・共有ファイルも取り込めます
-- コミットメッセージで、課題をキー（例: DEMO-21）で参照できます
 
 ### 変更
 
@@ -41,6 +41,4 @@ Greenboard（テーマ `themes/greenboard` とプラグイン `plugins/redmine_g
 
 ## [0.4.1] - 2026-11-29
 
-タグを付ける前の版です。テーマの最初の公開（2026-11-24）から、移行機能の追加までを含みます。
-
-（括弧内の番号は Redmine の課題番号です。）
+タグを付ける前の版です。テーマの最初の公開（2026-11-24）から、移行機能の追加と、コミットメッセージで課題をキー（例: DEMO-21）で参照できる機能までを含みます。
