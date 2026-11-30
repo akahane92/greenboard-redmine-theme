@@ -230,7 +230,7 @@
   justify-content: center;
 }
 .controller-issues_panel #content table.issues-panel:not(.gb-board--grouped) td.issue-card-receiver:not(:has(.issue-card:not(.add-issue-card))) > .issue-cards::before {
-  content: "課題はありません";
+  content: var(--gb-copy-board-empty);
   color: var(--gb-muted);
   font-size: 12px;
   white-space: nowrap;

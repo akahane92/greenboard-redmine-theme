@@ -6,12 +6,13 @@ require File.expand_path('lib/redmine_greenboard/locale_override', __dir__)
 require File.expand_path('lib/redmine_greenboard/query_name_patch', __dir__)
 require File.expand_path('lib/redmine_greenboard/gantt_patch', __dir__)
 require File.expand_path('lib/redmine_greenboard/migration/quiet', __dir__)
+require File.expand_path('lib/redmine_greenboard/changeset_key_patch', __dir__)
 
 Redmine::Plugin.register :redmine_greenboard do
   name 'Greenboard'
   author 'nerosui'
   description 'Greenboard テーマ用のダッシュボードブロックと既定値を提供します。'
-  version '0.4.0'
+  version '0.4.1'
   requires_redmine version_or_higher: '6.0'
 
   # Administration → Plugins → Greenboard → Configure: status / tracker colours (RedmineGreenboard::Colors)
@@ -35,6 +36,8 @@ end
 Issue.prepend(RedmineGreenboard::Migration::Quiet::IssuePatch) unless Issue <= RedmineGreenboard::Migration::Quiet::IssuePatch
 Journal.prepend(RedmineGreenboard::Migration::Quiet::JournalPatch) unless Journal <= RedmineGreenboard::Migration::Quiet::JournalPatch
 WikiContent.prepend(RedmineGreenboard::Migration::Quiet::WikiContentPatch) unless WikiContent <= RedmineGreenboard::Migration::Quiet::WikiContentPatch
+
+Changeset.prepend(RedmineGreenboard::ChangesetKeyPatch) unless Changeset <= RedmineGreenboard::ChangesetKeyPatch
 
 ActiveSupport.on_load(:action_view) do
   include RedmineGreenboard::ViewHelper

@@ -30,7 +30,9 @@ module RedmineGreenboard
           year_option: ::I18n.t(:gb_year_option), period_from: ::I18n.t(:gb_period_from),
           # label_version is overridden to マイルストーン; software / page versions still say バージョン
           version_label: ::I18n.t(:field_version), milestone_label: ::I18n.t(:label_version)
-        }
+        },
+        # theme wording overrides for GB.t (js/01-i18n.js): gb_js.<module>.<key> in any locale file
+        i18n: gb_js_strings
       }
       json = ERB::Util.json_escape(data.to_json)
       %(<script type="application/json" id="gb-data">#{json}</script>#{gb_colors_style(data)}).html_safe
@@ -49,6 +51,27 @@ module RedmineGreenboard
     rescue StandardError => e
       Rails.logger.warn("[greenboard] gb-colors: #{e.message}")
       ''
+    end
+
+    # { gb_js: { wiki: { split: '...' } } } in config/locales/*.yml -> { 'wiki.split' => '...' }.
+    # Keys follow src/js/02-i18n-*.js; anything missing falls back to the theme's own ja / en copy.
+    def gb_js_strings
+      tree = ::I18n.t(:gb_js, default: {})
+      tree.is_a?(Hash) ? gb_flatten(tree) : {}
+    rescue StandardError
+      {}
+    end
+
+    def gb_flatten(hash, prefix = nil, out = {})
+      hash.each do |key, value|
+        path = prefix ? "#{prefix}.#{key}" : key.to_s
+        if value.is_a?(Hash)
+          gb_flatten(value, path, out)
+        elsif value.is_a?(String)
+          out[path] = value
+        end
+      end
+      out
     end
 
     def gb_visible_projects

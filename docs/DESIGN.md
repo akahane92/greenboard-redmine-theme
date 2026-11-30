@@ -910,7 +910,10 @@ Rules
 - Calendar < 768: switch to list of days with issues (CSS: rows as blocks, empty days hidden) — P2; minimum is horizontal scroll with 96px columns.
 - Gantt: horizontal scroll inside its container; subject column 200px.
 - Modals < 600: full-screen sheet (radius 0, footer sticky). Menus: full-width bottom sheets are optional (P2).
-- Print (`@media print`): hide nav, top bar, sidebars, action bars, sticky bars; content full width; prose 11pt black.
+- Print (`@media print`, all rules in `css/97-print.css`): hide nav, top bar, sidebars, action bars, sticky bars, tabs other
+  than the selected one, the comment box and avatars; content full width on white; prose 11pt black; project name as a 9pt
+  kicker; issue attributes as a ruled 2-column table (label cell #f2f2f2); tracker/status pills as black text with a grey outline, not filled;
+  external link URLs printed after the link (not twice for bare URLs); relative times followed by the absolute time.
 
 Acceptance — responsive
 - [ ] At 1024, 768 and 375 wide: no horizontal page scrollbar on dashboard, issue list, issue detail, new issue, board, wiki page, document list, settings.
@@ -934,6 +937,12 @@ Acceptance — responsive
 4. Japanese copy: short, です/ます, no exclamation marks. Buttons are nouns/verbs without 「する」 where core does so
    (作成 / 保存 / キャンセル / 閉じる / 登録). New strings go through locale requests to project-pages
    (`config/locales_override/ja.yml`); JS-inserted text only as a fallback and listed in your report.
+   **Every string the theme JS inserts goes through `GB.t('module.key')`** (js/01-i18n.js) with both a Japanese
+   (`js/02-i18n-ja.js`) and an English (`js/02-i18n-en.js`) entry; the language comes from `<html lang>`, and
+   unknown languages read English. Text drawn by CSS `content:` uses a `--gb-copy-*` property from `css/01-i18n.css`.
+   With the plugin, `gb_js.<module>.<key>` in any Rails locale file overrides the theme's copy (gb-data `i18n`).
+   Regexes that read core's own Japanese wording (journal details, 「[なし]」 …) must also accept the English form or
+   only reshape Japanese text.
 5. Accessibility: contrast ≥ 4.5:1 for text (status pills exempt as branded colours, but keep 12px/600 white);
    focus visible; hit targets ≥ 28px desktop; `aria-label` on icon-only buttons; no information by colour alone
    (pills carry text, overdue has red + bold).
