@@ -95,8 +95,9 @@ module RedmineGreenboard
       return '' if vars.empty? && rules.empty?
 
       out = +''
-      # :root[data-theme] too, so a colour scheme scoped by html[data-theme] does not undo the chosen colours
-      out << ":root, :root[data-theme] { #{vars.join(' ')} }\n" if vars.any?
+      # :root[data-theme] and :root:not([data-theme="light"]) too, so the dark tokens (explicit or 自動, refs #4) do not
+      # undo the chosen colours
+      out << ":root, :root[data-theme], :root:not([data-theme=\"light\"]) { #{vars.join(' ')} }\n" if vars.any?
       out << rules.join("\n")
       out
     end

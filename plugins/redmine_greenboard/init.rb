@@ -5,6 +5,7 @@ require File.expand_path('lib/redmine_greenboard/hooks', __dir__)
 require File.expand_path('lib/redmine_greenboard/locale_override', __dir__)
 require File.expand_path('lib/redmine_greenboard/query_name_patch', __dir__)
 require File.expand_path('lib/redmine_greenboard/gantt_patch', __dir__)
+require File.expand_path('lib/redmine_greenboard/user_preference_patch', __dir__)
 require File.expand_path('lib/redmine_greenboard/migration/quiet', __dir__)
 require File.expand_path('lib/redmine_greenboard/changeset_key_patch', __dir__)
 
@@ -26,6 +27,10 @@ end
 Rails.application.config.filter_parameters += [:api_key]
 
 Redmine::MyPage.singleton_class.prepend(RedmineGreenboard::MyPagePatch)
+
+unless UserPreference <= RedmineGreenboard::UserPreferencePatch
+  UserPreference.prepend(RedmineGreenboard::UserPreferencePatch)
+end
 
 Query.prepend(RedmineGreenboard::QueryNamePatch) unless Query <= RedmineGreenboard::QueryNamePatch
 

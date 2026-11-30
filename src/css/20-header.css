@@ -68,7 +68,7 @@ html.gb-header-ready #top-menu > ul > li > a::after {
 }
 html.gb-header-ready #top-menu > ul > li > a:hover { color: var(--gb-text); background: transparent; text-decoration: none; }
 html.gb-header-ready #top-menu > ul > li > a:hover::after { background: var(--gb-border-strong); }
-html.gb-header-ready #top-menu > ul > li > a.selected { color: var(--gb-primary-strong); font-weight: var(--gb-fw-bold); }
+html.gb-header-ready #top-menu > ul > li > a.selected { color: var(--gb-link); font-weight: var(--gb-fw-bold); }
 html.gb-header-ready #top-menu > ul > li > a.selected::after { background: var(--gb-primary); }
 html.gb-header-ready #top-menu > ul > li > a:focus-visible { box-shadow: var(--gb-focus-ring-inset); border-radius: var(--gb-radius-sm); }
 html.gb-header-ready #top-menu > ul > li > a.help { display: none; }
@@ -94,7 +94,7 @@ html.gb-header-ready #top-menu > ul > li > a.help { display: none; }
   white-space: nowrap;
 }
 html.gb-anim #top-menu a.gb-brand { transition: width var(--gb-dur-2) var(--gb-ease), background-color var(--gb-dur-1) var(--gb-ease); }
-#top-menu a.gb-brand:hover { background: #283633; color: #fff; text-decoration: none; }
+#top-menu a.gb-brand:hover { background: var(--gb-nav-hover); color: #fff; text-decoration: none; }
 #top-menu a.gb-brand:focus-visible { box-shadow: var(--gb-focus-ring-inset); border-radius: 0; }
 .gb-brand__mark {
   width: 24px;
@@ -112,7 +112,7 @@ body:not(:has(#main-menu)) #top-menu a.gb-brand { width: auto; min-width: var(--
 body:not(:has(#main-menu)) #top-menu a.gb-brand,
 body:not(:has(#main-menu)) #top-menu a.gb-brand:link,
 body:not(:has(#main-menu)) #top-menu a.gb-brand:visited { min-width: 0; background: transparent; color: var(--gb-text); }
-body:not(:has(#main-menu)) #top-menu a.gb-brand:hover { background: transparent; color: var(--gb-primary-strong); }
+body:not(:has(#main-menu)) #top-menu a.gb-brand:hover { background: transparent; color: var(--gb-link); }
 
 /* right-hand tools */
 .gb-topbar-tools { margin-left: auto; display: flex; align-items: center; gap: 8px; padding-left: 12px; }
@@ -185,7 +185,7 @@ html.gb-header-ready #quick-search #project-jump input#projects-quick-search:foc
 #project-jump .drdn-content .quick-search svg { top: 50%; transform: translateY(-50%); pointer-events: none; }
 #project-jump .drdn-items > *, #project-jump .drdn-items > a { color: var(--gb-text) !important; font-weight: var(--gb-fw-normal); }
 #project-jump .drdn-items > a:hover { background: var(--gb-primary-soft); color: var(--gb-text) !important; }
-#project-jump .drdn-items.all-projects > a { color: var(--gb-primary-strong) !important; font-weight: var(--gb-fw-medium); }
+#project-jump .drdn-items.all-projects > a { color: var(--gb-link) !important; font-weight: var(--gb-fw-medium); }
 
 /* add issue (primary, 32px) */
 #top-menu a.gb-add-issue, #top-menu a.gb-add-issue:link, #top-menu a.gb-add-issue:visited {
@@ -289,7 +289,7 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { display: fle
 html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account ul { display: flex; gap: 4px; }
 html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account ul li { float: none; }
 html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account a {
-  display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: var(--gb-radius-sm); color: var(--gb-primary-strong);
+  display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: var(--gb-radius-sm); color: var(--gb-link);
 }
 html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account a:hover { background: var(--gb-primary-soft); text-decoration: none; }
 html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left: 4px; }
@@ -318,7 +318,7 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
   overflow: hidden;
   text-overflow: ellipsis;
 }
-#header h1 a:hover { color: var(--gb-primary-strong); text-decoration: none; }
+#header h1 a:hover { color: var(--gb-link); text-decoration: none; }
 #header h1 .gb-proj-avatar { width: 28px; height: 28px; font-size: 14px; }
 #header h1 .gb-header-title { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
 #header h1 .current-project { overflow: hidden; text-overflow: ellipsis; }
@@ -329,7 +329,7 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
   font-weight: var(--gb-fw-normal);
   line-height: 1.4;
 }
-#header h1 .breadcrumbs a:hover { color: var(--gb-primary-strong); }
+#header h1 .breadcrumbs a:hover { color: var(--gb-link); }
 #header h1 .breadcrumbs span.separator, #header h1 .breadcrumbs .gb-crumb-sep { color: var(--gb-muted); margin: 0 4px; }
 #header .mobile-toggle-button { display: none; }
 #quick-search { color: var(--gb-text-2); }

@@ -2,10 +2,17 @@ module RedmineGreenboard
   class Hooks < Redmine::Hook::ViewListener
     render_on :view_projects_show_left, partial: 'greenboard/project_activity'
     render_on :view_projects_show_right, partial: 'greenboard/project_summary'
+    render_on :view_my_account_preferences, partial: 'greenboard/theme_preference'
 
     # Small JSON payload for the theme JS (status / tracker names, timeline wording),
     # so client-side decorations never hard-code ids or Japanese copy.
-    def view_layouts_base_html_head(_context = {})
+    def view_layouts_base_html_head(context = {})
+      (gb_data_script + gb_theme_script(context)).html_safe
+    end
+
+    private
+
+    def gb_data_script
       data = {
         statuses: IssueStatus.sorted.map { |s| { id: s.id, name: s.name, closed: s.is_closed? } },
         trackers: Tracker.sorted.map { |t| { id: t.id, name: t.name } },
@@ -35,13 +42,27 @@ module RedmineGreenboard
         i18n: gb_js_strings
       }
       json = ERB::Util.json_escape(data.to_json)
-      %(<script type="application/json" id="gb-data">#{json}</script>#{gb_colors_style(data)}).html_safe
+      %(<script type="application/json" id="gb-data">#{json}</script>#{gb_colors_style(data)})
     rescue StandardError => e
       Rails.logger.warn("[greenboard] gb-data: #{e.message}")
       ''
     end
 
-    private
+    # ダークモード (issue #4): apply the account's 自動 / ライト / ダーク before the first paint and copy it
+    # to localStorage, which theme.js reads on pages without a signed-in user (login, lost password).
+    def gb_theme_script(context)
+      return '' unless User.current.logged?
+
+      theme = User.current.pref.gb_theme
+      js = "(function(d,v){try{localStorage.setItem('gb-theme',v)}catch(e){}" \
+           "if(v==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',v)})" \
+           "(document.documentElement,'#{theme}');"
+      view = context[:hook_caller]
+      view.respond_to?(:javascript_tag) ? view.javascript_tag(js).to_s : %(<script>#{js}</script>)
+    rescue StandardError => e
+      Rails.logger.warn("[greenboard] gb-theme: #{e.message}")
+      ''
+    end
 
     # status / tracker colours from the plugin settings; Colors#css only emits integer ids and validated hex colours
     # (ids taken from the gb-data payload, so no extra queries on every page)
