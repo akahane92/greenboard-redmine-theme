@@ -26,7 +26,7 @@ export default [
   },
   {
     // CommonJS scripts run by node; page.evaluate() callbacks inside them run in the browser
-    files: ['tests/**/*.cjs'],
+    files: ['tests/**/*.cjs', 'src/favicon/*.cjs'],
     languageOptions: { sourceType: 'commonjs', globals: { ...globals.node, ...globals.browser } },
   },
 ];
