@@ -148,6 +148,7 @@
         var st = pill.cloneNode(true);
         st.removeAttribute('id');
         st.classList.add('gb-subj__status');
+        st.setAttribute('title', st.textContent);
         meta.appendChild(st);
       }
       var idLink = td.parentNode.querySelector('td.id > a');
@@ -178,10 +179,105 @@
     table.classList.toggle('gb-one-project', Object.keys(names).length <= 1);
   }
 
+  // ステータス column: one width for every issue block (the tables are table-layout: fixed so their columns
+  // line up), wide enough for the longest status pill shown, so 「フィードバック」 or a long custom status no
+  // longer runs into the subject (DESIGN §2.7). Measured off-screen, because the column is display: none in narrow blocks.
+  // 70-dashboard-project-home.css caps the width; past the cap the pill ends in an ellipsis (full name in title).
+  var statusWidths = {};
+  function sizeStatusColumn() {
+    var page = document.getElementById('my-page');
+    if (!page) return;
+    var pills = page.querySelectorAll('table.list.issues td.status .gb-status');
+    var probe = null;
+    var widest = 0;
+    pills.forEach(function (pill) {
+      var text = pill.textContent;
+      if (pill.getAttribute('title') !== text) pill.setAttribute('title', text);
+      if (statusWidths[text] === undefined) {
+        if (!probe) {
+          probe = document.createElement('span');
+          probe.className = 'gb-status gb-status-probe';
+          probe.setAttribute('aria-hidden', 'true');
+          page.appendChild(probe);
+        }
+        probe.textContent = text;
+        statusWidths[text] = Math.ceil(probe.getBoundingClientRect().width);
+      }
+      widest = Math.max(widest, statusWidths[text]);
+    });
+    if (probe) probe.parentNode.removeChild(probe);
+    var value = widest ? widest + 'px' : '';
+    if (page.style.getPropertyValue('--gb-mypage-status-pill') !== value) {
+      if (value) page.style.setProperty('--gb-mypage-status-pill', value);
+      else page.style.removeProperty('--gb-mypage-status-pill');
+    }
+    statusColumn = Math.min(STATUS_MAX, Math.max(STATUS_MIN, widest + 16));
+    foldStatusColumns();
+    watchBlockWidths(page);
+  }
+
+  // §6.7: the subject column never gets narrower than 240px. When the ステータス column (at the width above)
+  // would push it below that, the block switches to the two-tier rows of narrow blocks (status pill under the
+  // subject, 70-dashboard-project-home.css: table.gb-status-fold). Every block of one width decides alike, so
+  // stacked blocks stay aligned.
+  var STATUS_MIN = 88, STATUS_MAX = 136, SUBJECT_MIN = 240;
+  var statusColumn = STATUS_MIN;
+  function foldStatusColumns() {
+    var phone = GB.media('phone');
+    var wide = !(phone && phone.matches);
+    document.querySelectorAll('#my-page .mypage-box table.list.issues').forEach(function (table) {
+      var fold = false;
+      if (wide && table.querySelector('td.subject .gb-subj__status')) {
+        var others = 0;
+        table.querySelectorAll('thead th').forEach(function (th) {
+          if (th.classList.contains('subject') || th.classList.contains('status')) return;
+          others += th.getBoundingClientRect().width;
+        });
+        fold = table.getBoundingClientRect().width - others - statusColumn < SUBJECT_MIN;
+      }
+      if (table.classList.contains('gb-status-fold') !== fold) table.classList.toggle('gb-status-fold', fold);
+    });
+  }
+  // the blocks' own width (window, sidebar, 2-column grid), not the table's, so folding never re-triggers it
+  // Folding changes the blocks' height, so the observer reacts to width changes only, and refolds in the next
+  // frame (a layout change inside the callback would end in a "ResizeObserver loop" error).
+  var blockObserver = null;
+  var blockWidths = typeof WeakMap === 'function' ? new WeakMap() : null;
+  var foldFrame = 0;
+  function onBlockResize(entries) {
+    var changed = false;
+    entries.forEach(function (entry) {
+      if (!document.contains(entry.target)) {
+        blockObserver.unobserve(entry.target);
+        return;
+      }
+      var w = entry.contentRect.width;
+      if (!blockWidths || blockWidths.get(entry.target) !== w) changed = true;
+      if (blockWidths) blockWidths.set(entry.target, w);
+    });
+    if (!changed || foldFrame) return;
+    foldFrame = window.requestAnimationFrame(function () { foldFrame = 0; foldStatusColumns(); });
+  }
+  function watchBlockWidths(page) {
+    if (!window.ResizeObserver) return;
+    if (!blockObserver) blockObserver = new ResizeObserver(onBlockResize);
+    page.querySelectorAll('.mypage-box').forEach(function (box) {
+      if (box.getAttribute('data-gb-fold-watch')) return;
+      box.setAttribute('data-gb-fold-watch', '1');
+      blockObserver.observe(box);
+    });
+  }
+  // pill widths depend on the web font: measure again once it has loaded
+  function remeasureAfterFonts() {
+    if (!document.getElementById('my-page') || !document.fonts || !document.fonts.ready) return;
+    document.fonts.ready.then(function () { statusWidths = {}; sizeStatusColumn(); });
+  }
+
   function redecorateDashboard() {
     decorateBlockForm();
     decorateBlocks(document);
     decorateBlockTables();
+    sizeStatusColumn();
   }
 
   // Redmine 6 remote forms/links (block settings, add/remove block) use rails-ujs,
@@ -488,6 +584,8 @@
     decorateBlockForm();
     decorateBlocks(document);
     decorateBlockTables();
+    sizeStatusColumn();
+    remeasureAfterFonts();
     decorateProjectHome();
     watchDrag();
     observeDashboard();
@@ -496,6 +594,7 @@
   GB.onAjax(function () {
     decorateBlocks(document);
     decorateBlockTables();
+    sizeStatusColumn();
     addBlockFooters();
   });
 })();
