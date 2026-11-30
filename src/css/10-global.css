@@ -61,6 +61,12 @@ input[type=button]:focus-visible, input[type=reset]:focus-visible {
 }
 input[type=checkbox]:focus-visible, input[type=radio]:focus-visible { outline: 2px solid var(--gb-primary); outline-offset: 1px; box-shadow: none; }
 
+/* visually hidden, still read by screen readers (live regions, extra labels) */
+.gb-sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
@@ -107,7 +113,7 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible { outline: 2
   padding: 16px;
   text-align: center;
 }
-#footer a, #footer a:link, #footer a:visited { color: var(--gb-text-2); }
+#footer a, #footer a:link, #footer a:visited { color: var(--gb-text-2); text-decoration: underline; text-underline-offset: 2px; } /* link inside a sentence: not by colour alone */
 #footer a:hover { color: var(--gb-primary-strong); }
 
 /* ---------- page title row + action bar (#content > .contextual) ---------- */

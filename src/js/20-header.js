@@ -19,6 +19,8 @@
     btn.setAttribute('aria-haspopup', 'menu');
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', 'gb-user-menu');
+    // the name is hidden below the wide layout and the avatar is aria-hidden: name the button itself
+    btn.setAttribute('aria-label', GB.t('header.userMenu', { name: me.name }));
     // first visit: the display name is not known yet -> neutral placeholder instead of the login initial
     var pending = !me.known;
     function pendingAvatar(size) {
@@ -98,6 +100,7 @@
     function applyName(name) {
       pending = false;
       nm.textContent = name;
+      btn.setAttribute('aria-label', GB.t('header.userMenu', { name: name }));
       headName.textContent = name;
       av.replaceWith(av = GB.avatar(name, 28));
       headAv.replaceWith(headAv = GB.avatar(name, 36));
