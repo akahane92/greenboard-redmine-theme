@@ -707,7 +707,9 @@
       all.addEventListener('click', function (e) {
         e.preventDefault();
         setCompact(false);
-        update.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        // CSS scroll-behavior does not reach a scripted smooth scroll: honour reduced motion here
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        update.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
         var subject = document.getElementById('issue_subject');
         if (subject) subject.focus({ preventScroll: true });
       });
