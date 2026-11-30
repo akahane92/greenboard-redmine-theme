@@ -81,7 +81,7 @@ module.exports = ({ TITLE, DESC, BASE, REPO, CSS, JS, FONT, HEADJS }) => `<!doct
     <div class="hero">
       <h1 class="mincho hero__h">${spoken('おはよう、Redmine。', chars('おはよう、\nRedmine。'))}</h1>
       <p class="hero__p">毎朝ひらく画面だから、<br class="sp">やさしいほうがいい。</p>
-      <p class="hero__s">${['Redmine 6 を、', '落ち着いた', '緑のカード画面に', '変える'].map(ws).join('')}<br class="pc">${['無料の', 'テーマ', '「Greenboard」。'].map(ws).join('')}</p>
+      <p class="hero__s">${['Redmine 6 / 7 を、', '落ち着いた', '緑のカード画面に', '変える'].map(ws).join('')}<br class="pc">${['無料の', 'テーマ', '「Greenboard」。'].map(ws).join('')}</p>
     </div>
     <div class="hint" aria-hidden="true"><i></i><span class="pc">光を動かすと、同じ一覧がこう見えます</span><span class="sp">スクロールで、夜が明けます</span></div>
   </div>
@@ -311,7 +311,7 @@ module.exports = ({ TITLE, DESC, BASE, REPO, CSS, JS, FONT, HEADJS }) => `<!doct
       <div class="term"><pre tabindex="0" role="region" aria-label="Docker で試すコマンド"><code>${DOCKER}</code></pre><button class="term__c" type="button" hidden>コピー</button></div>
       <p class="more__p"><code>http://localhost:3000</code> を開き、管理者でログインしてテーマを選んでください。</p>
       <dl class="req">
-        <div><dt>Redmine</dt><dd>6.0 以上（6.1 で確認）</dd></div>
+        <div><dt>Redmine</dt><dd>6.0 以上（6.1 と 7.0 で確認）</dd></div>
         <div><dt>ボード</dt><dd><code>redmine_issues_panel</code> が必要です（v1.2.2 で確認）</dd></div>
         <div><dt>プラグイン</dt><dd>プロジェクトの概要の表示、ダッシュボードのブロック、ことばの言い換え（チケット→課題 など）には、同梱の <code>redmine_greenboard</code> が必要です</dd></div>
       </dl>

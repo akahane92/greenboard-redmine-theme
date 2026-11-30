@@ -153,14 +153,16 @@
   box-shadow: var(--gb-shadow);
   min-width: 0;
 }
-.controller-versions.action-index #roadmap article.version-article > .contextual {
+.controller-versions.action-index #roadmap article.version-article > .contextual,
+.controller-versions.action-index #roadmap article.version-article > header > .contextual {
   position: absolute;
   top: 16px;
   right: 16px;
   margin: 0;
   float: none;
 }
-.controller-versions.action-index #roadmap article.version-article > .contextual a.icon-only {
+.controller-versions.action-index #roadmap article.version-article > .contextual a.icon-only,
+.controller-versions.action-index #roadmap article.version-article > header > .contextual a.icon-only {
   display: inline-grid;
   place-items: center;
   width: 28px;
@@ -170,8 +172,10 @@
   border-radius: var(--gb-radius-sm);
   color: var(--gb-text-2);
 }
-.controller-versions.action-index #roadmap article.version-article > .contextual a.icon-only:hover { background: var(--gb-surface-3); color: var(--gb-text); }
-.controller-versions.action-index #roadmap article.version-article > .contextual svg { width: 16px; height: 16px; stroke: currentColor; }
+.controller-versions.action-index #roadmap article.version-article > .contextual a.icon-only:hover,
+.controller-versions.action-index #roadmap article.version-article > header > .contextual a.icon-only:hover { background: var(--gb-surface-3); color: var(--gb-text); }
+.controller-versions.action-index #roadmap article.version-article > .contextual svg,
+.controller-versions.action-index #roadmap article.version-article > header > .contextual svg { width: 16px; height: 16px; stroke: currentColor; }
 .controller-versions.action-index #roadmap article header {
   display: flex;
   align-items: center;
@@ -225,6 +229,13 @@
 
 /* overview: due, progress, counts — both pages */
 .controller-versions .version-overview { margin: 0 0 16px; max-width: 640px; }
+/* Redmine 7 indents the overview, wiki and related-issue form of each roadmap card by 1.5rem; the theme lines them
+   up with the card title */
+.controller-versions #roadmap article.version-article :is(.version-overview, .wiki, form) { padding-inline-start: 0; }
+.controller-versions #roadmap article.version-article > header { padding-block: 0; }
+.controller-versions #roadmap article.version-article > header:target { background-color: transparent; }
+.controller-versions #roadmap article.version-article .version-overview > p:last-child { margin-block-end: 8px; }
+.controller-versions #roadmap article.version-article .version-overview > p.progress-info:last-child { margin-block-end: 0; }
 .controller-versions .version-overview > p { margin: 0 0 8px; font-size: 13px; color: var(--gb-text-2); font-variant-numeric: tabular-nums; }
 .controller-versions .version-overview > p:empty { display: none; }
 .controller-versions .version-overview > p strong { color: var(--gb-text); font-weight: var(--gb-fw-bold); }
@@ -570,6 +581,10 @@
   font-variant-numeric: tabular-nums;
 }
 .controller-calendars #content ul.cal p.day-num .abbr-day { display: none; }
+/* Redmine 7 wraps the number in span.day-value and draws its own 「today」 circle on it; the theme draws the circle
+   on p.day-num, so the span is plain text here */
+:is(.controller-calendars #content, .mypage-box) ul.cal p.day-num .day-value { display: inline; position: static; width: auto; height: auto; color: inherit; }
+:is(.controller-calendars #content, .mypage-box) ul.cal p.day-num .day-value::before { content: none; }
 .controller-calendars #content ul.cal > li.calbody:not(.this-month) p.day-num { color: var(--gb-disabled); }
 .controller-calendars #content ul.cal > li.today { background: var(--gb-primary-softer); }
 .controller-calendars #content ul.cal > li.today p.day-num {
@@ -1838,7 +1853,8 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
    the page heading's left edge (21px) */
 @media screen and (max-width: 599.98px) {
   .controller-versions.action-index #roadmap article.version-article { padding: 16px 12px; }
-  .controller-versions.action-index #roadmap article.version-article > .contextual { top: 12px; right: 8px; }
+  .controller-versions.action-index #roadmap article.version-article > .contextual,
+  .controller-versions.action-index #roadmap article.version-article > header > .contextual { top: 12px; right: 8px; }
 }
 /* time entries: one tracker badge width, so the keys line up; phones: the subject fills each line
    (phrase-aware breaking left 「[UIテスト]」 alone on line 1 and cut the rest) */

@@ -1087,6 +1087,7 @@ body.controller-issues.action-show #history .journal .journal-meta > a.icon-only
 @media screen and (max-width: 599.98px) {
   html body.controller-issues.action-show #content > div.issue > .next-prev-links.gb-np--inline {
     float: right;
+    clear: none; /* Redmine 7 phones: clear: both */
     display: flex;
     justify-content: flex-end;
     gap: 0;

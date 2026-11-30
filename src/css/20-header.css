@@ -35,17 +35,27 @@ html.gb-header-ready #top-menu {
 }
 html.gb-header-ready #top-menu #loggedas,
 html.gb-header-ready #top-menu #account { display: none; }
+/* Redmine 7 wraps the links and the account menu in .general-menu / .profile-menu: let their contents take part
+   in the bar's flex layout as on Redmine 6 */
+html.gb-header-ready #top-menu :is(.general-menu, .general-menu > .top-menu__links, .profile-menu) { display: contents; }
 
 /* global links */
-html.gb-header-ready #top-menu > ul { display: flex; align-items: stretch; gap: 0; margin: 0 0 0 8px; padding: 0; }
-html.gb-header-ready #top-menu > ul > li { float: none; display: flex; }
+html.gb-header-ready #top-menu > ul,
+html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul { display: flex; align-items: stretch; gap: 0; margin: 0 0 0 8px; padding: 0; }
+html.gb-header-ready #top-menu > ul > li,
+html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul > li { float: none; display: flex; }
 /* After a narrow -> wide resize core re-appends the menu behind the tools, with the drawer icons still in the links. */
-html.gb-header-ready #top-menu > ul { order: 1; }
+html.gb-header-ready #top-menu > ul,
+html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul { order: 1; }
 html.gb-header-ready #top-menu > .gb-topbar-tools { order: 2; }
-html.gb-header-ready #top-menu > ul > li > a > svg { display: none; }
+html.gb-header-ready #top-menu > ul > li > a > svg,
+html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul > li > a > svg { display: none; }
 html.gb-header-ready #top-menu > ul > li > a,
+html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul > li > a,
 html.gb-header-ready #top-menu > ul > li > a:link,
-html.gb-header-ready #top-menu > ul > li > a:visited {
+html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul > li > a:link,
+html.gb-header-ready #top-menu > ul > li > a:visited,
+html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul > li > a:visited {
   position: relative;
   display: flex;
   align-items: center;
@@ -57,7 +67,8 @@ html.gb-header-ready #top-menu > ul > li > a:visited {
   white-space: nowrap;
   transition: color var(--gb-dur-1) var(--gb-ease);
 }
-html.gb-header-ready #top-menu > ul > li > a::after {
+html.gb-header-ready #top-menu > ul > li > a::after,
+html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul > li > a::after {
   content: "";
   position: absolute;
   left: 10px; right: 10px; bottom: -1px;
@@ -66,12 +77,18 @@ html.gb-header-ready #top-menu > ul > li > a::after {
   background: transparent;
   transition: background-color var(--gb-dur-1) var(--gb-ease);
 }
-html.gb-header-ready #top-menu > ul > li > a:hover { color: var(--gb-text); background: transparent; text-decoration: none; }
-html.gb-header-ready #top-menu > ul > li > a:hover::after { background: var(--gb-border-strong); }
-html.gb-header-ready #top-menu > ul > li > a.selected { color: var(--gb-link); font-weight: var(--gb-fw-bold); }
-html.gb-header-ready #top-menu > ul > li > a.selected::after { background: var(--gb-primary); }
-html.gb-header-ready #top-menu > ul > li > a:focus-visible { box-shadow: var(--gb-focus-ring-inset); border-radius: var(--gb-radius-sm); }
-html.gb-header-ready #top-menu > ul > li > a.help { display: none; }
+html.gb-header-ready #top-menu > ul > li > a:hover,
+html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul > li > a:hover { color: var(--gb-text); background: transparent; text-decoration: none; }
+html.gb-header-ready #top-menu > ul > li > a:hover::after,
+html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul > li > a:hover::after { background: var(--gb-border-strong); }
+html.gb-header-ready #top-menu > ul > li > a.selected,
+html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul > li > a.selected { color: var(--gb-link); font-weight: var(--gb-fw-bold); }
+html.gb-header-ready #top-menu > ul > li > a.selected::after,
+html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul > li > a.selected::after { background: var(--gb-primary); }
+html.gb-header-ready #top-menu > ul > li > a:focus-visible,
+html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul > li > a:focus-visible { box-shadow: var(--gb-focus-ring-inset); border-radius: var(--gb-radius-sm); }
+html.gb-header-ready #top-menu > ul > li > a.help,
+html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul > li > a.help { display: none; }
 
 /* brand block (our own mark, width follows the left nav) */
 #top-menu a.gb-brand, #top-menu a.gb-brand:link, #top-menu a.gb-brand:visited {
@@ -303,6 +320,9 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
   padding: 18px 24px 0;
   position: relative;
 }
+/* Redmine 7 adds 2rem below the header when a main menu exists (body.has-main-menu): the theme's title bar
+   has no bottom padding */
+body.has-main-menu #header { padding-block-end: 0; }
 #header a, #header a:link, #header a:visited { color: var(--gb-text); }
 #header h1 {
   display: flex;
@@ -352,7 +372,9 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
   html.gb-header-ready #quick-search input#q, html.gb-header-ready #quick-search input#q:focus { width: clamp(96px, calc(100vw - 820px), 180px); }
   html.gb-header-ready #project-jump.drdn, #project-jump.drdn .drdn-trigger { max-width: clamp(120px, calc(100vw - 790px), 160px); }
   html.gb-header-ready #top-menu > ul > li > a, html.gb-header-ready #top-menu > ul > li > a:link,
-  html.gb-header-ready #top-menu > ul > li > a:visited { padding: 0 10px; }
+  html.gb-header-ready #top-menu > ul > li > a:visited,
+  html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul > li > a, html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul > li > a:link,
+  html.gb-header-ready #top-menu .general-menu > .top-menu__links > ul > li > a:visited { padding: 0 10px; }
   #top-menu a.gb-add-issue { width: 32px; padding: 0; justify-content: center; }
   #top-menu a.gb-add-issue span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
