@@ -1618,14 +1618,6 @@
   }
 }
 
-/* ---------- print ---------- */
-@media print {
-  #top-menu, #header .mobile-toggle-button, #main-menu, #sidebar, .flyout-menu, #footer,
-  .gb-form-actions, #content > .contextual { display: none !important; }
-  #main, #content { padding: 0 !important; margin: 0 !important; border: 0 !important; box-shadow: none !important; max-width: none !important; }
-  body, #main { background: #fff !important; }
-}
-
 /* ==========================================================================
    Round 7 (strict review round 4, 2026-11-24)
    ========================================================================== */
