@@ -185,11 +185,11 @@ div.wiki a.external::after {
   opacity: .7;
 }
 div.wiki a.new, div.wiki a.new:link, div.wiki a.new:visited {
-  color: var(--gb-danger);
+  color: var(--gb-danger-fg);
   text-decoration: underline dashed;
   text-decoration-thickness: 1px;
 }
-div.wiki a.new:hover { color: var(--gb-danger-hover); }
+div.wiki a.new:hover { color: var(--gb-danger-fg-hover); }
 
 /* lists */
 div.wiki ul, div.wiki ol {
@@ -476,7 +476,7 @@ div.wiki div.flash, div.wiki .warning { font-size: var(--gb-fs-md); }
 .syntaxhl .gi { color: var(--gb-success-text); background: var(--gb-diff-in); }
 .syntaxhl .gd { color: var(--gb-danger-text); background: var(--gb-diff-out); }
 .syntaxhl .gh, .syntaxhl .gu { color: var(--gb-code-name); font-weight: var(--gb-fw-bold); }
-.syntaxhl .err { color: var(--gb-danger); }
+.syntaxhl .err { color: var(--gb-danger-fg); }
 .syntaxhl .hll { background: var(--gb-warning-soft); }
 
 /* =====================================================================
@@ -1257,7 +1257,7 @@ table.list.wiki-page-versions td.buttons a:visited {
 }
 table.list.wiki-page-versions td.buttons a:hover { background: var(--gb-primary-soft); }
 table.list.wiki-page-versions td.buttons a.icon-del,
-table.list.wiki-page-versions td.buttons a.icon-del:link { color: var(--gb-danger); }
+table.list.wiki-page-versions td.buttons a.icon-del:link { color: var(--gb-danger-fg); }
 table.list.wiki-page-versions td.buttons a.icon-del:hover { background: var(--gb-danger-soft); }
 table.list.wiki-page-versions td.buttons a .icon-svg { width: 14px; height: 14px; stroke: currentColor; }
 table.list.wiki-page-versions td.buttons a.icon-del .icon-svg { stroke: var(--gb-danger); }
