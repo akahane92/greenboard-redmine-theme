@@ -1179,7 +1179,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
   cursor: pointer;
 }
 .controller-calendars #content ul.cal .gb-cal-more:hover { background: var(--gb-primary-soft); }
-.controller-calendars #content ul.cal .gb-cal-more:focus-visible { outline: none; box-shadow: var(--gb-focus); }
+.controller-calendars #content ul.cal .gb-cal-more:focus-visible { outline: none; box-shadow: var(--gb-focus-ring-inset); }
 /* tablet widths: keep each day >= ~96px wide and scroll sideways instead of squeezing */
 @media screen and (min-width: 900px) and (max-width: 1279.98px) {
   .controller-calendars .gb-cal-scroll { overflow-x: auto; padding-bottom: 4px; }
