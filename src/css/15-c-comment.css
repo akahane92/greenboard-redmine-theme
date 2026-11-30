@@ -33,7 +33,7 @@
   text-align: left;
   color: var(--gb-muted);
   background: var(--gb-surface);
-  border: 1px solid var(--gb-border-strong);
+  border: 1px solid var(--gb-input-border);
   border-radius: var(--gb-radius);
   box-shadow: none;
   cursor: text;
