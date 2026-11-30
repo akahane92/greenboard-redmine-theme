@@ -21,9 +21,18 @@ module RedmineGreenboard
     STATUS_SELECTORS = '.gb-status-%<id>d, .gb-col-st-%<id>d, .gb-st-bg-%<id>d, p[data-status="%<id>d"], .cal .issue.status-%<id>d'
     TRACKER_SELECTORS = '.gb-tracker-%<id>d, :is(p, h2, .gb-bulk-tracker)[data-tracker="%<id>d"]'
 
-    # text on a colour whose contrast with white is below this turns dark (the theme's own colours are ≥ 4.6:1 since #11)
-    MIN_WHITE_CONTRAST = 2.0
     DARK_TEXT = '#1f2d2a'
+    # Text on a colour turns dark when dark text has the higher contrast (refs #22). Contrast with white is
+    # 1.05 / (L + 0.05) and with DARK_TEXT (L + 0.05) / (Ld + 0.05); they are equal where contrast with white is
+    # sqrt(1.05 / (Ld + 0.05)), about 3.78:1. Below that, dark text wins. The theme's own colours are >= 4.6:1, so
+    # they keep white text.
+    MIN_WHITE_CONTRAST = begin
+      ld = DARK_TEXT.delete('#').scan(/../).map do |c|
+        v = c.to_i(16) / 255.0
+        v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055)**2.4
+      end
+      Math.sqrt(1.05 / ((0.2126 * ld[0]) + (0.7152 * ld[1]) + (0.0722 * ld[2]) + 0.05))
+    end
 
     HEX = /\A#\h{6}\z/
 

@@ -98,7 +98,7 @@
 <%= javascript_tag do %>
 (function () {
   var MIN_WHITE_CONTRAST = <%= RedmineGreenboard::Colors::MIN_WHITE_CONTRAST %>, DARK_TEXT = '<%= RedmineGreenboard::Colors::DARK_TEXT %>';
-  // same rule as RedmineGreenboard::Colors.light?: white text on this colour is too faint -> dark text
+  // same rule as RedmineGreenboard::Colors.light?: dark text has the higher contrast on this colour -> dark text
   function light(hex) {
     var l = hex.slice(1).match(/../g).map(function (c) {
       var v = parseInt(c, 16) / 255;
