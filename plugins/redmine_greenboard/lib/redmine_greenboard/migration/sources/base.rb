@@ -153,11 +153,11 @@ module RedmineGreenboard
             'comment' => comment.to_s.strip.presence&.slice(0, 1000), 'created_on' => created_on }.compact
         end
 
-        # The day work was done: a UTC timestamp ("…Z") is read in the importing admin's zone
+        # The day work was done: a UTC timestamp ("…Z", "…+0000", "…+00:00") is read in the importing admin's zone
         # (09:00 JST is still the same day); one with its own offset keeps its local date.
         def local_date(value)
           v = value.to_s.strip
-          return Time.iso8601(v).in_time_zone(Time.zone).to_date.iso8601 if v.match?(/\A\d{4}-\d{2}-\d{2}T.*Z\z/)
+          return Time.iso8601(v).in_time_zone(Time.zone).to_date.iso8601 if v.match?(/\A\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]00:?00)\z/)
 
           date(v)
         rescue ArgumentError

@@ -80,6 +80,16 @@ class GreenboardMigrationBaseTest < ActiveSupport::TestCase
     assert_nil Base.time_entry(user: nil, spent_on: '', hours: 1)
   end
 
+  def test_time_entry_reads_plus_0000_as_utc
+    Time.use_zone('Tokyo') do
+      # Jira writes UTC as "+0000": 08:30 in Tokyo is still Nov 1
+      assert_equal '2026-11-01', Base.time_entry(user: nil, spent_on: '2026-10-31T23:30:00.000+0000', hours: 1)['spent_on']
+      assert_equal '2026-11-01', Base.time_entry(user: nil, spent_on: '2026-10-31T23:30:00+00:00', hours: 1)['spent_on']
+      assert_equal '2026-10-31', Base.time_entry(user: nil, spent_on: '2026-10-31T23:30:00-05:00', hours: 1)['spent_on'],
+                   'another offset keeps its own local date'
+    end
+  end
+
   def test_wiki_page_splits_the_path
     p = Base.wiki_page(path: 'A/B/C', text: 'x')
     assert_equal 'C', p['title']

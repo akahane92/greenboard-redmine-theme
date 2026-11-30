@@ -48,6 +48,9 @@ OS の設定がダークのときは、自動で暗い配色になります。�
 
 ## インストール
 
+リリース（[Releases](https://github.com/nerosui/greenboard-redmine-theme/releases) の `greenboard-x.y.z.zip`、またはタグ `vx.y.z`）から取得すると、
+動作を確かめた版をそろって入れられます。変更点は [CHANGELOG.md](CHANGELOG.md) にあります。
+
 1. `themes/greenboard` を Redmine の `themes/` に、`plugins/redmine_greenboard` を `plugins/` にコピーします。
 2. （ボードを使う場合）`redmine_issues_panel` を `plugins/` に入れます。
 3. Redmine を再起動します（プラグインのマイグレーションは不要です）。
@@ -125,13 +128,17 @@ npm ci            # 初回のみ（圧縮に使う esbuild を入れます。Nod
 共通部品（`15-c-*`）は 1 か所にだけ実装し、ページごとのファイルではレイアウトだけを指定する方針です（`docs/COMPONENTS.md`）。
 `src/` を直したら、ビルドした `themes/greenboard/` も一緒にコミットしてください。
 
+ファビコン（`themes/greenboard/favicon/favicon.ico`、16・32・48px 入り）は `src/favicon/` の SVG から作ります。
+SVG を直したら `node src/favicon/build.cjs` で作り直し、ico も一緒にコミットしてください（`npx playwright install chromium` 済みであること）。
+Redmine はテーマの `favicon/` にあるファイルを 1 つだけ使うため、ここには `favicon.ico` だけを置きます。
+
 ## 自動チェック（CI）
 
 プルリクエストごとに GitHub Actions（`.github/workflows/ci.yml`）で次を確かめます。
 
 - **ビルドずれ**: `./src/build.sh` をやり直し、`themes/greenboard/` がコミットされたものと違えば失敗します（ビルド忘れや、ビルド済みファイルだけを直した場合）。
 - **stylelint / eslint**: `src/css` と `src/js` の書き間違いを見つけます（`npm run lint`）。
-- **表示崩れ**: Docker で Redmine を立ち上げ、架空のデータ（`tests/visual/seed.rb`）で主要な 8 画面を 375px と 1280px で撮り、
+- **表示崩れ**: Docker で Redmine を立ち上げ、架空のデータ（`tests/visual/seed.rb`）で主要な 8 画面を 375px・768px・1024px・1280px で撮り（課題一覧・課題・ボードは 375px と 1280px のダークも）、
   `tests/visual/screenshots/` の基準画像と比べます。日付は 2026-06-15 に固定しているので、日によって表示が変わることはありません。
   変化があるとジョブが失敗し、プルリクエストに変わった画面の一覧と、比較画像（基準・今回・差分）へのリンクがコメントされます。
 
@@ -167,6 +174,8 @@ PR では GitHub Actions でも同じ確認が動きます。詳しくは `docs/
 RAILS_ENV=test bin/rails db:create db:migrate
 bin/rails redmine:plugins:test NAME=redmine_greenboard
 ```
+
+PR で `plugins/` を変更すると、GitHub Actions（`.github/workflows/plugin-tests.yml`）が Redmine 6.0 / 6.1 / 7.0 で同じテストを動かし、失敗すると PR も失敗します。
 
 移行機能のテストは `plugins/redmine_greenboard/test/unit/migration/` にあります。各ツールのサンプル CSV（`test/fixtures/migration/`）を読み込み、取り込みの結果（「移行元キー」による二重取り込みの防止、元の日時の保持、通知メールを送らないこと）を確かめます。
 

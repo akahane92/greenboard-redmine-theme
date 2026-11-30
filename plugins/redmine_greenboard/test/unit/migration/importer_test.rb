@@ -255,4 +255,24 @@ class GreenboardMigrationImporterTest < ActiveSupport::TestCase
     assert @project.issues.exists?(subject: '手順書を書く')
     assert Migration::Run.find(run.id)['log'].any? { |l| l['m'].start_with?('SHOP-1: NoMethodError') }
   end
+
+  def test_an_unreadable_attachment_does_not_stop_the_wiki_and_file_import
+    base = Migration::Sources::Base
+    data = { 'source' => 'backlog', 'issues' => [],
+             'wiki_pages' => [base.wiki_page(path: 'Broken', text: 'a', attachments: [{ 'filename' => 'broken.txt', 'file' => 'f1' }]),
+                              base.wiki_page(path: 'Next', text: 'b', attachments: [{ 'filename' => 'ok.txt', 'file' => 'f2' }])],
+             'files' => [{ 'filename' => 'shared.txt', 'file' => 'f3', 'dir' => '/' }] }
+    run = run_for(data, 'options' => { 'import_wiki' => true, 'import_files' => true })
+    %w[f1 f2 f3].each { |f| File.binwrite(File.join(run.files_dir, f), f) }
+    Redmine::MimeType.stubs(:of).returns('text/plain')
+    Redmine::MimeType.stubs(:of).with('broken.txt').raises(IOError, 'read error')
+
+    counts = Migration::Importer.new(run).call
+    assert_equal 2, counts['wiki_pages']
+    assert_equal 1, counts['attachments']
+    assert_equal 1, counts['files']
+    assert_equal ['ok.txt'], @project.wiki.find_page('Next').attachments.map(&:filename)
+    assert_equal ['shared.txt'], @project.attachments.map(&:filename)
+    assert(Migration::Run.find(run.id)['log'].any? { |l| l['m'] == 'wiki Broken: broken.txt skipped (IOError read error)' })
+  end
 end

@@ -134,8 +134,8 @@ module RedmineGreenboard
           end
           data = { 'source' => 'backlog', 'project' => project['name'], 'issues' => issues, 'milestones' => milestones }
           if @include.include?('wiki')
-            data['wiki_pages'] = (project['useWiki'] == false ? [] : wiki_pages(pid)) +
-                                 (project['useDocument'] ? documents(pid) : [])
+            data['wiki_pages'] = (project['useWiki'] == false ? [] : optional('wiki') { wiki_pages(pid) }) +
+                                 (project['useDocument'] ? optional('documents') { documents(pid) } : [])
           end
           data['files'] = shared_files(pid) if @include.include?('files') && project['useFileSharing'] != false
           data
@@ -146,6 +146,27 @@ module RedmineGreenboard
         def enc(s) = URI.encode_www_form_component(s)
 
         def text(s) = @notation ? BacklogNotation.to_markdown(s) : s
+
+        # The wiki and documents are extras: a key without access to them (or a server without
+        # documents) must not throw away the issues already collected.
+        def optional(what)
+          yield
+        rescue Http::Error => e
+          raise unless [400, 403, 404].include?(e.status)
+
+          @run.log("Backlog: #{what} not available (#{e.status})")
+          []
+        end
+
+        # One page deleted or restricted while collecting skips that page, not the rest
+        def refusable(where)
+          yield
+        rescue Http::Error => e
+          raise unless [403, 404].include?(e.status)
+
+          @run.log("Backlog: #{where} skipped (#{e.status})")
+          nil
+        end
 
         # Related issues came to Backlog in 2025; an older or restricted server answers 404,
         # and then we stop asking.
@@ -167,7 +188,7 @@ module RedmineGreenboard
           list = @http.get_json('/wikis', 'projectIdOrKey' => pid)
           @run.log("Backlog: #{list.size} wiki pages")
           list.filter_map do |w|
-            page = @http.get_json("/wikis/#{w['id']}")
+            page = refusable("wiki #{w['name']}") { @http.get_json("/wikis/#{w['id']}") } or next
             files = Array(page['attachments']).filter_map do |a|
               fetch("/api/v2/wikis/#{w['id']}/attachments/#{a['id']}", "blw-#{a['id']}", a, "wiki #{w['name']}")
             end
@@ -195,7 +216,7 @@ module RedmineGreenboard
           paths = document_paths(pid)
           root = Base.wiki_page(path: 'ドキュメント', text: '{{child_pages}}')
           [root] + list.filter_map do |d|
-            doc = @http.get_json("/documents/#{d['id']}")
+            doc = refusable("document #{d['title'] || d['id']}") { @http.get_json("/documents/#{d['id']}") } or next
             json = parse_json(doc['json'])
             body = json.is_a?(Hash) && json['content'].present? ? Adf.to_markdown(json) : doc['plain'].to_s
             files = Array(doc['attachments']).filter_map do |a|
@@ -260,6 +281,8 @@ module RedmineGreenboard
         end
 
         def fetch(path, file, a, where)
+          # wiki, document and shared file downloads run after the last progress report
+          @run.heartbeat
           @http.download(path, File.join(@run.files_dir, file))
           { 'filename' => a['name'], 'file' => file, 'author' => api_person(a['createdUser']),
             'created_on' => Base.time(a['created']) }

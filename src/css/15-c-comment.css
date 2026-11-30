@@ -46,8 +46,8 @@
 }
 .gb-comment-cta > .gb-comment-cta__btn:focus-visible {
   outline: none;
-  border-color: var(--gb-primary);
-  box-shadow: var(--gb-focus);
+  border-color: var(--gb-focus-color);
+  box-shadow: var(--gb-focus-ring);
 }
 @media (prefers-reduced-motion: reduce) {
   .gb-comment-cta > .gb-comment-cta__btn { transition: none; }

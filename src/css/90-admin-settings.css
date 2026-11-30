@@ -94,7 +94,7 @@ body:has(#sidebar #admin-menu) #sidebar h3:not(:first-of-type) { margin-top: 16p
 /* core forces a white stroke on selected sidebar icons (with !important on the svg);
    the <use> child carries its own stroke, so it wins without !important */
 #sidebar #admin-menu ul li a.selected svg.icon-svg use { stroke: var(--gb-link); }
-#sidebar #admin-menu ul li a:focus-visible { outline: none; box-shadow: var(--gb-focus); }
+#sidebar #admin-menu ul li a:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 
 /* =====================================================================
    2. /admin index — grid of link cards
@@ -157,8 +157,8 @@ body.controller-admin.action-index #admin-index #admin-menu li a:hover {
 }
 body.controller-admin.action-index #admin-index #admin-menu li a:focus-visible {
   outline: none;
-  border-color: var(--gb-primary);
-  box-shadow: var(--gb-focus);
+  border-color: var(--gb-focus-color);
+  box-shadow: var(--gb-focus-ring);
 }
 body.controller-admin.action-index #content > .nodata,
 body.controller-admin.action-index #content > .warning { margin-bottom: 16px; }
@@ -522,7 +522,7 @@ body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-
   transition: background-color var(--gb-dur-1) var(--gb-ease);
 }
 body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-add) > a.icon-add:hover { background: var(--gb-primary-hover); }
-body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-add) > a.icon-add:focus-visible { outline: none; box-shadow: var(--gb-focus); }
+body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-add) > a.icon-add:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-add) > a.icon-add svg { width: 16px; height: 16px; }
 body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-add) > a.icon-add svg use { stroke: var(--gb-on-accent); }
 body.controller-projects.action-settings #content .tab-content > table,
@@ -728,12 +728,12 @@ body.controller-projects.action-settings #content .table-list-cell.buttons > a:h
 }
 body:has(#admin-menu) #content table.list td.buttons > a.icon-del,
 body.controller-projects.action-settings #content table.list td.buttons > a.icon-del,
-body.controller-projects.action-settings #content .table-list-cell.buttons > a.icon-del { color: var(--gb-danger); }
+body.controller-projects.action-settings #content .table-list-cell.buttons > a.icon-del { color: var(--gb-danger-fg); }
 body:has(#admin-menu) #content table.list td.buttons > a.icon-del:hover,
 body.controller-projects.action-settings #content table.list td.buttons > a.icon-del:hover,
 body.controller-projects.action-settings #content .table-list-cell.buttons > a.icon-del:hover {
   background: var(--gb-danger-soft);
-  color: var(--gb-danger-hover);
+  color: var(--gb-danger-fg-hover);
 }
 
 /* icon-only row actions (… menu) are 28×28 icon buttons */
@@ -864,9 +864,9 @@ body:has(#admin-menu) #content .sort-level .sort-level .table-list-cell.name { p
   vertical-align: middle;
 }
 .gb-state-tag--open { background: var(--gb-info-soft); color: var(--gb-info); }
-.gb-state-tag--closed { background: var(--gb-success-soft); color: var(--gb-success); }
+.gb-state-tag--closed { background: var(--gb-success-soft); color: var(--gb-success-text); }
 .gb-state-tag--locked { background: var(--gb-warning-soft); color: var(--gb-warning-text); }
-.gb-state-tag--danger { background: var(--gb-danger-soft); color: var(--gb-danger); }
+.gb-state-tag--danger { background: var(--gb-danger-soft); color: var(--gb-danger-text); }
 
 /* members table */
 body.controller-projects.action-settings table.list.members td.name { width: 40%; }
