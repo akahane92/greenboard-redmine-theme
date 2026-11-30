@@ -1340,7 +1340,7 @@ div.modal { border-radius: var(--gb-radius-lg); padding: 0; }
 }
 .gb-tag--open, .badge-open { background: var(--gb-info-soft); color: var(--gb-info); }
 .gb-tag--closed, .badge-closed { background: var(--gb-success-soft); color: var(--gb-success-text); }
-.gb-tag--private, .badge-private { background: var(--gb-danger-soft); color: var(--gb-danger-fg); }
+.gb-tag--private, .badge-private { background: var(--gb-danger-soft); color: var(--gb-danger-text); }
 .gb-tag--warning, .badge-locked { background: var(--gb-warning-soft); color: var(--gb-warning-text); }
 
 /* issue key */

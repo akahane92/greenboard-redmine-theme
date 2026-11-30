@@ -57,7 +57,7 @@ body.controller-issues.action-show .gb-issue-head > .contextual { flex: 0 1 auto
 .gb-issue-titlebar .badge-status-closed { background: var(--gb-success-soft); color: var(--gb-success-text); }
 .gb-issue-titlebar .badge-status-locked { background: var(--gb-surface-3); color: var(--gb-text-2); }
 .gb-issue-titlebar .badge-private,
-body.controller-issues.action-show .badge-private { background: var(--gb-danger-soft); color: var(--gb-danger-fg); border: 0; }
+body.controller-issues.action-show .badge-private { background: var(--gb-danger-soft); color: var(--gb-danger-text); border: 0; }
 
 /* ---------- page action bar ---------- */
 body.controller-issues.action-show :is(#content > .contextual:first-child, .gb-issue-head > .contextual) {

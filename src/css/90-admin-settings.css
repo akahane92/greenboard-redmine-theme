@@ -866,7 +866,7 @@ body:has(#admin-menu) #content .sort-level .sort-level .table-list-cell.name { p
 .gb-state-tag--open { background: var(--gb-info-soft); color: var(--gb-info); }
 .gb-state-tag--closed { background: var(--gb-success-soft); color: var(--gb-success-text); }
 .gb-state-tag--locked { background: var(--gb-warning-soft); color: var(--gb-warning-text); }
-.gb-state-tag--danger { background: var(--gb-danger-soft); color: var(--gb-danger-fg); }
+.gb-state-tag--danger { background: var(--gb-danger-soft); color: var(--gb-danger-text); }
 
 /* members table */
 body.controller-projects.action-settings table.list.members td.name { width: 40%; }

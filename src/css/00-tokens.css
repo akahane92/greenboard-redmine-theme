@@ -49,7 +49,8 @@
   --gb-success: #1a7f5e; --gb-success-soft: #e8f6f1; --gb-success-border: #b9e0d2; --gb-success-text: #14553f;
   /* red text on --gb-surface/-2/-3 and --gb-danger-soft (overdue dates, required marks, delete links).
      Light keeps the fill red (>= 4.58:1); dark switches to --gb-danger-text, as the fill red is 3.3:1 there.
-     Warning / success text always uses --gb-warning-text / --gb-success-text. */
+     Light has little margin on --gb-danger-soft (4.58:1): do not use it on anything darker; small tags on
+     -soft use --gb-danger-text. Warning / success text always uses --gb-warning-text / --gb-success-text. */
   --gb-danger-fg: var(--gb-danger);
   --gb-danger-fg-hover: var(--gb-danger-hover);
   --gb-overlay: rgba(20, 30, 27, .45);

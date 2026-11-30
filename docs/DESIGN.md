@@ -97,8 +97,9 @@ Rules: links are `--gb-primary-strong`, hover `--gb-primary-hover` + underline. 
 viewer/syntax highlighting). Core Redmine blues/yellows (`#ffffdd` highlights, `#628DB6`, etc.) must not survive on any page.
 Overdue dates: `--gb-danger-fg` + bold. Never use background colour on whole issue rows for priority.
 Semantic text: `--gb-danger`, `--gb-warning` and `--gb-success` are fills, borders and icons. Text in these colours uses
-`--gb-danger-fg` (`--gb-danger-fg-hover` where a hover darkens the text), `--gb-warning-text` and `--gb-success-text`, which keep >= 4.5:1 on
-the surfaces and on their own `-soft` background in both light and dark.
+`--gb-danger-fg`, `--gb-warning-text` and `--gb-success-text`, which keep >= 4.5:1 on the surfaces and on their own `-soft`
+background in both light and dark. `--gb-danger-fg-hover` is the hover where the text colour changes (darker in light,
+lighter in dark). Small tags on `--gb-danger-soft` use `--gb-danger-text` (light `--gb-danger-fg` has only 4.58:1 there).
 
 ### 1.2 Typography
 
@@ -165,7 +166,7 @@ Icon inside button: 16px, gap 6px. One primary button per view region.
 | **Primary** | `input[type=submit]`, `button[type=submit]`, `.gb-btn--primary`, the page-level "新しい…" action (`.contextual a.icon-add` when it is the page's main create action) | bg `--gb-primary-strong`, text #fff, no border | bg `--gb-primary-hover` | bg `--gb-surface-3`, text `--gb-disabled` |
 | **Secondary** | `input[type=button]`, `button` (non-submit), `a.button`, `.gb-btn`, the second submit ("連続作成", "プレビュー") | bg #fff, border 1px `--gb-border-strong`, text `--gb-text` | bg `--gb-surface-2`, border `--gb-primary`, text `--gb-primary-strong` | as above |
 | **Text** | "キャンセル" links next to submits, `.contextual` secondary actions, "すべて見る" | no bg/border, text `--gb-primary-strong`, padding `0 8px`, height like md | bg `--gb-primary-soft` | — |
-| **Danger** | delete confirmations (`.icon-del` when it is a button), `input[type=submit]` inside delete-confirm pages | bg #fff, border `--gb-danger-border`, text `--gb-danger` (filled `--gb-danger` + white only on the confirm page) | bg `--gb-danger-soft` | — |
+| **Danger** | delete confirmations (`.icon-del` when it is a button), `input[type=submit]` inside delete-confirm pages | bg #fff, border `--gb-danger-border`, text `--gb-danger-fg` (filled `--gb-danger` + white only on the confirm page) | bg `--gb-danger-soft` | — |
 | **Icon button** | `…` menus, edit pencils, collapse arrows | 28×28, radius 4px, icon 16px `--gb-text-2` | bg `--gb-surface-3`, icon `--gb-text` | — |
 
 Rules
@@ -192,7 +193,7 @@ Rules
   Everything else: `width: 100%` of its grid cell, with `max-width` set by the form layout.
 - Small variant (28px, 13px text) only inside filter bars, table cells, pagination ("per page").
 - Error state: fields inside `.field_with_errors` or with `aria-invalid` → border `--gb-danger`, focus ring red
-  `0 0 0 3px rgba(214,69,69,.2)`; label turns `--gb-danger`.
+  `0 0 0 3px rgba(214,69,69,.2)`; label turns `--gb-danger-fg`.
 
 ### 2.3 Checkbox, radio, toggle
 
@@ -214,7 +215,7 @@ project new/info, my account. Implementation on Redmine's `.tabular`:
 .tabular p > label:first-child { float: none; display: block; width: auto; margin: 0 0 6px; text-align: left;
   font-size: 13px; font-weight: 600; color: var(--gb-text); }
 ```
-- Required mark: `label .required` → red `--gb-danger` `*` with 2px left gap (keep the asterisk; no "必須" chip needed).
+- Required mark: `label .required` → red `--gb-danger-fg` `*` with 2px left gap (keep the asterisk; no "必須" chip needed).
 - Help text (`em.info`): block, 12px, `--gb-text-2`, normal style, margin-top 4px.
 - The outer `.box.tabular` of a stacked form has **no grey background and no border**: the form sits directly on the
   white `#content` card, max-width `--gb-form-max`. (Kills the "box in a box" look.)
@@ -266,7 +267,7 @@ Never mix S and T inside one form.
 | **Status pill** (`.gb-status`, issue status everywhere) | height 22px, padding `0 10px`, radius pill, 12px/600 `--gb-st-fg` (#fff) on `--gb-st-x`, `min-width: 64px`, centred, `nowrap`. Unknown status id → `--gb-st-6`. |
 | **Tracker badge** | height 20px, padding `0 8px`, radius pill, 11px/600 #fff on `--gb-tr-N`. On the board and lists. |
 | **Count badge** | height 18px, min-width 18px, padding `0 6px`, radius pill, 11px/600, bg `--gb-surface-3`, text `--gb-text-2`. |
-| **State tag** (open/closed, 進行中, 未完了, private, locked) | height 20px, padding `0 8px`, radius 4px, 11px/600; neutral: bg `--gb-surface-3` text `--gb-text-2`; open/進行中: `--gb-info-soft`/`--gb-info`; closed/完了: `--gb-success-soft`/`--gb-success-text`; private: `--gb-danger-soft`/`--gb-danger-fg`; locked: `--gb-warning-soft`/`--gb-warning-text`. |
+| **State tag** (open/closed, 進行中, 未完了, private, locked) | height 20px, padding `0 8px`, radius 4px, 11px/600; neutral: bg `--gb-surface-3` text `--gb-text-2`; open/進行中: `--gb-info-soft`/`--gb-info`; closed/完了: `--gb-success-soft`/`--gb-success-text`; private: `--gb-danger-soft`/`--gb-danger-text`; locked: `--gb-warning-soft`/`--gb-warning-text`. |
 | **Priority** | text + arrow icon: ↑ `--gb-prio-high` for 高め以上, → `--gb-prio-normal` 通常, ↓ `--gb-prio-low` 低め. No pill. |
 | **Issue key** (`#123`) | 13px/500 `--gb-primary-strong`, tabular-nums, `nowrap`. Closed issues: line-through + `--gb-muted`. |
 
@@ -304,7 +305,7 @@ Editor tabs (`.jstTabs`) are the sm variant: height 32px, 13px.
 Menu card (`.drdn-content`, `#context-menu ul`, `.gb-user__menu`, jQuery UI autocomplete, datepicker): bg #fff,
 border 1px `--gb-border`, radius 8px, shadow `--gb-shadow-md`, padding 6px, min-width 180px, z `--gb-z-dropdown`.
 Item: height 32px, padding `0 10px`, radius 4px, 14px, icon 16px `--gb-text-2`, gap 8px. Hover/focus: bg
-`--gb-primary-soft`. Checked item: ✓ in `--gb-primary-strong`. Destructive item: text `--gb-danger`. Divider 1px `--gb-border`, margin 4px 0.
+`--gb-primary-soft`. Checked item: ✓ in `--gb-primary-strong`. Destructive item: text `--gb-danger-fg`. Divider 1px `--gb-border`, margin 4px 0.
 Datepicker: selected day = filled `--gb-primary-strong` circle; today = 1px `--gb-primary` ring; weekend header red/blue not needed.
 Tooltips (`.ui-tooltip`): bg `#2f3a37`, text #fff 12px, radius 4px, padding `4px 8px`, no border.
 
@@ -544,7 +545,7 @@ Expanded: a card with radius 12px, 1px border `--gb-primary-border`, shadow `--g
   it receives focus (`tabindex="-1"`). Heading: core text; list items 14px.
 - JS maps each message to its field when possible (match by label text, e.g. 「題名を入力してください」 → `#issue_subject`):
   the field gets `aria-invalid="true"` + red border, its label turns red, and the message is repeated under the field
-  in 12px `--gb-danger`. If mapping fails, the top alert alone is acceptable. `.field_with_errors` wrappers must not
+  in 12px `--gb-danger-fg`. If mapping fails, the top alert alone is acceptable. `.field_with_errors` wrappers must not
   break the grid (`display: contents`).
 - Client-side: do NOT block submission with custom validation; only add `required` semantics already present. Typing in
   an invalid field clears its red state.
@@ -684,7 +685,7 @@ Acceptance — board
 - Lists: padding-left 1.6em; `li` margin 4px 0; nested lists 2px; `ul` disc `--gb-text-2`; task lists
   (`li.task-list-item`): no bullet, checkbox 16px with green accent, checked text stays readable (no strike).
 - Links: `--gb-primary-strong`, underline on hover; external-link icon 12px after `a.external`; missing wiki pages
-  (`a.new`) `--gb-danger` with dashed underline.
+  (`a.new`) `--gb-danger-fg` with dashed underline.
 - Inline `code`: `--gb-font-mono` 13px, bg `--gb-surface-3`, radius 4px, padding `1px 5px`, colour `#b3404a`.
   `pre`: bg `--gb-surface-2`, border 1px `--gb-border`, radius 8px, padding `14px 16px`, 13px/1.6 mono, overflow-x auto,
   margin `16px 0`. Syntax colours (Rouge classes): keyword `#8250df`, string `#0a6e4f`, comment `--gb-muted` normal style,
@@ -825,7 +826,7 @@ Roadmap (`/projects/demo/roadmap`)
 
 Calendar (`/projects/demo/issues/calendar`)
 - Filter bar as §3.3; month nav row: prev/next secondary sm buttons, month title 16px/600 centred between them.
-- Grid: `table.cal` fixed layout, 7 equal columns, header 12px/600 `--gb-text-2` (土 `--gb-info`, 日 `--gb-danger`),
+- Grid: `table.cal` fixed layout, 7 equal columns, header 12px/600 `--gb-text-2` (土 `--gb-info`, 日 `--gb-danger-fg`),
   week-number column 32px `--gb-muted`; cells min-height 112px, padding 6px, 1px `--gb-border`; day number 12px
   top-left (today = filled green circle 22px white text); other-month days bg `--gb-surface-2`, number `--gb-disabled`.
   Issue chips: full cell width, radius 4px, padding `3px 6px`, 12px, 1-line ellipsis, left 3px bar in the status
@@ -1059,7 +1060,7 @@ to re-break lines.
 ### 6.3 Required marker (C-form, F1)
 
 - `label .required`, `legend .required`, `span.required`: `display: inline-block; margin-left: 4px;`
-  colour `--gb-danger`, weight 600, same font-size as the label, no extra space character rendered
+  colour `--gb-danger-fg`, weight 600, same font-size as the label, no extra space character rendered
   (core's leading space inside the span collapses because of `inline-block`).
 - The marker never wraps onto its own line (`white-space: nowrap` on the last word + marker is not needed:
   the label is `auto-phrase`, the marker is glued by `margin-left`, not by a space).

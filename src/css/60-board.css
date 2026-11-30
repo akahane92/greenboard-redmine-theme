@@ -657,6 +657,10 @@
 .controller-issues_panel .gb-card-due.is-today { color: var(--gb-warning-text); font-weight: var(--gb-fw-bold); }
 .controller-issues_panel .gb-card-due.is-overdue { color: var(--gb-danger-fg); font-weight: var(--gb-fw-bold); }
 .controller-issues_panel #content .issue-card .closed .gb-card-due { color: var(--gb-muted); font-weight: var(--gb-fw-normal); }
+/* the clock icon carries the fill colour (>= 3:1 as an icon), so the state does not rely on the text colour alone */
+.controller-issues_panel #content .gb-card-due.is-today .gb-card-due__icon { stroke: var(--gb-warning); }
+.controller-issues_panel #content .gb-card-due.is-overdue .gb-card-due__icon { stroke: var(--gb-danger); }
+.controller-issues_panel #content .issue-card .closed .gb-card-due .gb-card-due__icon { stroke: currentColor; }
 
 /* closed cards */
 .controller-issues_panel #content .issue-card:has(> .closed) { background: var(--gb-surface); }
