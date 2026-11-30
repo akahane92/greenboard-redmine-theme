@@ -65,5 +65,6 @@ class GreenboardFakeRun
   def [](key) = { 'include' => @include }[key.to_s]
   def log(message) = @logs << message
   def progress(_done, _total) = nil
+  def heartbeat = nil
   def destroy = FileUtils.rm_rf(@files_dir)
 end
