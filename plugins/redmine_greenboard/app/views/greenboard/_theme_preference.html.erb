@@ -1,4 +1,5 @@
-<%# ダークモード (issue #4): 自動 / ライト / ダーク, saved with the other preferences %>
+<%# ダークモード (issue #4): 自動 / ライト / ダーク, saved with the other preferences; only offered while Greenboard is the theme (refs #33) %>
+<% if RedmineGreenboard::Hooks.theme_active?(self) %>
 <p>
   <%= label_tag 'pref_gb_theme', l(:gb_theme) %>
   <%= select_tag 'pref[gb_theme]',
@@ -6,3 +7,4 @@
                                     user.pref.gb_theme),
                  id: 'pref_gb_theme' %>
 </p>
+<% end %>

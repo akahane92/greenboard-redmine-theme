@@ -6,8 +6,22 @@ module RedmineGreenboard
 
     # Small JSON payload for the theme JS (status / tracker names, timeline wording),
     # so client-side decorations never hard-code ids or Japanese copy.
+    # Only while Greenboard is the selected theme (refs #33): another theme has no use for the payload, the status
+    # colours or the dark-mode switch, and they would cost a few queries on every page.
     def view_layouts_base_html_head(context = {})
+      return '' unless self.class.theme_active?(context[:hook_caller])
+
       (gb_data_script + gb_theme_script(context)).html_safe
+    end
+
+    THEME_ID = 'greenboard'
+
+    # The theme the page is actually rendered with (ApplicationHelper#current_theme, which other plugins may
+    # override per user / project); without a view, Setting.ui_theme, which holds the theme's directory name
+    # under themes/ (README: themes/greenboard)
+    def self.theme_active?(view = nil)
+      id = view.respond_to?(:current_theme) ? view.current_theme&.id : Setting.ui_theme
+      id.to_s.casecmp?(THEME_ID)
     end
 
     private
