@@ -10,5 +10,17 @@ export default {
     'selector-no-deprecated': null,
     // `clip` is part of the visually-hidden pattern and still needed for older engines.
     'property-no-deprecated': [true, { ignoreProperties: ['clip'] }],
+    // No raw colours in feature CSS: every colour is a token from 00-tokens.css (DESIGN.md §1, §7).
+    // transparent and currentColor stay allowed.
+    'color-no-hex': true,
+    'color-named': 'never',
+    'function-disallowed-list': ['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color'],
   },
+  overrides: [
+    {
+      // the only place where colour values are written
+      files: ['src/css/00-tokens.css'],
+      rules: { 'color-no-hex': null, 'color-named': null, 'function-disallowed-list': null },
+    },
+  ],
 };

@@ -6,7 +6,7 @@
 /* shared pieces used on these pages (same look as lists / board) */
 /* scoped to #content: the header's own avatar (global .gb-avatar[data-av]) must keep its colour
    (activity lists are C-timeline: 15-c-timeline.css) */
-.controller-versions #content .gb-avatar { display: inline-grid; place-items: center; flex: none; border-radius: 50%; color: #fff; font-weight: var(--gb-fw-bold); line-height: 1; user-select: none; }
+.controller-versions #content .gb-avatar { display: inline-grid; place-items: center; flex: none; border-radius: 50%; color: var(--gb-on-accent); font-weight: var(--gb-fw-bold); line-height: 1; user-select: none; }
 
 .controller-versions .gb-tracker,
 .controller-timelog .gb-tracker,
@@ -24,9 +24,9 @@
   line-height: 1;
   white-space: nowrap;
 }
-.controller-versions .gb-tracker, .controller-timelog .gb-tracker { background: var(--gb-tr-x, var(--gb-tr-default)); color: var(--gb-tr-fg, #fff); }
+.controller-versions .gb-tracker, .controller-timelog .gb-tracker { background: var(--gb-tr-x, var(--gb-tr-default)); color: var(--gb-tr-fg, var(--gb-on-accent)); }
 .controller-versions .gb-status { height: 22px; min-width: 64px; padding: 0 10px; font-size: var(--gb-fs-sm); }
-.controller-versions .gb-status { background: var(--gb-st-x, var(--gb-st-6)); color: var(--gb-st-fg, #fff); }
+.controller-versions .gb-status { background: var(--gb-st-x, var(--gb-st-6)); color: var(--gb-st-fg, var(--gb-on-accent)); }
 
 /* prev / next pagination links as secondary sm buttons (activity, gantt) */
 .controller-activities #content > .pagination ul.pages,
@@ -444,9 +444,9 @@
 }
 .controller-versions.action-show #version-summary .time-tracking td a { font-size: var(--gb-fs-lg); }
 .controller-versions.action-show #status_by table td {
-  width: auto !important;
+  width: auto !important; /* beats the inline style="width:130px; text-align:right" */
   padding: 4px 0;
-  text-align: left !important;
+  text-align: left !important; /* ditto */
   vertical-align: middle;
   font-size: 13px;
 }
@@ -592,7 +592,7 @@
   width: 22px;
   border-radius: 50%;
   background: var(--gb-primary-strong);
-  color: #fff;
+  color: var(--gb-on-accent);
   font-weight: var(--gb-fw-bold);
 }
 /* issue chips */
@@ -661,11 +661,11 @@
   border: 0;
   border-radius: var(--gb-radius);
   background: var(--gb-tooltip-bg);
-  color: #fff;
+  color: var(--gb-on-tooltip);
   box-shadow: var(--gb-shadow-md);
 }
-.controller-calendars #content ul.cal .tooltip:hover span.tip a { color: #fff !important; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 2px; } /* core sets #169 !important */
-.controller-calendars #content ul.cal .tooltip:hover span.tip strong { color: #fff; font-weight: var(--gb-fw-bold); }
+.controller-calendars #content ul.cal .tooltip:hover span.tip a { text-decoration: underline; text-decoration-color: var(--gb-tooltip-underline); text-underline-offset: 2px; } /* link colour: 05-core-important.css (core sets #169 !important) */
+.controller-calendars #content ul.cal .tooltip:hover span.tip strong { color: var(--gb-on-tooltip); font-weight: var(--gb-fw-bold); }
 .controller-calendars #content ul.cal .tooltip:hover span.tip .avatar { display: none; }
 /* legend */
 .controller-calendars #content p.legend.cal {
@@ -698,7 +698,7 @@
 .controller-gantts #content table.gantt-table td.gantt_selected_column { border-right: 1px solid var(--gb-border); }
 /* header cells: core writes background:#eee inline */
 .controller-gantts #content .gantt_hdr {
-  border-color: var(--gb-border) !important;
+  border-color: var(--gb-border);
   background: transparent;
   color: var(--gb-text-2);
   font-size: var(--gb-fs-sm);
@@ -731,8 +731,6 @@
 .controller-gantts #content .gantt_subjects div.issue-subject:hover,
 .controller-gantts #content .gantt_subjects div.version-name:hover,
 .controller-gantts #content .gantt_subjects div.project-name:hover { background: var(--gb-primary-softer); }
-.controller-gantts #content .gantt_subjects .context-menu-selection { background: var(--gb-primary-soft) !important; }
-.controller-gantts #content .gantt_subjects .context-menu-selection a { color: var(--gb-link) !important; }
 .controller-gantts #content .gantt_subjects .expander svg { color: var(--gb-text-2); }
 /* the row's own ellipsis only works on inline content: core's inline-flex .icon wrapper would be cut hard */
 .controller-gantts #content .gantt_subjects div > span.icon { display: inline; }
@@ -748,7 +746,7 @@
   line-height: 14px;
   vertical-align: top;
 }
-.controller-gantts #content .gantt_selected_column_content > div { color: var(--gb-text-2); font-size: var(--gb-fs-sm) !important; line-height: 20px; }
+.controller-gantts #content .gantt_selected_column_content > div { color: var(--gb-text-2); font-size: var(--gb-fs-sm); line-height: 20px; }
 /* bars */
 .controller-gantts #content .task { font-size: var(--gb-fs-sm); }
 .controller-gantts #content .task_todo {
@@ -815,11 +813,11 @@
   border: 0;
   border-radius: var(--gb-radius);
   background: var(--gb-tooltip-bg);
-  color: #fff;
+  color: var(--gb-on-tooltip);
   box-shadow: var(--gb-shadow-md);
 }
-.controller-gantts #content .tooltip:hover span.tip a { color: #fff !important; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 2px; } /* core sets #169 !important */
-.controller-gantts #content .tooltip:hover span.tip strong { color: #fff; }
+.controller-gantts #content .tooltip:hover span.tip a { text-decoration: underline; text-decoration-color: var(--gb-tooltip-underline); text-underline-offset: 2px; } /* link colour: 05-core-important.css (core sets #169 !important) */
+.controller-gantts #content .tooltip:hover span.tip strong { color: var(--gb-on-tooltip); }
 .controller-gantts #content .tooltip:hover span.tip .avatar { display: none; }
 /* relation arrows keep core geometry; only tone them down */
 .controller-gantts #content #gantt_draw_area path { stroke-opacity: .7; }
@@ -1061,7 +1059,7 @@
 .controller-timelog.action-report #query_form > p:has(#columns) select {
   height: var(--gb-control-h-sm);
   font-size: 13px;
-  width: auto !important;
+  width: auto !important; /* beats the inline width: 200px of the criteria select */
   min-width: 120px;
 }
 .controller-timelog.action-report #query_form > p:has(#columns) label { font-weight: var(--gb-fw-medium); color: var(--gb-text-2); }
@@ -1075,7 +1073,7 @@
   text-align: left;
 }
 .controller-timelog #time-report th.period,
-.controller-timelog #time-report th.total { text-align: right; width: auto !important; min-width: 96px; }
+.controller-timelog #time-report th.total { text-align: right; width: auto !important; min-width: 96px; } /* beats the inline width:20% */
 .controller-timelog #time-report td { white-space: nowrap; }
 .controller-timelog #time-report td.hours {
   text-align: right;
@@ -1091,6 +1089,9 @@
 }
 .controller-timelog #time-report thead th:first-child { background: var(--gb-surface-2); }
 .controller-timelog #time-report tbody tr { background: var(--gb-surface); }
+/* core keeps the grey total row and its tighter hour columns (redmine layer) */
+.controller-timelog #time-report tbody tr.total { background: revert-layer; }
+table#time-report td.hours, table#time-report th.period, table#time-report th.total { padding-right: revert-layer; }
 .controller-timelog #time-report tr.subtotal td { font-weight: var(--gb-fw-bold); background: var(--gb-surface); }
 .controller-timelog #time-report tr.last-level td { color: var(--gb-text-2); }
 .controller-timelog #time-report tr.last-level td.hours { color: var(--gb-text); }
@@ -1350,7 +1351,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 .controller-timelog .gb-field-error {
   display: block;
   margin: 4px 0 0;
-  font-size: var(--gb-fs-xs, 12px);
+  font-size: var(--gb-fs-xs);
   line-height: 16px;
   color: var(--gb-danger);
   white-space: nowrap; /* the 時間 column is narrow; the message may run into the free space beside it */
@@ -1542,7 +1543,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   line-height: 18px;
 }
 /* 10-global hides the initial on gantt avatars (blank dots): show it, white on the avatar colour */
-.controller-gantts #content .gantt_subjects span[role="img"].avatar.s13.icon-avatar { font-size: 12px; color: #fff; }
+.controller-gantts #content .gantt_subjects span[role="img"].avatar.s13.icon-avatar { font-size: 12px; color: var(--gb-on-accent); }
 
 /* time entries: the user's full name stays readable (R10) — 課題 wraps instead */
 @container (max-width: 860px) {
@@ -1551,7 +1552,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-timelog #content table.time-entries td.user { min-width: 0; }
 
 /* new time entry: the search icon inside 課題 gets the same inset as the text */
-.controller-timelog .box.tabular #time_entry_issue_id { padding-left: 32px !important; background-position: 10px center; } /* beats core `input.autocomplete` !important padding */
+.controller-timelog .box.tabular #time_entry_issue_id { background-position: 10px center; }
 .controller-timelog #content table.time-entries .gb-te-day-avatar { display: none; }
 @container (max-width: 560px) {
   .controller-timelog #content table.time-entries th.user,
@@ -1638,12 +1639,12 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   height: 32px;
   padding: 0 14px 0 10px;
   background: var(--gb-primary-strong);
-  color: #fff;
+  color: var(--gb-on-accent);
   font-weight: var(--gb-fw-bold);
   margin-left: 4px;
 }
-#content > .contextual > a.icon-time-add:hover { background: var(--gb-primary-hover); color: #fff; }
-#content > .contextual > a.icon-time-add .icon-svg { stroke: #fff; }
+#content > .contextual > a.icon-time-add:hover { background: var(--gb-primary-hover); color: var(--gb-on-accent); }
+#content > .contextual > a.icon-time-add .icon-svg { stroke: var(--gb-on-accent); }
 
 /* time report toolbar: 「詳細 [月]」 and 「追加 [項目を追加]」 are pairs (75-project-pages.js), クリア follows */
 /* one gap rule for the whole toolbar (pairs, クリア): 8px between rows, 12px between items */
@@ -1933,7 +1934,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
     right: 0;
     z-index: 2;
     box-sizing: border-box;
-    width: 56px !important;
+    width: 56px !important; /* beats the inline width:20% and `#time-report th.total { width: auto !important }` */
     min-width: 56px;
     max-width: 56px;
     padding-left: 4px;
@@ -1956,8 +1957,8 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 /* gantt on phones: the subject column (160px, 75-project-pages.js) shows avatar + key only — the subject
    is in the row / link title — so the chart gets the rest of the width */
 @media screen and (max-width: 599.98px) {
-  /* core's responsive.css forces 60% with !important; one step above it */
-  html body.controller-gantts #content table.gantt-table td.gantt_subjects_column { width: 160px !important; min-width: 160px; }
+  /* width: 160px is in 05-core-important.css (core's responsive.css forces 60% with !important) */
+  html body.controller-gantts #content table.gantt-table td.gantt_subjects_column { min-width: 160px; }
   .controller-gantts #content .gantt_subjects .issue-subject > span { font-size: 0; }
   .controller-gantts #content .gantt_subjects .issue-subject > span > a.issue { font-size: 13px; }
   .controller-gantts #content .gantt_subjects :is(.project-name, .version-name) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1984,3 +1985,7 @@ html body.controller-versions #content table.related-issues td.gb-rel__status .g
   /* …and uses the chip's full inner width (under the start / end icon too): 2 × ~7 characters */
   .controller-calendars #content ul.cal div.issue:has(> svg) > .gb-cal-chip__subject { grid-column: 1 / -1; }
 }
+
+/* gantt toolbar: core's compact zoom links and the narrow months field (redmine layer) stay */
+#query_form_with_buttons > p.contextual { font-size: revert-layer; }
+input#months { width: revert-layer; }

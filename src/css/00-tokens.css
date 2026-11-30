@@ -50,6 +50,41 @@
   --gb-overlay: rgba(20, 30, 27, .45);
   --gb-tooltip-bg: #2f3a37;
 
+  --gb-on-accent: #fff;  /* text / icons on a filled colour: primary & danger buttons, avatars, pills */
+  --gb-on-tooltip: var(--gb-on-accent); /* text on --gb-tooltip-bg */
+  --gb-tooltip-underline: color-mix(in srgb, var(--gb-on-tooltip) 50%, transparent);
+  --gb-selection: color-mix(in srgb, var(--gb-primary) 25%, transparent); /* ::selection */
+  --gb-toast-hover: color-mix(in srgb, var(--gb-success-text) 8%, transparent);
+
+  /* ---- dark navigation (left nav, top-bar brand, phone drawer) ---- */
+  --gb-nav-text-active: #fff;         /* hovered / current item text */
+  --gb-nav-text-muted: color-mix(in srgb, var(--gb-nav-text) 62%, transparent); /* section labels */
+  --gb-nav-hover-subtle: rgba(255, 255, 255, .04); /* project row hover */
+  --gb-nav-hover-bg: rgba(255, 255, 255, .06);     /* item hover */
+  --gb-nav-divider: rgba(255, 255, 255, .08);
+  --gb-nav-fill: rgba(255, 255, 255, .12);         /* drawer search field, tree frame */
+  --gb-nav-scrollbar: rgba(255, 255, 255, .2);
+
+  /* ---- shadow colours (composed into box-shadow / gradient fades) ---- */
+  --gb-shadow-color-edge: rgba(0, 0, 0, .12);      /* sticky list column, editor toolbar fade */
+  --gb-shadow-color-raised: rgba(0, 0, 0, .06);
+  --gb-shadow-color-sheet: rgba(20, 30, 27, .18);  /* bottom sheet on phones */
+  --gb-mask: #000;                                 /* mask-image gradients: only the alpha counts */
+
+  /* ---- diff / search highlight ---- */
+  --gb-diff-del-line: color-mix(in srgb, var(--gb-danger-text) 50%, transparent);
+
+  /* print: always black on white paper */
+  --gb-print-paper: #fff;
+  --gb-print-ink: #000;
+  --gb-print-ink-2: #444;          /* metadata lines, quotes, the project kicker */
+  --gb-print-ink-3: #333;          /* attribute labels */
+  --gb-print-rule: #999;           /* table and section rules */
+  --gb-print-rule-light: #ccc;     /* row rules, code frames */
+  --gb-print-rule-strong: #666;    /* outlined tracker / status labels */
+  --gb-print-rule-header: #bbb;    /* line under the project kicker */
+  --gb-print-label-bg: #f2f2f2;    /* attribute label cells */
+
   /* ---- tracker badges (tracker id of the Japanese default data) ---- */
   --gb-tr-1: #c74b46; /* バグ */
   --gb-tr-2: #5e8000; /* 機能 */

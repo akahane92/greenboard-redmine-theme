@@ -179,7 +179,7 @@
       n = next;
     }
     if (group.childNodes.length) container.insertBefore(group, n || null);
-    // print: the absolute time (the link's title) after 「1日前に更新」, before a trailing 「・」 (97-print.css)
+    // print: the absolute time (the link's title) after 「1日前に更新」, before a trailing 「・」 (98-print.css)
     group.querySelectorAll('.gb-when').forEach(function (w) {
       var a = w.querySelector('a[title]');
       if (!a) return;

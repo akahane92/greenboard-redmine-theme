@@ -264,7 +264,7 @@ body:has(#admin-menu) #content fieldset:has(> label.floating),
 body.controller-projects.action-settings #content fieldset:has(> label.floating) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 8px 0; /* label.floating carries global margin-right:16px (!important) → that is the column gap */
+  gap: 8px 0; /* label.floating carries global margin-right:16px → that is the column gap */
 }
 /* a floated legend is not the "rendered legend": it becomes an ordinary grid item spanning the row */
 body:has(#admin-menu) #content fieldset:has(> label.floating) > legend,
@@ -279,7 +279,6 @@ body.controller-projects.action-settings #content label.floating {
   float: none;
   width: auto;
   min-height: 36px;
-  margin: 0;
   padding: 6px 12px;
   box-sizing: border-box;
   border: 1px solid var(--gb-border);
@@ -411,7 +410,7 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.block) 
 body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.block) > :not(label):not(input) { grid-column: 2 / -1; }
 body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > label.block:not(:first-child) {
   display: flex;
-  min-height: 32px; /* global gives these labels margin-right:16px (!important) — it acts as the column gap */
+  min-height: 32px; /* global gives these labels margin-right:16px — it acts as the column gap */
 }
 body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > label.block input { margin: 0; }
 /* the column chooser (settings > projects / issue tracking lists) sits in the control column */
@@ -515,7 +514,7 @@ body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-
   padding: 0 14px 0 10px;
   border-radius: var(--gb-radius-sm);
   background: var(--gb-primary-strong);
-  color: #fff;
+  color: var(--gb-on-accent);
   font-size: 13px;
   font-weight: var(--gb-fw-bold);
   text-decoration: none;
@@ -525,7 +524,7 @@ body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-
 body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-add) > a.icon-add:hover { background: var(--gb-primary-hover); }
 body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-add) > a.icon-add:focus-visible { outline: none; box-shadow: var(--gb-focus); }
 body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-add) > a.icon-add svg { width: 16px; height: 16px; }
-body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-add) > a.icon-add svg use { stroke: #fff; }
+body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-add) > a.icon-add svg use { stroke: var(--gb-on-accent); }
 body.controller-projects.action-settings #content .tab-content > table,
 body.controller-projects.action-settings #content .tab-content > form,
 body.controller-projects.action-settings #content .tab-content > .table-list,
@@ -1372,16 +1371,16 @@ body.controller-settings #content .tabs .tabs-buttons { display: none; }
   body.controller-settings #content .tabs ul > li > a,
   body.controller-settings #content .tabs ul > li > a:is(:link, :visited) { padding-left: 6px; padding-right: 6px; font-size: 13px; }
   body.controller-settings #content .tabs ul.gb-tabs-more-right {
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    -webkit-mask-image: linear-gradient(to right, var(--gb-mask) calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, var(--gb-mask) calc(100% - 28px), transparent);
   }
   body.controller-settings #content .tabs ul.gb-tabs-more-left {
-    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);
-    mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);
+    -webkit-mask-image: linear-gradient(to left, var(--gb-mask) calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to left, var(--gb-mask) calc(100% - 28px), transparent);
   }
   body.controller-settings #content .tabs ul.gb-tabs-more-left.gb-tabs-more-right {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
-    mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, var(--gb-mask) 28px, var(--gb-mask) calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, transparent, var(--gb-mask) 28px, var(--gb-mask) calc(100% - 28px), transparent);
   }
 }
 
@@ -1471,7 +1470,7 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.inline 
   align-items: center;
   gap: 6px;
   min-height: 32px;
-  margin: 0 !important; /* beats core `.tabular label.inline { margin-left: 5px !important }` and the global 16px gutter */
+  margin: 0;
   white-space: nowrap;
 }
 body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.inline > input[type=checkbox]) > label.inline input { margin: 0; }
@@ -1499,7 +1498,7 @@ body:has(#admin-menu) #content .splitcontent :is(.tabular, fieldset.box) p:has(>
 body:has(#admin-menu) #content .splitcontent :is(.tabular, fieldset.box) p > label.block:not(:first-child),
 body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > label.block:not(:first-child) {
   min-height: 28px;
-  margin: 0 !important; /* beats the global label.block 16px right gutter (!important); the grid gap spaces columns */
+  margin: 0; /* the grid gap spaces columns, not the global label.block 16px right gutter */
   padding: 0;
   gap: 8px;
 }
@@ -1973,10 +1972,10 @@ body:has(#admin-menu) #content .tab-content > p:has(> a.icon-add:only-child) > a
   padding: 0 14px 0 10px;
   border: 0;
   background: var(--gb-primary-strong);
-  color: #fff;
+  color: var(--gb-on-accent);
 }
-body:has(#admin-menu) #content .tab-content > p:has(> a.icon-add:only-child) > a.icon-add:hover { background: var(--gb-primary-hover); color: #fff; }
-body:has(#admin-menu) #content .tab-content > p:has(> a.icon-add:only-child) > a.icon-add svg use { stroke: #fff; }
+body:has(#admin-menu) #content .tab-content > p:has(> a.icon-add:only-child) > a.icon-add:hover { background: var(--gb-primary-hover); color: var(--gb-on-accent); }
+body:has(#admin-menu) #content .tab-content > p:has(> a.icon-add:only-child) > a.icon-add svg use { stroke: var(--gb-on-accent); }
 body:has(#admin-menu) #content table.list.memberships td.roles { width: 40%; }
 
 /* --- R3.12 Project settings: module / tracker tiles end on the form's right edge (the global 16px
@@ -2130,8 +2129,8 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > em.info {
     min-height: 0;
     overflow: visible;
   }
-  body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) thead tr:first-child :is(th, td) { top: var(--gb-topbar-h, 52px); }
-  body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) thead tr:nth-child(2) :is(th, td) { top: calc(var(--gb-topbar-h, 52px) + 37px); }
+  body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) thead tr:first-child :is(th, td) { top: var(--gb-topbar-h); }
+  body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) thead tr:nth-child(2) :is(th, td) { top: calc(var(--gb-topbar-h) + 37px); }
   /* the box border is rounded; its visible header corners follow it */
   body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) thead tr:first-child > :first-child { border-top-left-radius: calc(var(--gb-radius) - 1px); }
   body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) thead tr:first-child > :last-child { border-top-right-radius: calc(var(--gb-radius) - 1px); }
@@ -2664,7 +2663,7 @@ body.controller-settings:has(#admin-menu) #content p > #common_mark_info > label
   gap: 8px;
   width: auto;
   min-height: 24px;
-  margin: 0 !important; /* beats the global label.block 16px gutter (also !important) */
+  margin: 0; /* not the global label.block 16px gutter */
   padding: 0;
   font-size: var(--gb-fs-md);
   font-weight: var(--gb-fw-normal);
