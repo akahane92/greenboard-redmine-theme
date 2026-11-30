@@ -356,7 +356,7 @@ input[type=search], input[type=url], input[type=tel], input[type=time], input:no
   line-height: var(--gb-lh-tight);
   color: var(--gb-text);
   background-color: var(--gb-surface);
-  border: 1px solid var(--gb-border-strong);
+  border: 1px solid var(--gb-input-border);
   border-radius: var(--gb-radius-sm);
   box-sizing: border-box;
   vertical-align: middle;
@@ -386,7 +386,7 @@ select[multiple] option, select[size]:not([size="1"]) option { padding: 4px 8px;
 input::placeholder, textarea::placeholder { color: var(--gb-muted); opacity: 1; }
 input[type=text]:hover, input[type=password]:hover, input[type=email]:hover, input[type=number]:hover, input[type=date]:hover,
 input[type=search]:hover, input[type=url]:hover, input[type=tel]:hover, input:not([type]):hover, select:hover, textarea:hover {
-  border-color: var(--gb-border-hover);
+  border-color: var(--gb-input-border-hover);
 }
 input[type=text]:focus, input[type=text]:active, input[type=password]:focus, input[type=password]:active,
 input[type=email]:focus, input[type=number]:focus, input[type=number]:active, input[type=date]:focus, input[type=date]:active,
