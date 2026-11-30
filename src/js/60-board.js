@@ -204,6 +204,8 @@
       num.className = 'gb-issue-key__num';
       num.textContent = key.slice(dash > 0 ? dash : 0);
       link.appendChild(num);
+      link.style.setProperty('--gb-key-min', num.textContent.length);
+      link.title = key; // the project part may end in "…" in a narrow column
       link.setAttribute('aria-label', tracker + ' ' + key);
       link.classList.add('gb-issue-key');
       header.insertBefore(pill, link);

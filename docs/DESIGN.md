@@ -652,7 +652,7 @@ Already the closest to target; align with tokens.
   `＋` icon button right (every column, not only the first, if the plugin allows). Column min-height 160px;
   **columns stretch to equal height** (no ragged bottoms).
 - Card: white, 1px `--gb-border`, radius 8px, padding `10px 12px`, shadow none (hover `--gb-shadow` + border
-  `--gb-primary-border`), gap 8px. Line 1: tracker badge + key (12px) + `…` icon button right. Line 2: subject 14px/500,
+  `--gb-primary-border`), gap 8px. Line 1: tracker badge + key (12px) + `…` icon button right; in a narrow column the key's project part is cut first, never the badge or the number (§6.7). Line 2: subject 14px/500,
   max 3 lines. Line 3: 20px assignee avatar (round, §2.9; unassigned = dashed empty circle) + due date 12px
   (red when overdue, with calendar icon) right-aligned + priority arrow when not 通常. Closed cards: 70% opacity, key line-through.
 - Drag: dragged card `--gb-shadow-md` + 2° rotation max; drop placeholder = dashed `--gb-primary-border` box with
@@ -1128,6 +1128,7 @@ Subjects wrap by §6.1 and are cut only by a line clamp; the full subject is alw
 | Gantt subject column | **single line with ellipsis** (the chart rows are fixed-height). Column width `clamp(280px, 34%, 420px)` of the gantt table: at 1273px with the sidebar open it shows key + at least 12 full-width characters of every subject |
 | Page / detail titles (issue subject `h3`, wiki / news / document title) | never clamped |
 | Project name in cards / jump menu, user names in table cells, sidebar links | single line with ellipsis |
+| Board card line 1 (tracker badge + issue key, §3.4) | the key gives way first: its **project part** ends in 「…」 while the **number never shrinks**; the full key is in the link's `title`. The tracker badge keeps its whole text (≤ 45% of the line, ellipsis only beyond that) and shrinks only when a card is too narrow even for the number; the hover buttons never shrink (#35) |
 
 - Single-line ellipsis on an issue subject exists only in the gantt column. No container query or media query
   changes a clamp number (the clamp is the same at every width for a given context).

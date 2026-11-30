@@ -426,10 +426,12 @@
 }
 .controller-issues_panel #content .issue-card .card-content > .header::after { content: none; }
 .controller-issues_panel #content .issue-card .card-content > .header a.gb-issue-key {
-  /* the key is the line's only shrinkable item: its project part ends in "…", the number always shows (refs #35) */
+  /* the key gives way first (refs #35): its project part ends in "…" while the number keeps its width
+     (--gb-key-min = the number's length, set by 60-board.js; tabular digits are 1ch wide). Only a card too narrow even
+     for that squeezes the tracker pill; the buttons never shrink, so the line never overflows the card. */
   display: inline-flex;
-  flex: 0 1 auto;
-  min-width: 0;
+  flex: 0 1000 auto;
+  min-width: calc(var(--gb-key-min, 0) * 1ch);
   color: var(--gb-link);
   font-size: 12px;
   font-weight: var(--gb-fw-medium);
@@ -450,6 +452,7 @@
 }
 .controller-issues_panel #content .issue-card .card-content > .header .js-contextmenu {
   order: 3;
+  flex: none;
   float: none;
   display: inline-flex;
   align-items: center;
@@ -559,8 +562,9 @@
   font-weight: var(--gb-fw-bold);
   line-height: 1;
   white-space: nowrap;
-  flex: none; /* never squeezed by the key or the card buttons (refs #35); only a very long name ends in "…" */
-  max-width: 50%;
+  flex: 0 1 auto; /* shrinks only after the key is down to its number (refs #35); a long name ends in "…" */
+  min-width: 0;
+  max-width: 45%;
   overflow: hidden;
   text-overflow: ellipsis;
 }
