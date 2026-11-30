@@ -94,7 +94,7 @@ body:has(#sidebar #admin-menu) #sidebar h3:not(:first-of-type) { margin-top: 16p
 /* core forces a white stroke on selected sidebar icons (with !important on the svg);
    the <use> child carries its own stroke, so it wins without !important */
 #sidebar #admin-menu ul li a.selected svg.icon-svg use { stroke: var(--gb-link); }
-#sidebar #admin-menu ul li a:focus-visible { outline: none; box-shadow: var(--gb-focus); }
+#sidebar #admin-menu ul li a:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 
 /* =====================================================================
    2. /admin index — grid of link cards
@@ -522,7 +522,7 @@ body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-
   transition: background-color var(--gb-dur-1) var(--gb-ease);
 }
 body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-add) > a.icon-add:hover { background: var(--gb-primary-hover); }
-body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-add) > a.icon-add:focus-visible { outline: none; box-shadow: var(--gb-focus); }
+body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-add) > a.icon-add:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-add) > a.icon-add svg { width: 16px; height: 16px; }
 body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-add) > a.icon-add svg use { stroke: var(--gb-on-accent); }
 body.controller-projects.action-settings #content .tab-content > table,

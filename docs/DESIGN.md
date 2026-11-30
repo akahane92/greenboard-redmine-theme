@@ -141,8 +141,11 @@ Overdue dates: `--gb-danger` + bold. Never use background colour on whole issue 
 - Vertical rhythm inside a card: 16px between blocks, 8px between a label and its field, 20px between form rows.
 - Motion: colour/border/shadow transitions `--gb-dur-1`; panel open/close `--gb-dur-2`. Respect `prefers-reduced-motion`
   (no transitions). No bouncing, no parallax.
-- Focus: every interactive element shows `outline: none; border-color: var(--gb-primary); box-shadow: var(--gb-focus)`
-  on `:focus-visible`. Never remove focus without replacing it.
+- Focus: text fields, selects and textareas show `border-color: var(--gb-primary); box-shadow: var(--gb-focus)` (soft halo).
+  Everything else (links, buttons, tabs, icon buttons, toggles) shows the solid ring `box-shadow: var(--gb-focus-ring)`
+  (`--gb-focus-ring-inset` where an outer ring would be clipped) on `:focus-visible`. The ring colour `--gb-focus-color`
+  keeps 3:1 against the surfaces (WCAG 1.4.11): light `--gb-primary-dark`, dark `--gb-primary`; on the dark nav it is
+  `--gb-nav-focus-color` with a `--gb-nav-bg` gap. Never remove focus without replacing it.
 
 ---
 

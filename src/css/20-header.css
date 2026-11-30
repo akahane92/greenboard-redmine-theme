@@ -185,7 +185,7 @@ html.gb-header-ready #project-jump.drdn { width: auto; max-width: 200px; display
 }
 #project-jump.drdn .drdn-trigger:hover { border-color: var(--gb-primary); background-color: var(--gb-surface-2); }
 #project-jump.drdn.expanded .drdn-trigger { border-color: var(--gb-primary); box-shadow: var(--gb-focus); background-image: var(--gb-chevron-down); }
-#project-jump.drdn .drdn-trigger:focus-visible { outline: none; border-color: var(--gb-primary); box-shadow: var(--gb-focus); }
+#project-jump.drdn .drdn-trigger:focus-visible { outline: none; border-color: var(--gb-primary); box-shadow: var(--gb-focus-ring); }
 #project-jump .drdn-content { width: 300px; right: 0; left: auto; top: calc(100% + 6px); }
 /* the jump menu's own search field: core svg icon only (the header search pill rule must not leak in) */
 html.gb-header-ready #quick-search #project-jump input#projects-quick-search,

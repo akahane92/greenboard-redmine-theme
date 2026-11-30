@@ -289,7 +289,7 @@
   background: none;
 }
 .controller-issues_panel #content table.issues-panel tr.group .expander:hover { background: var(--gb-surface-3); color: var(--gb-text); }
-.controller-issues_panel #content table.issues-panel tr.group .expander:focus-visible { outline: none; box-shadow: var(--gb-focus); }
+.controller-issues_panel #content table.issues-panel tr.group .expander:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 .controller-issues_panel #content table.issues-panel tr.group .expander svg { width: 16px; height: 16px; margin: 0; }
 .controller-issues_panel #content table.issues-panel tr.group .name {
   display: inline-flex;
@@ -458,7 +458,7 @@
 .controller-issues_panel #content .issue-card:focus-within .card-content > .header .js-contextmenu,
 .controller-issues_panel #content .issue-card .context-menu-selection .card-content > .header .js-contextmenu { opacity: 1; }
 .controller-issues_panel #content .issue-card .card-content > .header .js-contextmenu:hover { background: var(--gb-surface-3); color: var(--gb-text); --gb-sel-link: var(--gb-text); }
-.controller-issues_panel #content .issue-card .card-content > .header .js-contextmenu:focus-visible { outline: none; opacity: 1; box-shadow: var(--gb-focus); }
+.controller-issues_panel #content .issue-card .card-content > .header .js-contextmenu:focus-visible { outline: none; opacity: 1; box-shadow: var(--gb-focus-ring); }
 @media (hover: none) {
   .controller-issues_panel #content .issue-card .card-content > .header .js-contextmenu { opacity: 1; }
 }
@@ -492,7 +492,7 @@
 .controller-issues_panel #content .issue-card .card-content > .header .gb-card-move[aria-expanded="true"] { opacity: 1; }
 .controller-issues_panel #content .issue-card .card-content > .header .gb-card-move:hover,
 .controller-issues_panel #content .issue-card .card-content > .header .gb-card-move[aria-expanded="true"] { background: var(--gb-surface-3); color: var(--gb-text); }
-.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move:focus-visible { outline: none; opacity: 1; box-shadow: var(--gb-focus); }
+.controller-issues_panel #content .issue-card .card-content > .header .gb-card-move:focus-visible { outline: none; opacity: 1; box-shadow: var(--gb-focus-ring); }
 @media (hover: none) {
   .controller-issues_panel #content .issue-card .card-content > .header .gb-card-move { opacity: 1; }
 }
@@ -789,7 +789,7 @@
   background: transparent;
 }
 .controller-issues_panel .ui-dialog:has(#new-issue-card-modal) .ui-dialog-titlebar-close:hover { background: var(--gb-surface-3); }
-.controller-issues_panel .ui-dialog:has(#new-issue-card-modal) .ui-dialog-titlebar-close:focus-visible { outline: none; box-shadow: var(--gb-focus); }
+.controller-issues_panel .ui-dialog:has(#new-issue-card-modal) .ui-dialog-titlebar-close:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 
 .controller-issues_panel #new-issue-card-modal {
   box-sizing: border-box;

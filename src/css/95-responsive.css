@@ -890,7 +890,7 @@
       color: transparent;
       font-size: 0;
     }
-    html body.controller-issues.action-index #content table.list.issues td.assigned_to .gb-user-chip > a.user:focus-visible { box-shadow: var(--gb-focus); }
+    html body.controller-issues.action-index #content table.list.issues td.assigned_to .gb-user-chip > a.user:focus-visible { box-shadow: var(--gb-focus-ring); }
     /* priority: a 32px column holding the arrow, centred on the row like the pills and the key */
     html body.controller-issues.action-index #content table.list.issues :is(th, td).priority {
       width: 28px;

@@ -143,7 +143,7 @@ body.controller-issues.action-show div.issue > .next-prev-links .gb-np-btn {
   text-decoration: none;
 }
 body.controller-issues.action-show div.issue > .next-prev-links a.gb-np-btn:hover { background: var(--gb-surface-2); border-color: var(--gb-border-strong); color: var(--gb-text); }
-body.controller-issues.action-show div.issue > .next-prev-links a.gb-np-btn:focus-visible { outline: none; box-shadow: var(--gb-focus); }
+body.controller-issues.action-show div.issue > .next-prev-links a.gb-np-btn:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 body.controller-issues.action-show div.issue > .next-prev-links .gb-np-btn svg { width: 16px; height: 16px; stroke: currentColor; }
 body.controller-issues.action-show div.issue > .next-prev-links .gb-np-btn.is-disabled { color: var(--gb-disabled); background: transparent; border-color: var(--gb-surface-3); cursor: default; }
 body.controller-issues.action-show div.issue > .next-prev-links .gb-np-label {
@@ -594,7 +594,7 @@ body.controller-issues.action-show #relations { container-type: inline-size; }
     color: transparent;
     font-size: 0;
   }
-  body.controller-issues.action-show :is(#issue_tree, #relations) td.assigned_to .gb-user-chip > a.user:focus-visible { box-shadow: var(--gb-focus); }
+  body.controller-issues.action-show :is(#issue_tree, #relations) td.assigned_to .gb-user-chip > a.user:focus-visible { box-shadow: var(--gb-focus-ring); }
   body.controller-issues.action-show #issue_tree table.list.issues > tbody > tr > td.due_date,
   body.controller-issues.action-show #relations table.list.issues > tbody > tr > td.due_date { width: 104px; padding-left: 8px; padding-right: 8px; text-overflow: clip; }
   body.controller-issues.action-show #issue_tree table.list.issues > tbody > tr > td.assigned_to,

@@ -3,6 +3,12 @@
    owner: global-shell
    ========================================================================== */
 
+/* focus rings on the dark nav (desktop nav and the phone drawer) use the bright green */
+#main-menu, .flyout-menu {
+  --gb-focus-ring: 0 0 0 2px var(--gb-nav-bg), 0 0 0 4px var(--gb-nav-focus-color);
+  --gb-focus-ring-inset: inset 0 0 0 2px var(--gb-nav-focus-color);
+}
+
 /* ---------- left project nav (desktop) ---------- */
 @media screen and (min-width: 900px) {
   :root { --gb-nav-w: var(--gb-sidebar-w); }
@@ -126,10 +132,10 @@
   #main-menu > ul > li > a.selected:focus-visible,
   #main-menu > ul > li > a.new-object:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px var(--gb-nav-bg), 0 0 0 4px var(--gb-primary);
+    box-shadow: var(--gb-focus-ring);
   }
   #main-menu a.gb-nav-project:focus-visible,
-  #main-menu button.gb-nav-toggle:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--gb-primary); }
+  #main-menu button.gb-nav-toggle:focus-visible { outline: none; box-shadow: var(--gb-focus-ring-inset); }
 
   /* "追加" (new object) is a green button */
   #main-menu > ul > li > a.new-object,
