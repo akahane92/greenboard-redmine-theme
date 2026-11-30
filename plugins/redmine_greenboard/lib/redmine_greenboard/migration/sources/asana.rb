@@ -108,6 +108,7 @@ module RedmineGreenboard
           return if @seen[task['gid']]
 
           @seen[task['gid']] = true
+          @run.heartbeat
           out << [task, parent_gid]
           return unless task['num_subtasks'].to_i.positive?
 
