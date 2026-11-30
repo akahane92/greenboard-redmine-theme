@@ -1,0 +1,53 @@
+/* Greenboard — the only answers to Redmine core's own !important declarations (DESIGN.md §7).
+   Built into the cascade layer "gb-core-important", declared BEFORE the "redmine" layer. For !important
+   declarations the layer order is reversed, so an !important here beats core's !important, which no later
+   theme layer can do. For normal declarations this layer is the weakest of all: put nothing but the
+   !important declarations listed here, each next to the core rule it answers. Everything else about these
+   elements stays in its owner's file without !important. */
+
+/* core: `.tabular label.inline { margin-left: 5px !important }` — the theme spaces labels with margin-right / gap */
+.tabular label.inline { margin-left: 0 !important; }
+
+/* core: `.drdn-content .quick-search input.autocomplete { padding-inline-start: 24px !important }` and
+   `input.autocomplete { padding-left: 20px !important }` — the theme insets text past its own search icon */
+.drdn-content .autocomplete, .drdn-content .quick-search input.autocomplete,
+html.gb-header-ready #quick-search #project-jump input#projects-quick-search,
+.controller-timelog .box.tabular #time_entry_issue_id,
+#new-watcher-form #user_search { padding-left: 32px !important; }
+
+/* core context_menu.css: `.context-menu-selection { background-color: #507AAA !important; color: #f8f8f8 !important }`,
+   the same on :hover and in the gantt, white links and a white icon stroke (all !important). An !important here beats
+   every one of them whatever its specificity, so one declaration per property answers them all. Selected rows and
+   cards stay soft green; a page that wants other colours sets these custom properties with a normal declaration in
+   its own file: --gb-sel-bg, --gb-sel-fg (the selected element), --gb-sel-link (its links), --gb-sel-icon (icon stroke). */
+.context-menu-selection {
+  background-color: var(--gb-sel-bg, var(--gb-primary-soft)) !important;
+  color: var(--gb-sel-fg, var(--gb-text)) !important;
+}
+.context-menu-selection a { color: var(--gb-sel-link, var(--gb-link)) !important; }
+.context-menu-selection svg.icon-svg { stroke: var(--gb-sel-icon, var(--gb-text-2)) !important; }
+
+/* core: `#project-jump .drdn-items > * { color: #555 !important }` */
+#project-jump .drdn-items > *, #project-jump .drdn-items > a { color: var(--gb-text) !important; }
+#project-jump .drdn-items.all-projects > a { color: var(--gb-link) !important; }
+
+/* core: `#sidebar a.selected svg.icon-svg { stroke: #fff !important }` */
+/* --gb-sidebar-sel-icon: set by 97-forced-colors.css, where the selected item is a Highlight fill */
+#sidebar a.selected svg.icon-svg { stroke: var(--gb-sidebar-sel-icon, var(--gb-link)) !important; }
+
+/* core: `.tabular input.filename { max-width: 75% !important }` */
+#issue-form .attachments_fields input.filename,
+.controller-wiki .attachments_fields input.filename { max-width: 45% !important; }
+#update.gb-compact .attachments_fields input.filename { max-width: 200px !important; }
+
+/* core: `a.wiki-anchor:hover { color: #aaa !important }` */
+a.wiki-anchor:hover { color: var(--gb-text) !important; }
+
+/* core: `.tooltip span.tip a { color: #169 !important }` — tooltips are dark cards in the theme */
+.controller-calendars #content ul.cal .tooltip:hover span.tip a,
+.controller-gantts #content .tooltip:hover span.tip a { color: var(--gb-on-tooltip) !important; }
+
+/* core responsive.css: the gantt subject column is forced to 60% (!important) on phones */
+@media screen and (max-width: 599.98px) {
+  html body.controller-gantts #content table.gantt-table td.gantt_subjects_column { width: 160px !important; }
+}

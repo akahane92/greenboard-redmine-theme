@@ -72,7 +72,7 @@
       if (!a.getAttribute('aria-label')) a.setAttribute('aria-label', T.anchor);
       if (!a.title) a.title = T.anchor;
     });
-    // print: external links get " (URL)" after them (97-print.css); a bare autolink already shows its URL
+    // print: external links get " (URL)" after them (98-print.css); a bare autolink already shows its URL
     root.querySelectorAll('div.wiki a.external[href^="http"]').forEach(function (a) {
       if (!once(a, 'url')) return;
       var norm = function (s) { return String(s || '').trim().replace(/^https?:\/\//i, '').replace(/\/$/, '').toLowerCase(); };
@@ -164,7 +164,7 @@
         cur = next;
       }
       p.insertBefore(phrase, hist || null);
-      // print: absolute time after 「1日前に更新」 (97-print.css)
+      // print: absolute time after 「1日前に更新」 (98-print.css)
       if (timeLink.title) phrase.appendChild(el('span', 'gb-when-abs', '（' + timeLink.title + '）'));
     }
   }

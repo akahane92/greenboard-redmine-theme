@@ -244,7 +244,7 @@ table.list.issues > tbody > tr.group > td.buttons { background: var(--gb-surface
 .autoscroll.gb-hscroll > table.list.issues > thead > tr > th.buttons,
 .autoscroll.gb-hscroll > table.list.issues > tbody > tr > td.buttons {
   border-left: 1px solid var(--gb-border);
-  box-shadow: -8px 0 8px -8px rgba(0, 0, 0, .12);
+  box-shadow: -8px 0 8px -8px var(--gb-shadow-color-edge);
 }
 .autoscroll.gb-hscroll.gb-hscroll-end > table.list.issues > thead > tr > th.buttons,
 .autoscroll.gb-hscroll.gb-hscroll-end > table.list.issues > tbody > tr > td.buttons { box-shadow: none; }
@@ -339,19 +339,18 @@ body.controller-issues p.query-totals > span {
 }
 body.controller-issues p.query-totals .value { color: var(--gb-text); font-weight: var(--gb-fw-bold); font-variant-numeric: tabular-nums; }
 
-/* ---------- 4. selected rows: core's context_menu.css loads after the theme and forces
-   white-on-blue with !important at the same specificity as the generic rule, so the issue
-   table needs a more specific override (DESIGN §2.5). ---------- */
-table.list.issues tr.issue.context-menu-selection,
-table.list.issues tr.issue.context-menu-selection:hover { background-color: var(--gb-primary-soft) !important; color: var(--gb-text) !important; }
-table.list.issues tr.issue.context-menu-selection td a,
-table.list.issues tr.issue.context-menu-selection td a:hover { color: var(--gb-text) !important; }
-table.list.issues tr.issue.context-menu-selection td a.gb-issue-key { color: var(--gb-link) !important; }
-table.list.issues tr.issue.context-menu-selection td.id a.gb-issue-key { color: var(--gb-link) !important; }
-table.list.issues tr.issue.closed.context-menu-selection td.id a { color: var(--gb-muted) !important; }
-table.list.issues tr.issue.context-menu-selection svg.icon-svg { stroke: var(--gb-text-2) !important; }
+/* ---------- 4. selected rows (DESIGN §2.5): core's context_menu.css forces white-on-blue with !important;
+   the colour answers live in 05-core-important.css ---------- */
+/* (the selected row's colours are in 05-core-important.css) */
 table.list.issues tr.issue.context-menu-selection > td { border-bottom-color: var(--gb-primary-border); }
 table.list.issues > tbody > tr.issue.context-menu-selection > td.buttons { background: var(--gb-primary-soft); }
+/* selected rows (05-core-important.css answers core's white-on-blue): subject and other links stay text-coloured,
+   the issue key stays green, a closed issue's key stays muted */
+.context-menu-selection td.subject a, .context-menu-selection td.name a { --gb-sel-link: var(--gb-text); }
+table.list.issues tr.issue.context-menu-selection td { --gb-sel-link: var(--gb-text); }
+table.list.issues tr.issue.context-menu-selection td a.gb-issue-key { --gb-sel-link: var(--gb-link); }
+table.list.issues tr.issue.context-menu-selection td.id a.gb-issue-key { --gb-sel-link: var(--gb-link); }
+table.list.issues tr.issue.closed.context-menu-selection td.id a { --gb-sel-link: var(--gb-muted); }
 
 /* ---------- 5. issues report ---------- */
 /* one grid for both core columns: cards pair up row by row (トラッカー | バージョン, 優先度 | カテゴリ, 担当者 | 作成者)

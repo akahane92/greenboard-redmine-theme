@@ -160,7 +160,7 @@ div.wiki h2 > a.wiki-anchor { top: calc(50% - 3px); }
 div.wiki-page .gb-wiki-has-sedit > a.wiki-anchor { right: 32px; }
 :is(h1, h2, h3, h4, h5, h6):is(:hover, :focus-within) > a.wiki-anchor,
 a.wiki-anchor:focus-visible { opacity: 1; }
-a.wiki-anchor:hover { background: var(--gb-surface-3); color: var(--gb-text) !important; }
+a.wiki-anchor:hover { background: var(--gb-surface-3); }
 @media (hover: none) {
   a.wiki-anchor { opacity: .6; }
 }
@@ -525,15 +525,15 @@ div.wiki div.flash, div.wiki .warning { font-size: var(--gb-fs-md); }
   padding: 0 14px 0 12px;
   border-radius: var(--gb-radius-sm);
   background: var(--gb-primary-strong);
-  color: #fff;
+  color: var(--gb-on-accent);
   font-size: 13px;
   font-weight: var(--gb-fw-bold);
   text-decoration: none;
   order: -1;
 }
-.controller-wiki.action-show #content > .contextual > a.icon-edit:hover { background: var(--gb-primary-hover); color: #fff; }
+.controller-wiki.action-show #content > .contextual > a.icon-edit:hover { background: var(--gb-primary-hover); color: var(--gb-on-accent); }
 .controller-wiki.action-show #content > .contextual > a.icon-edit .icon-svg,
-.controller-wiki.action-show #content > .contextual > a.icon-edit:hover .icon-svg { stroke: #fff; width: 16px; height: 16px; }
+.controller-wiki.action-show #content > .contextual > a.icon-edit:hover .icon-svg { stroke: var(--gb-on-accent); width: 16px; height: 16px; }
 
 /* section edit pencils: moved into their heading by JS; visible on heading hover/focus */
 div.wiki-page .contextual[id^="section-"] {
@@ -898,7 +898,7 @@ li.gb-collapsed > .gb-wiki-tree-row .gb-wiki-tree-toggle .icon-svg { transform: 
 .controller-wiki #wiki_form .jstBlock { margin: 0 0 24px; }
 
 /* split view: textarea | live preview (toggle injected by 65-wiki.js) */
-.gb-wiki-split-item { margin-left: auto !important; display: flex; align-items: center; padding: 0 4px; list-style: none; }
+.gb-wiki-split-item { margin-left: auto; display: flex; align-items: center; padding: 0 4px; list-style: none; }
 button.gb-wiki-split-toggle {
   display: inline-flex;
   align-items: center;
@@ -934,7 +934,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
 #content .jstBlock.gb-wiki-split .jstTabs.tabs li:has(> a.tab-edit),
 #content .jstBlock.gb-wiki-split .jstTabs.tabs li:has(> a.tab-preview) { display: none; }
 .jstBlock.gb-wiki-split .jstTabs .tab-elements,
-.jstBlock.gb-wiki-split .jstElements.hidden { display: flex !important; }
+.jstBlock.gb-wiki-split .jstElements.hidden { display: flex; }
 .jstBlock.gb-wiki-split .jstEditor {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -942,13 +942,13 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
 }
 .jstBlock.gb-wiki-split .jstEditor > textarea.wiki-edit,
 .jstBlock.gb-wiki-split .jstEditor > textarea.wiki-edit.hidden {
-  display: block !important;
+  display: block;
   grid-column: 1;
   grid-row: 1;
 }
 .jstBlock.gb-wiki-split .jstEditor > .wiki-preview,
 .jstBlock.gb-wiki-split .jstEditor > .wiki-preview.hidden {
-  display: block !important;
+  display: block;
   grid-column: 2;
   grid-row: 1;
 }
@@ -971,9 +971,9 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
 }
 .gb-wiki-preview-status.is-busy { opacity: 1; }
 @media screen and (max-width: 899.98px) {
-  .gb-wiki-split-item { display: none !important; }
+  .gb-wiki-split-item { display: none !important; } /* beats the tab-list item rules of 10-global */
   .jstBlock.gb-wiki-split .jstEditor { display: block; }
-  .jstBlock.gb-wiki-split .jstEditor > .wiki-preview { display: none !important; }
+  .jstBlock.gb-wiki-split .jstEditor > .wiki-preview { display: none; }
 }
 
 /* files section in the edit form */
@@ -995,12 +995,11 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
   color: var(--gb-text);
 }
 .controller-wiki #wiki_form .box.tabular > fieldset > legend + * { clear: both; }
-.controller-wiki #wiki_form #new-attachments { display: block !important; }
 
 /* attachments dropzone on wiki pages — mirrors the shared §2.12 look (markup .gb-drop is added by 66-*.js).
    Remove once global-shell ships one unscoped .gb-drop implementation. */
 .controller-wiki span.attachments_form { display: block; }
-.controller-wiki #new-attachments { display: block !important; width: 100%; }
+.controller-wiki #new-attachments { display: block !important; width: 100%; } /* core writes style="display:inline-block" */
 .controller-wiki span.add_attachment.gb-drop {
   position: relative;
   box-sizing: border-box;
@@ -1078,7 +1077,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
 .controller-wiki .attachments_fields > span:last-child { border-bottom: 0; }
 .controller-wiki .attachments_fields > span > svg { flex: none; width: 16px; height: 16px; }
 .controller-wiki .attachments_fields input.filename {
-  flex: 0 1 auto; width: auto; min-width: 80px; max-width: 45% !important;
+  flex: 0 1 auto; width: auto; min-width: 80px;
   height: 28px; padding: 0; border: 0; background: transparent; box-shadow: none;
   font-size: 14px; font-weight: var(--gb-fw-medium);
 }
@@ -1233,7 +1232,7 @@ table.list.wiki-page-versions td.id a {
   text-decoration: none;
 }
 table.list.wiki-page-versions td.id a:hover { background: var(--gb-primary-soft); }
-table.list.wiki-page-versions tr:first-child td.id a { background: var(--gb-primary-strong); color: #fff; }
+table.list.wiki-page-versions tr:first-child td.id a { background: var(--gb-primary-strong); color: var(--gb-on-accent); }
 table.list.wiki-page-versions td.checkbox { width: 36px; padding-left: 0; padding-right: 0; text-align: center; }
 table.list.wiki-page-versions td.checkbox input[type=radio] { margin: 0; vertical-align: middle; }
 table.list.wiki-page-versions td.updated_on { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--gb-text-2); text-align: left; }
@@ -1303,11 +1302,11 @@ table.list.wiki-page-versions td.buttons a.icon-del .icon-svg { stroke: var(--gb
   border-radius: var(--gb-radius-pill);
   font-size: 12px;
   font-weight: var(--gb-fw-bold);
-  color: #fff;
+  color: var(--gb-on-accent);
 }
 .gb-wiki-rev--from .gb-wiki-rev-key { background: var(--gb-danger); }
 .gb-wiki-rev--to .gb-wiki-rev-key { background: var(--gb-primary-strong); }
-.gb-wiki-rev-key a, .gb-wiki-rev-key a:link, .gb-wiki-rev-key a:visited { color: #fff; text-decoration: none; }
+.gb-wiki-rev-key a, .gb-wiki-rev-key a:link, .gb-wiki-rev-key a:visited { color: var(--gb-on-accent); text-decoration: none; }
 .gb-wiki-rev-arrow { color: var(--gb-muted); font-size: 16px; }
 .gb-wiki-rev em { font-style: normal; font-size: 12px; }
 
@@ -1335,7 +1334,7 @@ pre.text-diff,
   background: var(--gb-diff-out);
   color: var(--gb-danger-text);
   text-decoration: line-through;
-  text-decoration-color: rgba(143, 42, 42, .5);
+  text-decoration-color: var(--gb-diff-del-line);
   border-radius: 2px;
 }
 .text-diff .diff_in span, .text-diff .diff_out span { background: none; }
@@ -1524,6 +1523,7 @@ pre.text-diff,
      clip keeps the horizontal clipping without creating a scroll container. */
   .controller-wiki:is(.action-edit, .action-update, .action-new, .action-create) #wrapper { overflow-x: clip; overflow-y: visible; }
 }
+
 
 @media (prefers-reduced-motion: reduce) {
   div.pre-wrapper a.copy-pre-content-link,
@@ -1850,7 +1850,7 @@ html body .contextual .drdn-items > .gb-wiki-menu-sep {
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-toggle,
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-spacer { width: 24px; height: 24px; }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-toggle { color: var(--gb-nav-text); }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-toggle:hover { background: var(--gb-nav-active); color: #fff; }
+  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-toggle:hover { background: var(--gb-nav-active); color: var(--gb-nav-text-active); }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row > a,
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row > a:link,
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row > a:visited {
@@ -1861,14 +1861,14 @@ html body .contextual .drdn-items > .gb-wiki-menu-sep {
   }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row > a .icon-svg { stroke: currentColor; }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row:hover { background: var(--gb-nav-active); }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row:hover > a { color: #fff; }
+  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row:hover > a { color: var(--gb-nav-text-active); }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row.gb-current,
   html body .flyout-menu #sidebar-wrapper ul.gb-wiki-nav > li > a.gb-current {
     background: var(--gb-nav-active);
-    color: #fff;
+    color: var(--gb-nav-text-active);
     box-shadow: inset 3px 0 0 var(--gb-primary);
   }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row.gb-current > a { color: #fff; font-weight: var(--gb-fw-bold); }
+  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row.gb-current > a { color: var(--gb-nav-text-active); font-weight: var(--gb-fw-bold); }
   html body .flyout-menu #sidebar-wrapper ul.gb-wiki-nav > li > a.gb-current .icon-svg { stroke: currentColor; }
 }
 

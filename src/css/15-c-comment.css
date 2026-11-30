@@ -32,7 +32,7 @@
   line-height: 1.4;
   text-align: left;
   color: var(--gb-muted);
-  background: var(--gb-surface, #fff);
+  background: var(--gb-surface);
   border: 1px solid var(--gb-border-strong);
   border-radius: var(--gb-radius);
   box-shadow: none;
@@ -41,7 +41,7 @@
 }
 .gb-comment-cta > .gb-comment-cta__btn:hover {
   color: var(--gb-text-2);
-  background: var(--gb-surface, #fff);
+  background: var(--gb-surface);
   border-color: var(--gb-primary);
 }
 .gb-comment-cta > .gb-comment-cta__btn:focus-visible {
