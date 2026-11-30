@@ -5,6 +5,7 @@
 
 /* focus rings on the dark nav (desktop nav and the phone drawer) use the bright green */
 #main-menu, .flyout-menu {
+  --gb-focus-color: var(--gb-nav-focus-color);   /* checkbox / radio outlines in the drawer */
   --gb-focus-ring: 0 0 0 2px var(--gb-nav-bg), 0 0 0 4px var(--gb-nav-focus-color);
   --gb-focus-ring-inset: inset 0 0 0 2px var(--gb-nav-focus-color);
 }
