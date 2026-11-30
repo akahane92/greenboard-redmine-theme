@@ -31,7 +31,6 @@ jobs:
     name: Redmine ${{ matrix.target }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    continue-on-error: ${{ matrix.experimental }}
     strategy:
       fail-fast: false
       matrix:
@@ -54,7 +53,22 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
       - name: Run the smoke test
+        id: smoke
+        # On the experimental targets a failure must not paint the pull request red (a job-level
+        # continue-on-error still shows a red X), so the step carries on and the next step warns.
+        # The weekly scheduled run is the early warning itself, so there it fails for real.
+        continue-on-error: ${{ matrix.experimental && github.event_name != 'schedule' }}
+        # Below the job's 30 minutes, so a hang on an experimental target fails this step (which
+        # continue-on-error covers) instead of timing out the whole job, which would turn it red.
+        timeout-minutes: 25
         run: ./tests/redmine-versions/run.sh "${{ matrix.target }}"
+      - name: Warn about the experimental target
+        if: steps.smoke.outcome == 'failure'
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          echo "::warning::Redmine ${TARGET} failed the smoke test. This target is an early warning and does not block the pull request; see the uploaded screenshots."
+          echo "### ⚠️ Redmine ${TARGET}: 失敗（警告のみ。PR は止めません）" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload screenshots and logs
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -35,8 +35,8 @@ Redmine を更新したときに崩れていないかを、バージョンを並
 | `6.0` | 公式イメージ `redmine:6.0` | v1.2.2 | 失敗したら PR も失敗 |
 | `6.1` | 公式イメージ `redmine:6.1` | v1.2.2 | 失敗したら PR も失敗 |
 | `7.0` | 公式イメージ `redmine:7.0` | v1.2.2 | 失敗したら PR も失敗 |
-| `master` | Redmine の開発版（GitHub の `redmine/redmine` の master） | v1.2.2 | 結果は出すが PR は失敗にしない |
-| `7.0-panel-master` | 公式イメージ `redmine:7.0` | 開発版（master） | 結果は出すが PR は失敗にしない |
+| `master` | Redmine の開発版（GitHub の `redmine/redmine` の master） | v1.2.2 | PR では失敗しても緑のまま（警告⚠️とサマリーで知らせる）。毎週の定期実行では失敗として出す |
+| `7.0-panel-master` | 公式イメージ `redmine:7.0` | 開発版（master） | PR では失敗しても緑のまま（警告⚠️とサマリーで知らせる）。毎週の定期実行では失敗として出す |
 
 開発版は予告なく変わるため、早めに気づくための参考として扱います。対象を増やすときは `run.sh` の `TARGETS` と
 `.github/workflows/redmine-versions.yml` の `matrix` に 1 行ずつ足します。

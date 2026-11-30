@@ -12,7 +12,10 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ci-${{ github.ref }}
+  # A baseline update dispatches a normal run on the same branch when it finishes; keep the two apart
+  # so that run does not cancel the update that started it. The suffix has a space, which no branch
+  # name can contain, so a branch called "<name>-update" never shares a group with an update of <name>.
+  group: ci-${{ github.ref }}${{ inputs.update_baselines == true && ' baseline-update' || '' }}
   cancel-in-progress: true
 env:
   # Exact Redmine release for the screenshots; raise it together with new baselines.
@@ -52,6 +55,7 @@ jobs:
     permissions:
       contents: write # only used to commit new baselines on workflow_dispatch
       pull-requests: write # comment the result on the pull request
+      actions: write # only used to re-run the checks after committing new baselines
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -106,6 +110,7 @@ jobs:
               await github.rest.issues.createComment({ owner, repo, issue_number, body });
             }
       - name: Commit new baselines
+        id: commit
         if: inputs.update_baselines == true && steps.run.outcome == 'success'
         run: |
           git add tests/visual/screenshots
@@ -114,3 +119,15 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update visual regression baselines"
           git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: Re-run the checks on the new commit
+        # A push made with GITHUB_TOKEN does not get normal pull_request runs (here they stopped at
+        # "action_required"), so the pull request showed no checks. Dispatched runs, which
+        # GITHUB_TOKEN may start, report on the same commit instead.
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+          gh workflow run redmine-versions.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
