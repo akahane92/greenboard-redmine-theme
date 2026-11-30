@@ -97,8 +97,9 @@
   --gb-prio-high: #e0625b;
 
   /* ---- avatar palette (white text) ---- */
-  --gb-av-0: #4a9d7c; --gb-av-1: #4488c5; --gb-av-2: #c9772e; --gb-av-3: #8a6bb8;
-  --gb-av-4: #c85a7c; --gb-av-5: #3d93a8; --gb-av-6: #8a9a2e; --gb-av-7: #b06045;
+  /* same hues as before, darkened until white initials reach >= 4.6:1 (4.60–4.64:1) */
+  --gb-av-0: #3d8166; --gb-av-1: #3879b4; --gb-av-2: #a96427; --gb-av-3: #8665b5;
+  --gb-av-4: #c34b70; --gb-av-5: #347e90; --gb-av-6: #6f7b25; --gb-av-7: #af5f44;
 
   /* ---- misc surfaces that used to be raw colours in feature files ---- */
   --gb-nav-hover: #283633;       /* brand / nav toggle hover */
