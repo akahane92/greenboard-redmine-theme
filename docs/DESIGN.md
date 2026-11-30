@@ -41,16 +41,23 @@ no raw colour in feature CSS (hex, `rgb()`/`rgba()`, `hsl()`, named colours). Tr
 
 ### 1.1 Colour
 
+Light values below; the main dark values are in §1.1.1, all of them in the `@gb-dark` block of `00-tokens.css` (the source of truth
+for every value). This block lists the colour tokens features use directly; `00-tokens.css` also has helper tokens
+(nav hover alphas, overlay, tooltip, raised/glass surfaces, diff highlights, shadow colours, print inks, code
+highlighting, icons as data-URIs) that only a few rules read.
+
 ```css
 :root {
   /* brand green */
   --gb-primary:        #3fae8a;  /* brand, accents, active indicators, progress fill, focus ring in dark (existing) */
-  --gb-primary-strong: #197959;  /* NEW filled-button bg, link text. 5.4:1 on white, 4.8:1 on --gb-primary-soft (#11) */
-  --gb-primary-hover:  #146b4f;  /* NEW hover of filled buttons / links */
-  --gb-primary-dark:   #2c8f70;  /* existing; use only for borders/icons, not text-on-fill */
+  --gb-primary-strong: #197959;  /* NEW filled-button bg (white text 5.4:1). Light link text goes through --gb-link */
+  --gb-primary-hover:  #146b4f;  /* NEW hover of filled buttons */
+  --gb-primary-dark:   #2c8f70;  /* existing; borders/icons and the light focus ring (§1.3), not text-on-fill */
   --gb-primary-soft:   #e8f6f1;  /* existing; selected rows, hover tint, soft buttons */
   --gb-primary-softer: #f3faf7;  /* NEW table row hover, subtle panels */
   --gb-primary-border: #b9e0d2;  /* NEW border of soft/outlined green things */
+  --gb-link:       var(--gb-primary-strong);  /* green TEXT: links, text buttons. Dark: its own lighter green */
+  --gb-link-hover: var(--gb-primary-hover);
 
   /* neutrals */
   --gb-bg:        #f2f4f3;  /* page canvas (existing) */
@@ -59,6 +66,7 @@ no raw colour in feature CSS (hex, `rgb()`/`rgba()`, `hsl()`, named colours). Tr
   --gb-surface-3: #eef1f0;  /* NEW chips, pressed, progress track */
   --gb-border:        #e0e5e3;  /* card + divider (existing) */
   --gb-border-strong: #c9d1ce;  /* NEW input borders */
+  --gb-border-hover:  #aab5b1;  /* hovered input / outlined control */
   --gb-text:   #2f3a37;  /* body (existing) */
   --gb-text-2: #55625e;  /* NEW secondary text, labels of meta. 6:1 */
   --gb-muted:  #636d6a;  /* existing; placeholder, timestamps ≥12px only; 4.8:1 on --gb-bg (#11) */
@@ -74,11 +82,13 @@ no raw colour in feature CSS (hex, `rgb()`/`rgba()`, `hsl()`, named colours). Tr
   --gb-st-3: #258275; /* 処理済み */ --gb-st-4: #b45309; /* フィードバック */
   --gb-st-5: #6f7b00; /* 完了 */    --gb-st-6: #757575; /* 却下 */
 
-  /* semantic NEW */
-  --gb-danger: #c73639;  --gb-danger-hover: #b93636; --gb-danger-soft: #fdeceb; --gb-danger-border: #f3bcb8;
-  --gb-warning: #b7791f; --gb-warning-soft: #fff6e0; --gb-warning-border: #f1d99a;
+  /* semantic NEW: the plain names are fills / borders / icons; text uses -fg / -text (rules below) */
+  --gb-danger: #c73639;  --gb-danger-hover: #b93636; --gb-danger-soft: #fdeceb; --gb-danger-border: #f3bcb8; --gb-danger-text: #8f2a2a;
+  --gb-warning: #b7791f; --gb-warning-soft: #fff6e0; --gb-warning-border: #f1d99a; --gb-warning-text: #7a5211;
   --gb-info: #2f6fb0;    --gb-info-soft: #eaf3fb;    --gb-info-border: #bcd6ee;
-  --gb-success: #1a7f5e; --gb-success-soft: #e8f6f1; --gb-success-border: #b9e0d2;
+  --gb-success: #1a7f5e; --gb-success-soft: #e8f6f1; --gb-success-border: #b9e0d2; --gb-success-text: #14553f;
+  --gb-danger-fg: var(--gb-danger);  --gb-danger-fg-hover: var(--gb-danger-hover);  /* dark: --gb-danger-text / #f7bdb9 */
+  --gb-on-accent: #fff;  /* text / icons on a filled colour (buttons, pills, avatars) */
 
   /* tracker badge colours NEW (by tracker id of the Japanese default data) */
   --gb-tr-1: #c74b46; /* バグ */  --gb-tr-2: #5e8000; /* 機能 */  --gb-tr-3: #a86500; /* サポート */
@@ -93,7 +103,8 @@ no raw colour in feature CSS (hex, `rgb()`/`rgba()`, `hsl()`, named colours). Tr
 }
 ```
 
-Rules: links are `--gb-primary-strong`, hover `--gb-primary-hover` + underline. No blue links anywhere (except diff
+Rules: links are `--gb-link`, hover `--gb-link-hover` + underline (light: the same greens as `--gb-primary-strong` /
+`--gb-primary-hover`; dark: `#5cc9a2` / `#84dcbc`, because `--gb-primary-strong` stays a fill and is only 3.3:1 as text there). No blue links anywhere (except diff
 viewer/syntax highlighting). Core Redmine blues/yellows (`#ffffdd` highlights, `#628DB6`, etc.) must not survive on any page.
 Overdue dates: `--gb-danger-fg` + bold. Never use background colour on whole issue rows for priority.
 Semantic text: `--gb-danger`, `--gb-warning` and `--gb-success` are fills, borders and icons. Text in these colours uses
@@ -101,12 +112,58 @@ Semantic text: `--gb-danger`, `--gb-warning` and `--gb-success` are fills, borde
 background in both light and dark. `--gb-danger-fg-hover` is the hover where the text colour changes (darker in light,
 lighter in dark). Small tags on `--gb-danger-soft` use `--gb-danger-text` (light `--gb-danger-fg` has only 4.58:1 there).
 
+### 1.1.1 Dark mode and text-safe colours
+
+Dark mode changes colour tokens only. `00-tokens.css` writes the overrides once, between `@gb-dark-start` and
+`@gb-dark-end`; `src/build.sh` emits that block twice, both inside `@media screen` (print keeps the light tokens):
+
+- `:root[data-theme="dark"]` — the user picked ダーク (`data-theme` is set on `<html>` from the user's 配色 preference: early
+  in `<head>` by `src/js/01-color-scheme.js` from `localStorage` and then by the plugin (`hooks.rb`) from the account,
+  and on change by `01-color-scheme.js`; while printing it is forced to `light`);
+- `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }` — 自動, following the OS.
+
+`data-theme="light"` (ライト) keeps the light tokens even on a dark OS. Filled buttons (`--gb-primary-strong`, `--gb-danger`) and the status / tracker fills keep white text
+(`--gb-on-accent`) at >= 4.5:1 in both modes; the avatar fills do so in dark only (light `--gb-av-*` are 3.1–4.6:1;
+the initials are decorative, `aria-hidden`). Never put white text on `--gb-warning`, `--gb-success` or `--gb-info`
+(dark 2.3–2.8:1, light `--gb-warning` 3.6:1).
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--gb-bg` / `--gb-surface` / `-2` / `-3` | `#f2f4f3` / `#ffffff` / `#f7f9f8` / `#eef1f0` | `#121816` / `#1a211f` / `#212a27` / `#26302d` | canvas, cards, strips, chips |
+| `--gb-border` / `--gb-border-strong` | `#e0e5e3` / `#c9d1ce` | `#2e3936` / `#4a5853` | dividers, input borders |
+| `--gb-text` / `--gb-text-2` / `--gb-muted` | `#2f3a37` / `#55625e` / `#636d6a` | `#e3ebe8` / `#b5c2be` / `#8e9b97` | text |
+| `--gb-link` / `--gb-link-hover` | `#197959` / `#146b4f` | `#5cc9a2` / `#84dcbc` | green text |
+| `--gb-primary` / `--gb-primary-strong` | `#3fae8a` / `#197959` | `#4cc39b` / `#1a7f5e` | accents / filled buttons |
+| `--gb-primary-soft` | `#e8f6f1` | `#1d3a31` | selected rows, soft buttons |
+| `--gb-danger-soft` / `--gb-warning-soft` / `--gb-info-soft` / `--gb-success-soft` | `#fdeceb` / `#fff6e0` / `#eaf3fb` / `#e8f6f1` | `#3a1f1e` / `#3a2f17` / `#1b2b3c` / `#183a2f` | tinted backgrounds of alerts and tags |
+| `--gb-danger` / `--gb-danger-fg` / `--gb-danger-text` | `#c73639` / `#c73639` / `#8f2a2a` | `#cf4744` / `#f1a09b` / `#f1a09b` | red fill / red text / red tag text |
+| `--gb-warning` / `--gb-warning-text` | `#b7791f` / `#7a5211` | `#d9a03f` / `#ecc77a` | warning fill / text |
+| `--gb-success` / `--gb-success-text` | `#1a7f5e` / `#14553f` | `#3fae8a` / `#7fd8b5` | success fill / text |
+| `--gb-info` | `#2f6fb0` | `#6aa8e6` | info text and icons (surfaces and `-soft`; not a fill for white text) |
+| `--gb-focus-color` | `#2c8f70` (`--gb-primary-dark`) | `#4cc39b` (`--gb-primary`) | focus ring, focused field border |
+
+Text colours that may be used on the surfaces (`--gb-surface`, `-2`, `-3`, `--gb-bg`) and on the `-soft` backgrounds,
+with the lowest ratio over those backgrounds:
+
+| Text token | Light, lowest | Dark, lowest | Notes |
+|---|---|---|---|
+| `--gb-text` | 10.3:1 | 10.2:1 | |
+| `--gb-text-2` | 5.6:1 | 6.7:1 | |
+| `--gb-muted` | 4.7:1 | 4.3:1 on `--gb-primary-soft` / `--gb-success-soft` | 12px and up; in dark not on the green `-soft` backgrounds (use `--gb-text-2`) |
+| `--gb-link` | 4.7:1 | 6.1:1 | |
+| `--gb-danger-fg` | 4.58:1 on `--gb-danger-soft` | 6.0:1 | light has little margin: small tags on `--gb-danger-soft` use `--gb-danger-text` |
+| `--gb-danger-text` / `--gb-warning-text` / `--gb-success-text` | 6.0:1 | 6.0:1 | |
+| `--gb-info` | 4.57:1 | 4.9:1 | |
+
+Not text: `--gb-primary`, `--gb-primary-strong` (dark 3.3:1), `--gb-primary-dark`, `--gb-danger` in dark (3.0–4.0:1 on the surfaces),
+`--gb-warning` and `--gb-success` (fills), `--gb-border*`, `--gb-disabled` (disabled controls only).
+
 ### 1.2 Typography
 
 ```css
 --gb-font: "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,system-ui,sans-serif;
 --gb-font-mono: "SFMono-Regular",Menlo,Consolas,"Noto Sans Mono CJK JP",monospace;
---gb-fs-xs: 11px;   /* counters in badges only */
+--gb-fs-xs: 12px;   /* counters in badges; equal to --gb-fs-sm since nothing is below 12px */
 --gb-fs-sm: 12px;   /* meta, timestamps, table headers, pills */
 --gb-fs-md: 14px;   /* BODY, inputs, buttons, table cells, nav */
 --gb-fs-lg: 16px;   /* card titles (h3), subject input on issue form */
@@ -116,7 +173,9 @@ lighter in dark). Small tags on `--gb-danger-soft` use `--gb-danger-text` (light
 --gb-fw-normal: 400; --gb-fw-medium: 500; --gb-fw-bold: 600;   /* Hiragino W6 */
 ```
 
-- `body` = 14px / 1.6 / `--gb-text`. **Nothing readable is below 12px.** 11px only inside count badges.
+- `body` = 14px / 1.6 / `--gb-text`. **Nothing readable is below 12px**, badges included: `--gb-fs-xs` and
+  `--gb-fs-sm` are both 12px. Where §2.7 still says 11px (badges, tags), read `--gb-fs-xs`. The one exception is
+  the initial in a 20px avatar (§2.9, Redmine's `.avatar.s13`), which stays 11px: it is decorative (`aria-hidden`).
 - No italics for Japanese text anywhere (`em`, dates, "author" lines → normal style, `--gb-text-2`).
 - Numbers that line up (IDs, dates, hours, counts): `font-variant-numeric: tabular-nums`.
 - Headings: `#content > h2` 20/600, margin `0 0 16px`; `h3` 16/600; `h4` 14/600. No borders under h2/h3 outside `.wiki`.
@@ -277,7 +336,7 @@ Never mix S and T inside one form.
 
 | Thing | Spec |
 |---|---|
-| **Status pill** (`.gb-status`, issue status everywhere) | height 22px, padding `0 10px`, radius pill, 12px/600 `--gb-st-fg` (#fff) on `--gb-st-x`, `min-width: 64px`, centred, `nowrap`. Unknown status id → `--gb-st-6`. |
+| **Status pill** (`.gb-status`, issue status everywhere) | height 22px, padding `0 10px`, radius pill, 12px/600 `--gb-st-fg` (#fff) on `--gb-st-x`, `min-width: 64px`, centred, `nowrap`. Unknown status id → `--gb-st-6`. Dashboard issue tables: the ステータス column is `clamp(88px, longest pill + 16px, 136px)`, the same in every block; a longer name ends in an ellipsis with the full name in `title`. |
 | **Tracker badge** | height 20px, padding `0 8px`, radius pill, 11px/600 #fff on `--gb-tr-N`. On the board and lists. |
 | **Count badge** | height 18px, min-width 18px, padding `0 6px`, radius pill, 11px/600, bg `--gb-surface-3`, text `--gb-text-2`. |
 | **State tag** (open/closed, 進行中, 未完了, private, locked) | height 20px, padding `0 8px`, radius 4px, 11px/600; neutral: bg `--gb-surface-3` text `--gb-text-2`; open/進行中: `--gb-info-soft`/`--gb-info`; closed/完了: `--gb-success-soft`/`--gb-success-text`; private: `--gb-danger-soft`/`--gb-danger-text`; locked: `--gb-warning-soft`/`--gb-warning-text`. |
@@ -669,7 +728,7 @@ Already the closest to target; align with tokens.
   `＋` icon button right (every column, not only the first, if the plugin allows). Column min-height 160px;
   **columns stretch to equal height** (no ragged bottoms).
 - Card: white, 1px `--gb-border`, radius 8px, padding `10px 12px`, shadow none (hover `--gb-shadow` + border
-  `--gb-primary-border`), gap 8px. Line 1: tracker badge + key (12px) + `…` icon button right. Line 2: subject 14px/500,
+  `--gb-primary-border`), gap 8px. Line 1: tracker badge + key (12px) + `…` icon button right; in a narrow column the key's project part is cut first, never the badge or the number (§6.7). Line 2: subject 14px/500,
   max 3 lines. Line 3: 20px assignee avatar (round, §2.9; unassigned = dashed empty circle) + due date 12px
   (red when overdue, with calendar icon) right-aligned + priority arrow when not 通常. Closed cards: 70% opacity, key line-through.
 - Drag: dragged card `--gb-shadow-md` + 2° rotation max; drop placeholder = dashed `--gb-primary-border` box with
@@ -1146,11 +1205,15 @@ Subjects wrap by §6.1 and are cut only by a line clamp; the full subject is alw
 | Gantt subject column | **single line with ellipsis** (the chart rows are fixed-height). Column width `clamp(280px, 34%, 420px)` of the gantt table: at 1273px with the sidebar open it shows key + at least 12 full-width characters of every subject |
 | Page / detail titles (issue subject `h3`, wiki / news / document title) | never clamped |
 | Project name in cards / jump menu, user names in table cells, sidebar links | single line with ellipsis |
+| Board card line 1 (tracker badge + issue key, §3.4) | the key gives way first: its **project part** ends in 「…」 while the **number never shrinks**; the full key is in the link's `title`. The tracker badge keeps its whole text (≤ 45% of the line, ellipsis only beyond that) and shrinks only when a card is too narrow even for the number; the hover buttons never shrink (#35) |
 
 - Single-line ellipsis on an issue subject exists only in the gantt column. No container query or media query
   changes a clamp number (the clamp is the same at every width for a given context).
 - Dashboard tables: the project name line under the subject is 12px `--gb-muted`, single line, and is hidden
   when the block lists one project only — it must not take width from the subject.
+- Dashboard tables: when the ステータス column (§2.7) would leave the subject less than 240px, the block shows
+  the status pill under the subject instead (the two-tier rows of narrow blocks), so a long status never
+  takes width from the subject.
 - **Test I4**: `/my/page` at 1273px — every `.mypage-box table.list td.subject` shows the whole subject or two
   full lines; the subject cell is ≥ 240px wide. **Test I6**: `/projects/demo/issues/gantt` at 1273px — the
   subject column is ≥ 280px and 「DEMO-14: [UIテスト] 履歴表示確認…」 shows at least 12 subject characters.

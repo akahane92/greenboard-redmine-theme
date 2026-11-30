@@ -871,9 +871,11 @@
 @media screen and (min-width: 600px) {
   @container gb-issue-list (max-width: 899px) {
     html body.controller-issues.action-index #content table.list.issues :is(th, td):is(.updated_on, .created_on, .closed_on) { display: none; }
+    /* the other columns take about 390px; a 280px minimum overflowed the 652px card at 768px (refs #34) and slid the
+       assignee under the sticky ⋯ column, so the subject may shrink further and wraps onto a second line instead */
     html body.controller-issues.action-index #content table.list.issues td.subject {
       width: 100%;
-      min-width: 280px;
+      min-width: 180px;
     }
     html body.controller-issues.action-index #content table.list.issues :is(th, td):is(.id, .tracker, .status, .priority, .assigned_to, .due_date, .start_date, .done_ratio) {
       width: 1%;
@@ -940,6 +942,15 @@
     html body.controller-issues.action-index #content table.list.issues th.priority { --gb-th-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4.5'/%3E%3Cpath d='M5 4.5c2.5-1.7 5-1.7 7 0s4.5 1.7 7 0V14c-2.5 1.7-5 1.7-7 0s-4.5-1.7-7 0'/%3E%3C/svg%3E"); }
     html body.controller-issues.action-index #content table.list.issues th.assigned_to { --gb-th-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M5 20.5v-1A4.5 4.5 0 0 1 9.5 15h5a4.5 4.5 0 0 1 4.5 4.5v1'/%3E%3C/svg%3E"); }
     html body.controller-issues.action-index #content table.list.issues th:is(.priority, .assigned_to):has(> a.sort) { width: auto; max-width: none; }
+  }
+}
+/* cards narrower than ~572px (viewport 600–687px with the icon rail): the columns above still need 390px + 180px,
+   so the tracker pill goes (the key and the status still identify the row) and the subject may go down to 160px;
+   otherwise the sticky ⋯ column covers the assignee before any scrolling (refs #34) */
+@media screen and (min-width: 600px) {
+  @container gb-issue-list (max-width: 571px) {
+    html body.controller-issues.action-index #content table.list.issues :is(th, td).tracker { display: none; }
+    html body.controller-issues.action-index #content table.list.issues td.subject { min-width: 160px; }
   }
 }
 
