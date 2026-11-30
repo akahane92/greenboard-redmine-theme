@@ -150,8 +150,8 @@ input[type=checkbox]:focus-visible, input[type=radio]:focus-visible { outline: 2
   text-decoration: none;
 }
 .contextual a.icon .icon-svg, .contextual .icon-only .icon-svg, .contextual span.icon-actions .icon-svg { width: 16px; height: 16px; stroke: currentColor; }
-.contextual a.icon-del, .contextual a.icon-del:link, .contextual a.icon-del:visited { color: var(--gb-danger); }
-.contextual a.icon-del:hover { background: var(--gb-danger-soft); color: var(--gb-danger-hover); }
+.contextual a.icon-del, .contextual a.icon-del:link, .contextual a.icon-del:visited { color: var(--gb-danger-fg); }
+.contextual a.icon-del:hover { background: var(--gb-danger-soft); color: var(--gb-danger-fg-hover); }
 .contextual select, .contextual input[type=text] { height: var(--gb-control-h-sm); font-size: 13px; }
 /* the page's main create action = primary button */
 #content > .contextual > a.icon-add,
@@ -316,8 +316,8 @@ input[type=submit] ~ a:not(.icon-only):not(.icon):hover, button[type=submit] ~ a
 }
 
 /* danger */
-.gb-btn--danger, .gb-btn--danger:link, .gb-btn--danger:visited { background: var(--gb-surface); border-color: var(--gb-danger-border); color: var(--gb-danger); }
-.gb-btn--danger:hover { background: var(--gb-danger-soft); border-color: var(--gb-danger); color: var(--gb-danger-hover); }
+.gb-btn--danger, .gb-btn--danger:link, .gb-btn--danger:visited { background: var(--gb-surface); border-color: var(--gb-danger-border); color: var(--gb-danger-fg); }
+.gb-btn--danger:hover { background: var(--gb-danger-soft); border-color: var(--gb-danger); color: var(--gb-danger-fg-hover); }
 body[class*="action-destroy"] #content input[type=submit]:first-of-type,
 .gb-btn--danger-fill { background: var(--gb-danger); border-color: var(--gb-danger); color: var(--gb-on-accent); }
 body[class*="action-destroy"] #content input[type=submit]:first-of-type:hover,
@@ -431,7 +431,7 @@ input[aria-invalid=true]:focus, select[aria-invalid=true]:focus, textarea[aria-i
   border-color: var(--gb-danger);
   box-shadow: var(--gb-focus-danger);
 }
-.field_with_errors label, .tabular label.error { color: var(--gb-danger); }
+.field_with_errors label, .tabular label.error { color: var(--gb-danger-fg); }
 .tabular label.error + *:not(#issue_description_and_toolbar) { border-color: var(--gb-danger); }
 
 /* checkbox / radio: C-form (15-c-form.css) */
@@ -511,7 +511,7 @@ em.info, .tabular em.info {
   line-height: 1.5;
   color: var(--gb-text-2);
 }
-em.info.error { color: var(--gb-danger); padding-left: 0; background: none; }
+em.info.error { color: var(--gb-danger-fg); padding-left: 0; background: none; }
 /* a single boolean row: checkbox and label on one line */
 .tabular p:has(> input[type=checkbox]):not(:has(> input[type=text], > select, > textarea, > span input[type=checkbox], > label.floating, > label.block)) {
   display: flex;
@@ -964,9 +964,9 @@ div + .drdn-items { border-top: 1px solid var(--gb-border); margin-top: 6px; pad
 }
 .drdn-items > *:focus { border: 0; outline: none; }
 .drdn-items > a .icon-svg { width: 16px; height: 16px; stroke: var(--gb-text-2); }
-.drdn-items > a.icon-del, .contextual .drdn-items > a.icon-del { color: var(--gb-danger); }
+.drdn-items > a.icon-del, .contextual .drdn-items > a.icon-del { color: var(--gb-danger-fg); }
 .drdn-items > a.icon-del .icon-svg { stroke: var(--gb-danger); }
-.drdn-items > a.icon-del:hover { background: var(--gb-danger-soft); color: var(--gb-danger-hover); }
+.drdn-items > a.icon-del:hover { background: var(--gb-danger-soft); color: var(--gb-danger-fg-hover); }
 .drdn-items > span { color: var(--gb-muted); }
 .drdn-items.selection > *::before { color: var(--gb-link); width: 16px; margin: 0; flex: none; }
 .drdn-content .quick-search { margin: 0 0 6px; position: relative; }
@@ -992,7 +992,7 @@ body #context-menu a { display: flex; align-items: center; gap: 8px; min-height:
 body #context-menu a:hover { color: var(--gb-text); }
 body #context-menu a .icon-svg { width: 16px; height: 16px; stroke: var(--gb-text-2); }
 body #context-menu a.disabled, body #context-menu a.disabled:hover { color: var(--gb-disabled); }
-body #context-menu a.icon-del { color: var(--gb-danger); }
+body #context-menu a.icon-del { color: var(--gb-danger-fg); }
 body #context-menu a.icon-del .icon-svg { stroke: var(--gb-danger); }
 body #context-menu li.folder > ul { left: 194px; top: -5px; bottom: auto; }
 body #context-menu.reverse-x li.folder > ul { left: auto; right: 194px; }
@@ -1336,9 +1336,9 @@ div.modal { border-radius: var(--gb-radius-lg); padding: 0; }
   border: 0;
 }
 .gb-tag--open, .badge-open { background: var(--gb-info-soft); color: var(--gb-info); }
-.gb-tag--closed, .badge-closed { background: var(--gb-success-soft); color: var(--gb-success); }
-.gb-tag--private, .badge-private { background: var(--gb-danger-soft); color: var(--gb-danger); }
-.gb-tag--warning, .badge-locked { background: var(--gb-warning-soft); color: var(--gb-warning); }
+.gb-tag--closed, .badge-closed { background: var(--gb-success-soft); color: var(--gb-success-text); }
+.gb-tag--private, .badge-private { background: var(--gb-danger-soft); color: var(--gb-danger-fg); }
+.gb-tag--warning, .badge-locked { background: var(--gb-warning-soft); color: var(--gb-warning-text); }
 
 /* issue key */
 .gb-key { color: var(--gb-link); font-size: 13px; font-weight: var(--gb-fw-medium); font-variant-numeric: tabular-nums; white-space: nowrap; }

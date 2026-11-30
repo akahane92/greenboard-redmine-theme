@@ -172,7 +172,7 @@ body.controller-issues #content > h2 {
   line-height: 1;
   cursor: pointer;
 }
-#issue-form #issue_is_private_wrap:has(input:checked) label.inline { color: var(--f-danger); }
+#issue-form #issue_is_private_wrap:has(input:checked) label.inline { color: var(--gb-danger-fg); }
 
 /* tracker = 種別: coloured marker on the select */
 #issue-form #all_attributes > p:has(> #issue_tracker_id) select {
@@ -593,7 +593,7 @@ body.controller-issues #content > h2 {
   border-radius: var(--gb-radius-sm);
   color: var(--f-text2);
 }
-#issue-form .attachments_fields a.remove-upload:hover { background: var(--f-danger-soft); color: var(--f-danger); }
+#issue-form .attachments_fields a.remove-upload:hover { background: var(--f-danger-soft); color: var(--gb-danger-fg); }
 #issue-form .attachments_fields a.remove-upload svg { width: 16px; height: 16px; margin: 0; }
 #issue-form .attachments_fields div.ui-progressbar {
   flex: 0 0 96px;
@@ -631,7 +631,7 @@ body.controller-issues #content > h2 {
   background: transparent;
   border: 0;
 }
-#issue-form #existing-attachments label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--f-danger); cursor: pointer; }
+#issue-form #existing-attachments label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--gb-danger-fg); cursor: pointer; }
 #issue-form #existing-attachments hr { display: none; }
 
 /* ==========================================================================
@@ -852,7 +852,7 @@ html:has(#issue-form .gb-form-actions, #bulk_edit_form .gb-form-actions) { scrol
 /* doubled ids: must beat the control rules above */
 #issue-form .tabular label.error,
 #bulk_edit_form .tabular label.error,
-#issue-form p.gb-invalid > label:first-child { color: var(--f-danger); }
+#issue-form p.gb-invalid > label:first-child { color: var(--gb-danger-fg); }
 #issue-form#issue-form .tabular label.error + :is(input, select),
 #bulk_edit_form#bulk_edit_form .tabular label.error + :is(input, select),
 #issue-form#issue-form [aria-invalid=true]:is(input, select) { border-color: var(--f-danger); }
@@ -868,7 +868,7 @@ html:has(#issue-form .gb-form-actions, #bulk_edit_form .gb-form-actions) { scrol
   margin-top: 6px;
   font-size: 12px;
   font-weight: 500;
-  color: var(--f-danger);
+  color: var(--gb-danger-fg);
 }
 #issue-form .gb-field-error::before {
   content: "!";

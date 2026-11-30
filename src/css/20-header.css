@@ -295,7 +295,7 @@ html.gb-header-ready #quick-search #project-jump input#projects-quick-search:foc
 }
 #top-menu .gb-user__menu a:hover, #top-menu .gb-user__menu a:focus-visible { background: var(--gb-primary-soft); color: var(--gb-text); box-shadow: none; }
 #top-menu .gb-user__menu a svg { width: 16px; height: 16px; stroke: var(--gb-text-2); fill: none; flex: none; }
-#top-menu .gb-user__menu a.logout { color: var(--gb-danger); }
+#top-menu .gb-user__menu a.logout { color: var(--gb-danger-fg); }
 #top-menu .gb-user__menu a.logout svg { stroke: var(--gb-danger); }
 #top-menu .gb-user__menu a.logout:hover { background: var(--gb-danger-soft); }
 .gb-user__sep { height: 1px; background: var(--gb-border); margin: 6px 0; }

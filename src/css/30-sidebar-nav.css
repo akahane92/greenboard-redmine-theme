@@ -371,9 +371,9 @@
 /* the card's bottom padding equals its top padding: no trailing margin from the last block */
 #sidebar-wrapper > :last-child, #sidebar-wrapper > :last-child > :last-child { margin-bottom: 0; }
 /* destructive sidebar actions (自分のアカウントを削除) read as danger, not as a normal green link */
-#sidebar a.icon-del, #sidebar a.icon-del:link, #sidebar a.icon-del:visited { color: var(--gb-danger); }
+#sidebar a.icon-del, #sidebar a.icon-del:link, #sidebar a.icon-del:visited { color: var(--gb-danger-fg); }
 #sidebar a.icon-del svg.icon-svg { stroke: currentColor; }
-#sidebar a.icon-del:hover { color: var(--gb-danger); text-decoration: underline; }
+#sidebar a.icon-del:hover { color: var(--gb-danger-fg); text-decoration: underline; }
 #sidebar p { margin: 0 0 8px; }
 #sidebar hr { height: 1px; margin: 12px 0; background: var(--gb-border); }
 #sidebar ul, #sidebar ul.flat { margin: 0; padding: 0; }

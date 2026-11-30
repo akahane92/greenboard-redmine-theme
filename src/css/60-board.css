@@ -399,8 +399,8 @@
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-foot,
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due,
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-project { color: var(--gb-text-2); }
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-today { color: var(--gb-warning); }
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-overdue { color: var(--gb-danger); }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-today { color: var(--gb-warning-text); }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-overdue { color: var(--gb-danger-fg); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio { color: var(--gb-text); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio--high .gb-prio__arrow { color: var(--gb-prio-high); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio--normal .gb-prio__arrow { color: var(--gb-prio-normal); }
@@ -654,8 +654,8 @@
   white-space: nowrap;
 }
 /* the due icon is 16px: the global `table.list td .icon-svg` size applies inside the board table */
-.controller-issues_panel .gb-card-due.is-today { color: var(--gb-warning); font-weight: var(--gb-fw-bold); }
-.controller-issues_panel .gb-card-due.is-overdue { color: var(--gb-danger); font-weight: var(--gb-fw-bold); }
+.controller-issues_panel .gb-card-due.is-today { color: var(--gb-warning-text); font-weight: var(--gb-fw-bold); }
+.controller-issues_panel .gb-card-due.is-overdue { color: var(--gb-danger-fg); font-weight: var(--gb-fw-bold); }
 .controller-issues_panel #content .issue-card .closed .gb-card-due { color: var(--gb-muted); font-weight: var(--gb-fw-normal); }
 
 /* closed cards */

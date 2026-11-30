@@ -728,12 +728,12 @@ body.controller-projects.action-settings #content .table-list-cell.buttons > a:h
 }
 body:has(#admin-menu) #content table.list td.buttons > a.icon-del,
 body.controller-projects.action-settings #content table.list td.buttons > a.icon-del,
-body.controller-projects.action-settings #content .table-list-cell.buttons > a.icon-del { color: var(--gb-danger); }
+body.controller-projects.action-settings #content .table-list-cell.buttons > a.icon-del { color: var(--gb-danger-fg); }
 body:has(#admin-menu) #content table.list td.buttons > a.icon-del:hover,
 body.controller-projects.action-settings #content table.list td.buttons > a.icon-del:hover,
 body.controller-projects.action-settings #content .table-list-cell.buttons > a.icon-del:hover {
   background: var(--gb-danger-soft);
-  color: var(--gb-danger-hover);
+  color: var(--gb-danger-fg-hover);
 }
 
 /* icon-only row actions (… menu) are 28×28 icon buttons */
@@ -864,9 +864,9 @@ body:has(#admin-menu) #content .sort-level .sort-level .table-list-cell.name { p
   vertical-align: middle;
 }
 .gb-state-tag--open { background: var(--gb-info-soft); color: var(--gb-info); }
-.gb-state-tag--closed { background: var(--gb-success-soft); color: var(--gb-success); }
+.gb-state-tag--closed { background: var(--gb-success-soft); color: var(--gb-success-text); }
 .gb-state-tag--locked { background: var(--gb-warning-soft); color: var(--gb-warning-text); }
-.gb-state-tag--danger { background: var(--gb-danger-soft); color: var(--gb-danger); }
+.gb-state-tag--danger { background: var(--gb-danger-soft); color: var(--gb-danger-fg); }
 
 /* members table */
 body.controller-projects.action-settings table.list.members td.name { width: 40%; }

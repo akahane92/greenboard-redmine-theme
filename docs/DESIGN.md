@@ -95,7 +95,10 @@ no raw colour in feature CSS (hex, `rgb()`/`rgba()`, `hsl()`, named colours). Tr
 
 Rules: links are `--gb-primary-strong`, hover `--gb-primary-hover` + underline. No blue links anywhere (except diff
 viewer/syntax highlighting). Core Redmine blues/yellows (`#ffffdd` highlights, `#628DB6`, etc.) must not survive on any page.
-Overdue dates: `--gb-danger` + bold. Never use background colour on whole issue rows for priority.
+Overdue dates: `--gb-danger-fg` + bold. Never use background colour on whole issue rows for priority.
+Semantic text: `--gb-danger`, `--gb-warning` and `--gb-success` are fills, borders and icons. Text in these colours uses
+`--gb-danger-fg` (hover `--gb-danger-fg-hover`), `--gb-warning-text` and `--gb-success-text`, which keep >= 4.5:1 on
+the surfaces and on their own `-soft` background in both light and dark.
 
 ### 1.2 Typography
 
@@ -263,7 +266,7 @@ Never mix S and T inside one form.
 | **Status pill** (`.gb-status`, issue status everywhere) | height 22px, padding `0 10px`, radius pill, 12px/600 `--gb-st-fg` (#fff) on `--gb-st-x`, `min-width: 64px`, centred, `nowrap`. Unknown status id → `--gb-st-6`. |
 | **Tracker badge** | height 20px, padding `0 8px`, radius pill, 11px/600 #fff on `--gb-tr-N`. On the board and lists. |
 | **Count badge** | height 18px, min-width 18px, padding `0 6px`, radius pill, 11px/600, bg `--gb-surface-3`, text `--gb-text-2`. |
-| **State tag** (open/closed, 進行中, 未完了, private, locked) | height 20px, padding `0 8px`, radius 4px, 11px/600; neutral: bg `--gb-surface-3` text `--gb-text-2`; open/進行中: `--gb-info-soft`/`--gb-info`; closed/完了: `--gb-success-soft`/`--gb-success`; private: `--gb-danger-soft`/`--gb-danger`. |
+| **State tag** (open/closed, 進行中, 未完了, private, locked) | height 20px, padding `0 8px`, radius 4px, 11px/600; neutral: bg `--gb-surface-3` text `--gb-text-2`; open/進行中: `--gb-info-soft`/`--gb-info`; closed/完了: `--gb-success-soft`/`--gb-success-text`; private: `--gb-danger-soft`/`--gb-danger-fg`; locked: `--gb-warning-soft`/`--gb-warning-text`. |
 | **Priority** | text + arrow icon: ↑ `--gb-prio-high` for 高め以上, → `--gb-prio-normal` 通常, ↓ `--gb-prio-low` 低め. No pill. |
 | **Issue key** (`#123`) | 13px/500 `--gb-primary-strong`, tabular-nums, `nowrap`. Closed issues: line-through + `--gb-muted`. |
 
