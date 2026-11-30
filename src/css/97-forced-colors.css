@@ -108,7 +108,10 @@
     background: Highlight;
     color: HighlightText;
   }
-  .ui-datepicker .ui-datepicker-other-month a, .ui-datepicker .ui-datepicker-other-month span { color: GrayText; }
+  /* a Highlight hover outline would vanish on the Highlight fill: draw it in HighlightText, inside the fill */
+  .ui-datepicker .ui-state-active:is(:hover, .ui-state-hover) { outline-color: HighlightText; outline-offset: -4px; }
+  /* the chosen day can sit in another month's cell (selectOtherMonths): keep HighlightText on its fill */
+  .ui-datepicker .ui-datepicker-other-month :is(a, span):not(.ui-state-active) { color: GrayText; }
 
   /* ---- wiki task list: the box is drawn by the theme (white tick as a data-URI on a green fill);
           the native checkbox already follows the system colours, so hand it back ---- */
