@@ -60,4 +60,45 @@ class GreenboardMigrationRunTest < ActiveSupport::TestCase
     assert_equal 'failed', found.status
     assert found.claim_import!, 'the lock is released'
   end
+
+  def stall(run)
+    old = Time.now - Run::STALL_AFTER - 60
+    File.utime(old, old, File.join(run.dir, 'state.json'))
+  end
+
+  def test_heartbeat_keeps_a_busy_run_from_looking_stalled
+    job = Run.find(@run.id)
+    job.own!('job-1')
+    stall(@run)
+    job.heartbeat
+    @run.check_stalled!
+    assert_equal 'collecting', Run.find(@run.id).status
+  end
+
+  def test_heartbeat_writes_at_most_every_beat_interval
+    job = Run.find(@run.id)
+    job.own!('job-1')
+    job.heartbeat
+    stall(@run)
+    job.heartbeat
+    assert File.mtime(File.join(@run.dir, 'state.json')) < Time.now - Run::STALL_AFTER, 'second beat within BEAT_EVERY is skipped'
+  end
+
+  def test_a_job_stops_once_its_run_was_marked_failed
+    job = Run.find(@run.id)
+    job.own!('job-1')
+    stall(@run)
+    @run.check_stalled!
+    assert_raises(Run::Aborted) { job.progress(1, 2) }
+    assert_raises(Run::Aborted) { Run.find(@run.id).own!('job-2') }
+    assert_equal 'failed', Run.find(@run.id).status
+  end
+
+  def test_an_older_job_stops_when_a_newer_one_took_over
+    old = Run.find(@run.id)
+    old.own!('job-1')
+    Run.find(@run.id).own!('job-2')
+    assert_not old.owner?
+    assert_raises(Run::Aborted) { old.progress(1, 2) }
+  end
 end
