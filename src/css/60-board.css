@@ -496,6 +496,17 @@
 @media (hover: none) {
   .controller-issues_panel #content .issue-card .card-content > .header .gb-card-move { opacity: 1; }
 }
+/* touch screens: the two card buttons become 28×28 targets (DESIGN §2.1 icon button) with 4px between them (refs #31).
+   Negative block margins keep line 1 at 24px, so cards do not grow; the icons stay 16px. */
+@media (hover: none) {
+  .controller-issues_panel #content .issue-card .card-content > .header :is(.gb-card-move, .js-contextmenu) {
+    width: 28px;
+    height: 28px;
+    margin-top: -4px;
+    margin-bottom: -4px;
+  }
+  .controller-issues_panel #content .issue-card .card-content > .header .gb-card-move ~ .js-contextmenu { margin-left: 4px; }
+}
 
 /* the status menu it opens: the shared menu card (§2.11), one row per status column of the card's row */
 .gb-move-menu {
