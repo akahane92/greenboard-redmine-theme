@@ -863,8 +863,8 @@
 /* issue list in table layout (>= 600) whose card is narrower than 900px — 600–899 with the icon rail, but also
    900–1279 with the left nav expanded (a container query, so both cases get it): the date-time columns are the
    widest and least needed ones and go; the subject gets the rest of the row: the assignee shows its avatar only
-   (name as tooltip / for screen readers) and the priority its arrow only (the 「優先度」 / 「担当者」 header texts
-   stay for screen readers), so subjects stay on one line instead of breaking mid-word next to half-empty columns */
+   (name as tooltip / for screen readers) and the priority its arrow only (their headers show an icon,
+   the 「優先度」 / 「担当者」 texts stay for screen readers), so subjects stay on one line instead of breaking mid-word next to half-empty columns */
 @media screen and (min-width: 600px) {
   html body.controller-issues.action-index #content .autoscroll:has(> table.list.issues) { container: gb-issue-list / inline-size; }
 }
@@ -914,14 +914,32 @@
       line-height: 1;
     }
     html body.controller-issues.action-index #content table.list.issues td.priority .gb-prio__arrow { display: flex; align-items: center; }
+    /* their headers: 「優先度」 / 「担当者」 do not fit the 20px, so the sort link shows a 14px icon (flag / person,
+       refs #32). The text stays in the link for screen readers; the link's title (「並べ替え "優先度"」) is the tooltip.
+       Sorted by it, the column widens to fit the sort arrow after the icon. */
     html body.controller-issues.action-index #content table.list.issues th:is(.priority, .assigned_to) > a {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+      min-width: 14px;
+      height: 20px;
+      font-size: 0;
+      line-height: 1;
+      vertical-align: middle;
     }
+    html body.controller-issues.action-index #content table.list.issues th:is(.priority, .assigned_to) > a::before {
+      content: "";
+      flex: none;
+      width: 14px;
+      height: 14px;
+      background: currentColor;
+      -webkit-mask: var(--gb-th-icon) center / 14px 14px no-repeat;
+      mask: var(--gb-th-icon) center / 14px 14px no-repeat;
+    }
+    html body.controller-issues.action-index #content table.list.issues th.priority { --gb-th-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4.5'/%3E%3Cpath d='M5 4.5c2.5-1.7 5-1.7 7 0s4.5 1.7 7 0V14c-2.5 1.7-5 1.7-7 0s-4.5-1.7-7 0'/%3E%3C/svg%3E"); }
+    html body.controller-issues.action-index #content table.list.issues th.assigned_to { --gb-th-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M5 20.5v-1A4.5 4.5 0 0 1 9.5 15h5a4.5 4.5 0 0 1 4.5 4.5v1'/%3E%3C/svg%3E"); }
+    html body.controller-issues.action-index #content table.list.issues th:is(.priority, .assigned_to):has(> a.sort) { width: auto; max-width: none; }
   }
 }
 
