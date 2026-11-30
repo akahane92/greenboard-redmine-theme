@@ -26,6 +26,7 @@ Greenboard（テーマ `themes/greenboard` とプラグイン `plugins/redmine_g
 - CSS を `@layer` で整理し、`!important` と色の直書きを減らしました（#10）
 - ページ上の変化の監視（MutationObserver）を共通化して、動作を軽くしました（#7）
 - 画面の幅が広いときもページを左寄せのままにしました
+- Greenboard 以外のテーマを選んでいるときは、プラグインがページの `<head>` にデータ・ステータス色・配色の設定を出力しないようにしました（#33）
 
 ### 修正
 
