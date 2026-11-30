@@ -244,7 +244,7 @@ table.list.issues > tbody > tr.group > td.buttons { background: var(--gb-surface
 .autoscroll.gb-hscroll > table.list.issues > thead > tr > th.buttons,
 .autoscroll.gb-hscroll > table.list.issues > tbody > tr > td.buttons {
   border-left: 1px solid var(--gb-border);
-  box-shadow: -8px 0 8px -8px rgba(0, 0, 0, .12);
+  box-shadow: -8px 0 8px -8px var(--gb-shade-row);
 }
 .autoscroll.gb-hscroll.gb-hscroll-end > table.list.issues > thead > tr > th.buttons,
 .autoscroll.gb-hscroll.gb-hscroll-end > table.list.issues > tbody > tr > td.buttons { box-shadow: none; }
@@ -483,7 +483,7 @@ body.controller-reports .gb-report-scrollbox::after {
   bottom: 0;
   width: 24px;
   pointer-events: none;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--gb-surface));
+  background: linear-gradient(to right, transparent, var(--gb-surface));
   opacity: 0;
   transition: opacity .15s var(--gb-ease);
 }

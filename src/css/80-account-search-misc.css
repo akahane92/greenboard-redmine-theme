@@ -34,8 +34,8 @@ body.controller-account #content:has(#login-form), body.controller-account #cont
   margin: 0 auto 24px;
   border-radius: 11px;
   background:
-    linear-gradient(#fff, #fff) 10px 10px / 8px 20px no-repeat,
-    linear-gradient(#fff, #fff) 22px 10px / 8px 12px no-repeat,
+    linear-gradient(var(--gb-on-accent), var(--gb-on-accent)) 10px 10px / 8px 20px no-repeat,
+    linear-gradient(var(--gb-on-accent), var(--gb-on-accent)) 22px 10px / 8px 12px no-repeat,
     var(--gb-primary);
 }
 #login-form h3 { text-align: center; font-size: var(--gb-fs-lg); margin: 0 0 16px; }
@@ -350,7 +350,7 @@ body.controller-search #search-results-counts a {
   font-weight: var(--gb-fw-medium);
 }
 body.controller-search #search-results-counts a:hover { background: var(--gb-primary-soft); color: var(--gb-primary-strong); text-decoration: none; }
-body.controller-search #search-results-counts a.selected { background: var(--gb-primary-strong); color: #fff; }
+body.controller-search #search-results-counts a.selected { background: var(--gb-primary-strong); color: var(--gb-on-accent); }
 body.controller-search #content > h3 { font-size: 13px; color: var(--gb-text-2); font-weight: var(--gb-fw-bold); margin: 16px 0 4px; }
 
 /* results as timeline-like rows */

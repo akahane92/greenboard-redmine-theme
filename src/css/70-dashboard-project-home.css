@@ -115,7 +115,7 @@ a.gb-box-link {
   display: inline-grid;
   place-items: center;
   flex: none;
-  color: #fff;
+  color: var(--gb-on-accent);
   font-weight: var(--gb-fw-bold);
   line-height: 1;
   background: var(--gb-av-0);
@@ -786,7 +786,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   font-size: var(--gb-fs-xs);
   font-weight: var(--gb-fw-bold);
   line-height: 1;
-  color: #fff;
+  color: var(--gb-on-accent);
   background: var(--gb-tr-default);
   white-space: nowrap;
 }

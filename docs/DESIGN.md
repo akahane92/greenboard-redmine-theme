@@ -36,7 +36,8 @@ These are the root causes. Fixing them is more important than any decoration.
 
 All tokens live in `00-tokens.css` (owner: global-shell). Existing names keep working (never rename/remove);
 global-shell **adds** the tokens below and sets the existing ones to the listed values. Other owners use tokens only —
-no raw hex in feature CSS except the tracker/priority colours listed here.
+no raw colour in feature CSS (hex, `rgb()`/`rgba()`, `hsl()`, named colours). Tracker and priority colours are tokens too
+(`--gb-tr-*`, `--gb-prio-*`). A colour that has no token yet gets one in `00-tokens.css` first; stylelint enforces this (§7).
 
 ### 1.1 Colour
 
@@ -928,7 +929,8 @@ Acceptance — responsive
    unscoped `.jstBlock` selectors — the only allowed unscoped rules in `55-issue-form.css`; other owners set only `min-height` per page).
    **Shared dropzone** (§2.12), **Pattern S/T** (§2.4) and **filter bar** (§3.3, selectors `#query_form …` unscoped, owned by
    issue-list-detail in `40-issue-list.css`) likewise have one implementation each.
-3. Scope everything else to your controllers/actions. Never use `!important` except to beat inline styles Redmine/jQuery UI writes.
+3. Scope everything else to your controllers/actions. Never use `!important` except to beat inline styles Redmine/jQuery UI
+   writes, a plugin's own `!important`, or (only in `05-core-important.css`) core's own `!important` — see §7.
 4. Japanese copy: short, です/ます, no exclamation marks. Buttons are nouns/verbs without 「する」 where core does so
    (作成 / 保存 / キャンセル / 閉じる / 登録). New strings go through locale requests to project-pages
    (`config/locales_override/ja.yml`); JS-inserted text only as a fallback and listed in your report.
@@ -1198,3 +1200,35 @@ the screenshots look right — leftover duplicates are what made rounds 1–2 re
   (`15-c-*.css`).
 - §3.7 dashboard tables 「題名 (flex, 1-line ellipsis)」 → §6.7 (2-line clamp).
 - §3.9 「responsive: only layout overrides」 is now enforced: `95-responsive.css` may not restyle a component.
+
+---
+
+## 7. Cascade layers, `!important` and raw colours
+
+`src/build.sh` builds `application.css` in cascade layers. For normal declarations a later layer beats an earlier one
+whatever the specificity; for `!important` declarations the order is reversed.
+
+```css
+@layer gb-core-important, redmine, greenboard, gb-print;
+```
+
+| Layer | Contents | Why |
+|---|---|---|
+| `gb-core-important` | `05-core-important.css` | Only `!important` answers to core's own `!important` (context-menu selection, `.tabular label.inline`, autocomplete padding …). An `!important` here beats core's `!important` whatever its specificity. For normal declarations this layer is the weakest, so it holds nothing else. |
+| `redmine` | core `tribute`, `application`, `responsive`, `context_menu`, `jstoolbar`, `scm` (`@import … layer(redmine)`, screen-only sheets keep `screen`); jQuery UI's stylesheet joins from `00-core.js` | Every theme rule beats every core rule without out-specifying it. The theme ships stub files with the same names so Redmine stops linking the core sheets unlayered. |
+| `greenboard` | every other `src/css` file, in filename order | Inside the theme, specificity and file order decide as before. |
+| `gb-print` | `98-print.css` | Print rules beat every screen rule without `!important`. Core's print rules sit in `redmine`, so the ones the theme relies on are restated here. |
+| (unlayered) | `60-board.css` | Redmine links the redmine_issues_panel plugin's stylesheet unlayered after the theme; only an unlayered rule can beat it. |
+
+Rules:
+
+1. **`!important` is for inline styles and other people's `!important` only**: inline `style=""` written by Redmine,
+   jQuery UI or the plugin; the plugin's own `!important` (in `60-board.css`); core's own `!important` (only in
+   `05-core-important.css`, each next to a comment quoting the core rule). Never to win against another theme rule.
+2. **Selected rows and cards** (`.context-menu-selection`) take their colours from custom properties, so pages never
+   need their own `!important`: `--gb-sel-bg`, `--gb-sel-fg`, `--gb-sel-link`, `--gb-sel-icon` (set with a normal
+   declaration on the selected element or a descendant; defaults are soft green, text and green links).
+3. **No raw colours outside `00-tokens.css`.** `npx stylelint@16.26.1 "src/css/**/*.css"` (config `.stylelintrc.json`,
+   also run by the Lint workflow) rejects hex colours, colour functions and named colours in every other file.
+   `transparent` and `currentColor` are fine. Token names are add-only (§1).
+

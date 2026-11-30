@@ -6,7 +6,7 @@
 /* shared pieces used on these pages (same look as lists / board) */
 /* scoped to #content: the header's own avatar (global .gb-avatar[data-av]) must keep its colour
    (activity lists are C-timeline: 15-c-timeline.css) */
-.controller-versions #content .gb-avatar { display: inline-grid; place-items: center; flex: none; border-radius: 50%; color: #fff; font-weight: var(--gb-fw-bold); line-height: 1; user-select: none; }
+.controller-versions #content .gb-avatar { display: inline-grid; place-items: center; flex: none; border-radius: 50%; color: var(--gb-on-accent); font-weight: var(--gb-fw-bold); line-height: 1; user-select: none; }
 
 .controller-versions .gb-tracker,
 .controller-timelog .gb-tracker,
@@ -22,7 +22,7 @@
   font-size: var(--gb-fs-xs);
   font-weight: var(--gb-fw-bold);
   line-height: 1;
-  color: #fff;
+  color: var(--gb-on-accent);
   white-space: nowrap;
 }
 .controller-versions .gb-tracker, .controller-timelog .gb-tracker { background: var(--gb-tr-default); }
@@ -559,7 +559,7 @@
   padding: 6px;
   vertical-align: top;
 }
-.controller-calendars #content ul.cal > li.calbody.nwday { background: #fbfcfc; }
+.controller-calendars #content ul.cal > li.calbody.nwday { background: var(--gb-cal-nonworking); }
 .controller-calendars #content ul.cal > li.calbody.odd,
 .controller-calendars #content ul.cal > li.calbody:not(.this-month) { background: var(--gb-surface-2); }
 .controller-calendars #content ul.cal p.day-num,
@@ -586,7 +586,7 @@
   width: 22px;
   border-radius: 50%;
   background: var(--gb-primary-strong);
-  color: #fff;
+  color: var(--gb-on-accent);
   font-weight: var(--gb-fw-bold);
 }
 /* issue chips */
@@ -660,11 +660,11 @@
   border: 0;
   border-radius: var(--gb-radius);
   background: var(--gb-tooltip-bg);
-  color: #fff;
+  color: var(--gb-on-accent);
   box-shadow: var(--gb-shadow-md);
 }
-.controller-calendars #content ul.cal .tooltip:hover span.tip a { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 2px; } /* core sets #169 !important */
-.controller-calendars #content ul.cal .tooltip:hover span.tip strong { color: #fff; font-weight: var(--gb-fw-bold); }
+.controller-calendars #content ul.cal .tooltip:hover span.tip a { text-decoration: underline; text-decoration-color: var(--gb-tooltip-underline); text-underline-offset: 2px; } /* link colour: 05-core-important.css (core sets #169 !important) */
+.controller-calendars #content ul.cal .tooltip:hover span.tip strong { color: var(--gb-on-accent); font-weight: var(--gb-fw-bold); }
 .controller-calendars #content ul.cal .tooltip:hover span.tip .avatar { display: none; }
 /* legend */
 .controller-calendars #content p.legend.cal {
@@ -753,7 +753,7 @@
   margin-top: 3px;
   border: 0;
   border-radius: 3px;
-  background: rgba(68, 136, 197, .30);
+  background: var(--gb-gantt-progress-bg);
 }
 .controller-gantts #content .task_late {
   height: 12px;
@@ -812,11 +812,11 @@
   border: 0;
   border-radius: var(--gb-radius);
   background: var(--gb-tooltip-bg);
-  color: #fff;
+  color: var(--gb-on-accent);
   box-shadow: var(--gb-shadow-md);
 }
-.controller-gantts #content .tooltip:hover span.tip a { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 2px; } /* core sets #169 !important */
-.controller-gantts #content .tooltip:hover span.tip strong { color: #fff; }
+.controller-gantts #content .tooltip:hover span.tip a { text-decoration: underline; text-decoration-color: var(--gb-tooltip-underline); text-underline-offset: 2px; } /* link colour: 05-core-important.css (core sets #169 !important) */
+.controller-gantts #content .tooltip:hover span.tip strong { color: var(--gb-on-accent); }
 .controller-gantts #content .tooltip:hover span.tip .avatar { display: none; }
 /* relation arrows keep core geometry; only tone them down */
 .controller-gantts #content #gantt_draw_area path { stroke-opacity: .7; }
@@ -1350,7 +1350,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 .controller-timelog .gb-field-error {
   display: block;
   margin: 4px 0 0;
-  font-size: var(--gb-fs-xs, 12px);
+  font-size: var(--gb-fs-xs);
   line-height: 16px;
   color: var(--gb-danger);
   white-space: nowrap; /* the 時間 column is narrow; the message may run into the free space beside it */
@@ -1375,7 +1375,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 .controller-timelog .gb-report-scroll { padding-left: 0; padding-right: 0; }
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report th.total,
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report td:last-child {
-  box-shadow: inset 1px 0 0 var(--gb-border), -10px 0 10px -6px rgba(15, 23, 42, .22);
+  box-shadow: inset 1px 0 0 var(--gb-border), -10px 0 10px -6px var(--gb-shade-edge);
 }
 .controller-timelog #time-report.gb-report--c2 th:first-child,
 .controller-timelog #time-report.gb-report--c2 td:first-child {
@@ -1402,12 +1402,12 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 .controller-timelog #time-report.gb-report--c2 thead th:nth-child(2) { background: var(--gb-surface-2); }
 .controller-timelog .gb-report-scroll.gb-scrolled #time-report.gb-report--c2 th:nth-child(2),
 .controller-timelog .gb-report-scroll.gb-scrolled #time-report.gb-report--c2 td:nth-child(2) {
-  box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px rgba(15, 23, 42, .22);
+  box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-shade-edge);
 }
 
 .controller-timelog .gb-report-scroll.gb-scrolled #time-report:not(.gb-report--c2) th:first-child,
 .controller-timelog .gb-report-scroll.gb-scrolled #time-report:not(.gb-report--c2) td:first-child {
-  box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px rgba(15, 23, 42, .22);
+  box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-shade-edge);
 }
 
 /* gantt: label of an issue without a bar (no dates) reads as secondary */
@@ -1542,7 +1542,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   line-height: 18px;
 }
 /* 10-global hides the initial on gantt avatars (blank dots): show it, white on the avatar colour */
-.controller-gantts #content .gantt_subjects span[role="img"].avatar.s13.icon-avatar { font-size: 12px; color: #fff; }
+.controller-gantts #content .gantt_subjects span[role="img"].avatar.s13.icon-avatar { font-size: 12px; color: var(--gb-on-accent); }
 
 /* time entries: the user's full name stays readable (R10) — 課題 wraps instead */
 @container (max-width: 860px) {
@@ -1638,12 +1638,12 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   height: 32px;
   padding: 0 14px 0 10px;
   background: var(--gb-primary-strong);
-  color: #fff;
+  color: var(--gb-on-accent);
   font-weight: var(--gb-fw-bold);
   margin-left: 4px;
 }
-#content > .contextual > a.icon-time-add:hover { background: var(--gb-primary-hover); color: #fff; }
-#content > .contextual > a.icon-time-add .icon-svg { stroke: #fff; }
+#content > .contextual > a.icon-time-add:hover { background: var(--gb-primary-hover); color: var(--gb-on-accent); }
+#content > .contextual > a.icon-time-add .icon-svg { stroke: var(--gb-on-accent); }
 
 /* time report toolbar: 「詳細 [月]」 and 「追加 [項目を追加]」 are pairs (75-project-pages.js), クリア follows */
 /* one gap rule for the whole toolbar (pairs, クリア): 8px between rows, 12px between items */
@@ -1810,11 +1810,11 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-timelog #time-report tr.total td:last-child { box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2); }
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report th.total,
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report td:last-child {
-  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px rgba(15, 23, 42, .22);
+  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px var(--gb-shade-edge);
 }
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report thead th.total,
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report tr.total td:last-child {
-  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px rgba(15, 23, 42, .22);
+  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px var(--gb-shade-edge);
 }
 /* phones: the pinned user column is wide enough for a full name (「プレビュー 確認用」 was cut) */
 @media screen and (max-width: 599px) {
@@ -1909,7 +1909,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   .controller-timelog #content #time-report.gb-report--grp tr.total td:nth-child(2) { background: var(--gb-surface-2); }
   .controller-timelog #content #time-report.gb-report--grp tr.subtotal td:nth-child(2) { background: var(--gb-surface); }
   .controller-timelog .gb-report-scroll.gb-scrolled #time-report.gb-report--grp :is(th, td):nth-child(2) {
-    box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px rgba(15, 23, 42, .22);
+    box-shadow: inset -1px 0 0 var(--gb-border), 10px 0 10px -6px var(--gb-shade-edge);
   }
   .controller-timelog #time-report.gb-report--grp .gb-report-grp { display: inline; }
   .controller-timelog #time-report.gb-report--grp td.gb-report-grp-cell { white-space: normal; }
@@ -1944,11 +1944,11 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   .controller-timelog #content #time-report.gb-report--grp tr.total td:last-child { box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2); }
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp th.total,
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp td:last-child {
-    box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px rgba(15, 23, 42, .22);
+    box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px var(--gb-shade-edge);
   }
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp thead th.total,
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp tr.total td:last-child {
-    box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px rgba(15, 23, 42, .22);
+    box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px var(--gb-shade-edge);
   }
 }
 

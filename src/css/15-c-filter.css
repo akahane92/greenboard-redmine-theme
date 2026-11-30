@@ -69,7 +69,7 @@
   margin-left: 4px;
   color: var(--gb-text-2);
   font-size: 12px;
-  font-weight: var(--gb-fw-normal, 400);
+  font-weight: var(--gb-fw-normal);
   white-space: nowrap;
 }
 #query_form_content > fieldset.collapsed > legend > .gb-opt-summary { display: inline; }
@@ -162,7 +162,7 @@
 #list-definition > div .field { width: auto; font-size: 13px; font-weight: var(--gb-fw-bold); color: var(--gb-text-2); line-height: 28px; }
 #list-definition > div .field label { font-weight: inherit; color: inherit; }
 #list-definition .query-columns label { font-size: var(--gb-fs-sm); color: var(--gb-text-2); margin-bottom: 4px; }
-#list-definition .query-columns select { min-width: 200px; min-height: 180px; background: #fff; }
+#list-definition .query-columns select { min-width: 200px; min-height: 180px; background: var(--gb-surface); }
 #list-definition .buttons { margin: 0; display: flex; flex-direction: column; gap: 4px; align-self: center; font-size: inherit; }
 #list-definition .buttons button,
 #list-definition .buttons button + button {
@@ -230,9 +230,9 @@
 #query_form_with_buttons > p.buttons > a.icon-checked {
   background: var(--gb-primary-strong);
   border-color: var(--gb-primary-strong);
-  color: #fff;
+  color: var(--gb-on-accent);
 }
-#query_form_with_buttons > p.buttons > a.icon-checked:hover { background: var(--gb-primary-hover); border-color: var(--gb-primary-hover); color: #fff; }
+#query_form_with_buttons > p.buttons > a.icon-checked:hover { background: var(--gb-primary-hover); border-color: var(--gb-primary-hover); color: var(--gb-on-accent); }
 #query_form_with_buttons > p.buttons > a:is(.icon-reload, .icon-save) {
   background: var(--gb-surface);
   border-color: var(--gb-border-strong);

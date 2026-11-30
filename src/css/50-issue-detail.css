@@ -97,10 +97,10 @@ body.controller-issues.action-show :is(#content > .contextual:first-child, .gb-i
   margin-right: 6px;
   padding: 0 14px;
   background: var(--gb-primary-strong);
-  color: #fff;
+  color: var(--gb-on-accent);
   font-weight: var(--gb-fw-bold);
 }
-body.controller-issues.action-show :is(#content > .contextual:first-child, .gb-issue-head > .contextual) > a.icon-edit:hover { background: var(--gb-primary-hover); color: #fff; }
+body.controller-issues.action-show :is(#content > .contextual:first-child, .gb-issue-head > .contextual) > a.icon-edit:hover { background: var(--gb-primary-hover); color: var(--gb-on-accent); }
 /* the duplicate action bar under the history is hidden on desktop */
 body.controller-issues.action-show #content > .contextual ~ .contextual,
 body.controller-issues.action-show #content > .gb-issue-head ~ .contextual { display: none; }
@@ -813,7 +813,7 @@ body.controller-issues.action-show #history .journal ul.journal-details li i { f
 body.controller-issues.action-show #history .journal ul.journal-details li del i,
 body.controller-issues.action-show #history .journal ul.journal-details li del { color: var(--gb-muted); }
 body.controller-issues.action-show #history .journal ul.journal-details li .gb-arrow { color: var(--gb-muted); padding: 0 6px; }
-body.controller-issues.action-show #history .journal ul.journal-details li i.gb-status { color: #fff; }
+body.controller-issues.action-show #history .journal ul.journal-details li i.gb-status { color: var(--gb-on-accent); }
 body.controller-issues.action-show #history .journal ul.journal-details li a { color: var(--gb-primary-strong); }
 body.controller-issues.action-show #history .journal ul.journal-details li a:hover { color: var(--gb-primary-hover); }
 body.controller-issues.action-show #history .journal .journal-note,
@@ -860,7 +860,7 @@ body.controller-issues.action-show div#sticky-issue-header {
   border: 0;
   border-bottom: 1px solid var(--gb-border);
   border-radius: 0;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, .06);
+  box-shadow: 0 2px 4px var(--gb-shade-xs);
   font-size: var(--gb-fs-md);
 }
 body.controller-issues.action-show div#sticky-issue-header .issue-heading { display: inline-flex; align-items: center; gap: 8px; margin-right: 4px; color: var(--gb-text-2); font-size: 13px; font-weight: var(--gb-fw-medium); }

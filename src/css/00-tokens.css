@@ -45,6 +45,43 @@
   --gb-overlay: rgba(20, 30, 27, .45);
   --gb-tooltip-bg: #2f3a37;
 
+  /* ---- added for #10: every colour the feature files used to write raw (stylelint bans raw colours outside this file) ---- */
+  --gb-on-accent: #fff;              /* text / icons on a filled colour: primary & danger buttons, avatars, pills, tooltips */
+  --gb-nav-hover: #283633;           /* dark nav: hover behind the brand and the collapse toggle */
+  --gb-nav-text-active: #fff;        /* dark nav: hovered / current item text */
+  --gb-nav-text-muted: rgba(207, 224, 218, .62); /* dark nav: section labels (nav text at 62%) */
+  --gb-nav-tint-04: rgba(255, 255, 255, .04); /* white tints over the dark nav (hover fills, dividers, scrollbars) */
+  --gb-nav-tint-06: rgba(255, 255, 255, .06);
+  --gb-nav-tint-08: rgba(255, 255, 255, .08);
+  --gb-nav-tint-12: rgba(255, 255, 255, .12);
+  --gb-nav-tint-20: rgba(255, 255, 255, .2);
+  --gb-nav-tint-22: rgba(255, 255, 255, .22);
+  --gb-tooltip-underline: rgba(255, 255, 255, .5);
+  --gb-selection: rgba(63, 174, 138, .25);       /* ::selection */
+  --gb-toast-hover: rgba(20, 85, 63, .08);
+  --gb-surface-glass: rgba(255, 255, 255, .96);  /* sticky action bar over a blurred form */
+  --gb-cal-nonworking: #fbfcfc;
+  --gb-gantt-progress-bg: rgba(68, 136, 197, .30);
+  --gb-shade-edge: rgba(15, 23, 42, .22);   /* shadow cast by a sticky table column */
+  --gb-shade-scroll: rgba(20, 40, 34, .10); /* scroll fades, lifted board column */
+  --gb-shade-row: rgba(0, 0, 0, .12);
+  --gb-shade-xs: rgba(0, 0, 0, .06);
+  --gb-shade-sheet: rgba(20, 30, 27, .18);  /* bottom sheet on phones */
+  --gb-mask: #000;                          /* mask-image gradients: only the alpha counts */
+  /* diff / search highlight */
+  --gb-diff-ins-bg: #dff5ea;
+  --gb-diff-del-bg: #fde4e1;
+  --gb-diff-del-line: rgba(143, 42, 42, .5);
+  /* code: inline code text and the syntax highlight palette */
+  --gb-code-inline: #b3404a;
+  --gb-code-keyword: #8250df;
+  --gb-code-string: #0a6e4f;
+  --gb-code-number: #b35900;
+  --gb-code-name: #2f6fb0;
+  /* print: always black on white paper */
+  --gb-print-paper: #fff;
+  --gb-print-ink: #000;
+
   /* ---- tracker badges (tracker id of the Japanese default data) ---- */
   --gb-tr-1: #e0625b; /* バグ */
   --gb-tr-2: #7fa32b; /* 機能 */

@@ -6,41 +6,41 @@
 /* ================= shared bits (scoped to the four modules) ================= */
 
 :is(body.controller-documents, body.controller-files, body.controller-news, body.controller-boards, body.controller-messages) {
-  --gbd-text: var(--gb-text, #2f3a37);
-  --gbd-text-2: var(--gb-text-2, #55625e);
-  --gbd-muted: var(--gb-muted, #74807c);
-  --gbd-border: var(--gb-border, #e0e5e3);
-  --gbd-border-strong: var(--gb-border-strong, #c9d1ce);
-  --gbd-surface-2: var(--gb-surface-2, #f7f9f8);
-  --gbd-surface-3: var(--gb-surface-3, #eef1f0);
-  --gbd-green: var(--gb-primary, #3fae8a);
-  --gbd-green-strong: var(--gb-primary-strong, #1a7f5e);
-  --gbd-green-hover: var(--gb-primary-hover, #146b4f);
-  --gbd-green-soft: var(--gb-primary-soft, #e8f6f1);
-  --gbd-green-softer: var(--gb-primary-softer, #f3faf7);
-  --gbd-green-border: var(--gb-primary-border, #b9e0d2);
-  --gbd-radius: var(--gb-radius, 8px);
-  --gbd-radius-sm: var(--gb-radius-sm, 4px);
-  --gbd-focus: var(--gb-focus, 0 0 0 3px rgba(63, 174, 138, .30));
-  --gbd-ease: var(--gb-dur-1, 120ms) var(--gb-ease, ease);
+  --gbd-text: var(--gb-text);
+  --gbd-text-2: var(--gb-text-2);
+  --gbd-muted: var(--gb-muted);
+  --gbd-border: var(--gb-border);
+  --gbd-border-strong: var(--gb-border-strong);
+  --gbd-surface-2: var(--gb-surface-2);
+  --gbd-surface-3: var(--gb-surface-3);
+  --gbd-green: var(--gb-primary);
+  --gbd-green-strong: var(--gb-primary-strong);
+  --gbd-green-hover: var(--gb-primary-hover);
+  --gbd-green-soft: var(--gb-primary-soft);
+  --gbd-green-softer: var(--gb-primary-softer);
+  --gbd-green-border: var(--gb-primary-border);
+  --gbd-radius: var(--gb-radius);
+  --gbd-radius-sm: var(--gb-radius-sm);
+  --gbd-focus: var(--gb-focus);
+  --gbd-ease: var(--gb-dur-1) var(--gb-ease);
 }
 
 /* fallback avatar (only used until the shared .gb-avatar component exists — zero specificity) */
 :where(body) :where(.gb-avatar) {
   display: inline-flex; align-items: center; justify-content: center; flex: none;
   width: 28px; height: 28px; border-radius: 50%;
-  background: var(--gb-av-0, #4a9d7c); color: #fff;
+  background: var(--gb-av-0); color: var(--gb-on-accent);
   font-size: 13px; font-weight: 600; line-height: 1; font-style: normal;
 }
 :where(body) :where(.gb-avatar--20) { width: 20px; height: 20px; font-size: 12px; }
 :where(body) :where(.gb-avatar--36) { width: 36px; height: 36px; font-size: 15px; }
-:where(body) :where(.gb-avatar[data-av="1"]) { background: var(--gb-av-1, #4488c5); }
-:where(body) :where(.gb-avatar[data-av="2"]) { background: var(--gb-av-2, #c9772e); }
-:where(body) :where(.gb-avatar[data-av="3"]) { background: var(--gb-av-3, #8a6bb8); }
-:where(body) :where(.gb-avatar[data-av="4"]) { background: var(--gb-av-4, #c85a7c); }
-:where(body) :where(.gb-avatar[data-av="5"]) { background: var(--gb-av-5, #3d93a8); }
-:where(body) :where(.gb-avatar[data-av="6"]) { background: var(--gb-av-6, #8a9a2e); }
-:where(body) :where(.gb-avatar[data-av="7"]) { background: var(--gb-av-7, #b06045); }
+:where(body) :where(.gb-avatar[data-av="1"]) { background: var(--gb-av-1); }
+:where(body) :where(.gb-avatar[data-av="2"]) { background: var(--gb-av-2); }
+:where(body) :where(.gb-avatar[data-av="3"]) { background: var(--gb-av-3); }
+:where(body) :where(.gb-avatar[data-av="4"]) { background: var(--gb-av-4); }
+:where(body) :where(.gb-avatar[data-av="5"]) { background: var(--gb-av-5); }
+:where(body) :where(.gb-avatar[data-av="6"]) { background: var(--gb-av-6); }
+:where(body) :where(.gb-avatar[data-av="7"]) { background: var(--gb-av-7); }
 
 /* no italics anywhere in these modules */
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content :is(em, i, .updated_on, .author, p.subtitle) {
@@ -74,7 +74,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
   display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 7px; margin-right: 8px;
   border-radius: var(--gbd-radius-sm); font-size: 12px; font-weight: 600; line-height: 1;
   vertical-align: 1px; white-space: nowrap;
-  background: var(--gb-info-soft, #eaf3fb); color: var(--gb-info, #2f6fb0);
+  background: var(--gb-info-soft); color: var(--gb-info);
 }
 .gbd-state--locked { background: var(--gbd-surface-3); color: var(--gbd-text-2); }
 .gbd-state svg { width: 12px; height: 12px; }
@@ -99,7 +99,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 #content a.gbd-btn {
   display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
   border: 1px solid var(--gbd-border-strong); border-radius: var(--gbd-radius-sm);
-  background: #fff; color: var(--gbd-text); font-size: 13px; font-weight: 600; text-decoration: none;
+  background: var(--gb-surface); color: var(--gbd-text); font-size: 13px; font-weight: 600; text-decoration: none;
   transition: background var(--gbd-ease), border-color var(--gbd-ease), color var(--gbd-ease);
 }
 #content a.gbd-btn:hover { background: var(--gbd-surface-2); border-color: var(--gbd-green); color: var(--gbd-green-strong); }
@@ -110,13 +110,13 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 /* same look as the wiki breadcrumb: 13px grey links, green on hover */
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content p.breadcrumb {
   display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: 0 0 6px;
-  font-size: var(--gb-fs-sm, 13px); line-height: 1.5; color: var(--gbd-text-2);
+  font-size: var(--gb-fs-sm); line-height: 1.5; color: var(--gbd-text-2);
 }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content p.breadcrumb a,
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content p.breadcrumb a:link,
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content p.breadcrumb a:visited { color: var(--gbd-text-2); text-decoration: none; }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content p.breadcrumb a:hover { color: var(--gbd-green-strong); text-decoration: underline; }
-#content p.breadcrumb .gbd-sep { margin: 0; color: var(--gb-disabled, #a9b3b0); font-size: 13px; line-height: 1; }
+#content p.breadcrumb .gbd-sep { margin: 0; color: var(--gb-disabled); font-size: 13px; line-height: 1; }
 
 /* inline "add" panels opened from list pages (新しい文書 / ニュースを追加 / 新しいメッセージ) */
 #content > .gbd-add-panel {
@@ -141,7 +141,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 #content > .gbd-add-panel :is(form, div, p):has(> input[type=submit]):last-child,
 #content > .gbd-add-panel > :last-child,
 #content > .gbd-add-panel > form > :last-child { margin-bottom: 0; }
-#content > .gbd-add-panel { scroll-margin-top: calc(var(--gb-topbar-h, 52px) + 16px); }
+#content > .gbd-add-panel { scroll-margin-top: calc(var(--gb-topbar-h) + 16px); }
 #content .contextual.gbd-panel-open > a.gbd-panel-trigger.gbd-panel-trigger[aria-controls] { display: none; }
 #content > .gbd-add-panel .box { background: transparent; }
 
@@ -155,7 +155,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 #content .gbd-title-row > p.breadcrumb { grid-area: bc; min-width: 0; min-height: 32px; margin: 0; }
 #content .gbd-title-row > h2 {
   grid-area: title; min-width: 0; margin: 8px 0 0; padding: 0;
-  font-size: var(--gb-fs-2xl, 24px); line-height: 34px;
+  font-size: var(--gb-fs-2xl); line-height: 34px;
 }
 #content .gbd-title-row > h2 > .avatar { display: none; }
 .controller-messages.action-show #content .gbd-title-row { margin-bottom: 16px; }
@@ -170,12 +170,12 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 #content .gbd-title-row > .contextual > a.icon-edit:visited {
   order: -1; display: inline-flex; align-items: center; gap: 6px;
   height: 32px; margin-right: 6px; padding: 0 14px 0 12px;
-  border-radius: var(--gbd-radius-sm); background: var(--gbd-green-strong); color: #fff;
-  font-size: 13px; font-weight: var(--gb-fw-bold, 700); text-decoration: none;
+  border-radius: var(--gbd-radius-sm); background: var(--gbd-green-strong); color: var(--gb-on-accent);
+  font-size: 13px; font-weight: var(--gb-fw-bold); text-decoration: none;
 }
-#content .gbd-title-row > .contextual > a.icon-edit:hover { background: var(--gbd-green-hover); color: #fff; }
+#content .gbd-title-row > .contextual > a.icon-edit:hover { background: var(--gbd-green-hover); color: var(--gb-on-accent); }
 #content .gbd-title-row > .contextual > a.icon-edit:focus-visible { outline: none; box-shadow: var(--gbd-focus); }
-#content .gbd-title-row > .contextual > a.icon-edit .icon-svg { width: 16px; height: 16px; stroke: #fff; }
+#content .gbd-title-row > .contextual > a.icon-edit .icon-svg { width: 16px; height: 16px; stroke: var(--gb-on-accent); }
 @media (max-width: 640px) {
   #content .gbd-title-row > h2 { font-size: 20px; }
   #content .gbd-title-row > .contextual { gap: 0; margin-right: -6px; }
@@ -198,18 +198,18 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 #content .gbd-title-row.gbd-title-row--list {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 16px;
 }
-#content .gbd-title-row--list > h2 { flex: 1 1 auto; min-width: 0; margin: 0; padding: 0; font-size: var(--gb-fs-xl, 20px); line-height: 32px; }
+#content .gbd-title-row--list > h2 { flex: 1 1 auto; min-width: 0; margin: 0; padding: 0; font-size: var(--gb-fs-xl); line-height: 32px; }
 #content .gbd-title-row--list > .contextual { justify-self: auto; flex-wrap: nowrap; margin: 0 0 0 auto; }
 /* the page's create action keeps the shared primary look (10-global: #content > .contextual > a.icon-add) */
 #content .gbd-title-row--list > .contextual > a.icon-add,
 #content .gbd-title-row--list > .contextual > a.icon-add:link,
 #content .gbd-title-row--list > .contextual > a.icon-add:visited {
   height: 32px; margin-left: 4px; padding: 0 14px 0 10px;
-  background: var(--gbd-green-strong); color: #fff; font-weight: var(--gb-fw-bold, 600);
+  background: var(--gbd-green-strong); color: var(--gb-on-accent); font-weight: var(--gb-fw-bold);
 }
-#content .gbd-title-row--list > .contextual > a.icon-add:hover { background: var(--gbd-green-hover); color: #fff; }
+#content .gbd-title-row--list > .contextual > a.icon-add:hover { background: var(--gbd-green-hover); color: var(--gb-on-accent); }
 #content .gbd-title-row--list > .contextual > a.icon-add:focus-visible { outline: none; box-shadow: var(--gbd-focus); }
-#content .gbd-title-row--list > .contextual > a.icon-add .icon-svg { stroke: #fff; }
+#content .gbd-title-row--list > .contextual > a.icon-add .icon-svg { stroke: var(--gb-on-accent); }
 @media (max-width: 640px) {
   /* next to the create button, secondary actions (ウォッチ / 設定) become 32px icon buttons */
   #content .gbd-title-row--list > .contextual:has(> a.icon-add) > a:not(.icon-add) { width: 32px; height: 32px; padding: 0; justify-content: center; }
@@ -236,7 +236,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 /* title fields are the big 44px "subject" style */
 :is(.controller-documents, .controller-news, .controller-messages, .controller-boards) #content
   :is(#document_title, #news_title, form.new_message #message_subject, form.edit_message #message_subject) {
-  width: 100%; max-width: none; height: var(--gb-control-h-lg, 44px); font-size: 16px; font-weight: 500;
+  width: 100%; max-width: none; height: var(--gb-control-h-lg); font-size: 16px; font-weight: 500;
 }
 :is(.controller-documents, .controller-news) #content :is(#document_category_id) { width: 240px; max-width: 100%; }
 .controller-files:is(.action-new, .action-create) #content #version_id { width: 240px; max-width: 100%; }
@@ -251,7 +251,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 /* forms keep their max width and sit on the card (no grey box) */
 :is(.controller-documents, .controller-news, .controller-messages, .controller-files) #content form :is(.box, .box.tabular),
 .controller-boards #content #add-message form .box {
-  max-width: var(--gb-form-max, 960px);
+  max-width: var(--gb-form-max);
 }
 
 /* message form (topic new / edit / reply): core markup is a non-tabular .box with <br>s */
@@ -285,32 +285,32 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 /* (invalid editor outline: C-editor, 15-c-editor.css) */
 /* server-side errors on these forms: red label + red field, one message without a bullet */
 :is(.controller-documents, .controller-news, .controller-files) #content .tabular p > label.error:first-child,
-#message-form label.error { color: var(--gb-danger, #d64545); }
+#message-form label.error { color: var(--gb-danger); }
 :is(.controller-documents, .controller-news, .controller-files) #content .tabular label.error + :is(input, select, textarea),
-#message-form [aria-invalid=true]:is(input, select) { border-color: var(--gb-danger, #d64545); }
+#message-form [aria-invalid=true]:is(input, select) { border-color: var(--gb-danger); }
 :is(.controller-documents, .controller-news, .controller-files) #content .tabular label.error + :is(input, select, textarea):focus,
-#message-form [aria-invalid=true]:is(input, select):focus { border-color: var(--gb-danger, #d64545); box-shadow: var(--gb-focus-danger, 0 0 0 3px rgba(214, 69, 69, .25)); }
+#message-form [aria-invalid=true]:is(input, select):focus { border-color: var(--gb-danger); box-shadow: var(--gb-focus-danger); }
 :is(.controller-documents, .controller-news, .controller-files, .controller-messages, .controller-boards) #content #errorExplanation,
 .controller-files:is(.action-new, .action-create) #content > div.flash {
-  max-width: var(--gb-form-max, 960px); box-sizing: border-box; margin-bottom: 20px;
+  max-width: var(--gb-form-max); box-sizing: border-box; margin-bottom: 20px;
 }
 :is(.controller-documents, .controller-news, .controller-files, .controller-messages, .controller-boards) #content #errorExplanation ul:has(> li:only-child) {
   padding-left: 0; list-style: none;
 }
 /* inline message from the empty reply / comment guard (JS) — same look as the issue form's field errors */
 #content p.gbd-field-error {
-  display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: 12px; font-weight: 500; color: var(--gb-danger, #d64545);
+  display: flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: 12px; font-weight: 500; color: var(--gb-danger);
 }
 #content p.gbd-field-error::before {
   content: "!"; display: inline-flex; align-items: center; justify-content: center; flex: none;
-  width: 14px; height: 14px; border-radius: 50%; background: var(--gb-danger, #d64545);
-  color: #fff; font-size: 10px; font-weight: 700; line-height: 1;
+  width: 14px; height: 14px; border-radius: 50%; background: var(--gb-danger);
+  color: var(--gb-on-accent); font-size: 10px; font-weight: 700; line-height: 1;
 }
 #content p.gbd-field-error[hidden] { display: none; }
-#message-form .gbd-mform > p:has(:is(textarea, input)[aria-invalid=true]) > label:first-child { color: var(--gb-danger, #d64545); }
+#message-form .gbd-mform > p:has(:is(textarea, input)[aria-invalid=true]) > label:first-child { color: var(--gb-danger); }
 
 /* attachments dropzone + upload list (mirrors the issue form's §2.12 implementation, scoped to these modules) */
-:is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content span.attachments_form { display: block; max-width: var(--gb-form-max, 960px); }
+:is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content span.attachments_form { display: block; max-width: var(--gb-form-max); }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content span.add_attachment.gb-drop {
   position: relative; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
   gap: 4px 10px; width: 100%; min-height: 72px; padding: 14px 16px;
@@ -333,7 +333,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .gb-drop__icon svg { width: 20px; height: 20px; }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .gb-drop__btn {
   display: inline-flex; align-items: center; height: 28px; padding: 0 12px; margin: 0;
-  font-size: 12px; font-weight: 600; color: var(--gbd-text); background: #fff;
+  font-size: 12px; font-weight: 600; color: var(--gbd-text); background: var(--gb-surface);
   border: 1px solid var(--gbd-border-strong); border-radius: var(--gbd-radius-sm); cursor: pointer;
   transition: border-color var(--gbd-ease), color var(--gbd-ease);
 }
@@ -349,7 +349,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields > span {
   display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px 0 12px;
-  white-space: nowrap; background: #fff; border-bottom: 1px solid var(--gbd-border);
+  white-space: nowrap; background: var(--gb-surface); border-bottom: 1px solid var(--gbd-border);
 }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields > span:last-child { border-bottom: 0; }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields > span > svg { flex: none; width: 16px; height: 16px; color: var(--gbd-muted); }
@@ -364,14 +364,14 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields input.description:hover { border-color: var(--gbd-border); }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields input.description:focus {
-  outline: none; background: #fff; border-color: var(--gbd-green); box-shadow: var(--gbd-focus);
+  outline: none; background: var(--gb-surface); border-color: var(--gbd-green); box-shadow: var(--gbd-focus);
 }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields a.remove-upload {
   flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-left: auto;
   border-radius: var(--gbd-radius-sm); color: var(--gbd-text-2);
 }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields a.remove-upload:hover {
-  background: var(--gb-danger-soft, #fdeceb); color: var(--gb-danger, #d64545);
+  background: var(--gb-danger-soft); color: var(--gb-danger);
 }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields div.ui-progressbar {
   flex: 0 0 96px; height: 4px; margin: 0; background: var(--gbd-surface-3); border: 0; border-radius: 999px; overflow: hidden;
@@ -421,7 +421,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
   grid-template-areas: "icon title date" "icon desc date";
   column-gap: 14px; row-gap: 2px; align-items: start;
   margin: 0 0 8px; padding: 14px 16px;
-  border: 1px solid var(--gbd-border); border-radius: var(--gbd-radius); background: #fff;
+  border: 1px solid var(--gbd-border); border-radius: var(--gbd-radius); background: var(--gb-surface);
   transition: border-color var(--gbd-ease), background var(--gbd-ease);
 }
 .controller-documents.action-index .document-item:hover { border-color: var(--gbd-green-border); background: var(--gbd-green-softer); }
@@ -462,7 +462,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 .controller-documents.action-index #sidebar ul li a,
 .controller-documents.action-index #sidebar ul li a.selected {
   display: inline-flex; align-items: center; box-sizing: border-box; height: 28px; min-height: 0; margin: 0; padding: 0 12px;
-  border: 1px solid var(--gbd-border-strong); border-radius: 999px; background: #fff;
+  border: 1px solid var(--gbd-border-strong); border-radius: 999px; background: var(--gb-surface);
   color: var(--gbd-text-2); font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none;
 }
 .controller-documents.action-index #sidebar ul li a:hover { border-color: var(--gbd-green-border); color: var(--gbd-green-strong); background: var(--gbd-green-softer); }
@@ -472,11 +472,11 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 .controller-documents.action-index #sidebar ul li a:focus-visible { outline: none; border-color: var(--gbd-green); box-shadow: var(--gbd-focus); }
 
 /* detail: the card keeps the full content width (same edges as list/edit); only the .wiki text column is capped */
-.controller-documents.action-show #content > h2 { font-size: var(--gb-fs-2xl, 24px); line-height: 1.4; margin: 0 0 10px; }
+.controller-documents.action-show #content > h2 { font-size: var(--gb-fs-2xl); line-height: 1.4; margin: 0 0 10px; }
 .controller-documents.action-show .gbd-doc-meta { max-width: none; margin: 0 0 24px; padding: 0 0 16px; border-bottom: 1px solid var(--gbd-border); }
 .gbd-doc-meta .gbd-date { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
 .gbd-doc-meta .gbd-date svg { width: 14px; height: 14px; color: var(--gbd-muted); }
-.controller-documents.action-show #content > .wiki { max-width: var(--gb-prose-max, 860px); }
+.controller-documents.action-show #content > .wiki { max-width: var(--gb-prose-max); }
 .controller-documents.action-show .gbd-files-section {
   max-width: none; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--gbd-border);
 }
@@ -517,7 +517,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
   border-radius: var(--gbd-radius-sm); color: var(--gbd-text-2); vertical-align: middle;
 }
 .gbd-files-section .attachments a.icon-download:hover { background: var(--gbd-surface-3); color: var(--gbd-text); }
-.gbd-files-section .attachments a.icon-del:hover { background: var(--gb-danger-soft, #fdeceb); color: var(--gb-danger, #d64545); }
+.gbd-files-section .attachments a.icon-del:hover { background: var(--gb-danger-soft); color: var(--gb-danger); }
 .gbd-files-section .attachments .thumbnails { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
 .gbd-files-section .attachments .thumbnails img { width: 120px; height: auto; border: 1px solid var(--gbd-border); border-radius: 4px; }
 .controller-documents.action-show #add_attachment_form .box { margin: 0 0 12px; padding: 0; border: 0; background: transparent; }
@@ -548,7 +548,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 /* P1 / DESIGN §3.6: the checksum column is hidden at every width; the full SHA256 stays in the file name's title */
 .controller-files.action-index table.list.files :is(td.digest, th.gbd-th-digest) { display: none; }
 .controller-files.action-index .gbd-digest {
-  font-family: var(--gb-font-mono, "SFMono-Regular", Menlo, Consolas, monospace); font-size: 12px;
+  font-family: var(--gb-font-mono); font-size: 12px;
   color: var(--gbd-muted); background: none; padding: 0;
 }
 .controller-files.action-index table.list.files td.buttons { width: 1%; white-space: nowrap; text-align: right; }
@@ -557,7 +557,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
   border-radius: var(--gbd-radius-sm); color: var(--gbd-text-2); vertical-align: middle;
 }
 .controller-files.action-index table.list.files td.buttons a:hover { background: var(--gbd-surface-3); color: var(--gbd-text); }
-.controller-files.action-index table.list.files td.buttons a.icon-del:hover { background: var(--gb-danger-soft, #fdeceb); color: var(--gb-danger, #d64545); }
+.controller-files.action-index table.list.files td.buttons a.icon-del:hover { background: var(--gb-danger-soft); color: var(--gb-danger); }
 .controller-files.action-index table.list.files tr.gbd-group > th {
   height: 38px; padding: 8px 12px; text-align: left; background: var(--gbd-surface-2);
   font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--gbd-text);
@@ -572,7 +572,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 /* list */
 .controller-news.action-index #content > article.news-article {
   max-width: 960px; margin: 0 0 12px; padding: 20px 24px;
-  border: 1px solid var(--gbd-border); border-radius: var(--gbd-radius); background: #fff;
+  border: 1px solid var(--gbd-border); border-radius: var(--gbd-radius); background: var(--gb-surface);
   transition: border-color var(--gbd-ease);
 }
 .controller-news.action-index #content > article.news-article:hover { border-color: var(--gbd-green-border); }
@@ -593,8 +593,8 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 .controller-news.action-index article.news-article > .wiki > :last-child { margin-bottom: 0; }
 .controller-news.action-index article.news-article > .wiki.gbd-clamp {
   max-height: calc(1.7em * 4); overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.7em), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 1.7em), transparent);
+  -webkit-mask-image: linear-gradient(to bottom, var(--gb-mask) calc(100% - 1.7em), transparent);
+  mask-image: linear-gradient(to bottom, var(--gb-mask) calc(100% - 1.7em), transparent);
 }
 .controller-news.action-index article.news-article > .wiki.gbd-clamp:not(.gbd-clamped) { -webkit-mask-image: none; mask-image: none; }
 #content a.gbd-more {
@@ -610,7 +610,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 #content a.gbd-more:hover { text-decoration: underline; }
 
 /* detail: the card keeps the full content width (same edges as list/edit); only the .wiki text column is capped */
-.controller-news.action-show #content > h2 { font-size: var(--gb-fs-2xl, 24px); line-height: 1.4; margin: 0 0 10px; }
+.controller-news.action-show #content > h2 { font-size: var(--gb-fs-2xl); line-height: 1.4; margin: 0 0 10px; }
 .controller-news.action-show #content > h2 > .avatar { display: none; }
 .controller-news.action-show #content > br { display: none; }
 .controller-news.action-show #content > .news { max-width: none; }
@@ -642,7 +642,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 /* news comments = the forum reply card (same frame, padding, header and 15px/27px body, no indent) */
 .controller-news.action-show #comments .journal.gbd-tl-item {
   max-width: none; margin: 0 0 12px; padding: 16px 20px;
-  border: 1px solid var(--gbd-border); border-radius: var(--gbd-radius); background: #fff; box-shadow: none;
+  border: 1px solid var(--gbd-border); border-radius: var(--gbd-radius); background: var(--gb-surface); box-shadow: none;
 }
 .controller-news.action-show #comments .journal.gbd-tl-item .journal-content.wiki {
   margin: 12px 0 0; font-size: 15px; line-height: 27px;
@@ -668,7 +668,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
   border-radius: var(--gbd-radius-sm); color: var(--gbd-text-2);
 }
 .gbd-tl-item .journal-meta a:hover { background: var(--gbd-surface-3); color: var(--gbd-text); text-decoration: none; }
-.gbd-tl-item .journal-meta a.icon-del:hover { background: var(--gb-danger-soft, #fdeceb); color: var(--gb-danger, #d64545); }
+.gbd-tl-item .journal-meta a.icon-del:hover { background: var(--gb-danger-soft); color: var(--gb-danger); }
 .gbd-tl-item .journal-meta .icon-label.hidden { display: none; }
 .gbd-tl-item .journal-content.wiki {
   margin: 6px 0 0 40px; padding: 0; font-size: 14px; line-height: 1.7; max-width: none;
@@ -700,7 +700,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 .controller-boards.action-index table.list.boards tbody tr,
 .controller-boards.action-index table.list.boards tbody tr:hover { background: none; }
 .controller-boards.action-index table.list.boards tbody td {
-  padding: 14px 16px; vertical-align: middle; text-align: left; background: #fff;
+  padding: 14px 16px; vertical-align: middle; text-align: left; background: var(--gb-surface);
   border-top: 1px solid var(--gbd-border); border-bottom: 1px solid var(--gbd-border);
   transition: background var(--gbd-ease), border-color var(--gbd-ease);
 }
@@ -808,7 +808,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 
 /* topic page */
 .controller-messages.action-show #content > [data-controller="quote-reply"] > h2 {
-  font-size: var(--gb-fs-2xl, 24px); line-height: 34px; margin: 0 0 16px;
+  font-size: var(--gb-fs-2xl); line-height: 34px; margin: 0 0 16px;
 }
 .controller-messages.action-show #content > [data-controller="quote-reply"] > h2 > .avatar,
 .controller-messages.action-edit #content > h2 > .avatar { display: none; }
@@ -816,7 +816,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 
 .gbd-post {
   max-width: none;
-  border: 1px solid var(--gbd-border); border-radius: var(--gbd-radius); background: #fff;
+  border: 1px solid var(--gbd-border); border-radius: var(--gbd-radius); background: var(--gb-surface);
 }
 .gbd-post--topic { padding: 16px 20px; }
 .gbd-post-head { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
@@ -845,7 +845,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
   /* one size everywhere (post header, reply / comment headers): 34×30 without a count */
   display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box;
   min-width: 34px; width: auto; height: 30px; margin: 0; padding: 0 8px;
-  border: 1px solid var(--gbd-border); border-radius: 999px; color: var(--gbd-text-2); font-size: 12px; background: #fff;
+  border: 1px solid var(--gbd-border); border-radius: 999px; color: var(--gbd-text-2); font-size: 12px; background: var(--gb-surface);
 }
 :is(.controller-news, .controller-messages) #content .reaction-button-wrapper a.reaction-button:hover {
   border-color: var(--gbd-green-border); color: var(--gbd-green-strong); background: var(--gbd-green-softer);
@@ -889,7 +889,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
   .controller-boards.action-index table.list.boards tbody { display: block; width: 100%; margin: 0; }
   .controller-boards.action-index table.list.boards tbody tr.board {
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; margin: 0 0 8px; padding: 0 0 12px;
-    border: 1px solid var(--gbd-border); border-radius: var(--gbd-radius); background: #fff;
+    border: 1px solid var(--gbd-border); border-radius: var(--gbd-radius); background: var(--gb-surface);
   }
   .controller-boards.action-index table.list.boards tbody tr.board td,
   .controller-boards.action-index table.list.boards tbody tr:hover td {
@@ -994,9 +994,9 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 :is(.controller-files, .controller-boards) #content table.list thead th a svg:has(use[href$="#icon--"]) { display: none; }
 
 /* ファイル追加 submitted without a file: the dropzone and its label carry the error state */
-.controller-files.action-create #content:has(#errorExplanation, div.flash.error) .tabular p:has(.gb-drop) > label:first-child { color: var(--gb-danger, #d64545); }
+.controller-files.action-create #content:has(#errorExplanation, div.flash.error) .tabular p:has(.gb-drop) > label:first-child { color: var(--gb-danger); }
 .controller-files.action-create #content:has(#errorExplanation, div.flash.error) .attachments_form:not(:has(.attachments_fields > span)) span.add_attachment.gb-drop {
-  border-color: var(--gb-danger, #d64545); background: var(--gb-danger-soft, #fdeceb);
+  border-color: var(--gb-danger); background: var(--gb-danger-soft);
 }
 
 /* sidebar watchers (topic / forum / news / document pages): same card as the issue page (50-issue-detail.css) —
@@ -1006,30 +1006,30 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 #sidebar #watchers.gbd-watchers > .contextual { position: absolute; top: 0; right: 0; margin: 0; padding: 0; float: none; }
 #sidebar #watchers.gbd-watchers > .contextual a {
   display: inline-flex; align-items: center; height: 24px; padding: 0 8px;
-  border-radius: var(--gb-radius-sm, 4px); font-size: var(--gb-fs-sm, 13px); line-height: 1; color: var(--gbd-green-strong);
+  border-radius: var(--gb-radius-sm); font-size: var(--gb-fs-sm); line-height: 1; color: var(--gbd-green-strong);
 }
 #sidebar #watchers.gbd-watchers > .contextual a:hover { background: var(--gbd-green-soft); text-decoration: none; }
 #sidebar #watchers.gbd-watchers > h3 { display: flex; align-items: center; gap: 6px; min-height: 24px; margin: 0 0 4px; padding-right: 56px; }
 #sidebar #watchers.gbd-watchers > h3 .gb-count {
   display: inline-grid; place-items: center; box-sizing: border-box; height: 18px; min-width: 18px; padding: 0 6px;
-  border-radius: var(--gb-radius-pill, 999px); background: var(--gbd-surface-3); color: var(--gbd-text-2);
-  font-size: var(--gb-fs-xs, 12px); font-weight: var(--gb-fw-bold, 700); line-height: 1; letter-spacing: 0;
+  border-radius: var(--gb-radius-pill); background: var(--gbd-surface-3); color: var(--gbd-text-2);
+  font-size: var(--gb-fs-xs); font-weight: var(--gb-fw-bold); line-height: 1; letter-spacing: 0;
 }
 #sidebar #watchers.gbd-watchers ul.watchers { margin: 0; padding: 0; list-style: none; }
 #sidebar #watchers.gbd-watchers ul.watchers li {
   display: flex; align-items: center; gap: 8px; min-height: 28px; margin: 0; padding: 0 4px;
-  border-radius: var(--gb-radius-sm, 4px); font-size: 13px;
+  border-radius: var(--gb-radius-sm); font-size: 13px;
 }
 #sidebar #watchers.gbd-watchers ul.watchers li:hover { background: var(--gbd-surface-2); }
 #sidebar #watchers.gbd-watchers ul.watchers li .gbd-core-avatar { display: none; }
 #sidebar #watchers.gbd-watchers ul.watchers li a.user { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--gbd-text); }
 #sidebar #watchers.gbd-watchers ul.watchers li a.delete {
   display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; margin: 0 0 0 auto; padding: 0;
-  border-radius: var(--gb-radius-sm, 4px); opacity: 0;
+  border-radius: var(--gb-radius-sm); opacity: 0;
 }
 #sidebar #watchers.gbd-watchers ul.watchers li:hover a.delete,
 #sidebar #watchers.gbd-watchers ul.watchers li a.delete:focus-visible { opacity: 1; }
-#sidebar #watchers.gbd-watchers ul.watchers li a.delete:hover { background: var(--gb-danger-soft, #fdeceb); }
+#sidebar #watchers.gbd-watchers ul.watchers li a.delete:hover { background: var(--gb-danger-soft); }
 #sidebar #watchers.gbd-watchers ul.watchers li a.delete svg { width: 14px; height: 14px; }
 @media (hover: none) {
   /* touch: no hover, keep the delete action reachable */

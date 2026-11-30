@@ -250,7 +250,7 @@ div.wiki tt {
   font-family: var(--gb-font-mono);
   font-size: .875em;
   background: var(--gb-surface-3);
-  color: #b3404a;
+  color: var(--gb-code-inline);
   border-radius: var(--gb-radius-sm);
   padding: 1px 5px;
   white-space: break-spaces;
@@ -463,19 +463,19 @@ div.wiki div.flash, div.wiki .warning { font-size: var(--gb-fs-md); }
    ===================================================================== */
 .syntaxhl, .syntaxhl * { background: none; font-weight: inherit; font-style: normal; }
 .syntaxhl .k, .syntaxhl .kc, .syntaxhl .kd, .syntaxhl .kn, .syntaxhl .kp, .syntaxhl .kr, .syntaxhl .kt,
-.syntaxhl .ow, .syntaxhl .nt { color: #8250df; }
+.syntaxhl .ow, .syntaxhl .nt { color: var(--gb-code-keyword); }
 .syntaxhl .s, .syntaxhl .s1, .syntaxhl .s2, .syntaxhl .sa, .syntaxhl .sb, .syntaxhl .sc, .syntaxhl .dl,
-.syntaxhl .sd, .syntaxhl .sh, .syntaxhl .sx, .syntaxhl .sr, .syntaxhl .ss, .syntaxhl .se, .syntaxhl .si { color: #0a6e4f; }
+.syntaxhl .sd, .syntaxhl .sh, .syntaxhl .sx, .syntaxhl .sr, .syntaxhl .ss, .syntaxhl .se, .syntaxhl .si { color: var(--gb-code-string); }
 .syntaxhl .c, .syntaxhl .c1, .syntaxhl .cm, .syntaxhl .ch, .syntaxhl .cpf, .syntaxhl .cs, .syntaxhl .cp,
 .syntaxhl .go { color: var(--gb-muted); font-style: normal; }
-.syntaxhl .m, .syntaxhl .mi, .syntaxhl .mf, .syntaxhl .mh, .syntaxhl .mo, .syntaxhl .mb, .syntaxhl .il { color: #b35900; }
+.syntaxhl .m, .syntaxhl .mi, .syntaxhl .mf, .syntaxhl .mh, .syntaxhl .mo, .syntaxhl .mb, .syntaxhl .il { color: var(--gb-code-number); }
 .syntaxhl .nf, .syntaxhl .fm, .syntaxhl .nc, .syntaxhl .nn, .syntaxhl .nb, .syntaxhl .bp, .syntaxhl .na,
-.syntaxhl .nd, .syntaxhl .ne, .syntaxhl .nl { color: #2f6fb0; }
-.syntaxhl .no, .syntaxhl .nv, .syntaxhl .vc, .syntaxhl .vg, .syntaxhl .vi, .syntaxhl .vm { color: #b35900; }
+.syntaxhl .nd, .syntaxhl .ne, .syntaxhl .nl { color: var(--gb-code-name); }
+.syntaxhl .no, .syntaxhl .nv, .syntaxhl .vc, .syntaxhl .vg, .syntaxhl .vi, .syntaxhl .vm { color: var(--gb-code-number); }
 .syntaxhl .o, .syntaxhl .p, .syntaxhl .w { color: inherit; }
-.syntaxhl .gi { color: var(--gb-success-text); background: #dff5ea; }
-.syntaxhl .gd { color: var(--gb-danger-text); background: #fde4e1; }
-.syntaxhl .gh, .syntaxhl .gu { color: #2f6fb0; font-weight: var(--gb-fw-bold); }
+.syntaxhl .gi { color: var(--gb-success-text); background: var(--gb-diff-ins-bg); }
+.syntaxhl .gd { color: var(--gb-danger-text); background: var(--gb-diff-del-bg); }
+.syntaxhl .gh, .syntaxhl .gu { color: var(--gb-code-name); font-weight: var(--gb-fw-bold); }
 .syntaxhl .err { color: var(--gb-danger); }
 .syntaxhl .hll { background: var(--gb-warning-soft); }
 
@@ -525,15 +525,15 @@ div.wiki div.flash, div.wiki .warning { font-size: var(--gb-fs-md); }
   padding: 0 14px 0 12px;
   border-radius: var(--gb-radius-sm);
   background: var(--gb-primary-strong);
-  color: #fff;
+  color: var(--gb-on-accent);
   font-size: 13px;
   font-weight: var(--gb-fw-bold);
   text-decoration: none;
   order: -1;
 }
-.controller-wiki.action-show #content > .contextual > a.icon-edit:hover { background: var(--gb-primary-hover); color: #fff; }
+.controller-wiki.action-show #content > .contextual > a.icon-edit:hover { background: var(--gb-primary-hover); color: var(--gb-on-accent); }
 .controller-wiki.action-show #content > .contextual > a.icon-edit .icon-svg,
-.controller-wiki.action-show #content > .contextual > a.icon-edit:hover .icon-svg { stroke: #fff; width: 16px; height: 16px; }
+.controller-wiki.action-show #content > .contextual > a.icon-edit:hover .icon-svg { stroke: var(--gb-on-accent); width: 16px; height: 16px; }
 
 /* section edit pencils: moved into their heading by JS; visible on heading hover/focus */
 div.wiki-page .contextual[id^="section-"] {
@@ -1231,7 +1231,7 @@ table.list.wiki-page-versions td.id a {
   text-decoration: none;
 }
 table.list.wiki-page-versions td.id a:hover { background: var(--gb-primary-soft); }
-table.list.wiki-page-versions tr:first-child td.id a { background: var(--gb-primary-strong); color: #fff; }
+table.list.wiki-page-versions tr:first-child td.id a { background: var(--gb-primary-strong); color: var(--gb-on-accent); }
 table.list.wiki-page-versions td.checkbox { width: 36px; padding-left: 0; padding-right: 0; text-align: center; }
 table.list.wiki-page-versions td.checkbox input[type=radio] { margin: 0; vertical-align: middle; }
 table.list.wiki-page-versions td.updated_on { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--gb-text-2); text-align: left; }
@@ -1301,11 +1301,11 @@ table.list.wiki-page-versions td.buttons a.icon-del .icon-svg { stroke: var(--gb
   border-radius: var(--gb-radius-pill);
   font-size: 12px;
   font-weight: var(--gb-fw-bold);
-  color: #fff;
+  color: var(--gb-on-accent);
 }
 .gb-wiki-rev--from .gb-wiki-rev-key { background: var(--gb-danger); }
 .gb-wiki-rev--to .gb-wiki-rev-key { background: var(--gb-primary-strong); }
-.gb-wiki-rev-key a, .gb-wiki-rev-key a:link, .gb-wiki-rev-key a:visited { color: #fff; text-decoration: none; }
+.gb-wiki-rev-key a, .gb-wiki-rev-key a:link, .gb-wiki-rev-key a:visited { color: var(--gb-on-accent); text-decoration: none; }
 .gb-wiki-rev-arrow { color: var(--gb-muted); font-size: 16px; }
 .gb-wiki-rev em { font-style: normal; font-size: 12px; }
 
@@ -1324,16 +1324,16 @@ pre.text-diff,
   max-width: var(--gb-prose-max);
 }
 .text-diff .diff_in, .text-diff ins.diffins, ins.diffmod, ins.diffins {
-  background: #dff5ea;
+  background: var(--gb-diff-ins-bg);
   color: var(--gb-success-text);
   text-decoration: none;
   border-radius: 2px;
 }
 .text-diff .diff_out, .text-diff del.diffdel, del.diffmod, del.diffdel {
-  background: #fde4e1;
+  background: var(--gb-diff-del-bg);
   color: var(--gb-danger-text);
   text-decoration: line-through;
-  text-decoration-color: rgba(143, 42, 42, .5);
+  text-decoration-color: var(--gb-diff-del-line);
   border-radius: 2px;
 }
 .text-diff .diff_in span, .text-diff .diff_out span { background: none; }
@@ -1346,8 +1346,8 @@ pre.text-diff,
 }
 .gb-wiki-diff-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .gb-wiki-diff-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-.gb-wiki-diff-legend .is-in i { background: #dff5ea; border: 1px solid var(--gb-success-border); }
-.gb-wiki-diff-legend .is-out i { background: #fde4e1; border: 1px solid var(--gb-danger-border); }
+.gb-wiki-diff-legend .is-in i { background: var(--gb-diff-ins-bg); border: 1px solid var(--gb-success-border); }
+.gb-wiki-diff-legend .is-out i { background: var(--gb-diff-del-bg); border: 1px solid var(--gb-danger-border); }
 
 /* annotate */
 .controller-wiki table.filecontent.annotate {
@@ -1849,7 +1849,7 @@ html body .contextual .drdn-items > .gb-wiki-menu-sep {
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-toggle,
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-spacer { width: 24px; height: 24px; }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-toggle { color: var(--gb-nav-text); }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-toggle:hover { background: var(--gb-nav-active); color: #fff; }
+  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-toggle:hover { background: var(--gb-nav-active); color: var(--gb-nav-text-active); }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row > a,
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row > a:link,
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row > a:visited {
@@ -1860,14 +1860,14 @@ html body .contextual .drdn-items > .gb-wiki-menu-sep {
   }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row > a .icon-svg { stroke: currentColor; }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row:hover { background: var(--gb-nav-active); }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row:hover > a { color: #fff; }
+  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row:hover > a { color: var(--gb-nav-text-active); }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row.gb-current,
   html body .flyout-menu #sidebar-wrapper ul.gb-wiki-nav > li > a.gb-current {
     background: var(--gb-nav-active);
-    color: #fff;
+    color: var(--gb-nav-text-active);
     box-shadow: inset 3px 0 0 var(--gb-primary);
   }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row.gb-current > a { color: #fff; font-weight: var(--gb-fw-bold); }
+  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section .gb-wiki-tree-row.gb-current > a { color: var(--gb-nav-text-active); font-weight: var(--gb-fw-bold); }
   html body .flyout-menu #sidebar-wrapper ul.gb-wiki-nav > li > a.gb-current .icon-svg { stroke: currentColor; }
 }
 

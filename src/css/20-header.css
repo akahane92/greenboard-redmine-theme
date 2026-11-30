@@ -85,7 +85,7 @@ html.gb-header-ready #top-menu > ul > li > a.help { display: none; }
   margin: -0 0 -1px;
   padding: 0 16px;
   background: var(--gb-nav-bg);
-  color: #fff;
+  color: var(--gb-nav-text-active);
   font-size: var(--gb-fs-lg);
   font-weight: var(--gb-fw-bold);
   letter-spacing: .02em;
@@ -94,7 +94,7 @@ html.gb-header-ready #top-menu > ul > li > a.help { display: none; }
   white-space: nowrap;
 }
 html.gb-anim #top-menu a.gb-brand { transition: width var(--gb-dur-2) var(--gb-ease), background-color var(--gb-dur-1) var(--gb-ease); }
-#top-menu a.gb-brand:hover { background: #283633; color: #fff; text-decoration: none; }
+#top-menu a.gb-brand:hover { background: var(--gb-nav-hover); color: var(--gb-nav-text-active); text-decoration: none; }
 #top-menu a.gb-brand:focus-visible { box-shadow: var(--gb-focus-ring-inset); border-radius: 0; }
 .gb-brand__mark {
   width: 24px;
@@ -196,7 +196,7 @@ html.gb-header-ready #quick-search #project-jump input#projects-quick-search:foc
   padding: 0 14px 0 10px;
   border-radius: var(--gb-radius-sm);
   background: var(--gb-primary-strong);
-  color: #fff;
+  color: var(--gb-on-accent);
   font-size: var(--gb-fs-md);
   font-weight: var(--gb-fw-bold);
   white-space: nowrap;
@@ -204,9 +204,9 @@ html.gb-header-ready #quick-search #project-jump input#projects-quick-search:foc
   box-sizing: border-box;
   transition: background-color var(--gb-dur-1) var(--gb-ease);
 }
-#top-menu a.gb-add-issue:hover { background: var(--gb-primary-hover); color: #fff; text-decoration: none; }
+#top-menu a.gb-add-issue:hover { background: var(--gb-primary-hover); color: var(--gb-on-accent); text-decoration: none; }
 #top-menu a.gb-add-issue:focus-visible { box-shadow: var(--gb-focus-ring); }
-#top-menu .gb-add-issue svg { flex: none; width: 16px; height: 16px; stroke: #fff; fill: none; stroke-width: 2; }
+#top-menu .gb-add-issue svg { flex: none; width: 16px; height: 16px; stroke: var(--gb-on-accent); fill: none; stroke-width: 2; }
 
 /* user menu */
 .gb-user { position: relative; display: flex; align-items: center; }
@@ -238,7 +238,7 @@ html.gb-header-ready #quick-search #project-jump input#projects-quick-search:foc
   height: 28px;
   border-radius: 50%;
   background: var(--gb-av-0);
-  color: #fff;
+  color: var(--gb-on-accent);
   display: inline-grid;
   place-items: center;
   font-size: 13px;

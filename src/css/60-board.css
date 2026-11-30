@@ -1,8 +1,8 @@
 /* ==========================================================================
    60-board — kanban board (redmine_issues_panel), DESIGN.md §3.4
-   The plugin stylesheet loads after the theme and uses a few !important rules,
-   so selectors are prefixed with body.controller-issues_panel #content and the
-   few !important below only beat the plugin's own !important / jQuery inline styles.
+   The plugin stylesheet is linked unlayered after the theme, so this file is built unlayered too (DESIGN.md §7)
+   and selectors are prefixed with .controller-issues_panel #content. The few !important below only beat
+   the plugin's own !important / jQuery inline styles.
    ========================================================================== */
 
 .controller-issues_panel #content {
@@ -38,7 +38,7 @@
   max-height: max(360px, calc(100vh - var(--gb-board-top, 360px) - var(--gb-board-after, 24px)));
   min-height: 240px;
   margin: 0 0 0 calc(-1 * var(--gb-board-gap));
-  padding: 0 0 var(--gb-sp-2, 8px);
+  padding: 0 0 var(--gb-sp-2);
   overscroll-behavior: contain; /* wheel / swipe at the board's end does not scroll the page under it */
   scrollbar-width: thin;
   scrollbar-color: var(--gb-border-strong) transparent;
@@ -93,7 +93,7 @@
     calc(.5 * var(--gb-board-gap)) 0 0 0 var(--gb-surface);
   color: var(--gb-text);
   font-size: 13px;
-  font-weight: var(--gb-fw-bold, 600);
+  font-weight: var(--gb-fw-bold);
   line-height: 42px; /* 44px row: 1px top border + 43px; a 44px line made the row 46px */
   text-align: left;
   vertical-align: middle;
@@ -153,11 +153,11 @@
   margin: 0 0 1px 8px;
   padding: 0 6px;
   border: 0;
-  border-radius: var(--gb-radius-pill, 999px);
+  border-radius: var(--gb-radius-pill);
   background: var(--gb-surface-3);
   color: var(--gb-text-2);
   font-size: 12px;
-  font-weight: var(--gb-fw-bold, 600);
+  font-weight: var(--gb-fw-bold);
   line-height: 18px;
   text-align: center;
   vertical-align: middle;
@@ -179,10 +179,10 @@
   width: 28px;
   height: 28px;
   margin: 0;
-  border-radius: var(--gb-radius-sm, 4px);
+  border-radius: var(--gb-radius-sm);
   color: var(--gb-text-2);
   line-height: 1;
-  transition: background-color var(--gb-dur-1, 120ms), color var(--gb-dur-1, 120ms);
+  transition: background-color var(--gb-dur-1), color var(--gb-dur-1);
 }
 .controller-issues_panel #content table.issues-panel th a.add-issue-card .icon-label { display: none; }
 .controller-issues_panel #content table.issues-panel th a.add-issue-card svg { width: 18px; height: 18px; margin: 0; }
@@ -206,7 +206,7 @@
   border-radius: 0;
   vertical-align: top;
   text-align: left;
-  transition: background-color var(--gb-dur-1, 120ms), box-shadow var(--gb-dur-1, 120ms);
+  transition: background-color var(--gb-dur-1), box-shadow var(--gb-dur-1);
 }
 .controller-issues_panel #content table.issues-panel:not(.gb-board--grouped) tbody tr:last-child td.issue-card-receiver {
   border-bottom: 1px solid var(--gb-border) !important;
@@ -288,7 +288,7 @@
   height: 24px;
   margin: 0 4px 0 0;
   padding: 0;
-  border-radius: var(--gb-radius-sm, 4px);
+  border-radius: var(--gb-radius-sm);
   color: var(--gb-text-2);
   cursor: pointer;
   background: none;
@@ -302,7 +302,7 @@
   gap: 8px;
   color: var(--gb-text);
   font-size: 14px;
-  font-weight: var(--gb-fw-bold, 600);
+  font-weight: var(--gb-fw-bold);
 }
 .controller-issues_panel #content table.issues-panel tr.group .name a { color: var(--gb-text); }
 .controller-issues_panel #content table.issues-panel tr.group .name a:hover { color: var(--gb-primary-strong); text-decoration: underline; }
@@ -314,11 +314,11 @@
   margin-left: 8px;
   padding: 0 6px;
   border: 0;
-  border-radius: var(--gb-radius-pill, 999px);
+  border-radius: var(--gb-radius-pill);
   background: var(--gb-surface-3);
   color: var(--gb-text-2);
   font-size: 12px;
-  font-weight: var(--gb-fw-bold, 600);
+  font-weight: var(--gb-fw-bold);
   line-height: 18px;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -342,7 +342,7 @@
   box-shadow: none;
   color: var(--gb-text);
   cursor: grab;
-  transition: border-color var(--gb-dur-1, 120ms), box-shadow var(--gb-dur-1, 120ms);
+  transition: border-color var(--gb-dur-1), box-shadow var(--gb-dur-1);
 }
 .controller-issues_panel #content .issue-card.issue-card-1-1,
 .controller-issues_panel #content .issue-cards > .add-issue-card { width: 100%; flex: 1 1 100%; }
@@ -411,7 +411,7 @@
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio--high .gb-prio__arrow { color: var(--gb-prio-high); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio--normal .gb-prio__arrow { color: var(--gb-prio-normal); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio--low .gb-prio__arrow { color: var(--gb-prio-low); }
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-avatar { color: #fff; }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-avatar { color: var(--gb-on-accent); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-prio,
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due,
 .controller-issues_panel #content .issue-card > div.context-menu-selection .card-content > .header .js-contextmenu { opacity: 1; }
@@ -419,7 +419,7 @@
 .controller-issues_panel #content .issue-card .card-content {
   padding: 10px 12px;
   font-size: 13px;
-  line-height: var(--gb-lh, 1.6);
+  line-height: var(--gb-lh);
   text-align: left;
 }
 
@@ -434,7 +434,7 @@
 .controller-issues_panel #content .issue-card .card-content > .header a.gb-issue-key {
   color: var(--gb-primary-strong);
   font-size: 12px;
-  font-weight: var(--gb-fw-medium, 500);
+  font-weight: var(--gb-fw-medium);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   text-decoration: none;
@@ -453,11 +453,11 @@
   width: 24px;
   height: 24px;
   margin: -2px -6px -2px auto;
-  border-radius: var(--gb-radius-sm, 4px);
+  border-radius: var(--gb-radius-sm);
   color: var(--gb-text-2);
   --gb-sel-link: var(--gb-text-2); /* a selected card's links take --gb-sel-link (05-core-important.css) */
   opacity: 0;
-  transition: opacity var(--gb-dur-1, 120ms), background-color var(--gb-dur-1, 120ms);
+  transition: opacity var(--gb-dur-1), background-color var(--gb-dur-1);
 }
 .controller-issues_panel #content .issue-card .card-content > .header .js-contextmenu svg { width: 16px; height: 16px; margin: 0; }
 .controller-issues_panel #content .issue-card:hover .card-content > .header .js-contextmenu,
@@ -476,11 +476,11 @@
   box-sizing: border-box;
   height: 20px;
   padding: 0 8px;
-  border-radius: var(--gb-radius-pill, 999px);
+  border-radius: var(--gb-radius-pill);
   background: var(--gb-tr-default);
-  color: #fff;
+  color: var(--gb-on-accent);
   font-size: 12px;
-  font-weight: var(--gb-fw-bold, 600);
+  font-weight: var(--gb-fw-bold);
   line-height: 1;
   white-space: nowrap;
   max-width: 50%;
@@ -531,7 +531,7 @@
   padding: 0;
   color: var(--gb-text-2);
 }
-.controller-issues_panel #content .issue-card .card-content > div:not(.header):not(.subject):not(.gb-card-foot) .caption strong { font-weight: var(--gb-fw-normal, 400); }
+.controller-issues_panel #content .issue-card .card-content > div:not(.header):not(.subject):not(.gb-card-foot) .caption strong { font-weight: var(--gb-fw-normal); }
 .controller-issues_panel #content .issue-card .card-content > div:not(.header):not(.subject):not(.gb-card-foot) .value { min-width: 0; }
 
 /* line 3: assignee + priority + due date */
@@ -555,9 +555,9 @@
   height: 20px;
   border-radius: 50%;
   background: var(--gb-av-0);
-  color: #fff;
+  color: var(--gb-on-accent);
   font-size: 12px;
-  font-weight: var(--gb-fw-bold, 600);
+  font-weight: var(--gb-fw-bold);
   line-height: 1;
   font-style: normal;
   user-select: none;
@@ -591,9 +591,9 @@
   white-space: nowrap;
 }
 /* the due icon is 16px: the global `table.list td .icon-svg` size applies inside the board table */
-.controller-issues_panel .gb-card-due.is-today { color: var(--gb-warning); font-weight: var(--gb-fw-bold, 600); }
-.controller-issues_panel .gb-card-due.is-overdue { color: var(--gb-danger); font-weight: var(--gb-fw-bold, 600); }
-.controller-issues_panel #content .issue-card .closed .gb-card-due { color: var(--gb-muted); font-weight: var(--gb-fw-normal, 400); }
+.controller-issues_panel .gb-card-due.is-today { color: var(--gb-warning); font-weight: var(--gb-fw-bold); }
+.controller-issues_panel .gb-card-due.is-overdue { color: var(--gb-danger); font-weight: var(--gb-fw-bold); }
+.controller-issues_panel #content .issue-card .closed .gb-card-due { color: var(--gb-muted); font-weight: var(--gb-fw-normal); }
 
 /* closed cards */
 .controller-issues_panel #content .issue-card:has(> .closed) { background: var(--gb-surface); }
@@ -613,10 +613,10 @@
   padding: 0;
   background: transparent;
   border: 1px dashed var(--gb-border-strong);
-  border-radius: var(--gb-radius-sm, 4px);
+  border-radius: var(--gb-radius-sm);
   box-shadow: none;
   cursor: pointer;
-  transition: background-color var(--gb-dur-1, 120ms), border-color var(--gb-dur-1, 120ms);
+  transition: background-color var(--gb-dur-1), border-color var(--gb-dur-1);
 }
 .controller-issues_panel #content .issue-cards > .add-issue-card a {
   display: inline-flex;
@@ -627,7 +627,7 @@
   justify-content: center;
   color: var(--gb-text-2);
   font-size: 13px;
-  font-weight: var(--gb-fw-medium, 500);
+  font-weight: var(--gb-fw-medium);
   text-decoration: none;
 }
 .controller-issues_panel #content .issue-cards > .add-issue-card a svg { width: 16px; height: 16px; margin: 0; }
@@ -638,7 +638,7 @@
 .controller-issues_panel #content .issue-cards > .add-issue-card:hover a { color: var(--gb-primary-strong); }
 .controller-issues_panel #content .issue-cards > .add-issue-card a:focus-visible {
   outline: none;
-  border-radius: var(--gb-radius-sm, 4px);
+  border-radius: var(--gb-radius-sm);
   box-shadow: var(--gb-focus);
 }
 
@@ -654,7 +654,7 @@
   border: 1px solid var(--gb-border);
   border-radius: var(--gb-radius);
   box-shadow: var(--gb-shadow-md);
-  z-index: var(--gb-z-dropdown, 200);
+  z-index: var(--gb-z-dropdown);
 }
 .controller-issues_panel #issue_panel_issue_description .issue {
   margin: 0;
@@ -666,7 +666,7 @@
 .controller-issues_panel #issue_panel_issue_description .issue .subject {
   margin: 0 0 6px;
   font-size: 14px;
-  font-weight: var(--gb-fw-bold, 600);
+  font-weight: var(--gb-fw-bold);
 }
 .controller-issues_panel #issue_panel_issue_description .issue .description .wiki,
 .controller-issues_panel #issue_panel_issue_description .issue .description .wiki * {
@@ -691,7 +691,7 @@
   .controller-issues_panel .ui-dialog.gb-card-modal,
   .controller-issues_panel .ui-dialog:has(#new-issue-card-modal) {
     max-width: calc(100vw - 32px);
-    border-radius: var(--gb-radius-lg, 12px);
+    border-radius: var(--gb-radius-lg);
   }
 }
 .controller-issues_panel .ui-dialog:has(#new-issue-card-modal) .ui-dialog-titlebar {
@@ -710,7 +710,7 @@
   flex: 1;
   color: var(--gb-text);
   font-size: 16px;
-  font-weight: var(--gb-fw-bold, 600);
+  font-weight: var(--gb-fw-bold);
 }
 .controller-issues_panel .ui-dialog:has(#new-issue-card-modal) .ui-dialog-titlebar-close {
   position: relative; /* in the flex row; still the positioning parent of its icon */
@@ -722,7 +722,7 @@
   margin: 0 -4px 0 0;
   padding: 0;
   border: 0;
-  border-radius: var(--gb-radius-sm, 4px);
+  border-radius: var(--gb-radius-sm);
   background: transparent;
 }
 .controller-issues_panel .ui-dialog:has(#new-issue-card-modal) .ui-dialog-titlebar-close:hover { background: var(--gb-surface-3); }
@@ -766,7 +766,7 @@
   align-items: center;
   align-self: end;
   gap: 8px;
-  min-height: var(--gb-control-h, 36px);
+  min-height: var(--gb-control-h);
 }
 .controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft > p > label:not(.inline) {
   float: none;
@@ -782,14 +782,14 @@
   white-space: nowrap;
   color: var(--gb-text);
   font-size: 13px;
-  font-weight: var(--gb-fw-bold, 600);
+  font-weight: var(--gb-fw-bold);
   line-height: 24px;
 }
 .controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft > p#issue_is_private_wrap > input[type=checkbox] { order: 0; margin: 0; }
 .controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft > p#issue_is_private_wrap > label {
   order: 1;
   margin: 0;
-  font-weight: var(--gb-fw-normal, 400);
+  font-weight: var(--gb-fw-normal);
   cursor: pointer;
 }
 .controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft > p > select,
@@ -797,13 +797,13 @@
   box-sizing: border-box;
   width: 100%;
   max-width: 100%; /* plugin: max-width 85% on some selects */
-  min-height: var(--gb-control-h, 36px);
+  min-height: var(--gb-control-h);
 }
 /* same field decorations as the full issue form (55-issue-form.css): tracker colour bar, status dot
    (data-* set by 60-board.js; the muted 「未設定」 is C-form) */
 .controller-issues_panel #new-issue-card-modal #issue_tracker_id {
-  border-left: 4px solid var(--gb-card-tracker, var(--gb-tr-default, #6b8fb5));
-  font-weight: var(--gb-fw-bold, 600);
+  border-left: 4px solid var(--gb-card-tracker, var(--gb-tr-default));
+  font-weight: var(--gb-fw-bold);
 }
 .controller-issues_panel #new-issue-card-modal p[data-tracker="1"] { --gb-card-tracker: var(--gb-tr-1); }
 .controller-issues_panel #new-issue-card-modal p[data-tracker="2"] { --gb-card-tracker: var(--gb-tr-2); }
@@ -845,7 +845,7 @@
   justify-content: center;
   width: 24px;
   height: 24px;
-  border-radius: var(--gb-radius-sm, 4px);
+  border-radius: var(--gb-radius-sm);
   color: var(--gb-text-2);
 }
 .controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft > p > a.icon-add .icon-label { display: none; }
@@ -869,11 +869,11 @@
 .controller-issues_panel #new-issue-card-modal form > p.buttons > a {
   display: inline-flex;
   align-items: center;
-  height: var(--gb-control-h, 36px);
+  height: var(--gb-control-h);
   padding: 0 12px;
-  border-radius: var(--gb-radius-sm, 4px);
+  border-radius: var(--gb-radius-sm);
   color: var(--gb-primary-strong);
-  font-weight: var(--gb-fw-bold, 600);
+  font-weight: var(--gb-fw-bold);
   text-decoration: none;
 }
 .controller-issues_panel #new-issue-card-modal form > p.buttons > a:hover { background: var(--gb-primary-soft); }
@@ -930,15 +930,15 @@
   z-index: 4;
   pointer-events: none;
   opacity: 0;
-  transition: opacity var(--gb-dur-2, 200ms);
+  transition: opacity var(--gb-dur-2);
 }
 .controller-issues_panel #content form.gb-board-frame::before {
   left: calc(-1 * var(--gb-board-gap));
-  background: linear-gradient(to right, rgba(20, 40, 34, .10), rgba(20, 40, 34, 0));
+  background: linear-gradient(to right, var(--gb-shade-scroll), transparent);
 }
 .controller-issues_panel #content form.gb-board-frame::after {
   right: calc(-1 * var(--gb-board-gap));
-  background: linear-gradient(to left, rgba(20, 40, 34, .10), rgba(20, 40, 34, 0));
+  background: linear-gradient(to left, var(--gb-shade-scroll), transparent);
 }
 .controller-issues_panel #content form.gb-board-frame--more-left::before,
 .controller-issues_panel #content form.gb-board-frame--more-right::after { opacity: 1; }
@@ -957,7 +957,7 @@
   border-top: 1px solid var(--gb-border);
   background: none;
 }
-.controller-issues_panel #issue_panel_issue_description .issue .subject a.issue { margin-right: 2px; color: var(--gb-primary-strong); font-weight: var(--gb-fw-medium, 500); }
+.controller-issues_panel #issue_panel_issue_description .issue .subject a.issue { margin-right: 2px; color: var(--gb-primary-strong); font-weight: var(--gb-fw-medium); }
 /* no description: no preview at all (the card already shows the key and subject); the plugin shows the box
    with an inline display, hence !important */
 .controller-issues_panel #issue_panel_issue_description:has(> .issue.gb-preview--no-desc) { display: none !important; }
@@ -1055,10 +1055,10 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
     background: var(--gb-surface-2);
     border: 1px solid var(--gb-border);
     border-radius: var(--gb-radius);
-    box-shadow: inset 0 3px 0 var(--gb-st-x, var(--gb-st-6)), 0 2px 6px rgba(20, 40, 34, .10);
+    box-shadow: inset 0 3px 0 var(--gb-st-x, var(--gb-st-6)), 0 2px 6px var(--gb-shade-scroll);
     color: var(--gb-text);
     font-size: 13px;
-    font-weight: var(--gb-fw-bold, 600);
+    font-weight: var(--gb-fw-bold);
     white-space: nowrap;
   }
   .controller-issues_panel #content .gb-board-heads__col::before {
@@ -1078,7 +1078,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
     height: 18px;
     margin-left: 8px;
     padding: 0 6px;
-    border-radius: var(--gb-radius-pill, 999px);
+    border-radius: var(--gb-radius-pill);
     background: var(--gb-surface-3);
     color: var(--gb-text-2);
     font-size: 12px;
@@ -1152,7 +1152,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
     margin: 0 0 6px 4px;
     color: var(--gb-text);
     font-size: 13px;
-    font-weight: var(--gb-fw-bold, 600);
+    font-weight: var(--gb-fw-bold);
     line-height: 24px;
   }
   .controller-issues_panel #content table.gb-board--grouped td.issue-card-receiver > .gb-cell-head::before {
@@ -1168,7 +1168,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
     min-width: 20px;
     height: 18px;
     padding: 0 6px;
-    border-radius: var(--gb-radius-pill, 999px);
+    border-radius: var(--gb-radius-pill);
     background: var(--gb-surface-3);
     color: var(--gb-text-2);
     font-size: 12px;

@@ -20,7 +20,7 @@
     overflow-x: hidden;
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, .2) transparent;
+    scrollbar-color: var(--gb-nav-tint-20) transparent;
     z-index: var(--gb-z-nav);
     box-sizing: border-box;
   }
@@ -35,16 +35,16 @@
     gap: 10px;
     min-height: 56px;
     padding: 12px 14px;
-    color: #fff;
+    color: var(--gb-nav-text-active);
     font-weight: var(--gb-fw-bold);
     font-size: var(--gb-fs-md);
     line-height: 1.35;
     text-decoration: none;
-    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    border-bottom: 1px solid var(--gb-nav-tint-08);
     box-sizing: border-box;
     white-space: nowrap;
   }
-  #main-menu a.gb-nav-project:hover { background: rgba(255, 255, 255, .04); color: #fff; text-decoration: none; }
+  #main-menu a.gb-nav-project:hover { background: var(--gb-nav-tint-04); color: var(--gb-nav-text-active); text-decoration: none; }
   #main-menu a.gb-nav-project:focus-visible { box-shadow: var(--gb-focus-ring-inset); border-radius: 0; }
   #main-menu .gb-proj-avatar { width: 28px; height: 28px; border-radius: 6px; font-size: 14px; }
   #main-menu .gb-nav-project .gb-label { overflow: hidden; text-overflow: ellipsis; }
@@ -99,12 +99,12 @@
     opacity: .85;
   }
   #main-menu > ul > li > a .gb-label { overflow: hidden; text-overflow: ellipsis; }
-  #main-menu > ul > li > a:hover { background: rgba(255, 255, 255, .06); color: #fff; text-decoration: none; }
+  #main-menu > ul > li > a:hover { background: var(--gb-nav-tint-06); color: var(--gb-nav-text-active); text-decoration: none; }
   #main-menu > ul > li > a:focus-visible { box-shadow: var(--gb-focus-ring); }
   #main-menu > ul > li > a.selected,
   #main-menu > ul > li > a.selected:hover {
     background: var(--gb-nav-active);
-    color: #fff;
+    color: var(--gb-nav-text-active);
     font-weight: var(--gb-fw-bold);
     box-shadow: none;
   }
@@ -136,11 +136,11 @@
     height: 32px;
     margin-bottom: 12px;
     background: var(--gb-primary-strong);
-    color: #fff;
+    color: var(--gb-on-accent);
     font-weight: var(--gb-fw-bold);
   }
   #main-menu > ul > li > a.new-object:hover,
-  #main-menu > ul > li:has(ul.menu-children.visible) > a.new-object { background: var(--gb-primary-hover); color: #fff; }
+  #main-menu > ul > li:has(ul.menu-children.visible) > a.new-object { background: var(--gb-primary-hover); color: var(--gb-on-accent); }
   #main-menu > ul > li > a.new-object svg.gb-nav-icon { opacity: 1; stroke-width: 2; }
 
   /* dropdown of the add button = menu card */
@@ -207,7 +207,7 @@
     background: var(--gb-nav-bg);
     color: var(--gb-nav-text);
     border: 0;
-    border-top: 1px solid rgba(255, 255, 255, .08);
+    border-top: 1px solid var(--gb-nav-tint-08);
     border-radius: 0;
     font-size: var(--gb-fs-sm);
     font-weight: var(--gb-fw-medium);
@@ -215,7 +215,7 @@
     z-index: 1;
     transition: background-color var(--gb-dur-1) var(--gb-ease);
   }
-  #main-menu button.gb-nav-toggle:hover { background: #283633; color: #fff; }
+  #main-menu button.gb-nav-toggle:hover { background: var(--gb-nav-hover); color: var(--gb-nav-text-active); }
   #main-menu button.gb-nav-toggle:focus-visible { box-shadow: var(--gb-focus-ring-inset); }
   #main-menu button.gb-nav-toggle svg { width: 16px; height: 16px; stroke: currentColor; fill: none; flex: none; transition: transform var(--gb-dur-2) var(--gb-ease); }
   html.gb-nav-collapsed #main-menu button.gb-nav-toggle svg { transform: rotate(180deg); }
@@ -235,7 +235,7 @@
     padding: 4px 8px;
     border-radius: var(--gb-radius-sm);
     background: var(--gb-tooltip-bg);
-    color: #fff;
+    color: var(--gb-on-accent);
     font-size: var(--gb-fs-sm);
     font-weight: var(--gb-fw-medium);
     line-height: 1.5;

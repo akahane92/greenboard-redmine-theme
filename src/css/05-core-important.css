@@ -44,7 +44,7 @@ a.wiki-anchor:hover { color: var(--gb-text) !important; }
 
 /* core: `.tooltip span.tip a { color: #169 !important }` — tooltips are dark cards in the theme */
 .controller-calendars #content ul.cal .tooltip:hover span.tip a,
-.controller-gantts #content .tooltip:hover span.tip a { color: #fff !important; }
+.controller-gantts #content .tooltip:hover span.tip a { color: var(--gb-on-accent) !important; }
 
 /* core responsive.css: the gantt subject column is forced to 60% (!important) on phones */
 @media screen and (max-width: 480px) {

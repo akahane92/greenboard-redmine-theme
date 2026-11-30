@@ -161,7 +161,7 @@
     overscroll-behavior: contain;
     /* a quiet scrollbar that belongs to the dark panel (the default light track stood out) */
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, .22) transparent;
+    scrollbar-color: var(--gb-nav-tint-22) transparent;
     padding: 0 0 24px;
     background: var(--gb-nav-bg);
     color: var(--gb-nav-text);
@@ -192,13 +192,13 @@
     padding: 16px 16px 6px;
     border: 0;
     background: transparent;
-    color: rgba(207, 224, 218, .62);
+    color: var(--gb-nav-text-muted);
     font-size: var(--gb-fs-xs);
     font-weight: var(--gb-fw-bold);
     line-height: 1.4;
     letter-spacing: .08em;
   }
-  html body .flyout-menu h4 { color: #fff; }
+  html body .flyout-menu h4 { color: var(--gb-nav-text-active); }
   html body .flyout-menu a,
   html body .flyout-menu a:link,
   html body .flyout-menu a:visited { color: var(--gb-nav-text); }
@@ -224,7 +224,7 @@
     padding: 0 12px 0 36px;
     border: 0;
     border-radius: var(--gb-radius-pill);
-    background: #fff;
+    background: var(--gb-surface);
     color: var(--gb-text);
     font-size: 16px;
     line-height: normal;
@@ -234,12 +234,12 @@
     gap: 10px;
     margin-top: 8px;
     padding: 8px 16px;
-    border-top: 1px solid rgba(255, 255, 255, .08);
+    border-top: 1px solid var(--gb-nav-tint-08);
   }
   html body .flyout-menu .flyout-menu__avatar a { height: auto; line-height: 1.4; }
   html body .flyout-menu .flyout-menu__avatar a:first-child { width: auto; line-height: 0; }
   html body .flyout-menu .flyout-menu__avatar .avatar { width: 32px; height: 32px; }
-  html body .flyout-menu .flyout-menu__avatar .user { padding: 0; color: #fff; font-weight: var(--gb-fw-medium); }
+  html body .flyout-menu .flyout-menu__avatar .user { padding: 0; color: var(--gb-nav-text-active); font-weight: var(--gb-fw-medium); }
 
   /* menu rows: 44px touch targets (project / global / profile menus only) */
   html body .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a,
@@ -263,13 +263,13 @@
   html body .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a:hover,
   html body .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a:focus-visible {
     background: var(--gb-nav-active);
-    color: #fff;
+    color: var(--gb-nav-text-active);
     text-decoration: none;
   }
   html body .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a:focus-visible { box-shadow: var(--gb-focus-ring-inset); outline: none; }
   html body .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a.selected {
     background: var(--gb-nav-active);
-    color: #fff;
+    color: var(--gb-nav-text-active);
     box-shadow: inset 3px 0 0 var(--gb-primary);
   }
   html body .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a svg { flex: none; width: 18px; height: 18px; stroke: currentColor; }
@@ -289,7 +289,7 @@
   html body .flyout-menu .flyout-menu__sidebar #sidebar-wrapper {
     margin: 8px 0 0;
     padding: 0 16px 8px;
-    border-top: 1px solid rgba(255, 255, 255, .08);
+    border-top: 1px solid var(--gb-nav-tint-08);
     border-radius: 0;
     background: transparent;
     color: var(--gb-nav-text);
@@ -307,7 +307,7 @@
     padding: 16px 0 6px;
     border: 0;
     background: transparent;
-    color: rgba(207, 224, 218, .62);
+    color: var(--gb-nav-text-muted);
     font-size: var(--gb-fs-xs);
     font-weight: var(--gb-fw-bold);
     line-height: 1.4;
@@ -347,11 +347,11 @@
   html body .flyout-menu #sidebar-wrapper ul li > a:not(:has(svg, .gb-avatar, .avatar)) { padding-left: 44px; }
   html body .flyout-menu #sidebar-wrapper :is(h3, form h3) { padding-left: 0; }
   html body .flyout-menu #sidebar-wrapper ul li > a:hover,
-  html body .flyout-menu #sidebar-wrapper ul li > a:focus-visible { background: var(--gb-nav-active); color: #fff; text-decoration: none; }
+  html body .flyout-menu #sidebar-wrapper ul li > a:focus-visible { background: var(--gb-nav-active); color: var(--gb-nav-text-active); text-decoration: none; }
   html body .flyout-menu #sidebar-wrapper ul li > a:focus-visible { outline: none; box-shadow: var(--gb-focus-ring-inset); }
   html body .flyout-menu #sidebar-wrapper ul li > a.selected {
     background: var(--gb-nav-active);
-    color: #fff;
+    color: var(--gb-nav-text-active);
     box-shadow: inset 3px 0 0 var(--gb-primary);
   }
   /* other links (追加 / 編集 / すべて表示 …) and icons */
@@ -437,12 +437,12 @@
   html body .flyout-menu #sidebar-wrapper a { border: 0; }
   html body .flyout-menu #sidebar-wrapper h3 :is(.gb-wiki-tree-count, .gb-wiki-count, .gb-count) {
     margin-left: 6px;
-    background: rgba(255, 255, 255, .12);
+    background: var(--gb-nav-tint-12);
     color: var(--gb-nav-text);
   }
   /* wiki page tree (65-wiki): dark rows like the menu, current page marked like the selected menu item */
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section { margin: 4px 0 0; padding: 0; border: 0; }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree { border-color: rgba(255, 255, 255, .12); }
+  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree { border-color: var(--gb-nav-tint-12); }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row {
     display: flex;
     align-items: center;
@@ -468,12 +468,12 @@
     line-height: 1.4;
   }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row:hover { background: var(--gb-nav-active); }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row:hover > a { color: #fff; }
+  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row:hover > a { color: var(--gb-nav-text-active); }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row.gb-current {
     background: var(--gb-nav-active);
     box-shadow: inset 3px 0 0 var(--gb-primary);
   }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row.gb-current > a { color: #fff; }
+  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row.gb-current > a { color: var(--gb-nav-text-active); }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-toggle {
     flex: none;
     width: 24px;
@@ -482,7 +482,7 @@
     background: transparent;
     color: var(--gb-nav-text);
   }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-toggle:hover { background: rgba(255, 255, 255, .08); }
+  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-toggle:hover { background: var(--gb-nav-tint-08); }
   html body .flyout-menu .contextual { float: none; }
   /* sections whose menu ended up empty (the profile links live in the top bar's user menu);
      marked by 95-responsive.js because :has() cannot be nested */
@@ -594,8 +594,8 @@
     overflow-y: hidden;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    -webkit-mask-image: linear-gradient(to right, var(--gb-mask) calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, var(--gb-mask) calc(100% - 28px), transparent);
     white-space: nowrap;
   }
   html body #wrapper #content div.tabs:has(> .tabs-buttons) > ul::-webkit-scrollbar { display: none; }
@@ -1500,7 +1500,7 @@
     border: 0;
     border-radius: 12px 12px 0 0;
     background: var(--gb-surface);
-    box-shadow: 0 -8px 32px rgba(20, 30, 27, .18);
+    box-shadow: 0 -8px 32px var(--gb-shade-sheet);
     overscroll-behavior: contain;
   }
   html body #content #update.gb-compact #issue-form .box {
@@ -1539,7 +1539,7 @@
     position: fixed;
     inset: 0;
     z-index: var(--gb-z-modal);
-    background: rgba(20, 30, 27, .45);
+    background: var(--gb-overlay);
   }
 }
 @media screen and (min-width: 768px) {
@@ -1651,8 +1651,8 @@
 html body #content .autoscroll.gb-scroll-x {
   --gb-fade-l: 0px;
   --gb-fade-r: 0px;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--gb-fade-l), #000 calc(100% - var(--gb-fade-r)), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 var(--gb-fade-l), #000 calc(100% - var(--gb-fade-r)), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, var(--gb-mask) var(--gb-fade-l), var(--gb-mask) calc(100% - var(--gb-fade-r)), transparent);
+  mask-image: linear-gradient(to right, transparent, var(--gb-mask) var(--gb-fade-l), var(--gb-mask) calc(100% - var(--gb-fade-r)), transparent);
 }
 html body #content .autoscroll.gb-scroll-x:not(.gb-scroll-end) { --gb-fade-r: 40px; }
 html body #content .autoscroll.gb-scroll-x:not(.gb-scroll-start) { --gb-fade-l: 24px; }
@@ -1724,8 +1724,8 @@ html body #content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
-    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    -webkit-mask-image: linear-gradient(to right, var(--gb-mask) calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, var(--gb-mask) calc(100% - 40px), transparent);
   }
   html body #content table.gb-m-wide.gb-m-end {
     -webkit-mask-image: none;
