@@ -18,6 +18,7 @@ body.controller-issues #content > h2 {
   --f-s2: var(--gb-surface-2);
   --f-s3: var(--gb-surface-3);
   --f-bs: var(--gb-border-strong);
+  --f-ib: var(--gb-input-border);  /* fields (DESIGN §2.2) */
   --f-text2: var(--gb-text-2);
   --f-muted: var(--gb-muted);
   --f-danger: var(--gb-danger);
@@ -92,7 +93,7 @@ body.controller-issues #content > h2 {
   font-family: inherit;
   font-size: 14px;
   background-color: var(--gb-surface);
-  border: 1px solid var(--f-bs);
+  border: 1px solid var(--f-ib);
   border-radius: var(--gb-radius-sm);
   transition: border-color var(--f-dur), box-shadow var(--f-dur);
 }
@@ -106,11 +107,11 @@ body.controller-issues #content > h2 {
   max-width: 100%;
   min-height: 96px;
   font-size: 14px;
-  border: 1px solid var(--f-bs);
+  border: 1px solid var(--f-ib);
   border-radius: var(--gb-radius-sm);
 }
 #issue-form :is(input, select):not([type=checkbox]):not([type=radio]):not([type=file]):not(.filename):not(.description):not(:disabled):hover,
-#bulk_edit_form :is(input, select):not([type=checkbox]):not([type=radio]):not(:disabled):hover { border-color: var(--gb-border-hover); }
+#bulk_edit_form :is(input, select):not([type=checkbox]):not([type=radio]):not(:disabled):hover { border-color: var(--gb-input-border-hover); }
 #issue-form :is(input, select):not([type=checkbox]):not([type=radio]):not([type=file]):not(.filename):focus,
 #bulk_edit_form :is(input, select):not([type=checkbox]):not([type=radio]):focus {
   outline: none;
