@@ -1,0 +1,14 @@
+/* Wording that CSS draws itself (::before / ::after content). Japanese by default; other page
+   languages (<html lang>, written by Redmine) read English. Same keys as js/02-i18n-*.js. */
+:root {
+  --gb-copy-board-empty: "課題はありません";
+  --gb-copy-projects-legend: "凡例:";
+  --gb-copy-login-title: "アカウントにログイン";
+  --gb-copy-due-date: "期限日 ";
+}
+:root:not(:lang(ja)) {
+  --gb-copy-board-empty: "No issues";
+  --gb-copy-projects-legend: "Legend:";
+  --gb-copy-login-title: "Sign in to your account";
+  --gb-copy-due-date: "Due ";
+}

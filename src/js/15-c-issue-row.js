@@ -5,7 +5,7 @@
 // on its <p> (set by the issue form and the board modal), the dot is CSS (15-c-issue-row.css).
 (function () {
   var GB = window.GB;
-  var KEY_LABEL = 'キー';
+  function keyLabel() { return GB.t('issueRow.key'); }
 
   // ---------- I3: 「キー」 header wherever a column lists issue keys ----------
   function relabelKeyHeaders(root) {
@@ -17,15 +17,15 @@
       // and its arrow stay as they are
       var walker = document.createTreeWalker(th, NodeFilter.SHOW_TEXT);
       for (var n = walker.nextNode(); n; n = walker.nextNode()) {
-        if (n.nodeValue.trim() === '#') n.nodeValue = KEY_LABEL;
+        if (n.nodeValue.trim() === '#') n.nodeValue = keyLabel();
       }
-      if (a && a.title) a.title = a.title.replace('"#"', '"' + KEY_LABEL + '"');
+      if (a && a.title) a.title = a.title.replace('"#"', '"' + keyLabel() + '"');
     });
     // column pickers (オプション → 項目, available / selected) and sort selects
     (root || document).querySelectorAll('select option').forEach(function (o) {
       if (o.value === 'id' && o.textContent.trim() === '#') {
-        o.textContent = KEY_LABEL;
-        if (o.label) o.label = KEY_LABEL;
+        o.textContent = keyLabel();
+        if (o.label) o.label = keyLabel();
       }
     });
   }

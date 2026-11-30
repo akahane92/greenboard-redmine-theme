@@ -7,6 +7,7 @@
 //   GB.trackerIdOf(el), GB.statusPill(text, id), GB.trackerBadge(text, id), GB.icon(id, cls)
 //   GB.currentUser() -> {id, login, name, known}, GB.onCurrentUser(fn), GB.issueKey(projectIdentifier, id)
 //   (known === true when the display name came from the cache; otherwise name is the login until fetched)
+//   GB.observe(target, options, fn) -> { target, disconnect(), quiet(work) }: the one shared MutationObserver
 //   GB.mq.{phone,tablet,mobile,desktop,belowWide,wide} -> media query strings, GB.media(name) -> MediaQueryList|null
 //   (the four layout tiers of DESIGN.md §3.9: phone < 600 / tablet 600–899 / desktop 900–1279 / wide >= 1280;
 //   keep in sync with the @media queries in src/css)
@@ -150,6 +151,139 @@
     span.className = 'gb-tracker' + (id ? ' gb-tracker-' + id : '');
     span.textContent = text;
     return span;
+  };
+
+  // ---- one shared MutationObserver for every module ----
+  // GB.observe(target, options, fn) -> handle { target, disconnect(), quiet(work) }
+  //   target: an element, or an array of elements watched with the same options by one handler.
+  //   options: the usual MutationObserver options (childList, subtree, attributes, attributeFilter, characterData);
+  //   attributeOldValue / characterDataOldValue are not supported (records carry no oldValue).
+  //   A registration whose watched nodes have all left the page is dropped at the next flush.
+  //   fn(records) runs at most once per animation frame, only with the records that match its own target and
+  //   options, and never with the mutations it made itself (so a decorator that rewrites what it watches cannot loop).
+  //   handle.quiet(work) runs work() now and hides the mutations it makes from fn (e.g. a GB.onAjax re-decorate).
+  // Every module shares this one observer instead of creating its own: one callback per change, batched per frame.
+  var moRegs = [], moShared = null, moQueue = [], moScheduled = false, moCurrent = null;
+
+  function moMatch(reg, rec) {
+    if (rec.type === 'attributes') {
+      if (!reg.attributes || (reg.filter && reg.filter.indexOf(rec.attributeName) < 0)) return false;
+    } else if (rec.type === 'childList') {
+      if (!reg.childList) return false;
+    } else if (!reg.characterData) {
+      return false;
+    }
+    for (var i = 0; i < reg.targets.length; i++) {
+      var t = reg.targets[i];
+      if (rec.target === t || (reg.subtree && t.contains(rec.target))) return true;
+    }
+    return false;
+  }
+
+  // Pending records are tagged with the handler whose code is running (moCurrent), or null for page changes.
+  function moTake(src) {
+    if (!moShared) return;
+    if (src === undefined) src = moCurrent;
+    var recs = moShared.takeRecords();
+    recs.forEach(function (rec) { moQueue.push({ rec: rec, src: src }); });
+    if (recs.length) moSchedule(); // taken records no longer reach the observer callback
+  }
+
+  function moFlush() {
+    if (!moScheduled) return; // the rAF and the timer fallback both call this; only the first one runs
+    moScheduled = false;
+    moTake();
+    var items = moQueue;
+    moQueue = [];
+    moRegs.slice().forEach(function (reg) {
+      if (!reg.live) return;
+      // every watched node was removed from the page (core replaced it): drop the registration so the
+      // shared observer does not keep the detached nodes and their handlers alive forever
+      if (reg.targets.every(function (t) { return !t.isConnected; })) { reg.handle.disconnect(); return; }
+      var recs = [];
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].src !== reg && moMatch(reg, items[i].rec)) recs.push(items[i].rec);
+      }
+      if (!recs.length) return;
+      moCurrent = reg;
+      try { reg.fn(recs); } catch (e) { console.error('[greenboard]', e); }
+      moTake(); // what this handler changed goes to the others in the next frame, not back to itself
+      moCurrent = null;
+    });
+  }
+
+  function moSchedule() {
+    if (moScheduled) return;
+    moScheduled = true;
+    // rAF runs before the next paint (no flash of undecorated DOM); it is paused in background tabs, so a
+    // timer always backs it up (a tab hidden after the rAF was queued would otherwise stall every handler)
+    if (window.requestAnimationFrame && !document.hidden) {
+      window.requestAnimationFrame(moFlush);
+      window.setTimeout(moFlush, 100);
+    } else {
+      window.setTimeout(moFlush, 16);
+    }
+  }
+
+  // A node can be observed once per observer, so the options of every registration on it are merged.
+  function moObserveNode(node) {
+    var o = { childList: false, subtree: false, characterData: false }, attrs = false, filter = [];
+    moRegs.forEach(function (reg) {
+      if (reg.targets.indexOf(node) < 0) return;
+      if (reg.childList) o.childList = true;
+      if (reg.subtree) o.subtree = true;
+      if (reg.characterData) o.characterData = true;
+      if (reg.attributes) {
+        if (!reg.filter) attrs = true;
+        else if (attrs !== true) { attrs = 'filter'; reg.filter.forEach(function (a) { if (filter.indexOf(a) < 0) filter.push(a); }); }
+      }
+    });
+    if (attrs === true) o.attributes = true;
+    else if (attrs === 'filter') o.attributeFilter = filter;
+    if (o.childList || o.characterData || attrs) moShared.observe(node, o);
+  }
+
+  GB.observe = function (target, options, fn) {
+    var opts = options || {};
+    var targets = (Array.isArray(target) ? target : [target]).filter(Boolean);
+    var reg = {
+      targets: targets, fn: fn, live: true,
+      childList: !!opts.childList, subtree: !!opts.subtree, characterData: !!opts.characterData,
+      attributes: !!(opts.attributes || opts.attributeFilter),
+      filter: opts.attributeFilter ? opts.attributeFilter.slice() : null
+    };
+    var handle = reg.handle = {
+      target: target,
+      disconnect: function () {
+        if (!reg.live) return;
+        reg.live = false;
+        moRegs.splice(moRegs.indexOf(reg), 1);
+        if (!moShared) return;
+        // MutationObserver cannot unobserve one node: keep pending records, then re-observe what is left
+        moTake();
+        moShared.disconnect();
+        var nodes = [];
+        moRegs.forEach(function (r) { r.targets.forEach(function (t) { if (nodes.indexOf(t) < 0) nodes.push(t); }); });
+        nodes.forEach(moObserveNode);
+      },
+      quiet: function (work) {
+        if (!reg.live) { work(); return; }
+        var prev = moCurrent;
+        moTake();
+        moCurrent = reg;
+        try { work(); } finally { moTake(); moCurrent = prev; }
+      }
+    };
+    if (!targets.length || !fn || !window.MutationObserver) { reg.live = false; return handle; }
+    if (!moShared) {
+      moShared = new MutationObserver(function (recs) {
+        recs.forEach(function (rec) { moQueue.push({ rec: rec, src: null }); });
+        moSchedule();
+      });
+    }
+    moRegs.push(reg);
+    targets.forEach(moObserveNode);
+    return handle;
   };
 
   // ---- current user (display name is cached; login is always available) ----

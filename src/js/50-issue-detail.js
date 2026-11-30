@@ -56,7 +56,7 @@
 
   // ---------- prev / next: « 前 | 12/14 | 次 » -> [‹] 12/14 [›] icon buttons ----------
   function npButton(src, dir) {
-    var label = dir === 'prev' ? '前の課題' : '次の課題';
+    var label = GB.t(dir === 'prev' ? 'issue.prev' : 'issue.next');
     var el;
     if (src && src.nodeType === 1 && src.tagName === 'A') {
       el = src;
@@ -286,7 +286,7 @@
       var sep = document.createElement('span');
       sep.className = 'gb-stat-sep';
       sep.setAttribute('aria-hidden', 'true');
-      sep.textContent = '・';
+      sep.textContent = GB.t('common.separator');
       stat.insertBefore(sep, n);
     });
   }
@@ -431,7 +431,7 @@
       n.textContent = n.textContent.replace(/\s*\(\s*$/, '（').replace(/^\s*\)\s*/, '）');
     });
     var label = li.querySelector(':scope > strong');
-    if (label && label.textContent.trim() === 'ステータス' && vals.length) {
+    if (label && /^(ステータス|Status)$/.test(label.textContent.trim()) && vals.length) {
       li.classList.add('gb-detail--status');
       loadStatusIds().then(function (map) {
         vals.forEach(function (i) {
@@ -520,40 +520,37 @@
 
   // Redmine's data-remote links/forms (add relation, watch toggle, journal edit) go through rails-ujs and
   // replace #relations / #watchers / journals without jQuery ajax events: re-decorate on DOM changes too.
-  // The observer is paused while decorating, and every decorator is idempotent, so it cannot loop.
-  var observer = null, pending = 0;
+  // The shared observer (GB.observe) never reports a handler's own mutations, and every decorator is
+  // idempotent, so it cannot loop. The watched nodes are re-resolved after each pass (core may replace them).
+  var watch = null;
   function observeTargets() {
-    if (!observer) return;
-    ['#content > div.issue', '#history', '#sidebar'].forEach(function (sel) {
-      var el = document.querySelector(sel);
-      if (el) observer.observe(el, { childList: true, subtree: true });
-    });
+    var els = ['#content > div.issue', '#history', '#sidebar'].map(function (sel) {
+      return document.querySelector(sel);
+    }).filter(Boolean);
+    if (watch && watch.target.length === els.length && els.every(function (el, i) { return watch.target[i] === el; })) return;
+    if (watch) watch.disconnect();
+    watch = GB.observe(els, { childList: true, subtree: true }, redecorate);
   }
   function redecorate() {
-    pending = 0;
-    if (observer) observer.disconnect();
     try { decorateAll(document); } catch (e) { console.error('[greenboard]', e); }
-    if (observer) { observer.takeRecords(); observeTargets(); }
-  }
-  function startObserver() {
-    if (observer || !window.MutationObserver) return;
-    observer = new MutationObserver(function () {
-      if (!pending) pending = window.setTimeout(redecorate, 0);
-    });
     observeTargets();
   }
 
   if (npInlineMq) {
-    var onNpMq = function () { if (isIssueShow()) redecorate(); };
+    // outside the observer's own handler, so hide the pass's mutations from it (else it re-runs once more)
+    var onNpMq = function () {
+      if (!isIssueShow()) return;
+      if (watch) watch.quiet(redecorate);
+      else redecorate();
+    };
     if (npInlineMq.addEventListener) npInlineMq.addEventListener('change', onNpMq);
     else if (npInlineMq.addListener) npInlineMq.addListener(onNpMq);
   }
 
   GB.onAjax(function (root) {
     if (!isIssueShow()) return;
-    if (observer) observer.disconnect();
-    decorateAll(root);
-    if (observer) { observer.takeRecords(); observeTargets(); }
-    startObserver();
+    if (watch) watch.quiet(function () { decorateAll(root); });
+    else decorateAll(root);
+    observeTargets();
   });
 })();

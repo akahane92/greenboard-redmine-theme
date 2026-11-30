@@ -778,7 +778,7 @@
   html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.due_date { order: 7; }
   html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.priority { order: 8; }
   html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td:is(.assigned_to, .due_date):empty { display: none; }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.due_date:not(:empty)::before { content: "期限日 "; color: var(--gb-muted); }
+  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.due_date:not(:empty)::before { content: var(--gb-copy-due-date); color: var(--gb-muted); }
   /* group headers and description / last-notes rows: full-width blocks */
   html body.controller-issues.action-index #content table.list.issues > tbody > tr.group { display: block; margin: 16px 0 8px; background: transparent; }
   html body.controller-issues.action-index #content table.list.issues > tbody > tr.group > td {

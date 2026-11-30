@@ -8,8 +8,6 @@
 (function () {
   var GB = window.GB;
   if (!GB) return;
-  var SAVE_LABEL = 'カスタムクエリを保存';
-  var ADD_PROMPT = '＋ フィルタを追加';
   var PHONE = GB.mq.phone;
 
   function isPhone() { return !!(window.matchMedia && window.matchMedia(PHONE).matches); }
@@ -34,10 +32,10 @@
 
   function summarize(form) {
     var n = checkedFilters(form).length;
-    legendSummary(legendOf(form, 'filters'), n ? n + '件の条件' : '');
+    legendSummary(legendOf(form, 'filters'), n ? GB.t('filter.conditions', { count: n }) : '');
     var group = form.querySelector('select#group_by');
     var opt = group && group.value ? group.options[group.selectedIndex] : null;
-    legendSummary(legendOf(form, 'options'), opt ? 'グループ: ' + opt.textContent.trim() : '');
+    legendSummary(legendOf(form, 'options'), opt ? GB.t('filter.groupBy', { name: opt.textContent.trim() }) : '');
   }
 
   function decoratePrompt(form) {
@@ -45,7 +43,7 @@
     if (!sel || sel.dataset.gbPrompt) return;
     sel.dataset.gbPrompt = '1';
     var blank = sel.querySelector('option[value=""]');
-    if (blank && !blank.textContent.trim()) blank.textContent = ADD_PROMPT;
+    if (blank && !blank.textContent.trim()) blank.textContent = GB.t('filter.addPrompt');
   }
 
   function decorateSave(form) {
@@ -53,7 +51,7 @@
     if (!save || save.dataset.gbSave) return;
     save.dataset.gbSave = '1';
     var label = save.querySelector('.icon-label');
-    var text = (label && label.textContent.trim()) || save.textContent.trim() || SAVE_LABEL;
+    var text = (label && label.textContent.trim()) || save.textContent.trim() || GB.t('filter.saveQuery');
     save.title = text;
     save.setAttribute('aria-label', text);
   }

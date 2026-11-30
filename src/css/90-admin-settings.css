@@ -1703,8 +1703,6 @@ body.controller-roles.action-permissions:has(#admin-menu) #content .autoscroll:h
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 0 16px;
-  column-count: auto;
-  column-width: auto;
   column-rule: none;
   columns: auto;
 }
