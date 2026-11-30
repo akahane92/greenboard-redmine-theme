@@ -869,9 +869,11 @@
 @media screen and (min-width: 600px) {
   @container gb-issue-list (max-width: 899px) {
     html body.controller-issues.action-index #content table.list.issues :is(th, td):is(.updated_on, .created_on, .closed_on) { display: none; }
+    /* the other columns take about 390px; a 280px minimum overflowed the 652px card at 768px (refs #34) and slid the
+       assignee under the sticky ⋯ column, so the subject may shrink further and wraps onto a second line instead */
     html body.controller-issues.action-index #content table.list.issues td.subject {
       width: 100%;
-      min-width: 280px;
+      min-width: 180px;
     }
     html body.controller-issues.action-index #content table.list.issues :is(th, td):is(.id, .tracker, .status, .priority, .assigned_to, .due_date, .start_date, .done_ratio) {
       width: 1%;
