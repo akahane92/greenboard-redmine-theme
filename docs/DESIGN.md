@@ -66,7 +66,9 @@ no raw hex in feature CSS except the tracker/priority colours listed here.
   /* left nav (existing) */
   --gb-nav-bg: #2f3e3b; --gb-nav-text: #cfe0da; --gb-nav-active: #3f524e;
 
-  /* status (existing ids; darkened for white pill text in #11) */
+  /* status (existing ids; darkened in #11 so 12px white pill text is ≥ 4.5:1). Every status-coloured part reads --gb-st-x / --gb-st-fg
+     (tracker: --gb-tr-x / --gb-tr-fg); the id map lives only in 10-global.css. redmine_greenboard repeats it for
+     other ids and for the colours chosen in Administration → Plugins → Greenboard (lib/redmine_greenboard/colors.rb). */
   --gb-st-1: #bc544e; /* 未対応 */  --gb-st-2: #3579b5; /* 処理中 */
   --gb-st-3: #258275; /* 処理済み */ --gb-st-4: #b45309; /* フィードバック */
   --gb-st-5: #6f7b00; /* 完了 */    --gb-st-6: #757575; /* 却下 */
@@ -257,7 +259,7 @@ Never mix S and T inside one form.
 
 | Thing | Spec |
 |---|---|
-| **Status pill** (`.gb-status`, issue status everywhere) | height 22px, padding `0 10px`, radius pill, 12px/600 #fff on `--gb-st-N`, `min-width: 64px`, centred, `nowrap`. Unknown status id → `--gb-st-6`. |
+| **Status pill** (`.gb-status`, issue status everywhere) | height 22px, padding `0 10px`, radius pill, 12px/600 `--gb-st-fg` (#fff) on `--gb-st-x`, `min-width: 64px`, centred, `nowrap`. Unknown status id → `--gb-st-6`. |
 | **Tracker badge** | height 20px, padding `0 8px`, radius pill, 11px/600 #fff on `--gb-tr-N`. On the board and lists. |
 | **Count badge** | height 18px, min-width 18px, padding `0 6px`, radius pill, 11px/600, bg `--gb-surface-3`, text `--gb-text-2`. |
 | **State tag** (open/closed, 進行中, 未完了, private, locked) | height 20px, padding `0 8px`, radius 4px, 11px/600; neutral: bg `--gb-surface-3` text `--gb-text-2`; open/進行中: `--gb-info-soft`/`--gb-info`; closed/完了: `--gb-success-soft`/`--gb-success`; private: `--gb-danger-soft`/`--gb-danger`. |

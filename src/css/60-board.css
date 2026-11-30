@@ -136,12 +136,7 @@
   background: var(--gb-st-x, var(--gb-st-6));
   vertical-align: middle;
 }
-.controller-issues_panel .gb-col-st-1 { --gb-st-x: var(--gb-st-1); }
-.controller-issues_panel .gb-col-st-2 { --gb-st-x: var(--gb-st-2); }
-.controller-issues_panel .gb-col-st-3 { --gb-st-x: var(--gb-st-3); }
-.controller-issues_panel .gb-col-st-4 { --gb-st-x: var(--gb-st-4); }
-.controller-issues_panel .gb-col-st-5 { --gb-st-x: var(--gb-st-5); }
-.controller-issues_panel .gb-col-st-6 { --gb-st-x: var(--gb-st-6); }
+/* .gb-col-st-N (60-board.js) -> --gb-st-x: id map in 10-global.css */
 
 /* count badge (§2.7) */
 .controller-issues_panel #content table.issues-panel th .badge-count {
@@ -556,8 +551,8 @@
   height: 20px;
   padding: 0 8px;
   border-radius: var(--gb-radius-pill, 999px);
-  background: var(--gb-tr-default);
-  color: #fff;
+  background: var(--gb-tr-x, var(--gb-tr-default));
+  color: var(--gb-tr-fg, #fff);
   font-size: 12px;
   font-weight: var(--gb-fw-bold, 600);
   line-height: 1;
@@ -566,9 +561,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.controller-issues_panel .gb-tracker-1 { background: var(--gb-tr-1); }
-.controller-issues_panel .gb-tracker-2 { background: var(--gb-tr-2); }
-.controller-issues_panel .gb-tracker-3 { background: var(--gb-tr-3); }
 
 /* line 2: subject */
 .controller-issues_panel #content .issue-card .card-content > .subject { margin: 6px 0 0; }
@@ -880,12 +872,9 @@
 /* same field decorations as the full issue form (55-issue-form.css): tracker colour bar, status dot
    (data-* set by 60-board.js; the muted 「未設定」 is C-form) */
 .controller-issues_panel #new-issue-card-modal #issue_tracker_id {
-  border-left: 4px solid var(--gb-card-tracker, var(--gb-tr-default, #55789d));
+  border-left: 4px solid var(--gb-tr-x, var(--gb-tr-default));
   font-weight: var(--gb-fw-bold, 600);
 }
-.controller-issues_panel #new-issue-card-modal p[data-tracker="1"] { --gb-card-tracker: var(--gb-tr-1); }
-.controller-issues_panel #new-issue-card-modal p[data-tracker="2"] { --gb-card-tracker: var(--gb-tr-2); }
-.controller-issues_panel #new-issue-card-modal p[data-tracker="3"] { --gb-card-tracker: var(--gb-tr-3); }
 
 /* rows with a helper (＋ カテゴリ / ＋ マイルストーン / 自分に割り当て): the helper sits on the label line,
    right-aligned, and the control spans the full width below, so every select has the same width

@@ -35,13 +35,23 @@ module RedmineGreenboard
         i18n: gb_js_strings
       }
       json = ERB::Util.json_escape(data.to_json)
-      %(<script type="application/json" id="gb-data">#{json}</script>).html_safe
+      %(<script type="application/json" id="gb-data">#{json}</script>#{gb_colors_style(data)}).html_safe
     rescue StandardError => e
       Rails.logger.warn("[greenboard] gb-data: #{e.message}")
       ''
     end
 
     private
+
+    # status / tracker colours from the plugin settings; Colors#css only emits integer ids and validated hex colours
+    # (ids taken from the gb-data payload, so no extra queries on every page)
+    def gb_colors_style(data)
+      css = Colors.css(data[:statuses].map { |s| s[:id] }, data[:trackers].map { |t| t[:id] })
+      css.empty? ? '' : %(<style id="gb-colors">\n#{css}\n</style>)
+    rescue StandardError => e
+      Rails.logger.warn("[greenboard] gb-colors: #{e.message}")
+      ''
+    end
 
     # { gb_js: { wiki: { split: '...' } } } in config/locales/*.yml -> { 'wiki.split' => '...' }.
     # Keys follow src/js/02-i18n-*.js; anything missing falls back to the theme's own ja / en copy.

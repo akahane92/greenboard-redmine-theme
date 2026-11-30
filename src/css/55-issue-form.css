@@ -174,12 +174,9 @@ body.controller-issues #content > h2 {
 
 /* tracker = 種別: coloured marker on the select */
 #issue-form #all_attributes > p:has(> #issue_tracker_id) select {
-  border-left: 4px solid var(--gbf-tracker, var(--gb-tr-default, #55789d));
+  border-left: 4px solid var(--gb-tr-x, var(--gb-tr-default));
   font-weight: 600;
 }
-#issue-form p[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #c74b46); }
-#issue-form p[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #5e8000); }
-#issue-form p[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #a86500); }
 
 /* ---------- 2.2 題名 ---------- */
 #issue-form input#issue_subject {
@@ -907,13 +904,10 @@ body.controller-issues #content > h2 .gb-form-tracker {
   padding: 0 10px;
   font-size: 12px;
   font-weight: 600;
-  color: #fff;
-  background: var(--gbf-tracker, var(--gb-tr-default, #55789d));
+  color: var(--gb-tr-fg, #fff);
+  background: var(--gb-tr-x, var(--gb-tr-default));
   border-radius: 999px;
 }
-body.controller-issues #content > h2[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #c74b46); }
-body.controller-issues #content > h2[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #5e8000); }
-body.controller-issues #content > h2[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #a86500); }
 body.controller-issues #content > h2 .gb-form-eyebrow {
   flex: 0 0 100%;
   font-size: 12px;
@@ -957,13 +951,10 @@ body.controller-issues #content > h2 .gb-form-key { color: var(--f-strong); font
   padding: 0 8px;
   font-size: 12px;
   font-weight: 600;
-  color: #fff;
-  background: var(--gbf-tracker, var(--gb-tr-default, #55789d));
+  color: var(--gb-tr-fg, #fff);
+  background: var(--gb-tr-x, var(--gb-tr-default));
   border-radius: 999px;
 }
-#bulk-selection .gb-bulk-tracker[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #c74b46); }
-#bulk-selection .gb-bulk-tracker[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #5e8000); }
-#bulk-selection .gb-bulk-tracker[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #a86500); }
 #bulk-selection a.issue { flex: none; font-weight: 500; color: var(--f-strong); font-variant-numeric: tabular-nums; }
 #bulk-selection .gb-bulk-subject { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--gb-text); }
 #bulk-selection .gb-bulk-more {

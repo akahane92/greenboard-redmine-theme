@@ -148,3 +148,12 @@ ja:
           byte:
             one: バイト
             other: バイト
+  gb_colors_help: "ステータスとトラッカーの色を変更できます。あとから追加したステータスは灰色、トラッカーは青で表示されるので、ここで色を選んでください。明るい色を選ぶと、文字は自動で黒になります。［適用］を押すと保存されます。"
+  gb_colors_statuses: ステータスの色
+  gb_colors_trackers: トラッカーの色
+  gb_colors_color: 色
+  gb_colors_reset: 元の色に戻す
+  gb_colors_modified: 変更済み
+  gb_colors_pick_label: "%{name} の色"
+  gb_colors_hex_label: "%{name} のカラーコード（例: #4488c5）"
+  gb_colors_reset_label: "%{name} の色を元に戻す"
