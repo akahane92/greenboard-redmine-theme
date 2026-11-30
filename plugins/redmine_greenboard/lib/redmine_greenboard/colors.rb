@@ -8,7 +8,7 @@ module RedmineGreenboard
   #   * repeats that id map for every other status / tracker,
   #   * sets --gb-st-<id> / --gb-tr-<id> for every colour that differs from the theme's own and for every id the
   #     theme does not map (the report chart and other scripts read these tokens), and
-  #   * switches the text to dark on colours too light for white text.
+  #   * switches the text to dark on colours where dark text has the higher contrast (refs #22).
   # Without the plugin the theme keeps its id-based defaults (unknown ids: --gb-st-6 / --gb-tr-default).
   module Colors
     # keep in sync with src/css/00-tokens.css
@@ -80,6 +80,16 @@ module RedmineGreenboard
     end
 
     def light?(hex) = white_contrast(hex) < MIN_WHITE_CONTRAST
+
+    # contrast of the text the badge gets (white or DARK_TEXT, whichever is higher)
+    def text_contrast(hex)
+      w = white_contrast(hex)
+      [w, white_contrast(DARK_TEXT) / w].max
+    end
+
+    # Colours whose contrast with white is between about 3.18 and 4.5 stay below 4.5:1 with either text. The
+    # settings page warns about them; the colour is the administrator's choice, so it is not changed.
+    def low_contrast?(hex) = text_contrast(hex) < 4.5
 
     def css(status_ids = IssueStatus.pluck(:id), tracker_ids = Tracker.pluck(:id))
       vars = []

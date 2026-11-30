@@ -30,6 +30,17 @@ class GreenboardColorsTest < ActiveSupport::TestCase
     end
   end
 
+  def test_either_side_of_the_crossover
+    assert Colors.light?('#4488c5')     # white 3.77, dark 3.80
+    assert_not Colors.light?('#808080') # white 3.95, dark 3.62
+  end
+
+  def test_low_contrast_band
+    assert Colors.low_contrast?('#808080')      # best 3.95
+    assert_not Colors.low_contrast?('#f0a030')  # dark 6.66
+    assert_not Colors.low_contrast?('#197959')  # white 5.36
+  end
+
   def test_theme_colours_keep_white_text
     (Colors::THEME_STATUS.values + Colors::THEME_TRACKER.values +
       [Colors::STATUS_FALLBACK, Colors::TRACKER_FALLBACK]).each do |hex|

@@ -150,6 +150,7 @@ en:
   gb_colors_color: Colour
   gb_colors_reset: Reset
   gb_colors_modified: Changed
+  gb_colors_low_contrast: Text is hard to read on this colour
   gb_colors_pick_label: "Colour of %{name}"
   gb_colors_hex_label: "Colour code of %{name} (e.g. #4488c5)"
   gb_colors_reset_label: "Reset the colour of %{name}"
