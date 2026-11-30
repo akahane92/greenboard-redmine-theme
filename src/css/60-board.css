@@ -500,12 +500,14 @@
    Negative block margins keep line 1 at 24px, so cards do not grow; the icons stay 16px. */
 @media (hover: none) {
   .controller-issues_panel #content .issue-card .card-content > .header :is(.gb-card-move, .js-contextmenu) {
+    flex: none;
     width: 28px;
     height: 28px;
     margin-top: -4px;
     margin-bottom: -4px;
   }
-  .controller-issues_panel #content .issue-card .card-content > .header .gb-card-move ~ .js-contextmenu { margin-left: 4px; }
+  /* the header's 8px gap less 4px leaves 4px between the two buttons */
+  .controller-issues_panel #content .issue-card .card-content > .header .gb-card-move ~ .js-contextmenu { margin-left: -4px; }
 }
 
 /* the status menu it opens: the shared menu card (§2.11), one row per status column of the card's row */
