@@ -23,7 +23,11 @@
   --gb-surface-3: #eef1f0;
   --gb-border: #e0e5e3;
   --gb-border-strong: #c9d1ce;
-  --gb-border-hover: #aab5b1;
+  --gb-border-hover: #aab5b1;      /* no longer used by the theme (fields use --gb-input-border-hover); kept: names are add-only */
+  /* form fields (text, select, textarea, editor): WCAG 1.4.11 wants 3:1 against what is around the field.
+     --gb-border-strong is 1.56:1, so fields get their own token: >= 3.19:1 on --gb-surface … --gb-surface-3 and --gb-bg. */
+  --gb-input-border: #7d8985;
+  --gb-input-border-hover: #6c7874;  /* >= 4.0:1 */
   --gb-text: #2f3a37;
   --gb-text-2: #55625e;
   --gb-muted: #636d6a;
@@ -229,6 +233,8 @@
   --gb-border: #2e3936;
   --gb-border-strong: #4a5853;
   --gb-border-hover: #566561;
+  --gb-input-border: #71807b;        /* >= 3.29:1 on the dark surfaces */
+  --gb-input-border-hover: #8a9994;  /* lighter in dark, >= 4.58:1 */
   --gb-text: #e3ebe8;            /* 13.5:1 */
   --gb-text-2: #b5c2be;          /* 8.9:1 */
   --gb-muted: #8e9b97;           /* 5.7:1 */
