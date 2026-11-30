@@ -5,7 +5,8 @@
    summaries (.gb-opt-summary, js/15-c-filter.js), filter rows, 「＋ フィルタを追加」, the options block
    (#list-definition) and the buttons row [適用] [クリア] [save-query icon].
    Page files may only add their own toolbar row after p.buttons (gantt zoom / months, calendar month nav,
-   time-report selects) and set the panel's outer margin (see COMPONENTS.md, C-filter).
+   time-report selects), put one right-aligned page control at the end of p.buttons (gantt period,
+   board 「完了も表示」) and set the panel's outer margin (see COMPONENTS.md, C-filter).
    ========================================================================== */
 
 /* ---------- panel ---------- */
@@ -257,7 +258,7 @@
 /* saved query: 編集 / 削除 stay text buttons after the save icon */
 #query_form_with_buttons > p.buttons > a:is(.icon-edit, .icon-del) { padding: 0 8px; color: var(--gb-link); }
 #query_form_with_buttons > p.buttons > a.icon-edit:hover { background: var(--gb-primary-soft); }
-#query_form_with_buttons > p.buttons > a.icon-del { color: var(--gb-danger); }
+#query_form_with_buttons > p.buttons > a.icon-del { color: var(--gb-danger-fg); }
 #query_form_with_buttons > p.buttons > a.icon-del:hover { background: var(--gb-danger-soft); }
 #query_form_with_buttons > p.buttons > a:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 

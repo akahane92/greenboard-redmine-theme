@@ -399,8 +399,8 @@
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-foot,
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due,
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-project { color: var(--gb-text-2); }
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-today { color: var(--gb-warning); }
-.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-overdue { color: var(--gb-danger); }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-today { color: var(--gb-warning-text); }
+.controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due.is-overdue { color: var(--gb-danger-fg); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio { color: var(--gb-text); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio--high .gb-prio__arrow { color: var(--gb-prio-high); }
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-prio--normal .gb-prio__arrow { color: var(--gb-prio-normal); }
@@ -654,9 +654,13 @@
   white-space: nowrap;
 }
 /* the due icon is 16px: the global `table.list td .icon-svg` size applies inside the board table */
-.controller-issues_panel .gb-card-due.is-today { color: var(--gb-warning); font-weight: var(--gb-fw-bold); }
-.controller-issues_panel .gb-card-due.is-overdue { color: var(--gb-danger); font-weight: var(--gb-fw-bold); }
+.controller-issues_panel .gb-card-due.is-today { color: var(--gb-warning-text); font-weight: var(--gb-fw-bold); }
+.controller-issues_panel .gb-card-due.is-overdue { color: var(--gb-danger-fg); font-weight: var(--gb-fw-bold); }
 .controller-issues_panel #content .issue-card .closed .gb-card-due { color: var(--gb-muted); font-weight: var(--gb-fw-normal); }
+/* the clock icon carries the fill colour (>= 3:1 as an icon), so the state does not rely on the text colour alone */
+.controller-issues_panel #content .gb-card-due.is-today .gb-card-due__icon { stroke: var(--gb-warning); }
+.controller-issues_panel #content .gb-card-due.is-overdue .gb-card-due__icon { stroke: var(--gb-danger); }
+.controller-issues_panel #content .issue-card .closed .gb-card-due .gb-card-due__icon { stroke: currentColor; }
 
 /* closed cards */
 .controller-issues_panel #content .issue-card:has(> .closed) { background: var(--gb-surface); }
@@ -1031,6 +1035,33 @@
 .controller-issues_panel #query_form #options select#query_issues_num_per_row {
   flex: 0 0 96px;
   width: 96px;
+}
+/* 「完了も表示」 (js/60-board.js closedToggle): a native checkbox (DESIGN §2.3) at the right end of the buttons row */
+.controller-issues_panel #query_form_with_buttons > p.buttons > label.gb-board-closed {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--gb-filter-btn-h);
+  margin: 0 0 0 auto;
+  font-size: 13px;
+  color: var(--gb-text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.controller-issues_panel #query_form_with_buttons > p.buttons > label.gb-board-closed > input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--gb-primary-strong);
+  cursor: pointer;
+}
+.controller-issues_panel #query_form_with_buttons > p.buttons > label.gb-board-closed:has(> input:disabled) { cursor: progress; opacity: .6; }
+/* phones: the buttons row does not wrap there (15-c-filter.css); with the checkbox in it, it may, so the row never
+   gets wider than the screen. A saved query's 編集 / 削除 go after the checkbox, which stays on the first line
+   next to 適用 / クリア */
+@media screen and (max-width: 599.98px) {
+  .controller-issues_panel #query_form_with_buttons > p.buttons:has(> label.gb-board-closed) { flex-wrap: wrap; }
+  .controller-issues_panel #query_form_with_buttons > p.buttons:has(> label.gb-board-closed) > a:is(.icon-edit, .icon-del) { order: 1; }
 }
 /* lane title (expander, avatar, name, count; wrapped in .gb-m-lane by 95-responsive.js) stays at the left
    edge while the board scrolls sideways, so it always says whose row it is */
