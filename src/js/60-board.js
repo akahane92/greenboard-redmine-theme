@@ -191,7 +191,21 @@
       pill.className = 'gb-tracker gb-tracker-' + (tm ? tm[1] : 'x');
       pill.textContent = tracker;
       var key = issueKey(content, id);
-      link.textContent = key;
+      // a narrow column trims the project part of the key, never the number or the tracker pill (refs #35)
+      var dash = key.lastIndexOf('-');
+      link.textContent = '';
+      if (dash > 0) {
+        var prefix = document.createElement('span');
+        prefix.className = 'gb-issue-key__prefix';
+        prefix.textContent = key.slice(0, dash);
+        link.appendChild(prefix);
+      }
+      var num = document.createElement('span');
+      num.className = 'gb-issue-key__num';
+      num.textContent = key.slice(dash > 0 ? dash : 0);
+      link.appendChild(num);
+      link.style.setProperty('--gb-key-min', num.textContent.length);
+      link.title = key; // the project part may end in "…" in a narrow column
       link.setAttribute('aria-label', tracker + ' ' + key);
       link.classList.add('gb-issue-key');
       header.insertBefore(pill, link);
