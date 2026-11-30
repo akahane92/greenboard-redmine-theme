@@ -1055,7 +1055,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
   cursor: pointer;
 }
 .controller-wiki .gb-drop__btn:hover { color: var(--gb-link); border-color: var(--gb-primary); }
-.controller-wiki .gb-drop:has(> input.file_selector:focus-visible) .gb-drop__btn { border-color: var(--gb-primary); box-shadow: var(--gb-focus); }
+.controller-wiki .gb-drop:has(> input.file_selector:focus-visible) .gb-drop__btn { border-color: var(--gb-focus-color); box-shadow: var(--gb-focus-ring); }
 .controller-wiki .gb-drop__limit { flex: 0 0 100%; font-size: 12px; color: var(--gb-text-2); text-align: center; }
 .controller-wiki .attachments_fields:has(> span) {
   display: block;

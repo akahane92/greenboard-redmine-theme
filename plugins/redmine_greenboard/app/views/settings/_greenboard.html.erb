@@ -33,7 +33,8 @@
   .gb-colors-pick input.gb-colors-hex { inline-size: 7.5em; font-family: var(--gb-font-mono, monospace); text-transform: lowercase; }
   .gb-colors-pick input.gb-colors-hex:invalid { border-color: var(--gb-danger, #d64545); }
   .gb-colors-modified { font-size: 12px; color: var(--gb-text-2, #555); white-space: nowrap; }
-  .gb-colors-modified[hidden] { display: none; }
+  .gb-colors-modified[hidden], .gb-colors-low[hidden] { display: none; }
+  .gb-colors-low { font-size: 12px; color: var(--gb-warning-text, #7a5211); white-space: nowrap; }
   /* only the rows that differ from the theme offer 元の色に戻す; the others keep the column width */
   .gb-colors-reset:disabled { visibility: hidden; }
   /* phones: name on its own line, picker and 元の色に戻す below it, 44px touch targets */
@@ -73,6 +74,7 @@
               <span class="gb-colors-name">
               <span class="<%= g[:badge] %>" data-gb-color-preview style="<%= g[:var] %>: <%= value %>;<%= " #{g[:fg]}: #{colors::DARK_TEXT};" if colors.light?(value) %>"><%= o.name %></span>
               <span class="gb-colors-modified" data-gb-color-modified<%= ' hidden' if value == theme %>><%= l(:gb_colors_modified) %></span>
+              <span class="gb-colors-low" data-gb-color-low<%= ' hidden' unless colors.low_contrast?(value) %>><%= l(:gb_colors_low_contrast) %></span>
               </span>
             </th>
             <td>
@@ -98,14 +100,18 @@
 <%= javascript_tag do %>
 (function () {
   var MIN_WHITE_CONTRAST = <%= RedmineGreenboard::Colors::MIN_WHITE_CONTRAST %>, DARK_TEXT = '<%= RedmineGreenboard::Colors::DARK_TEXT %>';
-  // same rule as RedmineGreenboard::Colors.light?: white text on this colour is too faint -> dark text
-  function light(hex) {
+  var DARK_ON_WHITE = <%= RedmineGreenboard::Colors.white_contrast(RedmineGreenboard::Colors::DARK_TEXT) %>;
+  // same rule as RedmineGreenboard::Colors.light?: dark text has the higher contrast on this colour -> dark text
+  function whiteContrast(hex) {
     var l = hex.slice(1).match(/../g).map(function (c) {
       var v = parseInt(c, 16) / 255;
       return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
     });
-    return 1.05 / (0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] + 0.05) < MIN_WHITE_CONTRAST;
+    return 1.05 / (0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] + 0.05);
   }
+  function light(hex) { return whiteContrast(hex) < MIN_WHITE_CONTRAST; }
+  // same rule as RedmineGreenboard::Colors.low_contrast?: below 4.5:1 with either text
+  function lowContrast(hex) { var w = whiteContrast(hex); return Math.max(w, DARK_ON_WHITE / w) < 4.5; }
   function sync(row, hex, from) {
     var input = row.querySelector('[data-gb-color-input]');
     var text = row.querySelector('[data-gb-color-hex]');
@@ -118,6 +124,7 @@
     else preview.style.removeProperty(row.getAttribute('data-fg'));
     row.querySelector('[data-gb-color-reset]').disabled = same;
     row.querySelector('[data-gb-color-modified]').hidden = same;
+    row.querySelector('[data-gb-color-low]').hidden = !lowContrast(hex);
   }
   // a colour still equal to the theme's is not submitted, so the saved settings hold only real choices and a later
   // change of the theme's own colours is not pinned to the old value

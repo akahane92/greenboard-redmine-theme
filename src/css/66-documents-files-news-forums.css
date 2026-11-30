@@ -105,7 +105,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
   transition: background var(--gbd-ease), border-color var(--gbd-ease), color var(--gbd-ease);
 }
 #content a.gbd-btn:hover { background: var(--gbd-surface-2); border-color: var(--gbd-green); color: var(--gbd-link); }
-#content a.gbd-btn:focus-visible { outline: none; border-color: var(--gbd-green); box-shadow: var(--gbd-focus); }
+#content a.gbd-btn:focus-visible { outline: none; border-color: var(--gb-focus-color); box-shadow: var(--gb-focus-ring); }
 #content a.gbd-btn svg { width: 16px; height: 16px; }
 
 /* breadcrumb (generated on document detail; core one on news/forums) */
@@ -136,7 +136,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
   padding: 0; border: 0; border-radius: var(--gbd-radius-sm); background: transparent; color: var(--gbd-text-2); cursor: pointer;
 }
 #content > .gbd-add-panel > h2 .gbd-panel-close:hover { background: var(--gbd-surface-3); color: var(--gbd-text); }
-#content > .gbd-add-panel > h2 .gbd-panel-close:focus-visible { outline: none; box-shadow: var(--gbd-focus); }
+#content > .gbd-add-panel > h2 .gbd-panel-close:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 #content > .gbd-add-panel > h2 .gbd-panel-close svg { width: 16px; height: 16px; }
 /* the action row closes the panel: no trailing margin, so the space under the buttons equals the top padding */
 #content > .gbd-add-panel p.gbd-actions,
@@ -176,7 +176,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
   font-size: 13px; font-weight: var(--gb-fw-bold); text-decoration: none;
 }
 #content .gbd-title-row > .contextual > a.icon-edit:hover { background: var(--gbd-green-hover); color: var(--gb-on-accent); }
-#content .gbd-title-row > .contextual > a.icon-edit:focus-visible { outline: none; box-shadow: var(--gbd-focus); }
+#content .gbd-title-row > .contextual > a.icon-edit:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 #content .gbd-title-row > .contextual > a.icon-edit .icon-svg { width: 16px; height: 16px; stroke: var(--gb-on-accent); }
 @media screen and (max-width: 599.98px) {
   #content .gbd-title-row > h2 { font-size: 20px; }
@@ -210,7 +210,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
   background: var(--gbd-green-strong); color: var(--gb-on-accent); font-weight: var(--gb-fw-bold);
 }
 #content .gbd-title-row--list > .contextual > a.icon-add:hover { background: var(--gbd-green-hover); color: var(--gb-on-accent); }
-#content .gbd-title-row--list > .contextual > a.icon-add:focus-visible { outline: none; box-shadow: var(--gbd-focus); }
+#content .gbd-title-row--list > .contextual > a.icon-add:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 #content .gbd-title-row--list > .contextual > a.icon-add .icon-svg { stroke: var(--gb-on-accent); }
 @media screen and (max-width: 599.98px) {
   /* next to the create button, secondary actions (ウォッチ / 設定) become 32px icon buttons */
@@ -341,7 +341,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
 }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .gb-drop__btn:hover { color: var(--gbd-link); border-color: var(--gbd-green); }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .gb-drop:has(> input.file_selector:focus-visible) .gb-drop__btn {
-  border-color: var(--gbd-green); box-shadow: var(--gbd-focus);
+  border-color: var(--gb-focus-color); box-shadow: var(--gb-focus-ring);
 }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .gb-drop__limit {
   flex: 0 0 100%; font-size: 12px; color: var(--gbd-text-2); text-align: center;
@@ -366,7 +366,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
 }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields input.description:hover { border-color: var(--gbd-border); }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields input.description:focus {
-  outline: none; background: var(--gb-surface); border-color: var(--gbd-green); box-shadow: var(--gbd-focus);
+  outline: none; background: var(--gb-surface); border-color: var(--gb-focus-color); box-shadow: var(--gbd-focus);
 }
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields a.remove-upload {
   flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-left: auto;
@@ -428,6 +428,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
 }
 .controller-documents.action-index .document-item:hover { border-color: var(--gbd-green-border); background: var(--gbd-green-softer); }
 .controller-documents.action-index .document-item:focus-within { border-color: var(--gbd-green); box-shadow: var(--gbd-focus); }
+.controller-documents.action-index .document-item:has(:focus-visible) { border-color: var(--gb-focus-color); box-shadow: var(--gb-focus-ring); }
 .controller-documents.action-index .document-item .gbd-doc-icon {
   grid-area: icon; display: flex; align-items: center; justify-content: center;
   width: 32px; height: 32px; border-radius: 6px;
@@ -471,7 +472,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
 .controller-documents.action-index #sidebar ul li a.selected {
   background: var(--gbd-green-soft); border-color: var(--gbd-green-border); color: var(--gbd-link); font-weight: 600;
 }
-.controller-documents.action-index #sidebar ul li a:focus-visible { outline: none; border-color: var(--gbd-green); box-shadow: var(--gbd-focus); }
+.controller-documents.action-index #sidebar ul li a:focus-visible { outline: none; border-color: var(--gb-focus-color); box-shadow: var(--gb-focus-ring); }
 
 /* detail: the card keeps the full content width (same edges as list/edit); only the .wiki text column is capped */
 .controller-documents.action-show #content > h2 { font-size: var(--gb-fs-2xl); line-height: 1.4; margin: 0 0 10px; }

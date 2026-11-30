@@ -44,7 +44,7 @@ no raw colour in feature CSS (hex, `rgb()`/`rgba()`, `hsl()`, named colours). Tr
 ```css
 :root {
   /* brand green */
-  --gb-primary:        #3fae8a;  /* brand, accents, active indicators, progress fill, focus ring base (existing) */
+  --gb-primary:        #3fae8a;  /* brand, accents, active indicators, progress fill, focus ring in dark (existing) */
   --gb-primary-strong: #197959;  /* NEW filled-button bg, link text. 5.4:1 on white, 4.8:1 on --gb-primary-soft (#11) */
   --gb-primary-hover:  #146b4f;  /* NEW hover of filled buttons / links */
   --gb-primary-dark:   #2c8f70;  /* existing; use only for borders/icons, not text-on-fill */
@@ -132,7 +132,11 @@ lighter in dark). Small tags on `--gb-danger-soft` use `--gb-danger-text` (light
 --gb-shadow:    0 1px 2px rgba(20,40,34,.06), 0 2px 8px rgba(20,40,34,.05);   /* cards (existing) */
 --gb-shadow-md: 0 4px 16px rgba(20,40,34,.12);                                 /* dropdowns, menus, sticky bars */
 --gb-shadow-lg: 0 12px 40px rgba(20,40,34,.22);                                /* modals */
---gb-focus: 0 0 0 3px rgba(63,174,138,.30);                                    /* focus ring (with border --gb-primary) */
+--gb-focus: 0 0 0 3px rgba(63,174,138,.30);                                    /* soft halo on fields (with border --gb-focus-color) */
+--gb-focus-color: var(--gb-primary-dark);  /* dark: --gb-primary. Ring and focused-field border, >= 3:1 on surfaces */
+--gb-nav-focus-color: #4cc39b;             /* ring on the dark nav: 5.1:1 on --gb-nav-bg, 3.8:1 on --gb-nav-active */
+--gb-focus-ring: 0 0 0 2px var(--gb-surface), 0 0 0 4px var(--gb-focus-color);
+--gb-focus-ring-inset: inset 0 0 0 2px var(--gb-focus-color);
 --gb-control-h: 36px; --gb-control-h-sm: 28px; --gb-control-h-lg: 44px;
 --gb-content-max: 1280px;  /* max width of #content inner area on wide screens */
 --gb-form-max: 960px;      /* max width of stacked forms */
@@ -145,8 +149,14 @@ lighter in dark). Small tags on `--gb-danger-soft` use `--gb-danger-text` (light
 - Vertical rhythm inside a card: 16px between blocks, 8px between a label and its field, 20px between form rows.
 - Motion: colour/border/shadow transitions `--gb-dur-1`; panel open/close `--gb-dur-2`. Respect `prefers-reduced-motion`
   (no transitions). No bouncing, no parallax.
-- Focus: every interactive element shows `outline: none; border-color: var(--gb-primary); box-shadow: var(--gb-focus)`
-  on `:focus-visible`. Never remove focus without replacing it.
+- Focus: text fields, selects and textareas show `border-color: var(--gb-focus-color); box-shadow: var(--gb-focus)` (the
+  border is the 3:1 indicator, the soft halo is decoration).
+  Everything else (links, buttons, tabs, icon buttons, toggles) shows the solid ring `box-shadow: var(--gb-focus-ring)`
+  (`--gb-focus-ring-inset` where an outer ring would be clipped) on `:focus-visible`. The ring colour `--gb-focus-color`
+  keeps 3:1 against the surfaces (WCAG 1.4.11): light `--gb-primary-dark`, dark `--gb-primary`; on the dark nav it is
+  `--gb-nav-focus-color` with a `--gb-nav-bg` gap (popovers inside the nav go back to the light ring). Menu items that show
+  focus with a background tint also get `--gb-focus-ring-inset`, as the tint alone is ~1.1:1. Never remove focus without
+  replacing it.
 
 ---
 
@@ -304,8 +314,8 @@ Editor tabs (`.jstTabs`) are the sm variant: height 32px, 13px.
 
 Menu card (`.drdn-content`, `#context-menu ul`, `.gb-user__menu`, jQuery UI autocomplete, datepicker): bg #fff,
 border 1px `--gb-border`, radius 8px, shadow `--gb-shadow-md`, padding 6px, min-width 180px, z `--gb-z-dropdown`.
-Item: height 32px, padding `0 10px`, radius 4px, 14px, icon 16px `--gb-text-2`, gap 8px. Hover/focus: bg
-`--gb-primary-soft`. Checked item: ✓ in `--gb-primary-strong`. Destructive item: text `--gb-danger-fg`. Divider 1px `--gb-border`, margin 4px 0.
+Item: height 32px, padding `0 10px`, radius 4px, 14px, icon 16px `--gb-text-2`, gap 8px. Hover: bg
+`--gb-primary-soft`; keyboard focus: the same bg plus `--gb-focus-ring-inset`. Checked item: ✓ in `--gb-primary-strong`. Destructive item: text `--gb-danger-fg`. Divider 1px `--gb-border`, margin 4px 0.
 Datepicker: selected day = filled `--gb-primary-strong` circle; today = 1px `--gb-primary` ring; weekend header red/blue not needed.
 Tooltips (`.ui-tooltip`): bg `#2f3a37`, text #fff 12px, radius 4px, padding `4px 8px`, no border.
 
@@ -966,7 +976,8 @@ Acceptance — responsive
    Regexes that read core's own Japanese wording (journal details, 「[なし]」 …) must also accept the English form or
    only reshape Japanese text.
 5. Accessibility: contrast ≥ 4.5:1 for text, status and tracker pills included (12px/600 white on the `--gb-st-*` /
-   `--gb-tr-*` fills, which are dark enough for that since #11); focus visible; hit targets ≥ 28px desktop;
+   `--gb-tr-*` fills, which are dark enough for that since #11; colours picked in the plugin settings get white or
+   `#1f2d2a` text, whichever has the higher contrast, and the settings page warns when neither reaches 4.5:1); focus visible; hit targets ≥ 28px desktop;
    `aria-label` on icon-only buttons; no information by colour alone (pills carry text, overdue has red + bold).
    - **Forced colours** (Windows high contrast): the browser drops `box-shadow` and author colours, so every focus
      ring, selected state, pill outline and filled-button edge has a forced-colours fallback in `97-forced-colors.css`
