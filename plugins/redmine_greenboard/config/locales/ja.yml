@@ -1,4 +1,8 @@
 ja:
+  gb_theme: 配色
+  gb_theme_auto: 自動（OS の設定に合わせる）
+  gb_theme_light: ライト
+  gb_theme_dark: ダーク
   gb_mig_menu: 移行
   gb_mig_import: ほかのツールから取り込む
   gb_mig_source: 移行元

@@ -166,8 +166,8 @@ a.wiki-anchor:hover { background: var(--gb-surface-3); color: var(--gb-text) !im
 }
 
 /* links */
-div.wiki a, div.wiki a:link, div.wiki a:visited { color: var(--gb-primary-strong); text-underline-offset: 3px; }
-div.wiki a:hover { color: var(--gb-primary-hover); text-decoration: underline; }
+div.wiki a, div.wiki a:link, div.wiki a:visited { color: var(--gb-link); text-underline-offset: 3px; }
+div.wiki a:hover { color: var(--gb-link-hover); text-decoration: underline; }
 div.wiki a.external {
   background: none;
   padding-left: 0;
@@ -250,7 +250,7 @@ div.wiki tt {
   font-family: var(--gb-font-mono);
   font-size: .875em;
   background: var(--gb-surface-3);
-  color: #b3404a;
+  color: var(--gb-code-inline);
   border-radius: var(--gb-radius-sm);
   padding: 1px 5px;
   white-space: break-spaces;
@@ -451,7 +451,7 @@ div.wiki ul.toc a, div.wiki ul.toc a:link, div.wiki ul.toc a:visited {
   color: var(--gb-text-2);
   text-decoration: none;
 }
-div.wiki ul.toc a:hover { color: var(--gb-primary-strong); background: var(--gb-primary-soft); text-decoration: none; }
+div.wiki ul.toc a:hover { color: var(--gb-link); background: var(--gb-primary-soft); text-decoration: none; }
 div.wiki ul.toc > li:nth-child(2) > a { color: var(--gb-text); font-weight: var(--gb-fw-medium); }
 
 /* macro output */
@@ -463,19 +463,19 @@ div.wiki div.flash, div.wiki .warning { font-size: var(--gb-fs-md); }
    ===================================================================== */
 .syntaxhl, .syntaxhl * { background: none; font-weight: inherit; font-style: normal; }
 .syntaxhl .k, .syntaxhl .kc, .syntaxhl .kd, .syntaxhl .kn, .syntaxhl .kp, .syntaxhl .kr, .syntaxhl .kt,
-.syntaxhl .ow, .syntaxhl .nt { color: #8250df; }
+.syntaxhl .ow, .syntaxhl .nt { color: var(--gb-code-keyword); }
 .syntaxhl .s, .syntaxhl .s1, .syntaxhl .s2, .syntaxhl .sa, .syntaxhl .sb, .syntaxhl .sc, .syntaxhl .dl,
-.syntaxhl .sd, .syntaxhl .sh, .syntaxhl .sx, .syntaxhl .sr, .syntaxhl .ss, .syntaxhl .se, .syntaxhl .si { color: #0a6e4f; }
+.syntaxhl .sd, .syntaxhl .sh, .syntaxhl .sx, .syntaxhl .sr, .syntaxhl .ss, .syntaxhl .se, .syntaxhl .si { color: var(--gb-code-string); }
 .syntaxhl .c, .syntaxhl .c1, .syntaxhl .cm, .syntaxhl .ch, .syntaxhl .cpf, .syntaxhl .cs, .syntaxhl .cp,
 .syntaxhl .go { color: var(--gb-muted); font-style: normal; }
-.syntaxhl .m, .syntaxhl .mi, .syntaxhl .mf, .syntaxhl .mh, .syntaxhl .mo, .syntaxhl .mb, .syntaxhl .il { color: #b35900; }
+.syntaxhl .m, .syntaxhl .mi, .syntaxhl .mf, .syntaxhl .mh, .syntaxhl .mo, .syntaxhl .mb, .syntaxhl .il { color: var(--gb-code-number); }
 .syntaxhl .nf, .syntaxhl .fm, .syntaxhl .nc, .syntaxhl .nn, .syntaxhl .nb, .syntaxhl .bp, .syntaxhl .na,
-.syntaxhl .nd, .syntaxhl .ne, .syntaxhl .nl { color: #2f6fb0; }
-.syntaxhl .no, .syntaxhl .nv, .syntaxhl .vc, .syntaxhl .vg, .syntaxhl .vi, .syntaxhl .vm { color: #b35900; }
+.syntaxhl .nd, .syntaxhl .ne, .syntaxhl .nl { color: var(--gb-code-name); }
+.syntaxhl .no, .syntaxhl .nv, .syntaxhl .vc, .syntaxhl .vg, .syntaxhl .vi, .syntaxhl .vm { color: var(--gb-code-number); }
 .syntaxhl .o, .syntaxhl .p, .syntaxhl .w { color: inherit; }
-.syntaxhl .gi { color: var(--gb-success-text); background: #dff5ea; }
-.syntaxhl .gd { color: var(--gb-danger-text); background: #fde4e1; }
-.syntaxhl .gh, .syntaxhl .gu { color: #2f6fb0; font-weight: var(--gb-fw-bold); }
+.syntaxhl .gi { color: var(--gb-success-text); background: var(--gb-diff-in); }
+.syntaxhl .gd { color: var(--gb-danger-text); background: var(--gb-diff-out); }
+.syntaxhl .gh, .syntaxhl .gu { color: var(--gb-code-name); font-weight: var(--gb-fw-bold); }
 .syntaxhl .err { color: var(--gb-danger); }
 .syntaxhl .hll { background: var(--gb-warning-soft); }
 
@@ -496,7 +496,7 @@ div.wiki div.flash, div.wiki .warning { font-size: var(--gb-fs-md); }
 .controller-wiki #content > p.breadcrumb a,
 .controller-wiki #content > p.breadcrumb a:link,
 .controller-wiki #content > p.breadcrumb a:visited { color: var(--gb-text-2); text-decoration: none; }
-.controller-wiki #content > p.breadcrumb a:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.controller-wiki #content > p.breadcrumb a:hover { color: var(--gb-link); text-decoration: underline; }
 .controller-wiki #content > p.breadcrumb :is(.gb-wiki-crumb-sep, .gbd-sep),
 .gb-wiki-crumb-sep { color: var(--gb-disabled); font-size: 13px; line-height: 1; margin: 0; }
 .controller-wiki #content > p.breadcrumb :is(.gb-wiki-crumb-sep, .gbd-sep):last-child { display: none; }
@@ -572,7 +572,7 @@ div.wiki-page :is(h1, h2, h3, h4, h5, h6):hover > .contextual[id^="section-"] a,
 div.wiki-page .contextual[id^="section-"]:hover a,
 div.wiki-page .contextual[id^="section-"] a:focus-visible { opacity: 1; }
 div.wiki-page .contextual[id^="section-"] a:hover { background: var(--gb-surface-3); }
-div.wiki-page .contextual[id^="section-"] a:hover .icon-svg { stroke: var(--gb-primary-strong); }
+div.wiki-page .contextual[id^="section-"] a:hover .icon-svg { stroke: var(--gb-link); }
 @media (hover: none) {
   div.wiki-page .contextual[id^="section-"] a { opacity: .6; }
 }
@@ -593,7 +593,7 @@ div.wiki-page .contextual[id^="section-"] a:hover .icon-svg { stroke: var(--gb-p
 }
 .controller-wiki p.wiki-update-info a.user { color: var(--gb-text); font-weight: var(--gb-fw-bold); }
 .controller-wiki p.wiki-update-info a { color: var(--gb-text-2); }
-.controller-wiki p.wiki-update-info a:hover { color: var(--gb-primary-strong); }
+.controller-wiki p.wiki-update-info a:hover { color: var(--gb-link); }
 .controller-wiki p.wiki-update-info .gb-avatar { margin-right: 2px; }
 .controller-wiki p.wiki-update-info a.gb-wiki-history-link,
 .controller-wiki p.wiki-update-info a.gb-wiki-history-link:link,
@@ -605,7 +605,7 @@ div.wiki-page .contextual[id^="section-"] a:hover .icon-svg { stroke: var(--gb-p
   padding: 0 8px;
   margin-left: auto;
   border-radius: var(--gb-radius-sm);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-weight: var(--gb-fw-medium);
   text-decoration: none;
 }
@@ -664,7 +664,7 @@ div.wiki-page .contextual[id^="section-"] a:hover .icon-svg { stroke: var(--gb-p
 .controller-wiki #content > h2 a,
 .controller-wiki #content > h2 a:link,
 .controller-wiki #content > h2 a:visited { color: var(--gb-text-2); font-weight: var(--gb-fw-medium); text-decoration: none; }
-.controller-wiki #content > h2 a:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.controller-wiki #content > h2 a:hover { color: var(--gb-link); text-decoration: underline; }
 .controller-wiki #content > h2 .gb-wiki-title-action { color: var(--gb-text-2); font-weight: var(--gb-fw-medium); }
 .controller-wiki #content > h2 .gb-wiki-crumb-sep { margin: 0 8px; font-size: 18px; color: var(--gb-disabled); font-weight: var(--gb-fw-normal); }
 
@@ -690,14 +690,14 @@ div.wiki-page .contextual[id^="section-"] a:hover .icon-svg { stroke: var(--gb-p
   text-decoration: none;
 }
 .controller-wiki #sidebar ul.gb-wiki-nav > li > a .icon-svg { width: 16px; height: 16px; stroke: var(--gb-text-2); flex: none; }
-.controller-wiki #sidebar ul.gb-wiki-nav > li > a:hover { background: var(--gb-primary-soft); color: var(--gb-primary-strong); }
-.controller-wiki #sidebar ul.gb-wiki-nav > li > a:hover .icon-svg { stroke: var(--gb-primary-strong); }
+.controller-wiki #sidebar ul.gb-wiki-nav > li > a:hover { background: var(--gb-primary-soft); color: var(--gb-link); }
+.controller-wiki #sidebar ul.gb-wiki-nav > li > a:hover .icon-svg { stroke: var(--gb-link); }
 .controller-wiki #sidebar ul.gb-wiki-nav > li > a.gb-current {
   background: var(--gb-primary-soft);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-weight: var(--gb-fw-bold);
 }
-.controller-wiki #sidebar ul.gb-wiki-nav > li > a.gb-current .icon-svg { stroke: var(--gb-primary-strong); }
+.controller-wiki #sidebar ul.gb-wiki-nav > li > a.gb-current .icon-svg { stroke: var(--gb-link); }
 
 /* page tree */
 .gb-wiki-tree-section { margin: 16px 0 8px; }
@@ -776,10 +776,10 @@ li.gb-collapsed > .gb-wiki-tree-row .gb-wiki-tree-toggle .icon-svg { transform: 
 }
 .gb-wiki-tree-row > a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gb-wiki-tree-row > a .icon-svg { flex: none; width: 14px; height: 14px; stroke: var(--gb-muted); }
-.gb-wiki-tree-row > a:hover { color: var(--gb-primary-strong); }
+.gb-wiki-tree-row > a:hover { color: var(--gb-link); }
 .gb-wiki-tree-row.gb-current { background: var(--gb-primary-soft); }
-.gb-wiki-tree-row.gb-current > a { color: var(--gb-primary-strong); font-weight: var(--gb-fw-bold); }
-.gb-wiki-tree-row.gb-current > a .icon-svg { stroke: var(--gb-primary-strong); }
+.gb-wiki-tree-row.gb-current > a { color: var(--gb-link); font-weight: var(--gb-fw-bold); }
+.gb-wiki-tree-row.gb-current > a .icon-svg { stroke: var(--gb-link); }
 .gb-wiki-tree-more { margin: 4px 0 0; font-size: 12px; }
 /* first visit of the session only: reserve the tree's space until the index arrives */
 .gb-wiki-tree-skel { display: flex; flex-direction: column; gap: 0; min-height: 168px; }
@@ -821,7 +821,7 @@ li.gb-collapsed > .gb-wiki-tree-row .gb-wiki-tree-toggle .icon-svg { transform: 
   background: none;
   color: var(--gb-text-2);
 }
-.controller-wiki #sidebar-wrapper > .contextual > a.icon-edit[href$="/sidebar/edit"]:hover { background: var(--gb-surface-3); color: var(--gb-primary-strong); }
+.controller-wiki #sidebar-wrapper > .contextual > a.icon-edit[href$="/sidebar/edit"]:hover { background: var(--gb-surface-3); color: var(--gb-link); }
 .controller-wiki #sidebar-wrapper > .contextual > a.icon-edit[href$="/sidebar/edit"] .icon-svg { width: 16px; height: 16px; stroke: currentColor; margin: 0; }
 .controller-wiki #sidebar-wrapper > .contextual > a.icon-edit[href$="/sidebar/edit"] .icon-label {
   position: absolute;
@@ -921,7 +921,7 @@ button.gb-wiki-split-toggle:focus-visible { outline: none; box-shadow: var(--gb-
 button.gb-wiki-split-toggle[aria-pressed="true"] {
   background: var(--gb-primary-soft);
   border-color: var(--gb-primary-border);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 button.gb-wiki-split-toggle .gb-wiki-split-icon {
   width: 14px;
@@ -1055,7 +1055,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
   border-radius: var(--gb-radius-sm);
   cursor: pointer;
 }
-.controller-wiki .gb-drop__btn:hover { color: var(--gb-primary-strong); border-color: var(--gb-primary); }
+.controller-wiki .gb-drop__btn:hover { color: var(--gb-link); border-color: var(--gb-primary); }
 .controller-wiki .gb-drop:has(> input.file_selector:focus-visible) .gb-drop__btn { border-color: var(--gb-primary); box-shadow: var(--gb-focus); }
 .controller-wiki .gb-drop__limit { flex: 0 0 100%; font-size: 12px; color: var(--gb-text-2); text-align: center; }
 .controller-wiki .attachments_fields:has(> span) {
@@ -1112,7 +1112,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
   height: 36px;
   padding: 0 12px;
   border-radius: var(--gb-radius-sm);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-weight: var(--gb-fw-bold);
   text-decoration: none;
 }
@@ -1193,7 +1193,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
   height: 36px;
   padding: 0 12px;
   border-radius: var(--gb-radius-sm);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-weight: var(--gb-fw-bold);
   text-decoration: none;
 }
@@ -1226,7 +1226,7 @@ table.list.wiki-page-versions td.id a {
   padding: 0 6px;
   border-radius: var(--gb-radius-pill);
   background: var(--gb-surface-3);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-size: 12px;
   font-weight: var(--gb-fw-bold);
   font-variant-numeric: tabular-nums;
@@ -1251,7 +1251,7 @@ table.list.wiki-page-versions td.buttons a:visited {
   height: 28px;
   padding: 0 8px;
   border-radius: var(--gb-radius-sm);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-size: 12px;
   font-weight: var(--gb-fw-medium);
   text-decoration: none;
@@ -1326,13 +1326,13 @@ pre.text-diff,
   max-width: var(--gb-prose-max);
 }
 .text-diff .diff_in, .text-diff ins.diffins, ins.diffmod, ins.diffins {
-  background: #dff5ea;
+  background: var(--gb-diff-in);
   color: var(--gb-success-text);
   text-decoration: none;
   border-radius: 2px;
 }
 .text-diff .diff_out, .text-diff del.diffdel, del.diffmod, del.diffdel {
-  background: #fde4e1;
+  background: var(--gb-diff-out);
   color: var(--gb-danger-text);
   text-decoration: line-through;
   text-decoration-color: rgba(143, 42, 42, .5);
@@ -1348,8 +1348,8 @@ pre.text-diff,
 }
 .gb-wiki-diff-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .gb-wiki-diff-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-.gb-wiki-diff-legend .is-in i { background: #dff5ea; border: 1px solid var(--gb-success-border); }
-.gb-wiki-diff-legend .is-out i { background: #fde4e1; border: 1px solid var(--gb-danger-border); }
+.gb-wiki-diff-legend .is-in i { background: var(--gb-diff-in); border: 1px solid var(--gb-success-border); }
+.gb-wiki-diff-legend .is-out i { background: var(--gb-diff-out); border: 1px solid var(--gb-danger-border); }
 
 /* annotate */
 .controller-wiki table.filecontent.annotate {
@@ -1443,11 +1443,11 @@ pre.text-diff,
   text-decoration: none;
 }
 .controller-wiki #content ul.pages-hierarchy li > a:hover,
-.controller-wiki.action-date_index #content > ul > li > a:hover { background: var(--gb-primary-softer); color: var(--gb-primary-strong); }
+.controller-wiki.action-date_index #content > ul > li > a:hover { background: var(--gb-primary-softer); color: var(--gb-link); }
 .controller-wiki #content ul.pages-hierarchy li > a .icon-svg,
 .controller-wiki.action-date_index #content > ul > li > a .icon-svg { width: 16px; height: 16px; stroke: var(--gb-text-2); flex: none; }
 .controller-wiki #content ul.pages-hierarchy li > a:hover .icon-svg,
-.controller-wiki.action-date_index #content > ul > li > a:hover .icon-svg { stroke: var(--gb-primary-strong); }
+.controller-wiki.action-date_index #content > ul > li > a:hover .icon-svg { stroke: var(--gb-link); }
 .controller-wiki #content ul.pages-hierarchy li > a .gb-wiki-row-meta,
 .controller-wiki.action-date_index #content > ul > li > a .gb-wiki-row-meta {
   margin-left: auto;
@@ -1605,7 +1605,7 @@ html body.controller-wiki #content > p.breadcrumb {
   text-decoration: none;
 }
 .gb-wiki-oldrev-nav a .icon-svg { width: 14px; height: 14px; flex: none; stroke: currentColor; }
-.gb-wiki-oldrev-nav a:hover { border-color: var(--gb-primary); color: var(--gb-primary-strong); background: var(--gb-surface-2); }
+.gb-wiki-oldrev-nav a:hover { border-color: var(--gb-primary); color: var(--gb-link); background: var(--gb-surface-2); }
 .gb-wiki-oldrev-by { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--gb-text-2); }
 .gb-wiki-oldrev-by em { font-style: normal; }
 .gb-wiki-oldrev-by a.user { color: var(--gb-text); font-weight: var(--gb-fw-bold); }

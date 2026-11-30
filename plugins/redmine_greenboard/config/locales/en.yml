@@ -1,4 +1,8 @@
 en:
+  gb_theme: Color scheme
+  gb_theme_auto: Auto (follow the OS)
+  gb_theme_light: Light
+  gb_theme_dark: Dark
   gb_mig_menu: Migration
   gb_mig_import: Import from another tool
   gb_mig_source: Source

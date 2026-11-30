@@ -183,7 +183,7 @@
 .controller-issues_panel #content table.issues-panel th a.add-issue-card svg { width: 18px; height: 18px; margin: 0; }
 .controller-issues_panel #content table.issues-panel th a.add-issue-card:hover {
   background: var(--gb-primary-soft);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 .controller-issues_panel #content table.issues-panel th a.add-issue-card:focus-visible {
   outline: none;
@@ -300,7 +300,7 @@
   font-weight: var(--gb-fw-bold, 600);
 }
 .controller-issues_panel #content table.issues-panel tr.group .name a { color: var(--gb-text); }
-.controller-issues_panel #content table.issues-panel tr.group .name a:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.controller-issues_panel #content table.issues-panel tr.group .name a:hover { color: var(--gb-link); text-decoration: underline; }
 .controller-issues_panel #content table.issues-panel tr.group .badge-count {
   display: inline-block;
   box-sizing: border-box;
@@ -394,7 +394,7 @@
   box-shadow: 0 0 0 1px var(--gb-primary);
 }
 .controller-issues_panel #content .issue-card > div.context-menu-selection a { color: inherit !important; }
-.controller-issues_panel #content .issue-card > div.context-menu-selection a.gb-issue-key { color: var(--gb-primary-strong) !important; }
+.controller-issues_panel #content .issue-card > div.context-menu-selection a.gb-issue-key { color: var(--gb-link) !important; }
 /* core paints everything inside a selection white; restore the card's own colours on the soft-green background */
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-foot,
 .controller-issues_panel #content .issue-card > div.context-menu-selection .gb-card-due,
@@ -435,7 +435,7 @@
 }
 .controller-issues_panel #content .issue-card .card-content > .header::after { content: none; }
 .controller-issues_panel #content .issue-card .card-content > .header a.gb-issue-key {
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-size: 12px;
   font-weight: var(--gb-fw-medium, 500);
   font-variant-numeric: tabular-nums;
@@ -541,7 +541,7 @@
 .gb-move-menu .gb-move-menu__item[aria-checked="true"] { font-weight: var(--gb-fw-bold); }
 .gb-move-menu__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gb-st-x, var(--gb-st-6)); }
 .gb-move-menu .gb-move-menu__item > span:not(.gb-move-menu__dot) { flex: 1 1 auto; min-width: 0; }
-.gb-move-menu__check { flex: none; width: 16px; height: 16px; stroke: var(--gb-primary-strong); }
+.gb-move-menu__check { flex: none; width: 16px; height: 16px; stroke: var(--gb-link); }
 
 /* tracker badge (§2.7) */
 .controller-issues_panel .gb-tracker {
@@ -581,7 +581,7 @@
 .controller-issues_panel #content .issue-card .card-content > div.gb-card-project .caption { display: none; }
 .controller-issues_panel #content .issue-card .card-content > div.gb-card-project .value { display: inline; }
 .controller-issues_panel #content .issue-card .card-content > div.gb-card-project a { color: var(--gb-text-2); text-decoration: none; }
-.controller-issues_panel #content .issue-card .card-content > div.gb-card-project a:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.controller-issues_panel #content .issue-card .card-content > div.gb-card-project a:hover { color: var(--gb-link); text-decoration: underline; }
 
 /* rows represented by the card layout; the plugin footer (watch link) is hidden */
 .controller-issues_panel #content .issue-card .card-content > .gb-card-hidden,
@@ -705,7 +705,7 @@
   background: var(--gb-surface);
   border-color: var(--gb-primary);
 }
-.controller-issues_panel #content .issue-cards > .add-issue-card:hover a { color: var(--gb-primary-strong); }
+.controller-issues_panel #content .issue-cards > .add-issue-card:hover a { color: var(--gb-link); }
 .controller-issues_panel #content .issue-cards > .add-issue-card a:focus-visible {
   outline: none;
   border-radius: var(--gb-radius-sm, 4px);
@@ -916,7 +916,7 @@
   color: var(--gb-text-2);
 }
 .controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft > p > a.icon-add .icon-label { display: none; }
-.controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft > p > a.icon-add:hover { background: var(--gb-primary-soft); color: var(--gb-primary-strong); }
+.controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft > p > a.icon-add:hover { background: var(--gb-primary-soft); color: var(--gb-link); }
 .controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft > p > a.icon-add svg { width: 16px; height: 16px; margin: 0; }
 .controller-issues_panel #new-issue-card-modal .assign-to-me-link { font-size: 12px; line-height: 24px; white-space: nowrap; }
 .controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft > p > .assign-to-me-link:is(.hidden, [hidden]) { display: none; }
@@ -939,7 +939,7 @@
   height: var(--gb-control-h, 36px);
   padding: 0 12px;
   border-radius: var(--gb-radius-sm, 4px);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-weight: var(--gb-fw-bold, 600);
   text-decoration: none;
 }
@@ -1002,11 +1002,11 @@
 }
 .controller-issues_panel #content form.gb-board-frame::before {
   left: calc(-1 * var(--gb-board-gap));
-  background: linear-gradient(to right, rgba(20, 40, 34, .10), rgba(20, 40, 34, 0));
+  background: linear-gradient(to right, var(--gb-edge-shade), transparent);
 }
 .controller-issues_panel #content form.gb-board-frame::after {
   right: calc(-1 * var(--gb-board-gap));
-  background: linear-gradient(to left, rgba(20, 40, 34, .10), rgba(20, 40, 34, 0));
+  background: linear-gradient(to left, var(--gb-edge-shade), transparent);
 }
 .controller-issues_panel #content form.gb-board-frame--more-left::before,
 .controller-issues_panel #content form.gb-board-frame--more-right::after { opacity: 1; }
@@ -1025,7 +1025,7 @@
   border-top: 1px solid var(--gb-border);
   background: none;
 }
-.controller-issues_panel #issue_panel_issue_description .issue .subject a.issue { margin-right: 2px; color: var(--gb-primary-strong); font-weight: var(--gb-fw-medium, 500); }
+.controller-issues_panel #issue_panel_issue_description .issue .subject a.issue { margin-right: 2px; color: var(--gb-link); font-weight: var(--gb-fw-medium, 500); }
 /* no description: no preview at all (the card already shows the key and subject); the plugin shows the box
    with an inline display, hence !important */
 .controller-issues_panel #issue_panel_issue_description:has(> .issue.gb-preview--no-desc) { display: none !important; }

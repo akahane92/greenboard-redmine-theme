@@ -82,18 +82,18 @@ body:has(#sidebar #admin-menu) #sidebar h3:not(:first-of-type) { margin-top: 16p
 #sidebar #admin-menu ul li a .icon-label { overflow: hidden; text-overflow: ellipsis; }
 #sidebar #admin-menu ul li a svg.icon-svg { flex: none; width: 18px; height: 18px; margin: 0; }
 #sidebar #admin-menu ul li a svg.icon-svg use { stroke: var(--gb-text-2); }
-#sidebar #admin-menu ul li a:hover { background: var(--gb-primary-softer); color: var(--gb-primary-strong); }
-#sidebar #admin-menu ul li a:hover svg.icon-svg use { stroke: var(--gb-primary-strong); }
+#sidebar #admin-menu ul li a:hover { background: var(--gb-primary-softer); color: var(--gb-link); }
+#sidebar #admin-menu ul li a:hover svg.icon-svg use { stroke: var(--gb-link); }
 #sidebar #admin-menu ul li a.selected,
 #sidebar #admin-menu ul li a.selected:hover {
   background: var(--gb-primary-soft);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-weight: var(--gb-fw-bold);
   box-shadow: inset 3px 0 0 var(--gb-primary);
 }
 /* core forces a white stroke on selected sidebar icons (with !important on the svg);
    the <use> child carries its own stroke, so it wins without !important */
-#sidebar #admin-menu ul li a.selected svg.icon-svg use { stroke: var(--gb-primary-strong); }
+#sidebar #admin-menu ul li a.selected svg.icon-svg use { stroke: var(--gb-link); }
 #sidebar #admin-menu ul li a:focus-visible { outline: none; box-shadow: var(--gb-focus); }
 
 /* =====================================================================
@@ -139,7 +139,7 @@ body.controller-admin.action-index #admin-index #admin-menu li a svg.icon-svg {
   border-radius: var(--gb-radius);
   background: var(--gb-primary-soft);
 }
-body.controller-admin.action-index #admin-index #admin-menu li a svg.icon-svg use { stroke: var(--gb-primary-strong); }
+body.controller-admin.action-index #admin-index #admin-menu li a svg.icon-svg use { stroke: var(--gb-link); }
 body.controller-admin.action-index #admin-index #admin-menu li a .icon-label { grid-column: 2; }
 body.controller-admin.action-index #admin-index #admin-menu li a:only-child .icon-label:last-child { grid-row: 1 / span 2; }
 body.controller-admin.action-index #admin-index #admin-menu li a .gb-admin-card__desc {
@@ -153,7 +153,7 @@ body.controller-admin.action-index #admin-index #admin-menu li a:hover {
   border-color: var(--gb-primary-border);
   background: var(--gb-primary-softer);
   box-shadow: var(--gb-shadow);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 body.controller-admin.action-index #admin-index #admin-menu li a:focus-visible {
   outline: none;
@@ -169,7 +169,7 @@ body.controller-admin.action-index #content > .warning { margin-bottom: 16px; }
 
 /* Page titles: breadcrumbs like 「ロール » 管理者」 */
 body:has(#admin-menu) #content > h2 a { color: var(--gb-text-2); font-weight: var(--gb-fw-medium); }
-body:has(#admin-menu) #content > h2 a:hover { color: var(--gb-primary-strong); }
+body:has(#admin-menu) #content > h2 a:hover { color: var(--gb-link); }
 body:has(#admin-menu) #content > h3,
 body.controller-projects.action-settings #content .tab-content > h3 {
   margin: 24px 0 12px;
@@ -684,7 +684,7 @@ body.controller-projects.action-settings #content table.list td.tick {
   white-space: nowrap;
 }
 body:has(#admin-menu) #content table.list td.tick svg use,
-body.controller-projects.action-settings #content table.list td.tick svg use { stroke: var(--gb-primary-strong); stroke-width: 2; }
+body.controller-projects.action-settings #content table.list td.tick svg use { stroke: var(--gb-link); stroke-width: 2; }
 body:has(#admin-menu) #content table.list td.tick:not(:has(svg))::after,
 body.controller-projects.action-settings #content table.list td.tick:not(:has(svg))::after {
   content: "–";
@@ -725,7 +725,7 @@ body:has(#admin-menu) #content table.list td.buttons > a:hover,
 body.controller-projects.action-settings #content table.list td.buttons > a:hover,
 body.controller-projects.action-settings #content .table-list-cell.buttons > a:hover {
   background: var(--gb-primary-soft);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 body:has(#admin-menu) #content table.list td.buttons > a.icon-del,
 body.controller-projects.action-settings #content table.list td.buttons > a.icon-del,
@@ -792,7 +792,7 @@ body:has(#admin-menu) #content .table-list-row:hover { background: var(--gb-prim
 body.controller-projects.action-settings #content .table-list-cell.name a,
 body:has(#admin-menu) #content .table-list-cell.name a { font-weight: var(--gb-fw-medium); color: var(--gb-text); }
 body.controller-projects.action-settings #content .table-list-cell.name a:hover,
-body:has(#admin-menu) #content .table-list-cell.name a:hover { color: var(--gb-primary-strong); }
+body:has(#admin-menu) #content .table-list-cell.name a:hover { color: var(--gb-link); }
 body.controller-projects.action-settings #content .table-list-cell.description { color: var(--gb-text-2); font-size: 13px; }
 
 /* rows are flex lines (core relies on per-row anonymous tables; the global .buttons flex rule breaks that) */
@@ -873,7 +873,7 @@ body:has(#admin-menu) #content .sort-level .sort-level .table-list-cell.name { p
 body.controller-projects.action-settings table.list.members td.name { width: 40%; }
 body.controller-projects.action-settings table.list.members td.name .icon { display: inline-flex; align-items: center; gap: 8px; }
 body.controller-projects.action-settings table.list.members td.name a.user { font-weight: var(--gb-fw-medium); color: var(--gb-text); }
-body.controller-projects.action-settings table.list.members td.name a.user:hover { color: var(--gb-primary-strong); }
+body.controller-projects.action-settings table.list.members td.name a.user:hover { color: var(--gb-link); }
 body.controller-projects.action-settings table.list.members td.roles em.info { display: inline; margin-left: 6px; }
 /* inline role edit form inside a member row */
 body.controller-projects.action-settings table.list.members td.roles form p { margin: 8px 0 0; }
@@ -918,7 +918,7 @@ body:has(#admin-menu) #content table.list td.login a {
 }
 body:has(#admin-menu) #content table.list td.name a:hover,
 body:has(#admin-menu) #content table.list td.username a:hover,
-body:has(#admin-menu) #content table.list td.login a:hover { color: var(--gb-primary-strong); }
+body:has(#admin-menu) #content table.list td.login a:hover { color: var(--gb-link); }
 body:has(#admin-menu) #content table.list td.created_on,
 body:has(#admin-menu) #content table.list td.last_login_on,
 body:has(#admin-menu) #content table.list td.updated_on,
@@ -1025,7 +1025,7 @@ body:has(#admin-menu) #content > p > a.icon-add:hover,
 body:has(#admin-menu) #content .tab-content > p > a.icon-add:hover {
   border-color: var(--gb-primary);
   background: var(--gb-surface-2);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 body:has(#admin-menu) #content > p > a.icon-add svg use,
 body:has(#admin-menu) #content .tab-content > p > a.icon-add svg use { stroke: currentColor; }
@@ -1161,7 +1161,7 @@ body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.f
 /* row + column hover highlight (column via .gb-col-hover set by JS) */
 body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) tbody tr:not(.group):hover td,
 body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) .gb-col-hover { background: var(--gb-primary-softer); }
-body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) thead .gb-col-hover { background: var(--gb-primary-soft); color: var(--gb-primary-strong); }
+body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) thead .gb-col-hover { background: var(--gb-primary-soft); color: var(--gb-link); }
 /* group / section rows */
 body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) tr.group td {
   height: 32px;
@@ -1780,14 +1780,14 @@ body.controller-projects.action-settings #tab-content-info .tabular p:has(> inpu
 
 /* admin lists: the row name is the way into the edit form — show it as a link */
 body:has(#admin-menu) #content table.list:not(.projects) td.name a {
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   text-decoration: none;
 }
 body:has(#admin-menu) #content table.list:not(.projects) td.name a:hover {
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   text-decoration: underline;
 }
-body:has(#admin-menu) #content tr.builtin td.name a { color: var(--gb-primary-strong); }
+body:has(#admin-menu) #content tr.builtin td.name a { color: var(--gb-link); }
 
 /* /issue_statuses: the workflow warning stays on one line so every row keeps the same height */
 body.controller-issue_statuses:has(#admin-menu) #content table.list td > span.icon-warning {
@@ -1806,7 +1806,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list:not(:has(td.
 
 /* /admin/projects: same cell styles as the /projects list view (dark name, mono identifier, muted summary) */
 body:has(#admin-menu) #content table.list.projects td.name a { color: var(--gb-text); font-weight: var(--gb-fw-medium); text-decoration: none; }
-body:has(#admin-menu) #content table.list.projects td.name a:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+body:has(#admin-menu) #content table.list.projects td.name a:hover { color: var(--gb-link); text-decoration: underline; }
 body:has(#admin-menu) #content table.list.projects td.identifier { font-family: var(--gb-font-mono); font-size: 13px; color: var(--gb-text-2); }
 body:has(#admin-menu) #content table.list.projects td.short_description { font-size: 13px; color: var(--gb-text-2); }
 /* empty 説明: the same 「–」 in --gb-muted as on /projects?display_type=list */
@@ -1897,7 +1897,7 @@ body:has(#admin-menu) #content > form > fieldset:has(> legend):not(:has(table)):
 body.controller-projects.action-settings #content #tab-content-versions > form fieldset > a.icon-reload:hover {
   border-color: var(--gb-primary);
   background: var(--gb-surface-2);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 body:has(#admin-menu) #content > form > fieldset:has(> legend):not(:has(table)):not(.box) > a.icon-reload svg,
 body.controller-projects.action-settings #content #tab-content-versions > form fieldset > a.icon-reload svg { width: 16px; height: 16px; }
@@ -1955,7 +1955,7 @@ body.controller-enumerations.action-index #content .gb-section-head > p > a.icon
 body.controller-enumerations.action-index #content .gb-section-head > p > a.icon-add:hover {
   border-color: var(--gb-primary);
   background: var(--gb-surface-2);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 body.controller-enumerations.action-index #content .gb-section-head > p > a.icon-add svg { width: 16px; height: 16px; }
 body.controller-enumerations.action-index #content .gb-section-head > p > a.icon-add svg use { stroke: currentColor; }
@@ -1997,7 +1997,7 @@ body.controller-projects.action-settings #content #tab-content-boards .table-lis
 body.controller-projects.action-settings #content .table-list .table-list-cell.buttons,
 body:has(#admin-menu) #content .table-list .table-list-cell.buttons { margin: 0 0 0 auto; padding-top: 0; padding-bottom: 0; }
 body.controller-projects.action-settings #content #tab-content-boards .table-list-cell.name a {
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-weight: var(--gb-fw-medium);
 }
 body.controller-projects.action-settings #content #tab-content-boards .table-list-cell.name a:hover { text-decoration: underline; }
@@ -2025,7 +2025,7 @@ body.controller-admin.action-plugins #content #check-for-updates:hover,
 body:has(#admin-menu) #content form p:has(> a[onclick^="checkAll"]) > a:hover {
   border-color: var(--gb-primary);
   background: var(--gb-surface-2);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 body:has(#admin-menu) #content form p:has(> a[onclick^="checkAll"]) {
   display: flex;
@@ -2110,7 +2110,7 @@ body:has(#admin-menu) #content table.list td.gb-col-bool:not(.tick):not(:has(svg
   content: "–";
   color: var(--gb-disabled);
 }
-body:has(#admin-menu) #content table.list td.gb-col-bool svg use { stroke: var(--gb-primary-strong); stroke-width: 2; }
+body:has(#admin-menu) #content table.list td.gb-col-bool svg use { stroke: var(--gb-link); stroke-width: 2; }
 
 /* =====================================================================
    Review round 4 fixes (owner re-audit at 1280px and 375px — "commercial SaaS" polish)
@@ -2163,7 +2163,7 @@ body:has(#admin-menu) #content table.fields_permissions a.repeat-value {
   text-decoration: none;
   vertical-align: middle;
 }
-body:has(#admin-menu) #content table.fields_permissions a.repeat-value:hover { background: var(--gb-surface-3); color: var(--gb-primary-strong); }
+body:has(#admin-menu) #content table.fields_permissions a.repeat-value:hover { background: var(--gb-surface-3); color: var(--gb-link); }
 
 /* --- R4.4 Role edit: permission lists in 3 columns so labels stay on one line (even rows) --- */
 body.controller-roles:has(#admin-menu) #content #permissions fieldset:has(> label.floating) {
@@ -2235,7 +2235,7 @@ body.controller-settings:has(#admin-menu) #content p > input:is(#settings_sys_ap
 body.controller-settings:has(#admin-menu) #content p > input:is(#settings_sys_api_key, #settings_mail_handler_api_key) + a:hover {
   border-color: var(--gb-primary);
   background: var(--gb-surface-2);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 
 /* --- R4.8 List footers: 「(1-5/5)」 and 「他の形式にエクスポート: CSV」 share one row --- */
@@ -2638,7 +2638,7 @@ body.controller-settings:has(#admin-menu) #content fieldset.enabled_scm > p:has(
    16px brand-green check, false = quiet en dash */
 body:has(#admin-menu) #content table.list td:is(.tick, .gb-col-bool) .icon-checked svg,
 body.controller-projects.action-settings #content table.list td:is(.tick, .gb-col-bool) .icon-checked svg { width: 16px; height: 16px; }
-body.controller-projects.action-settings #content table.list td:is(.tick, .gb-col-bool) .icon-checked svg use { stroke: var(--gb-primary-strong); stroke-width: 2; }
+body.controller-projects.action-settings #content table.list td:is(.tick, .gb-col-bool) .icon-checked svg use { stroke: var(--gb-link); stroke-width: 2; }
 /* R5.13 settings > プロジェクト / 課題トラッキング: the column chooser keeps the normal field gap under the
    「表示形式」 radios (it sat 8px under them, other fields are ~20px apart) */
 body:has(#admin-menu) #content fieldset.box > p:has(> input[type=radio]) + #list-definition { margin-top: 12px; }
@@ -2974,7 +2974,7 @@ body:has(#admin-menu) #content table.list td:is(.name, .project) > a:not(.icon):
 body.controller-projects.action-settings #content table.list td:is(.name, .project) > a:not(.icon):not(.icon-only):hover,
 body:has(#admin-menu) #content table.list td:is(.name, .project) > :is(span, em):not(.gb-status-warn) > a:not(.icon):not(.icon-only):hover,
 body.controller-projects.action-settings #content table.list td:is(.name, .project) > :is(span, em):not(.gb-status-warn) > a:not(.icon):not(.icon-only):hover {
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   text-decoration: underline;
 }
 
