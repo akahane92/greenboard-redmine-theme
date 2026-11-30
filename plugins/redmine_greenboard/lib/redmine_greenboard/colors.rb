@@ -12,16 +12,16 @@ module RedmineGreenboard
   # Without the plugin the theme keeps its id-based defaults (unknown ids: --gb-st-6 / --gb-tr-default).
   module Colors
     # keep in sync with src/css/00-tokens.css
-    THEME_STATUS = { 1 => '#ed8077', 2 => '#4488c5', 3 => '#5eb5a6', 4 => '#f0a24a', 5 => '#a1af2f', 6 => '#a5a5a5' }.freeze
-    THEME_TRACKER = { 1 => '#e0625b', 2 => '#7fa32b', 3 => '#e09a2f' }.freeze
-    STATUS_FALLBACK = '#a5a5a5'  # --gb-st-6
-    TRACKER_FALLBACK = '#6b8fb5' # --gb-tr-default
+    THEME_STATUS = { 1 => '#bc544e', 2 => '#3579b5', 3 => '#258275', 4 => '#b45309', 5 => '#6f7b00', 6 => '#757575' }.freeze
+    THEME_TRACKER = { 1 => '#c74b46', 2 => '#5e8000', 3 => '#a86500' }.freeze
+    STATUS_FALLBACK = '#757575'  # --gb-st-6
+    TRACKER_FALLBACK = '#55789d' # --gb-tr-default
 
     # keep in sync with the id map in src/css/10-global.css
     STATUS_SELECTORS = '.gb-status-%<id>d, .gb-col-st-%<id>d, .gb-st-bg-%<id>d, p[data-status="%<id>d"], .cal .issue.status-%<id>d'
     TRACKER_SELECTORS = '.gb-tracker-%<id>d, :is(p, h2, .gb-bulk-tracker)[data-tracker="%<id>d"]'
 
-    # text on a colour whose contrast with white is below this turns dark (the theme's own colours are 2.1–2.5:1)
+    # text on a colour whose contrast with white is below this turns dark (the theme's own colours are ≥ 4.6:1 since #11)
     MIN_WHITE_CONTRAST = 2.0
     DARK_TEXT = '#1f2d2a'
 

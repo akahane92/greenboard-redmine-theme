@@ -917,6 +917,7 @@ button.gb-wiki-split-toggle {
   cursor: pointer;
 }
 button.gb-wiki-split-toggle:hover { background: var(--gb-surface-3); color: var(--gb-text); border-color: transparent; }
+button.gb-wiki-split-toggle:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 button.gb-wiki-split-toggle[aria-pressed="true"] {
   background: var(--gb-primary-soft);
   border-color: var(--gb-primary-border);
