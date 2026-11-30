@@ -994,6 +994,9 @@ body #context-menu a .icon-svg { width: 16px; height: 16px; stroke: var(--gb-tex
 body #context-menu a.disabled, body #context-menu a.disabled:hover { color: var(--gb-disabled); }
 body #context-menu a.icon-del { color: var(--gb-danger-fg); }
 body #context-menu a.icon-del .icon-svg { stroke: var(--gb-danger); }
+/* a delete item the user may not use stays greyed out, not red */
+body #context-menu a.icon-del.disabled, body #context-menu a.icon-del.disabled:hover { color: var(--gb-disabled); }
+body #context-menu a.icon-del.disabled .icon-svg { stroke: var(--gb-disabled); }
 body #context-menu li.folder > ul { left: 194px; top: -5px; bottom: auto; }
 body #context-menu.reverse-x li.folder > ul { left: auto; right: 194px; }
 body #context-menu li.folder ul { width: 200px; max-height: min(360px, calc(100vh - var(--gb-topbar-h) - 24px)); overflow-y: auto; }

@@ -97,7 +97,7 @@ Rules: links are `--gb-primary-strong`, hover `--gb-primary-hover` + underline. 
 viewer/syntax highlighting). Core Redmine blues/yellows (`#ffffdd` highlights, `#628DB6`, etc.) must not survive on any page.
 Overdue dates: `--gb-danger-fg` + bold. Never use background colour on whole issue rows for priority.
 Semantic text: `--gb-danger`, `--gb-warning` and `--gb-success` are fills, borders and icons. Text in these colours uses
-`--gb-danger-fg` (hover `--gb-danger-fg-hover`), `--gb-warning-text` and `--gb-success-text`, which keep >= 4.5:1 on
+`--gb-danger-fg` (`--gb-danger-fg-hover` where a hover darkens the text), `--gb-warning-text` and `--gb-success-text`, which keep >= 4.5:1 on
 the surfaces and on their own `-soft` background in both light and dark.
 
 ### 1.2 Typography
