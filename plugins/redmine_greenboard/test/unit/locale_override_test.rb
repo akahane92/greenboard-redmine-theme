@@ -17,5 +17,6 @@ class GreenboardLocaleOverrideTest < ActiveSupport::TestCase
     en = YAML.load_file(File.join(dir, 'en.yml'))['en']
     milestone_keys = ja.select { |_k, v| v.is_a?(String) && v.include?('マイルストーン') }.keys
     assert_equal milestone_keys.sort, en.keys.sort
+    assert_equal en, YAML.load_file(File.join(dir, 'en-GB.yml'))['en-GB']
   end
 end
