@@ -150,14 +150,14 @@ html.gb-header-ready #quick-search input[type=text] {
   height: 32px;
   margin: 0;
   padding: 0 12px 0 34px;
-  border: 1px solid var(--gb-border);
+  border: 1px solid var(--gb-input-border);
   border-radius: var(--gb-radius-pill);
   background: var(--gb-surface-2) var(--gb-search-icon) no-repeat 12px 50% / 16px 16px;
   font-size: var(--gb-fs-md);
   color: var(--gb-text);
   transition: width var(--gb-dur-2) var(--gb-ease), border-color var(--gb-dur-1) var(--gb-ease), background-color var(--gb-dur-1) var(--gb-ease), box-shadow var(--gb-dur-1) var(--gb-ease);
 }
-html.gb-header-ready #quick-search input#q:hover { border-color: var(--gb-border-strong); }
+html.gb-header-ready #quick-search input#q:hover { border-color: var(--gb-input-border-hover); }
 html.gb-header-ready #quick-search input#q:focus {
   width: 300px;
   background-color: var(--gb-surface);
@@ -174,7 +174,7 @@ html.gb-header-ready #project-jump.drdn { width: auto; max-width: 200px; display
   height: 32px;
   margin: 0;
   padding: 0 32px 0 12px;
-  border: 1px solid var(--gb-border-strong);
+  border: 1px solid var(--gb-input-border); /* looks like a select: same border as the fields */
   border-radius: var(--gb-radius-sm);
   background: var(--gb-surface) var(--gb-chevron-down) no-repeat right 10px center / 16px 16px;
   color: var(--gb-text);
