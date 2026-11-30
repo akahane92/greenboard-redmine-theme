@@ -260,7 +260,7 @@ Never mix S and T inside one form.
 
 | Thing | Spec |
 |---|---|
-| **Status pill** (`.gb-status`, issue status everywhere) | height 22px, padding `0 10px`, radius pill, 12px/600 `--gb-st-fg` (#fff) on `--gb-st-x`, `min-width: 64px`, centred, `nowrap`. Unknown status id → `--gb-st-6`. |
+| **Status pill** (`.gb-status`, issue status everywhere) | height 22px, padding `0 10px`, radius pill, 12px/600 `--gb-st-fg` (#fff) on `--gb-st-x`, `min-width: 64px`, centred, `nowrap`. Unknown status id → `--gb-st-6`. Dashboard issue tables: the ステータス column is `clamp(88px, longest pill + 16px, 136px)`, the same in every block; a longer name ends in an ellipsis with the full name in `title`. |
 | **Tracker badge** | height 20px, padding `0 8px`, radius pill, 11px/600 #fff on `--gb-tr-N`. On the board and lists. |
 | **Count badge** | height 18px, min-width 18px, padding `0 6px`, radius pill, 11px/600, bg `--gb-surface-3`, text `--gb-text-2`. |
 | **State tag** (open/closed, 進行中, 未完了, private, locked) | height 20px, padding `0 8px`, radius 4px, 11px/600; neutral: bg `--gb-surface-3` text `--gb-text-2`; open/進行中: `--gb-info-soft`/`--gb-info`; closed/完了: `--gb-success-soft`/`--gb-success`; private: `--gb-danger-soft`/`--gb-danger`. |
@@ -1133,6 +1133,9 @@ Subjects wrap by §6.1 and are cut only by a line clamp; the full subject is alw
   changes a clamp number (the clamp is the same at every width for a given context).
 - Dashboard tables: the project name line under the subject is 12px `--gb-muted`, single line, and is hidden
   when the block lists one project only — it must not take width from the subject.
+- Dashboard tables: when the ステータス column (§2.7) would leave the subject less than 240px, the block shows
+  the status pill under the subject instead (the two-tier rows of narrow blocks), so a long status never
+  takes width from the subject.
 - **Test I4**: `/my/page` at 1273px — every `.mypage-box table.list td.subject` shows the whole subject or two
   full lines; the subject cell is ≥ 240px wide. **Test I6**: `/projects/demo/issues/gantt` at 1273px — the
   subject column is ≥ 280px and 「DEMO-14: [UIテスト] 履歴表示確認…」 shows at least 12 subject characters.

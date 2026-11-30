@@ -180,7 +180,7 @@
 
   // ステータス column: one width for every issue block (the tables are table-layout: fixed so their columns
   // line up), wide enough for the longest status pill shown, so 「フィードバック」 or a long custom status no
-  // longer runs into the subject. Measured off-screen, because the column is display: none in narrow blocks.
+  // longer runs into the subject (DESIGN §2.7). Measured off-screen, because the column is display: none in narrow blocks.
   // 70-dashboard-project-home.css caps the width; past the cap the pill ends in an ellipsis (full name in title).
   var statusWidths = {};
   function sizeStatusColumn() {
@@ -210,6 +210,43 @@
       if (value) page.style.setProperty('--gb-mypage-status-pill', value);
       else page.style.removeProperty('--gb-mypage-status-pill');
     }
+    statusColumn = Math.min(STATUS_MAX, Math.max(STATUS_MIN, widest + 16));
+    foldStatusColumns();
+    watchBlockWidths(page);
+  }
+
+  // §6.7: the subject column never gets narrower than 240px. When the ステータス column (at the width above)
+  // would push it below that, the block switches to the two-tier rows of narrow blocks (status pill under the
+  // subject, 70-dashboard-project-home.css: table.gb-status-fold). Every block of one width decides alike, so
+  // stacked blocks stay aligned.
+  var STATUS_MIN = 88, STATUS_MAX = 136, SUBJECT_MIN = 240;
+  var statusColumn = STATUS_MIN;
+  function foldStatusColumns() {
+    var phone = GB.media('phone');
+    var wide = !(phone && phone.matches);
+    document.querySelectorAll('#my-page .mypage-box table.list.issues').forEach(function (table) {
+      var fold = false;
+      if (wide && table.querySelector('td.subject .gb-subj__status')) {
+        var others = 0;
+        table.querySelectorAll('thead th').forEach(function (th) {
+          if (th.classList.contains('subject') || th.classList.contains('status')) return;
+          others += th.getBoundingClientRect().width;
+        });
+        fold = table.getBoundingClientRect().width - others - statusColumn < SUBJECT_MIN;
+      }
+      if (table.classList.contains('gb-status-fold') !== fold) table.classList.toggle('gb-status-fold', fold);
+    });
+  }
+  // the blocks' own width (window, sidebar, 2-column grid), not the table's, so folding never re-triggers it
+  var blockObserver = null;
+  function watchBlockWidths(page) {
+    if (!window.ResizeObserver) return;
+    if (!blockObserver) blockObserver = new ResizeObserver(foldStatusColumns);
+    page.querySelectorAll('.mypage-box').forEach(function (box) {
+      if (box.getAttribute('data-gb-fold-watch')) return;
+      box.setAttribute('data-gb-fold-watch', '1');
+      blockObserver.observe(box);
+    });
   }
   // pill widths depend on the web font: measure again once it has loaded
   function remeasureAfterFonts() {
