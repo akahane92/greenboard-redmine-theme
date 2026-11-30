@@ -15,6 +15,11 @@ module RedmineGreenboard
       STATUSES = %w[collecting ready importing done failed].freeze
       ID_FORMAT = /\A[0-9a-f]{16}\z/
       LOG_LIMIT = 500
+      BEAT_EVERY = 30
+
+      # Raised inside a job whose run was marked failed (see check_stalled!) or taken over by a
+      # newer job: the job stops and leaves the run as it is.
+      class Aborted < StandardError; end
 
       attr_reader :id, :state
 
@@ -95,6 +100,42 @@ module RedmineGreenboard
         fail!(RuntimeError.new('stopped (Redmine was restarted or the job died) — run it again'))
       end
 
+      # The job that works on this run now. Its id is kept in the state, so a job that was
+      # given up on can tell that a newer one (a retry) took over.
+      # +expect+ is the status the job's phase needs (a duplicate job on a done run must not
+      # import everything again).
+      def own!(job_id, expect: nil)
+        reload_state
+        raise Aborted, 'the run was marked failed' if status == 'failed'
+        raise Aborted, "the run is #{status}, not #{expect}" if expect && status != expect
+
+        @owner = job_id.to_s
+        state['job'] = @owner
+        save
+      end
+
+      def owner?
+        return true unless @owner
+
+        reload_state
+        status != 'failed' && state['job'] == @owner
+      end
+
+      def ensure_owner!
+        raise Aborted, 'the run was marked failed or taken over by another job' unless owner?
+      end
+
+      # Keeps state.json fresh during long stretches that report no progress (walking subtasks,
+      # linking relations, importing the wiki), so check_stalled! does not give up on a live job.
+      # Writes at most every BEAT_EVERY seconds.
+      def heartbeat
+        return if @beat_at && Time.now - @beat_at < BEAT_EVERY
+
+        ensure_owner!
+        @beat_at = Time.now
+        save
+      end
+
       def update(attrs)
         reload_state
         state.merge!(attrs.transform_keys(&:to_s))
@@ -109,8 +150,10 @@ module RedmineGreenboard
       end
 
       def progress(done, total)
+        ensure_owner!
         reload_state
         state['progress'] = { 'done' => done, 'total' => total }
+        @beat_at = Time.now
         save
       end
 

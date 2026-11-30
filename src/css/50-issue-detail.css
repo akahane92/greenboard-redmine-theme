@@ -54,10 +54,10 @@ body.controller-issues.action-show .gb-issue-head > .contextual { flex: 0 1 auto
   bottom: auto;
 }
 .gb-issue-titlebar .badge-status-open { background: var(--gb-info-soft); color: var(--gb-info); }
-.gb-issue-titlebar .badge-status-closed { background: var(--gb-success-soft); color: var(--gb-success); }
+.gb-issue-titlebar .badge-status-closed { background: var(--gb-success-soft); color: var(--gb-success-text); }
 .gb-issue-titlebar .badge-status-locked { background: var(--gb-surface-3); color: var(--gb-text-2); }
 .gb-issue-titlebar .badge-private,
-body.controller-issues.action-show .badge-private { background: var(--gb-danger-soft); color: var(--gb-danger); border: 0; }
+body.controller-issues.action-show .badge-private { background: var(--gb-danger-soft); color: var(--gb-danger-text); border: 0; }
 
 /* ---------- page action bar ---------- */
 body.controller-issues.action-show :is(#content > .contextual:first-child, .gb-issue-head > .contextual) {
@@ -143,7 +143,7 @@ body.controller-issues.action-show div.issue > .next-prev-links .gb-np-btn {
   text-decoration: none;
 }
 body.controller-issues.action-show div.issue > .next-prev-links a.gb-np-btn:hover { background: var(--gb-surface-2); border-color: var(--gb-border-strong); color: var(--gb-text); }
-body.controller-issues.action-show div.issue > .next-prev-links a.gb-np-btn:focus-visible { outline: none; box-shadow: var(--gb-focus); }
+body.controller-issues.action-show div.issue > .next-prev-links a.gb-np-btn:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 body.controller-issues.action-show div.issue > .next-prev-links .gb-np-btn svg { width: 16px; height: 16px; stroke: currentColor; }
 body.controller-issues.action-show div.issue > .next-prev-links .gb-np-btn.is-disabled { color: var(--gb-disabled); background: transparent; border-color: var(--gb-surface-3); cursor: default; }
 body.controller-issues.action-show div.issue > .next-prev-links .gb-np-label {
@@ -267,8 +267,8 @@ body.controller-issues.action-show div.issue .attributes .attribute .value .gb-u
 body.controller-issues.action-show div.issue .attributes .attribute .value .gb-user-chip a:hover { color: var(--gb-link); }
 body.controller-issues.action-show div.issue .attributes .attribute .value .wiki { font-size: var(--gb-fs-md); }
 body.controller-issues.action-show div.issue .attributes .gb-due-note { font-size: var(--gb-fs-sm); color: var(--gb-text-2); }
-body.controller-issues.action-show div.issue.overdue .attributes .due-date .value { color: var(--gb-danger); font-weight: var(--gb-fw-bold); }
-body.controller-issues.action-show div.issue.overdue .attributes .gb-due-note { color: var(--gb-danger); }
+body.controller-issues.action-show div.issue.overdue .attributes .due-date .value { color: var(--gb-danger-fg); font-weight: var(--gb-fw-bold); }
+body.controller-issues.action-show div.issue.overdue .attributes .gb-due-note { color: var(--gb-danger-fg); }
 body.controller-issues.action-show div.issue .attributes .progress .value { flex-wrap: nowrap; }
 body.controller-issues.action-show div.issue .attributes table.progress {
   width: 120px;
@@ -519,7 +519,7 @@ body.controller-issues.action-show #relations td.assigned_to .gb-user-chip { max
 body.controller-issues.action-show #issue_tree table.list.issues td.due_date,
 body.controller-issues.action-show #relations table.list.issues td.due_date { color: var(--gb-text-2); font-size: 13px; line-height: 20px; font-weight: var(--gb-fw-normal); font-variant-numeric: tabular-nums; }
 body.controller-issues.action-show #relations table.list.issues tr.overdue td.due_date,
-body.controller-issues.action-show #issue_tree table.list.issues tr.overdue td.due_date { color: var(--gb-danger); font-weight: var(--gb-fw-medium); }
+body.controller-issues.action-show #issue_tree table.list.issues tr.overdue td.due_date { color: var(--gb-danger-fg); font-weight: var(--gb-fw-medium); }
 body.controller-issues.action-show #issue_tree td.done_ratio table.progress,
 body.controller-issues.action-show #relations td.done_ratio table.progress {
   display: inline-table;
@@ -594,7 +594,7 @@ body.controller-issues.action-show #relations { container-type: inline-size; }
     color: transparent;
     font-size: 0;
   }
-  body.controller-issues.action-show :is(#issue_tree, #relations) td.assigned_to .gb-user-chip > a.user:focus-visible { box-shadow: var(--gb-focus); }
+  body.controller-issues.action-show :is(#issue_tree, #relations) td.assigned_to .gb-user-chip > a.user:focus-visible { box-shadow: var(--gb-focus-ring); }
   body.controller-issues.action-show #issue_tree table.list.issues > tbody > tr > td.due_date,
   body.controller-issues.action-show #relations table.list.issues > tbody > tr > td.due_date { width: 104px; padding-left: 8px; padding-right: 8px; text-overflow: clip; }
   body.controller-issues.action-show #issue_tree table.list.issues > tbody > tr > td.assigned_to,
@@ -1069,7 +1069,7 @@ body.controller-issues.action-show #history .journal .journal-meta > a.icon-only
   color: var(--gb-text-2);
 }
 body.controller-issues.action-show #history .journal .journal-meta > a.icon-only:hover { background: var(--gb-surface-3); }
-body.controller-issues.action-show #history .journal .journal-meta > a.icon-del:hover { background: var(--gb-danger-soft); color: var(--gb-danger); }
+body.controller-issues.action-show #history .journal .journal-meta > a.icon-del:hover { background: var(--gb-danger-soft); color: var(--gb-danger-fg); }
 body.controller-issues.action-show #history .journal .journal-meta > a.icon-only svg { width: 16px; height: 16px; }
 @media (hover: hover) and (pointer: fine) {
   body.controller-issues.action-show #history .journal .journal-meta > a.icon-only {

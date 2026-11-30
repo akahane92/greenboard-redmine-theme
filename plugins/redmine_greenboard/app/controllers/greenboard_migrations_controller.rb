@@ -42,7 +42,9 @@ class GreenboardMigrationsController < ApplicationController
     end
     return redirect_to(greenboard_migration_path(@run.id)) unless @run.claim_import!
 
-    @run.update('status' => 'importing', 'mapping' => mapping_params(project), 'project_identifier' => project.identifier)
+    # 'job' => nil: a job given up on earlier (check_stalled!) must not take this retry for its own
+    @run.update('status' => 'importing', 'job' => nil, 'mapping' => mapping_params(project),
+                'project_identifier' => project.identifier)
     @run.log("import into #{project.identifier} started")
     GreenboardMigrationJob.perform_later(@run.id, 'import')
     redirect_to greenboard_migration_path(@run.id)
