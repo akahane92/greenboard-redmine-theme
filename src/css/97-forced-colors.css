@@ -100,4 +100,32 @@
     border: 1px solid CanvasText;
     border-collapse: separate; /* a collapsed border is not painted inside the rounded clip */
   }
+
+  /* ---- date picker: today was an inset box-shadow and the chosen day a fill, both removed here ---- */
+  .ui-datepicker .ui-state-highlight, .ui-widget-content .ui-datepicker .ui-state-highlight { border: 2px solid CanvasText; }
+  .ui-datepicker td a:hover, .ui-datepicker .ui-state-hover { outline: 2px solid Highlight; outline-offset: -2px; }
+  .ui-datepicker .ui-state-active, .ui-widget-content .ui-datepicker .ui-state-active {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  /* a Highlight hover outline would vanish on the Highlight fill: draw it in HighlightText, inside the fill */
+  .ui-datepicker .ui-state-active:is(:hover, .ui-state-hover) { outline-color: HighlightText; outline-offset: -4px; }
+  /* today keeps its CanvasText ring under the hover outline */
+  .ui-datepicker .ui-state-highlight:not(.ui-state-active):is(:hover, .ui-state-hover) { outline-offset: -4px; }
+  /* other-month days stay links (Redmine sets selectOtherMonths); GrayText is only for days that cannot be picked */
+  .ui-datepicker td.ui-state-disabled { opacity: 1; }
+  .ui-datepicker td.ui-state-disabled :is(a, span) { color: GrayText; }
+  /* prev / next lost their hover fill; the pane buttons are drawn by fill alone */
+  .ui-datepicker :is(.ui-datepicker-prev-hover, .ui-datepicker-next-hover) { outline: 2px solid Highlight; outline-offset: -2px; }
+  .ui-datepicker .ui-datepicker-buttonpane button { border: 1px solid ButtonText; }
+
+  /* ---- wiki task list: the box is drawn by the theme (white tick as a data-URI on a green fill);
+          the native checkbox already follows the system colours, so hand it back ---- */
+  div.wiki input.task-list-item-checkbox,
+  div.wiki input.task-list-item-checkbox:checked {
+    appearance: auto;
+    background: none;
+    border: 0;
+  }
 }
