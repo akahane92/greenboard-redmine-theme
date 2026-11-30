@@ -813,7 +813,7 @@ body.controller-issues.action-show #history .journal ul.journal-details li i { f
 body.controller-issues.action-show #history .journal ul.journal-details li del i,
 body.controller-issues.action-show #history .journal ul.journal-details li del { color: var(--gb-muted); }
 body.controller-issues.action-show #history .journal ul.journal-details li .gb-arrow { color: var(--gb-muted); padding: 0 6px; }
-body.controller-issues.action-show #history .journal ul.journal-details li i.gb-status { color: #fff; }
+body.controller-issues.action-show #history .journal ul.journal-details li i.gb-status { color: var(--gb-st-fg, #fff); }
 body.controller-issues.action-show #history .journal ul.journal-details li a { color: var(--gb-primary-strong); }
 body.controller-issues.action-show #history .journal ul.journal-details li a:hover { color: var(--gb-primary-hover); }
 body.controller-issues.action-show #history .journal .journal-note,

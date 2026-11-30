@@ -523,12 +523,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   background: var(--gb-surface-3);
 }
 .gb-stackbar__seg { display: block; height: 100%; min-width: 4px; }
-.gb-st-bg-1 { background: var(--gb-st-1); }
-.gb-st-bg-2 { background: var(--gb-st-2); }
-.gb-st-bg-3 { background: var(--gb-st-3); }
-.gb-st-bg-4 { background: var(--gb-st-4); }
-.gb-st-bg-5 { background: var(--gb-st-5); }
-.gb-st-bg-6 { background: var(--gb-st-6); }
+[class*="gb-st-bg-"] { background: var(--gb-st-x, var(--gb-st-6)); } /* id map: 10-global.css */
 .gb-legend,
 .gb-milestones,
 .gb-categories { list-style: none; margin: 0; padding: 0; }
@@ -798,13 +793,10 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   font-size: var(--gb-fs-xs);
   font-weight: var(--gb-fw-bold);
   line-height: 1;
-  color: #fff;
-  background: var(--gb-tr-default);
+  color: var(--gb-tr-fg, #fff);
+  background: var(--gb-tr-x, var(--gb-tr-default));
   white-space: nowrap;
 }
-#my-page table.list td .gb-tracker-1 { background: var(--gb-tr-1); }
-#my-page table.list td .gb-tracker-2 { background: var(--gb-tr-2); }
-#my-page table.list td .gb-tracker-3 { background: var(--gb-tr-3); }
 /* the block's own width decides (sidebars and the 2-column grid change it, not only the viewport):
    below 560px the プロジェクト column folds into a muted second line under the subject, unless every issue of
    the block is in one project (table.gb-one-project, 70-dashboard-project-home.js; §6.7) */

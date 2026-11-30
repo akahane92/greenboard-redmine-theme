@@ -44,7 +44,7 @@ no raw hex in feature CSS except the tracker/priority colours listed here.
 :root {
   /* brand green */
   --gb-primary:        #3fae8a;  /* brand, accents, active indicators, progress fill, focus ring base (existing) */
-  --gb-primary-strong: #1a7f5e;  /* NEW filled-button bg, link text. 4.9:1 on white */
+  --gb-primary-strong: #197959;  /* NEW filled-button bg, link text. 5.4:1 on white, 4.8:1 on --gb-primary-soft (#11) */
   --gb-primary-hover:  #146b4f;  /* NEW hover of filled buttons / links */
   --gb-primary-dark:   #2c8f70;  /* existing; use only for borders/icons, not text-on-fill */
   --gb-primary-soft:   #e8f6f1;  /* existing; selected rows, hover tint, soft buttons */
@@ -60,29 +60,31 @@ no raw hex in feature CSS except the tracker/priority colours listed here.
   --gb-border-strong: #c9d1ce;  /* NEW input borders */
   --gb-text:   #2f3a37;  /* body (existing) */
   --gb-text-2: #55625e;  /* NEW secondary text, labels of meta. 6:1 */
-  --gb-muted:  #74807c;  /* existing; placeholder, timestamps ≥12px only */
+  --gb-muted:  #636d6a;  /* existing; placeholder, timestamps ≥12px only; 4.8:1 on --gb-bg (#11) */
   --gb-disabled: #a9b3b0; /* NEW */
 
   /* left nav (existing) */
   --gb-nav-bg: #2f3e3b; --gb-nav-text: #cfe0da; --gb-nav-active: #3f524e;
 
-  /* status (existing ids; do not change values) */
-  --gb-st-1: #ed8077; /* 未対応 */  --gb-st-2: #4488c5; /* 処理中 */
-  --gb-st-3: #5eb5a6; /* 処理済み */ --gb-st-4: #f0a24a; /* フィードバック */
-  --gb-st-5: #a1af2f; /* 完了 */    --gb-st-6: #a5a5a5; /* 却下 */
+  /* status (existing ids; darkened in #11 so 12px white pill text is ≥ 4.5:1). Every status-coloured part reads --gb-st-x / --gb-st-fg
+     (tracker: --gb-tr-x / --gb-tr-fg); the id map lives only in 10-global.css. redmine_greenboard repeats it for
+     other ids and for the colours chosen in Administration → Plugins → Greenboard (lib/redmine_greenboard/colors.rb). */
+  --gb-st-1: #bc544e; /* 未対応 */  --gb-st-2: #3579b5; /* 処理中 */
+  --gb-st-3: #258275; /* 処理済み */ --gb-st-4: #b45309; /* フィードバック */
+  --gb-st-5: #6f7b00; /* 完了 */    --gb-st-6: #757575; /* 却下 */
 
   /* semantic NEW */
-  --gb-danger: #d64545;  --gb-danger-hover: #b93636; --gb-danger-soft: #fdeceb; --gb-danger-border: #f3bcb8;
+  --gb-danger: #c73639;  --gb-danger-hover: #b93636; --gb-danger-soft: #fdeceb; --gb-danger-border: #f3bcb8;
   --gb-warning: #b7791f; --gb-warning-soft: #fff6e0; --gb-warning-border: #f1d99a;
   --gb-info: #2f6fb0;    --gb-info-soft: #eaf3fb;    --gb-info-border: #bcd6ee;
   --gb-success: #1a7f5e; --gb-success-soft: #e8f6f1; --gb-success-border: #b9e0d2;
 
   /* tracker badge colours NEW (by tracker id of the Japanese default data) */
-  --gb-tr-1: #e0625b; /* バグ */  --gb-tr-2: #7fa32b; /* 機能 */  --gb-tr-3: #e09a2f; /* サポート */
-  --gb-tr-default: #6b8fb5;
+  --gb-tr-1: #c74b46; /* バグ */  --gb-tr-2: #5e8000; /* 機能 */  --gb-tr-3: #a86500; /* サポート */
+  --gb-tr-default: #55789d;
 
   /* priority NEW (text/arrow colour only, never row backgrounds) */
-  --gb-prio-low: #4488c5; --gb-prio-normal: #74807c; --gb-prio-high: #e0625b; /* 高め/急いで/今すぐ all use high */
+  --gb-prio-low: #4488c5; --gb-prio-normal: var(--gb-muted); --gb-prio-high: #e0625b; /* 高め/急いで/今すぐ all use high */
 
   /* avatar palette NEW (8 colours, white text) */
   --gb-av-0:#4a9d7c; --gb-av-1:#4488c5; --gb-av-2:#c9772e; --gb-av-3:#8a6bb8;
@@ -257,7 +259,7 @@ Never mix S and T inside one form.
 
 | Thing | Spec |
 |---|---|
-| **Status pill** (`.gb-status`, issue status everywhere) | height 22px, padding `0 10px`, radius pill, 12px/600 #fff on `--gb-st-N`, `min-width: 64px`, centred, `nowrap`. Unknown status id → `--gb-st-6`. |
+| **Status pill** (`.gb-status`, issue status everywhere) | height 22px, padding `0 10px`, radius pill, 12px/600 `--gb-st-fg` (#fff) on `--gb-st-x`, `min-width: 64px`, centred, `nowrap`. Unknown status id → `--gb-st-6`. |
 | **Tracker badge** | height 20px, padding `0 8px`, radius pill, 11px/600 #fff on `--gb-tr-N`. On the board and lists. |
 | **Count badge** | height 18px, min-width 18px, padding `0 6px`, radius pill, 11px/600, bg `--gb-surface-3`, text `--gb-text-2`. |
 | **State tag** (open/closed, 進行中, 未完了, private, locked) | height 20px, padding `0 8px`, radius 4px, 11px/600; neutral: bg `--gb-surface-3` text `--gb-text-2`; open/進行中: `--gb-info-soft`/`--gb-info`; closed/完了: `--gb-success-soft`/`--gb-success`; private: `--gb-danger-soft`/`--gb-danger`. |
@@ -409,7 +411,7 @@ Pages
 
 Acceptance — global-shell
 - [ ] Body text computes to 14px; no visible text < 12px on any audited page (check with `getComputedStyle`).
-- [ ] All text inputs/selects are 36px high, buttons 36px (sm 28px); primary button bg is `#1a7f5e`.
+- [ ] All text inputs/selects are 36px high, buttons 36px (sm 28px); primary button bg is `#197959`.
 - [ ] `#content` card height hugs content on `/documents/3` (no blank white slab to the viewport bottom).
 - [ ] Right sidebar is a white sticky card with 13px links; no solid-colour "selected" block; collapses to zero width.
 - [ ] Header search has no visible "検索:" label; search and project jump are 32px, aligned on one baseline with the green button.
@@ -957,9 +959,17 @@ Acceptance — responsive
    With the plugin, `gb_js.<module>.<key>` in any Rails locale file overrides the theme's copy (gb-data `i18n`).
    Regexes that read core's own Japanese wording (journal details, 「[なし]」 …) must also accept the English form or
    only reshape Japanese text.
-5. Accessibility: contrast ≥ 4.5:1 for text (status pills exempt as branded colours, but keep 12px/600 white);
-   focus visible; hit targets ≥ 28px desktop; `aria-label` on icon-only buttons; no information by colour alone
-   (pills carry text, overdue has red + bold).
+5. Accessibility: contrast ≥ 4.5:1 for text, status and tracker pills included (12px/600 white on the `--gb-st-*` /
+   `--gb-tr-*` fills, which are dark enough for that since #11); focus visible; hit targets ≥ 28px desktop;
+   `aria-label` on icon-only buttons; no information by colour alone (pills carry text, overdue has red + bold).
+   - **Forced colours** (Windows high contrast): the browser drops `box-shadow` and author colours, so every focus
+     ring, selected state, pill outline and filled-button edge has a forced-colours fallback in `97-forced-colors.css`
+     (outline in `Highlight`, borders in `CanvasText` / `ButtonText`). A new component that shows state with a fill
+     or a shadow adds its rule there.
+   - **Pointer-free board**: each card has a 「ステータスを変更」 button (before 「…」) that opens a menu of the
+     status columns in the card's row; it moves the card with the plugin's own request (`60-board.js`).
+   - Core controls without a name (filter operators/values, row checkboxes, the wiki body, the reaction button)
+     are named by `97-a11y-labels.js`. Check with axe: no critical / serious violations on the main pages.
 6. Performance: no web fonts, no images except inline SVG data-URIs for chevrons/icons; JS decorations are idempotent,
    run on `GB.ready` and `GB.onAjax`, and never re-create form controls.
 7. Never break: form submission, CSRF tokens, `data-remote` links, drag & drop (board, dashboard blocks, attachments),
