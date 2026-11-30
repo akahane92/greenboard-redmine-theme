@@ -583,13 +583,13 @@ Acceptance — issue-form
 - [ ] New category/version modal matches §2.16 and creating one updates the select.
 - [ ] Bulk edit uses the same grid and sticky bar.
 - [ ] Full keyboard pass: every field reachable in the order above with visible focus; the sticky bar never hides the focused field.
-- [ ] At 1024px and 768px the grid collapses to one column without horizontal scroll.
+- [ ] At 1024px (desktop) and 768px (tablet) the form has no horizontal scroll; on phones (< 600) the grid is one column.
 
 ### 3.3 issue-list-detail
 
 Issue list (`/projects/demo/issues`, `/issues`)
 - **P0 width**: the list card takes the full content width; the right sidebar (カスタムクエリ) is the sticky card from
-  §3.1 and is **collapsed by default on list pages narrower than 1440px** (state remembered by core's cookie —
+  §3.1 and is **collapsed by default on list pages below the wide tier (< 1280px)** (state remembered by core's cookie —
   if that is not possible without a core change, keep it open but ensure 題名 ≥ 320px wide by letting the table scroll horizontally).
 - Header row: `h2` 「課題」 left; right = primary 「新しい課題」 32px + `…` menu.
 - **P0 Filter bar** (`#query_form_with_buttons`): a `--gb-surface-2` panel, radius 8px, padding `12px 16px`,
@@ -890,8 +890,8 @@ Breakpoints — four tiers, the **only** viewport widths used in `src/css` (`@me
 | Tier | Width | Query | Layout |
 |---|---|---|---|
 | phone | < 600 | `screen and (width < 600px)` | left nav = off-canvas drawer (hamburger at the left of the top bar, overlay `rgba(20,30,27,.45)`, 280px, focus-trapped, Esc closes); top bar = brand mark, hamburger, search icon (expands to a full-width field), `＋` icon button (課題の追加), avatar; global links move into the drawer; tables → stacked cards |
-| tablet | 600–899 | `screen and (600px <= width < 900px)` | left nav = 56px icon rail inside a project (hamburger expands it to the drawer); compact top bar (課題の追加 icon-only); 2-column form grids, dashboard and project home → 1 column; right `#sidebar` in the drawer |
-| desktop | 900–1279 | `screen and (900px <= width < 1280px)` | full left nav; right `#sidebar` drops below content (or stays collapsed); dashboard / project home 2 columns |
+| tablet | 600–899 | `screen and (600px <= width < 900px)` | left nav = 56px icon rail inside a project (hamburger expands it to the drawer); compact top bar (課題の追加 icon-only); dashboard and project home → 1 column (issue-form field pairs stay side by side); right `#sidebar` in the drawer |
+| desktop | 900–1279 | `screen and (900px <= width < 1280px)` | full left nav; right `#sidebar` beside the content, collapsible; dashboard 2 columns once its card is ≥ 720px wide (`@container`), project home 2 columns |
 | wide | ≥ 1280 | `screen and (width >= 1280px)` | full layout, user name in the top bar, issue-list sidebar open by default |
 
 - Write queries with the range syntax and these exact numbers only: `(width < 600px)` / `(width >= 600px)`,
@@ -902,7 +902,8 @@ Breakpoints — four tiers, the **only** viewport widths used in `src/css` (`@me
   literal width.
 - A component whose layout depends on its own width (a card, a panel, a table that may sit next to an open
   sidebar) switches with `@container` on its own box instead of a viewport query; container sizes are free and
-  are not breakpoints.
+  are not breakpoints (the build check in `src/build.sh` deliberately ignores `@container`; it only rejects other
+  viewport widths in `@media` and literal widths in `matchMedia` / `innerWidth` comparisons).
 
 Rules
 - No horizontal page scroll at 1440 / 1280 / 1024 / 768 / 640 / 375. Wide tables scroll inside `.autoscroll` with a right-edge fade.
@@ -924,7 +925,7 @@ Rules
 
 Acceptance — responsive
 - [ ] At 1024, 768 and 375 wide: no horizontal page scrollbar on dashboard, issue list, issue detail, new issue, board, wiki page, document list, settings.
-- [ ] 768: nav is an icon rail; forms are single column; sidebar is below/hidden.
+- [ ] 768 (tablet): nav is an icon rail; dashboard / project home are one column; sidebar is in the drawer.
 - [ ] 375: hamburger opens a drawer with all project menu items; top bar fits on one row; primary actions reachable.
 - [ ] 375 issue list renders as cards with pill + subject; issue form fields are 44px tall with sticky full-width submit.
 - [ ] 375 board scrolls column-by-column with snap.
@@ -1140,7 +1141,7 @@ Same markup contract on issues, board, time entries, calendar, gantt, `/projects
   N = 0); options → 「グループ: 〈name〉」 when grouping is set, else nothing. No count badge.
 - **Buttons row** (always visible, also when both fieldsets are folded), left-aligned, 8px gaps, one line:
   `[適用]` primary · `[クリア]` secondary · **save-query = square outlined icon button, as high as the two
-  buttons beside it** (controls in this row are 28px high at ≥ 768px and 36px on phones; sprite `save`,
+  buttons beside it** (controls in this row are 28px high at ≥ 600px and 36px on phones; sprite `save`,
   `title` and `aria-label` 「カスタムクエリを保存」, no visible text) **immediately after 「クリア」 at every width**.
   Pages without a save link simply have two buttons (no gap, no placeholder).
 - **Page toolbars** (gantt months / zoom, calendar month nav, time-report selects) are a separate row *below*
@@ -1148,8 +1149,8 @@ Same markup contract on issues, board, time entries, calendar, gantt, `/projects
 
 | Content width | Default state on load | Filter rows |
 |---|---|---|
-| ≥ 768px | フィルタ open, オプション folded (core default; a saved query / user toggle is respected) | grid `180px 140px minmax(0, 1fr)`; 「＋ フィルタを追加」 select top-right of the fieldset, 220px |
-| < 768px (phones) | **both folded** on every load, with the summaries; opening is one tap; state is not persisted | each filter = two lines: checkbox + label, then operator + value full width; 「＋ フィルタを追加」 full width under the rows |
+| ≥ 600px | フィルタ open, オプション folded (core default; a saved query / user toggle is respected) | grid `180px 140px minmax(0, 1fr)`; 「＋ フィルタを追加」 select top-right of the fieldset, 220px |
+| < 600px (phones) | **both folded** on every load, with the summaries; opening is one tap; state is not persisted | each filter = two lines: checkbox + label, then operator + value full width; 「＋ フィルタを追加」 full width under the rows |
 
 - Folding never drops or changes a filter; a validation error or an `f[]` row without value opens フィルタ.
 - **Test Q1**: at 375px, on each of the eight pages: both fieldsets have class `collapsed` after load, the
@@ -1183,7 +1184,7 @@ Same markup contract on issues, board, time entries, calendar, gantt, `/projects
   - This runs for every `.jstBlock` (issue, wiki, documents, news, forums, project settings), not only
     inside `#issue-form`.
 - **Height**: the textarea grows with its content between `--gb-editor-min` and `--gb-editor-max`, then scrolls
-  inside; the preview pane uses the same min. Defaults: min 240px, max `min(70vh, 720px)`; phones (< 768px)
+  inside; the preview pane uses the same min. Defaults: min 240px, max `min(70vh, 720px)`; phones (< 600px)
   max `60vh`. Page values (the only thing a page may set): issue description new 240 / edit 200; comment on
   full edit 160; compact panel 120; wiki edit 320; documents / news / forum 200; project settings 160.
   `resize: vertical` stays; a manual resize wins until reload.

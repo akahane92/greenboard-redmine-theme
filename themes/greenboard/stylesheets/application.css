@@ -12063,6 +12063,15 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   .controller-projects.action-show #content .splitcontent { grid-template-columns: minmax(0, 1fr); }
   #my-page.splitcontent { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "left" "right"; }
 }
+/* desktop tier: the dashboard is two columns only while its card is wide enough for two ~350px blocks. Just above
+   900px (left nav open) it is ~640px and the issue blocks squeezed subjects to two characters a line, so the
+   switch follows the content width (a container query) rather than the viewport */
+@media screen and (width >= 900px) {
+  body.controller-my.action-page #content { container: gb-mypage / inline-size; }
+  @container gb-mypage (width < 720px) {
+    #my-page.splitcontent { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "left" "right"; }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .gb-project-card, .gb-box-link, .mypage-box > .contextual { transition: none; }
 }
