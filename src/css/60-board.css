@@ -426,6 +426,10 @@
 }
 .controller-issues_panel #content .issue-card .card-content > .header::after { content: none; }
 .controller-issues_panel #content .issue-card .card-content > .header a.gb-issue-key {
+  /* the key is the line's only shrinkable item: its project part ends in "…", the number always shows (refs #35) */
+  display: inline-flex;
+  flex: 0 1 auto;
+  min-width: 0;
   color: var(--gb-link);
   font-size: 12px;
   font-weight: var(--gb-fw-medium);
@@ -434,6 +438,12 @@
   text-decoration: none;
 }
 .controller-issues_panel #content .issue-card .card-content > .header a.gb-issue-key:hover { text-decoration: underline; }
+.controller-issues_panel #content .issue-card .card-content > .header .gb-issue-key__prefix {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.controller-issues_panel #content .issue-card .card-content > .header .gb-issue-key__num { flex: none; }
 .controller-issues_panel #content .issue-card .closed .card-content > .header a.gb-issue-key {
   color: var(--gb-muted);
   text-decoration: line-through;
@@ -549,6 +559,7 @@
   font-weight: var(--gb-fw-bold);
   line-height: 1;
   white-space: nowrap;
+  flex: none; /* never squeezed by the key or the card buttons (refs #35); only a very long name ends in "…" */
   max-width: 50%;
   overflow: hidden;
   text-overflow: ellipsis;
