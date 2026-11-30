@@ -8,7 +8,7 @@ module RedmineGreenboard
   #   * repeats that id map for every other status / tracker,
   #   * sets --gb-st-<id> / --gb-tr-<id> for every colour that differs from the theme's own and for every id the
   #     theme does not map (the report chart and other scripts read these tokens), and
-  #   * switches the text to dark on colours too light for white text.
+  #   * switches the text to dark on colours where dark text has the higher contrast (refs #22).
   # Without the plugin the theme keeps its id-based defaults (unknown ids: --gb-st-6 / --gb-tr-default).
   module Colors
     # keep in sync with src/css/00-tokens.css
@@ -21,9 +21,18 @@ module RedmineGreenboard
     STATUS_SELECTORS = '.gb-status-%<id>d, .gb-col-st-%<id>d, .gb-st-bg-%<id>d, p[data-status="%<id>d"], .cal .issue.status-%<id>d'
     TRACKER_SELECTORS = '.gb-tracker-%<id>d, :is(p, h2, .gb-bulk-tracker)[data-tracker="%<id>d"]'
 
-    # text on a colour whose contrast with white is below this turns dark (the theme's own colours are ≥ 4.6:1 since #11)
-    MIN_WHITE_CONTRAST = 2.0
     DARK_TEXT = '#1f2d2a'
+    # Text on a colour turns dark when dark text has the higher contrast (refs #22). Contrast with white is
+    # 1.05 / (L + 0.05) and with DARK_TEXT (L + 0.05) / (Ld + 0.05); they are equal where contrast with white is
+    # sqrt(1.05 / (Ld + 0.05)), about 3.78:1. Below that, dark text wins. The theme's own colours are >= 4.6:1, so
+    # they keep white text.
+    MIN_WHITE_CONTRAST = begin
+      ld = DARK_TEXT.delete('#').scan(/../).map do |c|
+        v = c.to_i(16) / 255.0
+        v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055)**2.4
+      end
+      Math.sqrt(1.05 / ((0.2126 * ld[0]) + (0.7152 * ld[1]) + (0.0722 * ld[2]) + 0.05))
+    end
 
     HEX = /\A#\h{6}\z/
 
@@ -71,6 +80,16 @@ module RedmineGreenboard
     end
 
     def light?(hex) = white_contrast(hex) < MIN_WHITE_CONTRAST
+
+    # contrast of the text the badge gets (white or DARK_TEXT, whichever is higher)
+    def text_contrast(hex)
+      w = white_contrast(hex)
+      [w, white_contrast(DARK_TEXT) / w].max
+    end
+
+    # Colours whose contrast with white is between about 3.18 and 4.5 stay below 4.5:1 with either text. The
+    # settings page warns about them; the colour is the administrator's choice, so it is not changed.
+    def low_contrast?(hex) = text_contrast(hex) < 4.5
 
     def css(status_ids = IssueStatus.pluck(:id), tracker_ids = Tracker.pluck(:id))
       vars = []

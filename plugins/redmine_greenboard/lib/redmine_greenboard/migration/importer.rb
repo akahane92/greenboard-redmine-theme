@@ -51,6 +51,8 @@ module RedmineGreenboard
           src['comments'].each { |c| add_comment(issue, src, c) }
           src['attachments'].each { |a| add_attachment(issue, src, a) }
           Array(src['time_entries']).each { |t| add_time_entry(issue, src, t) } if time_activity
+        rescue Run::Aborted
+          raise
         rescue StandardError => e
           @counts['failed'] += 1
           @run.log("#{src['key'] || src['subject']}: #{e.class} #{e.message}")
@@ -121,6 +123,7 @@ module RedmineGreenboard
 
       def link_relations(by_key, by_subject)
         Array(@created).each do |issue, src|
+          @run.heartbeat
           Array(src['relations']).each do |r|
             other = by_key[r['key']] if r['key']
             other ||= by_subject[r['subject']] if r['subject']
@@ -159,6 +162,7 @@ module RedmineGreenboard
         titles = {}
         # parents first, so children can point at them
         pages.sort_by { |p| p['path'].to_s.count('/') }.each do |src|
+          @run.heartbeat
           page = create_wiki_page(wiki, src, titles)
           titles[src['path'] || src['title']] = page if page
         end
@@ -220,6 +224,7 @@ module RedmineGreenboard
         enable_module('files')
         existing = @project.attachments.pluck(:filename, :filesize).to_set
         files.each do |f|
+          @run.heartbeat
           path = File.join(@run.files_dir, File.basename(f['file'].to_s))
           next unless File.file?(path)
 
@@ -427,6 +432,7 @@ module RedmineGreenboard
 
       def link_parents(created, by_subject)
         Array(@created).each do |issue, src|
+          @run.heartbeat
           parent = created[src['parent_key']] if src['parent_key'].present?
           parent ||= by_subject[src['parent_subject']] if src['parent_subject'].present?
           next unless parent && parent != issue
@@ -439,6 +445,8 @@ module RedmineGreenboard
           issue.parent_issue_id = parent.id
           issue.notify = false
           issue.save(validate: false)
+        rescue Run::Aborted
+          raise
         rescue StandardError => e
           @run.log("#{src['key']}: parent not set (#{e.message})")
         end
@@ -446,6 +454,7 @@ module RedmineGreenboard
 
       def restore_dates
         Array(@created).each do |issue, src|
+          @run.heartbeat
           cols = {}
           cols[:created_on] = src['created_on'] if src['created_on']
           cols[:updated_on] = src['updated_on'] || src['created_on'] if src['updated_on'] || src['created_on']

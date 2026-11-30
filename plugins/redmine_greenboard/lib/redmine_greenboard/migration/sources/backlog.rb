@@ -281,6 +281,8 @@ module RedmineGreenboard
         end
 
         def fetch(path, file, a, where)
+          # wiki, document and shared file downloads run after the last progress report
+          @run.heartbeat
           @http.download(path, File.join(@run.files_dir, file))
           { 'filename' => a['name'], 'file' => file, 'author' => api_person(a['createdUser']),
             'created_on' => Base.time(a['created']) }

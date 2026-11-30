@@ -45,7 +45,7 @@ en:
   gb_mig_result_issues: Issues
   gb_mig_result_comments: Comments
   gb_mig_result_attachments: Attachments
-  gb_mig_result_versions: Versions created
+  gb_mig_result_versions: Milestones created
   gb_mig_result_categories: Categories created
   gb_mig_result_members: Members added
   gb_mig_result_skipped: Skipped (already imported)
@@ -68,7 +68,7 @@ en:
   gb_mig_users_help: "Issues and comments by people without a matching user are created as the importing admin, with the original name at the top."
   gb_mig_no_user: (no match)
   gb_mig_opt_record_key: "Record the source key in the custom field \"移行元キー\" (prevents importing an issue twice)"
-  gb_mig_opt_versions: Create missing versions
+  gb_mig_opt_versions: Create missing milestones
   gb_mig_opt_categories: Create missing categories (first label / component)
   gb_mig_opt_force_closed: Give issues closed at the source a closed status
   gb_mig_opt_append_source: Link to the source issue at the end of the description
@@ -150,6 +150,7 @@ en:
   gb_colors_color: Colour
   gb_colors_reset: Reset
   gb_colors_modified: Changed
+  gb_colors_low_contrast: Text is hard to read on this colour
   gb_colors_pick_label: "Colour of %{name}"
   gb_colors_hex_label: "Colour code of %{name} (e.g. #4488c5)"
   gb_colors_reset_label: "Reset the colour of %{name}"
