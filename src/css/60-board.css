@@ -187,7 +187,7 @@
 }
 .controller-issues_panel #content table.issues-panel th a.add-issue-card:focus-visible {
   outline: none;
-  box-shadow: var(--gb-focus);
+  box-shadow: var(--gb-focus-ring);
 }
 
 /* ---------- column body (droppable cells) ---------- */
@@ -702,7 +702,7 @@
 .controller-issues_panel #content .issue-cards > .add-issue-card a:focus-visible {
   outline: none;
   border-radius: var(--gb-radius-sm);
-  box-shadow: var(--gb-focus);
+  box-shadow: var(--gb-focus-ring);
 }
 
 /* ---------- description preview on subject hover (#issue_panel_issue_description) ---------- */

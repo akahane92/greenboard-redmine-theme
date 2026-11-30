@@ -227,6 +227,8 @@
     font-size: 16px;
     line-height: normal;
   }
+  /* the white pill has no border: show the nav ring on focus */
+  html body .flyout-menu .flyout-menu__search input[type=text]:focus { box-shadow: var(--gb-focus-ring); }
   html body .flyout-menu .flyout-menu__avatar {
     align-items: center;
     gap: 10px;
@@ -890,7 +892,7 @@
       color: transparent;
       font-size: 0;
     }
-    html body.controller-issues.action-index #content table.list.issues td.assigned_to .gb-user-chip > a.user:focus-visible { box-shadow: var(--gb-focus-ring); }
+    html body.controller-issues.action-index #content table.list.issues td.assigned_to .gb-user-chip > a.user:focus-visible { box-shadow: var(--gb-focus-ring-inset); }
     /* priority: a 32px column holding the arrow, centred on the row like the pills and the key */
     html body.controller-issues.action-index #content table.list.issues :is(th, td).priority {
       width: 28px;

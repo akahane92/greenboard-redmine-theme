@@ -6,10 +6,10 @@
      Any marker the theme does not restyle shows in the brand green instead of indigo. */
   --color-current-marker: var(--gb-primary-strong);
   /* ---- brand green ---- */
-  --gb-primary: #3fae8a;         /* accents, active indicators, progress fill, focus ring base */
+  --gb-primary: #3fae8a;         /* accents, active indicators, progress fill (focus ring in dark) */
   --gb-primary-strong: #197959;  /* filled-button bg, link text (5.4:1 on white, 4.8:1 on --gb-primary-soft) */
   --gb-primary-hover: #146b4f;   /* hover of filled buttons / links */
-  --gb-primary-dark: #2c8f70;    /* borders/icons only, not text-on-fill */
+  --gb-primary-dark: #2c8f70;    /* borders/icons, light focus ring; not text-on-fill */
   --gb-primary-soft: #e8f6f1;    /* selected rows, hover tint, soft buttons */
   --gb-primary-softer: #f3faf7;  /* table row hover, subtle panels */
   --gb-primary-border: #b9e0d2;  /* border of soft/outlined green things */
@@ -154,7 +154,8 @@
      WCAG 1.4.11 needs 3:1 against what is next to the ring: --gb-primary is only 2.5–2.75:1 on the light
      surfaces, so light uses --gb-primary-dark (3.51:1 on --gb-surface-3 and up). Dark overrides it below. */
   --gb-focus-color: var(--gb-primary-dark);
-  --gb-nav-focus-color: var(--gb-primary);       /* on the dark nav: 4.08:1 on --gb-nav-bg, 3.02:1 on --gb-nav-active */
+  --gb-surface-focus-color: var(--gb-primary-dark); /* --gb-focus-color on light surfaces, restored inside the nav's popovers */
+  --gb-nav-focus-color: #4cc39b;                 /* on the dark nav: 5.12:1 on --gb-nav-bg, 3.79:1 on --gb-nav-active */
   --gb-focus-ring: 0 0 0 2px var(--gb-surface), 0 0 0 4px var(--gb-focus-color);
   --gb-focus-ring-inset: inset 0 0 0 2px var(--gb-focus-color);
 
@@ -277,6 +278,8 @@
   --gb-shadow-lg: 0 12px 40px rgba(0, 0, 0, .6);
   --gb-focus: 0 0 0 3px rgba(76, 195, 155, .35);
   --gb-focus-color: var(--gb-primary);           /* 7.5:1 on --gb-surface */
+  --gb-surface-focus-color: var(--gb-primary);
+  --gb-nav-focus-color: var(--gb-primary);
   --gb-focus-danger: 0 0 0 3px rgba(207, 71, 68, .35);
 
   --gb-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b5c2be' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");

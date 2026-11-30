@@ -392,7 +392,7 @@ input[type=text]:focus, input[type=text]:active, input[type=password]:focus, inp
 input[type=email]:focus, input[type=number]:focus, input[type=number]:active, input[type=date]:focus, input[type=date]:active,
 input[type=datetime-local]:focus, input[type=search]:focus, input[type=url]:focus, input[type=tel]:focus, input[type=time]:focus,
 input:not([type]):focus, select:focus, select:active, textarea:focus, textarea:active {
-  border: 1px solid var(--gb-primary);
+  border: 1px solid var(--gb-focus-color); /* the border carries the 3:1 focus indicator; the halo is decoration */
   box-shadow: var(--gb-focus);
   outline: none;
 }
@@ -974,7 +974,7 @@ div + .drdn-items { border-top: 1px solid var(--gb-border); margin-top: 6px; pad
 .drdn-content .autocomplete, .drdn-content .quick-search input.autocomplete {
   height: 32px; background: var(--gb-surface-2); border-color: var(--gb-border);
 }
-.drdn-content .autocomplete:focus { border-color: var(--gb-primary); background: var(--gb-surface); }
+.drdn-content .autocomplete:focus { border-color: var(--gb-focus-color); background: var(--gb-surface); }
 
 /* context menu (right click on issue rows): position and font size are core context_menu.css's; core's
    z-index 40 would put it under the nav (100) and the top bar (110), so it sits at the dropdown level */

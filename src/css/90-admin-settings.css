@@ -157,8 +157,8 @@ body.controller-admin.action-index #admin-index #admin-menu li a:hover {
 }
 body.controller-admin.action-index #admin-index #admin-menu li a:focus-visible {
   outline: none;
-  border-color: var(--gb-primary);
-  box-shadow: var(--gb-focus);
+  border-color: var(--gb-focus-color);
+  box-shadow: var(--gb-focus-ring);
 }
 body.controller-admin.action-index #content > .nodata,
 body.controller-admin.action-index #content > .warning { margin-bottom: 16px; }
