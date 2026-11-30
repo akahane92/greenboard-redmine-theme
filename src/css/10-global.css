@@ -1238,6 +1238,7 @@ div.modal { border-radius: var(--gb-radius-lg); padding: 0; }
 /* status pill (§2.7) */
 .gb-status {
   --gb-st-x: var(--gb-st-6);
+  --gb-st-fg: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1245,8 +1246,8 @@ div.modal { border-radius: var(--gb-radius-lg); padding: 0; }
   min-width: 64px;
   padding: 0 10px;
   border-radius: var(--gb-radius-pill);
-  background: var(--gb-st-x);
-  color: #fff;
+  background: var(--gb-st-x, var(--gb-st-6));
+  color: var(--gb-st-fg, #fff);
   font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-bold);
   line-height: 1;
@@ -1254,24 +1255,30 @@ div.modal { border-radius: var(--gb-radius-lg); padding: 0; }
   box-sizing: border-box;
   vertical-align: middle;
 }
-.gb-status-1 { --gb-st-x: var(--gb-st-1); }
-.gb-status-2 { --gb-st-x: var(--gb-st-2); }
-.gb-status-3 { --gb-st-x: var(--gb-st-3); }
-.gb-status-4 { --gb-st-x: var(--gb-st-4); }
-.gb-status-5 { --gb-st-x: var(--gb-st-5); }
-.gb-status-6 { --gb-st-x: var(--gb-st-6); }
+/* status id -> colour: every status-coloured part reads --gb-st-x (text on it: --gb-st-fg), and this is the only
+   place that maps an id to it. The redmine_greenboard plugin repeats these selectors for every other status and
+   for the colours chosen in its settings (RedmineGreenboard::Colors), so statuses added later get a colour too.
+   Unknown id -> --gb-st-6. Hosts of data-status start from nothing, so an unknown id never inherits a colour. */
+:where(p[data-status]) { --gb-st-x: initial; --gb-st-fg: initial; }
+.gb-status-1, .gb-col-st-1, .gb-st-bg-1, p[data-status="1"], .cal .issue.status-1 { --gb-st-x: var(--gb-st-1); }
+.gb-status-2, .gb-col-st-2, .gb-st-bg-2, p[data-status="2"], .cal .issue.status-2 { --gb-st-x: var(--gb-st-2); }
+.gb-status-3, .gb-col-st-3, .gb-st-bg-3, p[data-status="3"], .cal .issue.status-3 { --gb-st-x: var(--gb-st-3); }
+.gb-status-4, .gb-col-st-4, .gb-st-bg-4, p[data-status="4"], .cal .issue.status-4 { --gb-st-x: var(--gb-st-4); }
+.gb-status-5, .gb-col-st-5, .gb-st-bg-5, p[data-status="5"], .cal .issue.status-5 { --gb-st-x: var(--gb-st-5); }
+.gb-status-6, .gb-col-st-6, .gb-st-bg-6, p[data-status="6"], .cal .issue.status-6 { --gb-st-x: var(--gb-st-6); }
 .gb-status--sm { height: 18px; min-width: 0; padding: 0 8px; font-size: var(--gb-fs-xs); }
 
 /* tracker badge */
 .gb-tracker {
   --gb-tr-x: var(--gb-tr-default);
+  --gb-tr-fg: #fff;
   display: inline-flex;
   align-items: center;
   height: 20px;
   padding: 0 8px;
   border-radius: var(--gb-radius-pill);
-  background: var(--gb-tr-x);
-  color: #fff;
+  background: var(--gb-tr-x, var(--gb-tr-default));
+  color: var(--gb-tr-fg, #fff);
   font-size: var(--gb-fs-xs);
   font-weight: var(--gb-fw-bold);
   line-height: 1;
@@ -1279,9 +1286,11 @@ div.modal { border-radius: var(--gb-radius-lg); padding: 0; }
   box-sizing: border-box;
   vertical-align: middle;
 }
-.gb-tracker-1 { --gb-tr-x: var(--gb-tr-1); }
-.gb-tracker-2 { --gb-tr-x: var(--gb-tr-2); }
-.gb-tracker-3 { --gb-tr-x: var(--gb-tr-3); }
+/* tracker id -> colour, same scheme as the status map above (--gb-tr-x / --gb-tr-fg; unknown id -> --gb-tr-default) */
+:where(:is(p, h2, .gb-bulk-tracker)[data-tracker]) { --gb-tr-x: initial; --gb-tr-fg: initial; }
+.gb-tracker-1, :is(p, h2, .gb-bulk-tracker)[data-tracker="1"] { --gb-tr-x: var(--gb-tr-1); }
+.gb-tracker-2, :is(p, h2, .gb-bulk-tracker)[data-tracker="2"] { --gb-tr-x: var(--gb-tr-2); }
+.gb-tracker-3, :is(p, h2, .gb-bulk-tracker)[data-tracker="3"] { --gb-tr-x: var(--gb-tr-3); }
 
 /* count badge */
 .gb-count, .badge-count, span.badge-issues-count {
