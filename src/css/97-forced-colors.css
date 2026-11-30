@@ -99,4 +99,24 @@
     border: 1px solid CanvasText;
     border-collapse: separate; /* a collapsed border is not painted inside the rounded clip */
   }
+
+  /* ---- date picker: today was an inset box-shadow and the chosen day a fill, both removed here ---- */
+  .ui-datepicker .ui-state-highlight, .ui-widget-content .ui-datepicker .ui-state-highlight { border: 2px solid CanvasText; }
+  .ui-datepicker td a:hover, .ui-datepicker .ui-state-hover { outline: 2px solid Highlight; outline-offset: -2px; }
+  .ui-datepicker .ui-state-active, .ui-widget-content .ui-datepicker .ui-state-active {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .ui-datepicker .ui-datepicker-other-month a, .ui-datepicker .ui-datepicker-other-month span { color: GrayText; }
+
+  /* ---- wiki task list: the box is drawn by the theme (white tick as a data-URI on a green fill);
+          the native checkbox already follows the system colours, so hand it back ---- */
+  div.wiki input.task-list-item-checkbox,
+  div.wiki input.task-list-item-checkbox:checked {
+    -webkit-appearance: auto;
+            appearance: auto;
+    background: none;
+    border: 0;
+  }
 }
