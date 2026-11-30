@@ -43,7 +43,8 @@ no raw colour in feature CSS (hex, `rgb()`/`rgba()`, `hsl()`, named colours). Tr
 
 Light values below; the main dark values are in §1.1.1, all of them in the `@gb-dark` block of `00-tokens.css` (the source of truth
 for every value). This block lists the colour tokens features use directly; `00-tokens.css` also has helper tokens
-(nav hover alphas, shadow colours, print inks, code highlighting, icons as data-URIs) that only a few rules read.
+(nav hover alphas, overlay, tooltip, raised/glass surfaces, diff highlights, shadow colours, print inks, code
+highlighting, icons as data-URIs) that only a few rules read.
 
 ```css
 :root {
@@ -121,8 +122,9 @@ Dark mode changes colour tokens only. `00-tokens.css` writes the overrides once,
   and on change by `01-color-scheme.js`; while printing it is forced to `light`);
 - `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }` — 自動, following the OS.
 
-`data-theme="light"` (ライト) keeps the light tokens even on a dark OS. Filled buttons (`--gb-primary-strong`, `--gb-danger`) and the status / tracker / avatar fills keep white text
-(`--gb-on-accent`) at >= 4.5:1 in both modes. Never put white text on `--gb-warning`, `--gb-success` or `--gb-info`
+`data-theme="light"` (ライト) keeps the light tokens even on a dark OS. Filled buttons (`--gb-primary-strong`, `--gb-danger`) and the status / tracker fills keep white text
+(`--gb-on-accent`) at >= 4.5:1 in both modes; the avatar fills do so in dark only (light `--gb-av-*` are 3.1–4.6:1;
+the initials are decorative, `aria-hidden`). Never put white text on `--gb-warning`, `--gb-success` or `--gb-info`
 (dark 2.3–2.8:1, light `--gb-warning` 3.6:1).
 
 | Token | Light | Dark | Use |
@@ -133,10 +135,11 @@ Dark mode changes colour tokens only. `00-tokens.css` writes the overrides once,
 | `--gb-link` / `--gb-link-hover` | `#197959` / `#146b4f` | `#5cc9a2` / `#84dcbc` | green text |
 | `--gb-primary` / `--gb-primary-strong` | `#3fae8a` / `#197959` | `#4cc39b` / `#1a7f5e` | accents / filled buttons |
 | `--gb-primary-soft` | `#e8f6f1` | `#1d3a31` | selected rows, soft buttons |
+| `--gb-danger-soft` / `--gb-warning-soft` / `--gb-info-soft` / `--gb-success-soft` | `#fdeceb` / `#fff6e0` / `#eaf3fb` / `#e8f6f1` | `#3a1f1e` / `#3a2f17` / `#1b2b3c` / `#183a2f` | tinted backgrounds of alerts and tags |
 | `--gb-danger` / `--gb-danger-fg` / `--gb-danger-text` | `#c73639` / `#c73639` / `#8f2a2a` | `#cf4744` / `#f1a09b` / `#f1a09b` | red fill / red text / red tag text |
 | `--gb-warning` / `--gb-warning-text` | `#b7791f` / `#7a5211` | `#d9a03f` / `#ecc77a` | warning fill / text |
 | `--gb-success` / `--gb-success-text` | `#1a7f5e` / `#14553f` | `#3fae8a` / `#7fd8b5` | success fill / text |
-| `--gb-info` | `#2f6fb0` | `#6aa8e6` | info text and icons (on `--gb-info-soft`; not a fill for white text) |
+| `--gb-info` | `#2f6fb0` | `#6aa8e6` | info text and icons (surfaces and `-soft`; not a fill for white text) |
 | `--gb-focus-color` | `#2c8f70` (`--gb-primary-dark`) | `#4cc39b` (`--gb-primary`) | focus ring, focused field border |
 
 Text colours that may be used on the surfaces (`--gb-surface`, `-2`, `-3`, `--gb-bg`) and on the `-soft` backgrounds,
