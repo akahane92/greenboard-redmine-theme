@@ -53,7 +53,7 @@
       if (ic && !a.querySelector('svg')) a.insertBefore(ic, a.firstChild);
       menu.appendChild(a);
     }
-    var profile = el('a', '', 'プロフィール');
+    var profile = el('a', '', GB.t('header.profile'));
     profile.href = loggedAs.getAttribute('href');
     item(profile, 'user');
     var logout = null;
@@ -125,7 +125,7 @@
     if (search) {
       var q = search.querySelector('input#q');
       if (q) {
-        if (!q.getAttribute('placeholder')) q.setAttribute('placeholder', '検索');
+        if (!q.getAttribute('placeholder')) q.setAttribute('placeholder', GB.t('header.search'));
         q.setAttribute('autocomplete', 'off');
       }
       // the visually hidden "検索" link must not be an invisible tab stop
@@ -142,7 +142,7 @@
       add.href = projectNew ? projectNew.getAttribute('href') : '/issues/new';
       var ic = GB.icon('add', 'gb-nav-icon');
       if (ic) add.appendChild(ic);
-      add.appendChild(el('span', '', '課題の追加'));
+      add.appendChild(el('span', '', GB.t('header.newIssue')));
       tools.appendChild(add);
     }
 
@@ -156,7 +156,6 @@
     document.documentElement.classList.add('gb-header-ready');
   }
 
-  var ALL_PROJECTS_LINK = 'プロジェクト一覧を見る';
 
   // project jump: keyboard reachable button (core trigger is a plain span), shorter idle label
   function enhanceProjectJump(jump) {
@@ -174,13 +173,13 @@
     if (!inProject) {
       trigger.setAttribute('aria-label', label.replace(/[.…]+$/, ''));
       trigger.setAttribute('title', label.replace(/[.…]+$/, ''));
-      trigger.textContent = 'プロジェクト';
+      trigger.textContent = GB.t('header.projects');
     } else {
       trigger.setAttribute('title', label);
     }
     var input = jump.querySelector('#projects-quick-search');
-    if (input && !input.getAttribute('aria-label')) input.setAttribute('aria-label', 'プロジェクトを検索');
-    if (input && !input.getAttribute('placeholder')) input.setAttribute('placeholder', 'プロジェクトを検索');
+    if (input && !input.getAttribute('aria-label')) input.setAttribute('aria-label', GB.t('header.searchProjects'));
+    if (input && !input.getAttribute('placeholder')) input.setAttribute('placeholder', GB.t('header.searchProjects'));
     trigger.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -191,11 +190,12 @@
       // the footer link repeated the 「全プロジェクト」 section heading right above it
       var relabelAll = function () {
         content.querySelectorAll('.drdn-items.all-projects > a').forEach(function (a) {
-          if (a.textContent.trim() !== ALL_PROJECTS_LINK) a.textContent = ALL_PROJECTS_LINK;
+          var label = GB.t('header.allProjects');
+          if (a.textContent.trim() !== label) a.textContent = label;
         });
       };
       relabelAll();
-      new MutationObserver(relabelAll).observe(content, { childList: true, subtree: true });
+      GB.observe(content, { childList: true, subtree: true }, relabelAll);
       content.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
           e.preventDefault();
@@ -204,7 +204,7 @@
         }
       });
     }
-    new MutationObserver(function () {
+    GB.observe(jump, { attributeFilter: ['class'] }, function () {
       var open = jump.classList.contains('expanded');
       trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
       // the hover tooltip (project name) must not cover the dropdown's search field while it is open
@@ -223,7 +223,7 @@
         trigger.setAttribute('title', trigger.getAttribute('data-gb-title'));
         trigger.removeAttribute('data-gb-title');
       }
-    }).observe(jump, { attributes: true, attributeFilter: ['class'] });
+    });
   }
 
   // global links: core only marks some of them; mark the current section (admin, dashboard, home)
@@ -324,7 +324,7 @@
     }
     var close = el('button', 'gb-toast__close', '×');
     close.type = 'button';
-    close.setAttribute('aria-label', '閉じる');
+    close.setAttribute('aria-label', GB.t('common.close'));
     n.appendChild(close);
     var timer = null, left = 5000, started = 0;
     function dismiss() {

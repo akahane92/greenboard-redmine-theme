@@ -283,7 +283,7 @@ body.controller-projects.action-index #content > p:has(.my-project), body.contro
   color: var(--gb-muted);
 }
 body.controller-projects.action-index #content > p:has(.my-project)::before,
-body.controller-projects.action-index #content > p.legend::before { content: "凡例:"; color: var(--gb-muted); }
+body.controller-projects.action-index #content > p.legend::before { content: var(--gb-copy-projects-legend); color: var(--gb-muted); }
 body.controller-projects.action-index #content > p:has(.my-project) .icon,
 body.controller-projects.action-index #content > p.legend .icon { display: inline-flex; align-items: center; gap: 4px; color: var(--gb-muted); font-size: var(--gb-fs-sm); }
 body.controller-projects.action-index #content > p .icon svg { width: 14px; height: 14px; }
@@ -808,7 +808,7 @@ dl#search-results dt:not(:has(> span.project)) > a { grid-row: 1; grid-column: 2
 /* login: a title under the mark, so the card does not open straight on a bare field label */
 body.action-login #login-form::before { margin-bottom: 12px; }
 body.action-login #login-form > form::before {
-  content: "アカウントにログイン";
+  content: var(--gb-copy-login-title);
   display: block;
   margin: 0 0 24px;
   text-align: center;

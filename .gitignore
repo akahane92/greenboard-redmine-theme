@@ -4,6 +4,8 @@
 !.env.example
 docker/.env
 compose.yaml
+# the throwaway visual-test stack holds no secrets and CI needs it
+!tests/visual/compose.yaml
 docker-compose.yml
 *.pem
 *.key
@@ -13,3 +15,6 @@ dev-bundle/
 .deploy.lock
 .DS_Store
 node_modules/
+# visual regression test output
+test-results/
+playwright-report/

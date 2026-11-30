@@ -37,7 +37,7 @@ Look and behaviour are fixed by `DESIGN.md §6 Decisions` — read that section 
 5. JS: one decorator per component, idempotent (`data-gb-*` guard), run on `GB.ready` + `GB.onAjax`.
    `15-c-*.js` loads before `40-issue-list.js`, so call `GB.il.*` only inside ready handlers, or use
    `GB.issueKey` from `00-core.js`.
-6. No lint / type suppression comments. After edits: `./src/build.sh`. ERB / Ruby / locale edits need a Redmine restart.
+6. No lint / type suppression comments. After edits: `./src/build.sh` (minified; commit this) — `./src/build.sh --dev` for a readable local build. ERB / Ruby / locale edits need a Redmine restart.
 
 | Component | Canonical CSS | Canonical JS | Plugin files the component owner may edit |
 |---|---|---|---|

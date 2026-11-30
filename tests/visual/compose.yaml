@@ -1,0 +1,43 @@
+# Throwaway Redmine for screenshot tests (CI and tests/visual/run.sh). Not for real use:
+# the passwords below are fixed test values and the database is discarded after each run.
+name: greenboard-visual
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: redmine
+      POSTGRES_USER: redmine
+      POSTGRES_PASSWORD: visual-test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U redmine -d redmine"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  redmine:
+    # Built from docker/Dockerfile by run.sh / the CI workflow (with a pinned REDMINE_IMAGE).
+    image: greenboard-redmine:visual
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      # Redmine (and the seed script) start their clocks here; see fake_clock.rb. Keep in sync with screens.spec.mjs.
+      FAKE_NOW: "2026-06-15T10:00:00+09:00"
+      TZ: Asia/Tokyo
+      RUBYOPT: -r/greenboard-visual/fake_clock.rb
+      REDMINE_DB_POSTGRES: db
+      REDMINE_DB_DATABASE: redmine
+      REDMINE_DB_USERNAME: redmine
+      REDMINE_DB_PASSWORD: visual-test
+      REDMINE_SECRET_KEY_BASE: &secret visual-test-only-not-a-secret-0123456789abcdef0123456789abcdef
+      # Read directly by `rails runner` (the seed step), which skips the image's entrypoint.
+      SECRET_KEY_BASE: *secret
+      REDMINE_PLUGINS_MIGRATE: "1"
+    volumes:
+      - ./seed.rb:/greenboard-visual/seed.rb:ro
+      - ./fake_clock.rb:/greenboard-visual/fake_clock.rb:ro
