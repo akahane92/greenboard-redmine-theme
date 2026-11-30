@@ -79,7 +79,7 @@
     forced-color-adjust: none;
     background: CanvasText;
   }
-  table.list.issues th:is(.priority, .assigned_to) > a::before { background: LinkText; } /* the header links' colour */
+  table.list.issues th:is(.priority, .assigned_to) > a::before { background: currentColor; } /* the header link's forced colour (LinkText, VisitedText, ...) */
 
   /* ---- buttons drawn by fill alone get a border ---- */
   input[type=submit], button[type=submit], .gb-btn, .gb-btn--primary, .button-positive,
