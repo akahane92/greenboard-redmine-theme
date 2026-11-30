@@ -976,10 +976,10 @@
   }
 
   // ---- 「完了も表示」: the plugin shows a column per status the status filter lets through, and the default
-  // filter is 未完了 (operator o), so closed statuses never get a column. The switch flips that filter between
+  // filter is 未完了 (operator o), so closed statuses never get a column. The checkbox flips that filter between
   // 未完了 and すべて (*) and applies the form like 適用 does; Redmine keeps the query in the session, so the choice
   // sticks for this project until it is changed or cleared. Any other status filter (= / ! / c) is the user's own
-  // choice and the switch stays out of the way.
+  // choice and the checkbox stays out of the way.
   // The state comes from the filter the server rendered this board with (core's inline `addFilter("status_id", …)`),
   // not from the form: Back can restore an edited operator into the form while the board still shows the old one.
   // The form is only the fallback when that script is not found.
@@ -1006,7 +1006,7 @@
     return null;
   }
 
-  var statusBefore = null;  // the status row as it was before the switch last changed it
+  var statusBefore = null;  // the status row as it was before the checkbox last changed it
 
   function removeStatusFields(form) {
     form.querySelectorAll('input.gb-board-closed-field').forEach(function (h) { h.remove(); });
@@ -1077,7 +1077,7 @@
     if (window.jQuery) window.jQuery(later); else later();
   }
 
-  // Back / Forward can restore the page from the bfcache with the switch still disabled mid-submit: re-enable it,
+  // Back / Forward can restore the page from the bfcache with the checkbox still disabled mid-submit: re-enable it,
   // drop the hidden fields that submit added and read the (restored) form again
   window.addEventListener('pageshow', function (e) {
     if (!e.persisted || !isBoard()) return;
@@ -1086,7 +1086,7 @@
     var cb = form && form.querySelector('#cb_status_id');
     var sel = form && form.querySelector('#operators_status_id');
     if (statusBefore && cb && sel) {
-      // the board on screen still shows the old filter: put the row back so the switch reads it again
+      // the board on screen still shows the old filter: put the row back so the checkbox reads it again
       cb.checked = statusBefore.checked;
       sel.value = statusBefore.op;
       if (typeof window.toggleFilter === 'function') window.toggleFilter('status_id');

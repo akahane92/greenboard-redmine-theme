@@ -28,7 +28,7 @@
     'admin.group.users': 'Users and permissions',
     'admin.noAuthSources': 'No authentication modes yet',
     'board.assignee': 'Assignee: %{name}',
-    'board.closedTitle': 'Also show the closed status columns (sets the status filter to "all" and applies it)',
+    'board.closedTitle': 'Also show the closed status columns (sets the status filter to "all" and applies it, together with any other filter changes)',
     'board.closedToggle': 'Show closed',
     'board.collapse': 'Collapse',
     'board.due': 'Due date: %{date}',
