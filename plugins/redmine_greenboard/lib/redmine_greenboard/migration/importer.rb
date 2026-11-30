@@ -255,12 +255,22 @@ module RedmineGreenboard
           att.filename = a['filename'].presence || File.basename(path)
           att.content_type = Redmine::MimeType.of(att.filename).to_s
           att.save!
-          att.update_column(:created_on, a['created_on']) if a['created_on']
           att
-        end
+        end.tap { |att| restore_created_on(att, a['created_on'], where) }
       rescue ActiveRecord::RecordInvalid => e
         @run.log("#{where}: #{a['filename']} skipped (#{e.record.errors.full_messages.join(', ')})")
         nil
+      rescue ActiveRecord::ActiveRecordError, SystemCallError, IOError => e
+        # one unreadable file must not stop the wiki and file import after it
+        @run.log("#{where}: #{a['filename']} skipped (#{e.class} #{e.message})")
+        nil
+      end
+
+      # the attachment is already saved: a failure here must not report it as skipped
+      def restore_created_on(att, created_on, where)
+        att.update_column(:created_on, created_on) if created_on
+      rescue ActiveRecord::ActiveRecordError => e
+        @run.log("#{where}: #{att.filename} original date not kept (#{e.class} #{e.message})")
       end
 
       def mapped(kind, value)

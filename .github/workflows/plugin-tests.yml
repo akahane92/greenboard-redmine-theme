@@ -1,0 +1,71 @@
+# Runs the redmine_greenboard tests (plugins/redmine_greenboard/test/) inside a Redmine source tree,
+# the same way as README.md "プラグインのテスト": bin/rails redmine:plugins:test NAME=redmine_greenboard.
+# A failing test fails the pull request.
+name: Plugin tests
+on:
+  pull_request:
+    paths:
+      - "plugins/**"
+      - ".github/workflows/plugin-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "plugins/**"
+      - ".github/workflows/plugin-tests.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: plugin-tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: Plugin tests (Redmine ${{ matrix.redmine }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # Exact releases, so a new Redmine release cannot turn a pull request red on its own;
+        # the same minor versions as tests/redmine-versions/ (init.rb requires 6.0 or later).
+        include:
+          - redmine: "6.0.9"
+            ruby: "3.3"
+          - redmine: "6.1.6"
+            ruby: "3.4"
+          - redmine: "7.0.3"
+            ruby: "3.4"
+    container:
+      image: ruby:${{ matrix.ruby }}-bookworm
+    env:
+      RAILS_ENV: test
+      BUNDLE_WITHOUT: development
+      BUNDLE_JOBS: "4"
+    steps:
+      - name: Check out Greenboard
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: greenboard
+          persist-credentials: false
+      - name: Check out Redmine ${{ matrix.redmine }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: redmine/redmine
+          ref: ${{ matrix.redmine }}
+          path: redmine
+          persist-credentials: false
+      - name: Install the plugin and configure SQLite
+        working-directory: redmine
+        run: |
+          # a link, as in README.md: test_helper.rb finds Redmine's helper through it
+          ln -s "$GITHUB_WORKSPACE/greenboard/plugins/redmine_greenboard" plugins/redmine_greenboard
+          printf 'test:\n  adapter: sqlite3\n  database: db/test.sqlite3\n' > config/database.yml
+      - name: Install gems
+        working-directory: redmine
+        run: bundle install
+      - name: Create the test database
+        working-directory: redmine
+        run: bin/rails db:create db:migrate redmine:plugins:migrate
+      - name: Run the plugin tests
+        working-directory: redmine
+        run: bin/rails redmine:plugins:test NAME=redmine_greenboard
