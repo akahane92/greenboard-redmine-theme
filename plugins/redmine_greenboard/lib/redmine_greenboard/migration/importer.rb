@@ -261,6 +261,10 @@ module RedmineGreenboard
       rescue ActiveRecord::RecordInvalid => e
         @run.log("#{where}: #{a['filename']} skipped (#{e.record.errors.full_messages.join(', ')})")
         nil
+      rescue ActiveRecord::ActiveRecordError, SystemCallError, IOError => e
+        # one unreadable file must not stop the wiki and file import after it
+        @run.log("#{where}: #{a['filename']} skipped (#{e.class} #{e.message})")
+        nil
       end
 
       def mapped(kind, value)

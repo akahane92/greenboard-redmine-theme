@@ -195,7 +195,11 @@ module RedmineGreenboard
           )
         end
 
+        # Time tracking switched off (or no permission to see work logs) answers 403/404: the
+        # first refusal turns work logs off for the run instead of failing the whole collection.
         def worklogs(key)
+          return [] if @no_worklogs
+
           all = []
           start = 0
           loop do
@@ -210,6 +214,12 @@ module RedmineGreenboard
                             hours: Base.seconds_to_hours(w['timeSpentSeconds']), comment: Adf.to_markdown(w['comment']),
                             created_on: Base.time(w['created']))
           end
+        rescue Http::Error => e
+          raise unless [403, 404].include?(e.status)
+
+          @no_worklogs = true
+          @run.log("Jira: work logs not available (#{e.status})")
+          []
         end
 
         def api_person(u)

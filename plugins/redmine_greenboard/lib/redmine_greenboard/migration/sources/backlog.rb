@@ -134,8 +134,8 @@ module RedmineGreenboard
           end
           data = { 'source' => 'backlog', 'project' => project['name'], 'issues' => issues, 'milestones' => milestones }
           if @include.include?('wiki')
-            data['wiki_pages'] = (project['useWiki'] == false ? [] : wiki_pages(pid)) +
-                                 (project['useDocument'] ? documents(pid) : [])
+            data['wiki_pages'] = (project['useWiki'] == false ? [] : optional('wiki') { wiki_pages(pid) }) +
+                                 (project['useDocument'] ? optional('documents') { documents(pid) } : [])
           end
           data['files'] = shared_files(pid) if @include.include?('files') && project['useFileSharing'] != false
           data
@@ -146,6 +146,17 @@ module RedmineGreenboard
         def enc(s) = URI.encode_www_form_component(s)
 
         def text(s) = @notation ? BacklogNotation.to_markdown(s) : s
+
+        # The wiki and documents are extras: a key without access to them (or a server without
+        # documents) must not throw away the issues already collected.
+        def optional(what)
+          yield
+        rescue Http::Error => e
+          raise unless [400, 403, 404].include?(e.status)
+
+          @run.log("Backlog: #{what} not available (#{e.status})")
+          []
+        end
 
         # Related issues came to Backlog in 2025; an older or restricted server answers 404,
         # and then we stop asking.
