@@ -7,8 +7,8 @@
   --color-current-marker: var(--gb-primary-strong);
   /* ---- brand green ---- */
   --gb-primary: #3fae8a;         /* accents, active indicators, progress fill (focus ring in dark) */
-  --gb-primary-strong: #197959;  /* filled-button bg, link text (5.4:1 on white, 4.8:1 on --gb-primary-soft) */
-  --gb-primary-hover: #146b4f;   /* hover of filled buttons / links */
+  --gb-primary-strong: #197959;  /* filled-button bg (white text 5.4:1); link text goes through --gb-link */
+  --gb-primary-hover: #146b4f;   /* hover of filled buttons (link hover: --gb-link-hover) */
   --gb-primary-dark: #2c8f70;    /* borders/icons, light focus ring; not text-on-fill */
   --gb-primary-soft: #e8f6f1;    /* selected rows, hover tint, soft buttons */
   --gb-primary-softer: #f3faf7;  /* table row hover, subtle panels */

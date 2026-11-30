@@ -41,7 +41,7 @@ no raw colour in feature CSS (hex, `rgb()`/`rgba()`, `hsl()`, named colours). Tr
 
 ### 1.1 Colour
 
-Light values below; the dark values are in §1.1.1 and in the `@gb-dark` block of `00-tokens.css` (the source of truth
+Light values below; the main dark values are in §1.1.1, all of them in the `@gb-dark` block of `00-tokens.css` (the source of truth
 for every value). This block lists the colour tokens features use directly; `00-tokens.css` also has helper tokens
 (nav hover alphas, shadow colours, print inks, code highlighting, icons as data-URIs) that only a few rules read.
 
@@ -117,10 +117,13 @@ Dark mode changes colour tokens only. `00-tokens.css` writes the overrides once,
 `@gb-dark-end`; `src/build.sh` emits that block twice, both inside `@media screen` (print keeps the light tokens):
 
 - `:root[data-theme="dark"]` — the user picked ダーク (`data-theme` is set on `<html>` from the user's 配色 preference: early
-  in `<head>` by the plugin (`hooks.rb`), and on change by `src/js/01-color-scheme.js`);
+  in `<head>` by `src/js/01-color-scheme.js` from `localStorage` and then by the plugin (`hooks.rb`) from the account,
+  and on change by `01-color-scheme.js`; while printing it is forced to `light`);
 - `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }` — 自動, following the OS.
 
-`data-theme="light"` (ライト) keeps the light tokens even on a dark OS. Fills keep white text at >= 4.5:1 in both modes.
+`data-theme="light"` (ライト) keeps the light tokens even on a dark OS. Filled buttons (`--gb-primary-strong`, `--gb-danger`) and the status / tracker / avatar fills keep white text
+(`--gb-on-accent`) at >= 4.5:1 in both modes. Never put white text on `--gb-warning`, `--gb-success` or `--gb-info`
+(dark 2.3–2.8:1, light `--gb-warning` 3.6:1).
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
@@ -133,7 +136,7 @@ Dark mode changes colour tokens only. `00-tokens.css` writes the overrides once,
 | `--gb-danger` / `--gb-danger-fg` / `--gb-danger-text` | `#c73639` / `#c73639` / `#8f2a2a` | `#cf4744` / `#f1a09b` / `#f1a09b` | red fill / red text / red tag text |
 | `--gb-warning` / `--gb-warning-text` | `#b7791f` / `#7a5211` | `#d9a03f` / `#ecc77a` | warning fill / text |
 | `--gb-success` / `--gb-success-text` | `#1a7f5e` / `#14553f` | `#3fae8a` / `#7fd8b5` | success fill / text |
-| `--gb-info` | `#2f6fb0` | `#6aa8e6` | info fill and text |
+| `--gb-info` | `#2f6fb0` | `#6aa8e6` | info text and icons (on `--gb-info-soft`; not a fill for white text) |
 | `--gb-focus-color` | `#2c8f70` (`--gb-primary-dark`) | `#4cc39b` (`--gb-primary`) | focus ring, focused field border |
 
 Text colours that may be used on the surfaces (`--gb-surface`, `-2`, `-3`, `--gb-bg`) and on the `-soft` backgrounds,
@@ -149,7 +152,7 @@ with the lowest ratio over those backgrounds:
 | `--gb-danger-text` / `--gb-warning-text` / `--gb-success-text` | 6.0:1 | 6.0:1 | |
 | `--gb-info` | 4.57:1 | 4.9:1 | |
 
-Not text: `--gb-primary`, `--gb-primary-strong` (dark 3.3:1), `--gb-primary-dark`, `--gb-danger` in dark (3.2–3.6:1),
+Not text: `--gb-primary`, `--gb-primary-strong` (dark 3.3:1), `--gb-primary-dark`, `--gb-danger` in dark (3.0–4.0:1 on the surfaces),
 `--gb-warning` and `--gb-success` (fills), `--gb-border*`, `--gb-disabled` (disabled controls only).
 
 ### 1.2 Typography
@@ -168,7 +171,8 @@ Not text: `--gb-primary`, `--gb-primary-strong` (dark 3.3:1), `--gb-primary-dark
 ```
 
 - `body` = 14px / 1.6 / `--gb-text`. **Nothing readable is below 12px**, badges included: `--gb-fs-xs` and
-  `--gb-fs-sm` are both 12px. Where §2 still says 11px (badges, tags, small avatars), read `--gb-fs-xs`.
+  `--gb-fs-sm` are both 12px. Where §2.7 still says 11px (badges, tags), read `--gb-fs-xs`. The one exception is
+  the initial in a 20px avatar (§2.9, Redmine's `.avatar.s13`), which stays 11px: it is decorative (`aria-hidden`).
 - No italics for Japanese text anywhere (`em`, dates, "author" lines → normal style, `--gb-text-2`).
 - Numbers that line up (IDs, dates, hours, counts): `font-variant-numeric: tabular-nums`.
 - Headings: `#content > h2` 20/600, margin `0 0 16px`; `h3` 16/600; `h4` 14/600. No borders under h2/h3 outside `.wiki`.
