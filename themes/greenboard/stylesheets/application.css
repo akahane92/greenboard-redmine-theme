@@ -19575,7 +19575,6 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
     flex-direction: column;
     width: 100vw !important;
     max-width: 100vw;
-    height: 100vh !important;
     height: 100dvh !important;
     margin: 0;
     border-radius: 0;
