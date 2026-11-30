@@ -148,6 +148,7 @@
         var st = pill.cloneNode(true);
         st.removeAttribute('id');
         st.classList.add('gb-subj__status');
+        st.setAttribute('title', st.textContent);
         meta.appendChild(st);
       }
       var idLink = td.parentNode.querySelector('td.id > a');
@@ -238,10 +239,28 @@
     });
   }
   // the blocks' own width (window, sidebar, 2-column grid), not the table's, so folding never re-triggers it
+  // Folding changes the blocks' height, so the observer reacts to width changes only, and refolds in the next
+  // frame (a layout change inside the callback would end in a "ResizeObserver loop" error).
   var blockObserver = null;
+  var blockWidths = typeof WeakMap === 'function' ? new WeakMap() : null;
+  var foldFrame = 0;
+  function onBlockResize(entries) {
+    var changed = false;
+    entries.forEach(function (entry) {
+      if (!document.contains(entry.target)) {
+        blockObserver.unobserve(entry.target);
+        return;
+      }
+      var w = entry.contentRect.width;
+      if (!blockWidths || blockWidths.get(entry.target) !== w) changed = true;
+      if (blockWidths) blockWidths.set(entry.target, w);
+    });
+    if (!changed || foldFrame) return;
+    foldFrame = window.requestAnimationFrame(function () { foldFrame = 0; foldStatusColumns(); });
+  }
   function watchBlockWidths(page) {
     if (!window.ResizeObserver) return;
-    if (!blockObserver) blockObserver = new ResizeObserver(foldStatusColumns);
+    if (!blockObserver) blockObserver = new ResizeObserver(onBlockResize);
     page.querySelectorAll('.mypage-box').forEach(function (box) {
       if (box.getAttribute('data-gb-fold-watch')) return;
       box.setAttribute('data-gb-fold-watch', '1');

@@ -958,7 +958,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
    two-tier rows, switched by 70-dashboard-project-home.js (foldStatusColumns) */
 #my-page .mypage-box table.list.gb-status-fold:has(.gb-subj__status) :is(th, td).status { display: none; }
 #my-page .mypage-box table.list.gb-status-fold td.subject > .gb-subj__meta { display: flex; }
-#my-page .mypage-box table.list.gb-status-fold td.subject .gb-subj__status { display: inline-flex; }
+#my-page .mypage-box table.list.gb-status-fold td.subject .gb-subj__status { display: inline-block; max-width: 136px; overflow: hidden; line-height: 22px; text-align: center; text-overflow: ellipsis; }
 #my-page .mypage-box table.list.gb-status-fold td.subject:has(.gb-subj__status) .gb-tracker { min-width: 72px; }
 
 /* ==========================================================================
