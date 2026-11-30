@@ -909,7 +909,10 @@ Rules
 - Calendar < 768: switch to list of days with issues (CSS: rows as blocks, empty days hidden) — P2; minimum is horizontal scroll with 96px columns.
 - Gantt: horizontal scroll inside its container; subject column 200px.
 - Modals < 600: full-screen sheet (radius 0, footer sticky). Menus: full-width bottom sheets are optional (P2).
-- Print (`@media print`): hide nav, top bar, sidebars, action bars, sticky bars; content full width; prose 11pt black.
+- Print (`@media print`, all rules in `css/98-print.css`, cascade layer `gb-print` (§7)): hide nav, top bar, sidebars, action bars, sticky bars, tabs other
+  than the selected one, the comment box and avatars; content full width on white; prose 11pt black; project name as a 9pt
+  kicker; issue attributes as a ruled 2-column table (label cell #f2f2f2); tracker/status pills as black text with a grey outline, not filled;
+  external link URLs printed after the link (not twice for bare URLs); relative times followed by the absolute time.
 
 Acceptance — responsive
 - [ ] At 1024, 768 and 375 wide: no horizontal page scrollbar on dashboard, issue list, issue detail, new issue, board, wiki page, document list, settings.

@@ -1,19 +1,218 @@
-/* Greenboard — print (DESIGN.md §7). Built into the cascade layer "gb-print", declared after "greenboard",
-   so these rules beat every screen rule of the theme without !important (inline styles still win).
-   Core's own print rules sit in the "redmine" layer, where the theme's display rules would undo them;
-   the ones the theme relies on are restated here. */
+/* ==========================================================================
+   98-print.css — printing / "Save as PDF" (DESIGN.md §3.9 Print, §7). owner: print
+   Every print rule of the theme lives here. Goal: an issue or wiki page prints as a document — body text and
+   the issue attributes only, full width on white paper, black text, no navigation or controls.
+
+   Built into the cascade layer "gb-print", declared after "greenboard": these rules beat every screen rule of
+   the theme without !important (inline styles and the theme's own few !important still win). Core's print
+   block sits in the "redmine" layer, so it no longer hides #header, .contextual … by itself; everything that
+   must not print is hidden here.
+   No `size:` in @page: the paper size stays the browser's / user's choice (A4 or Letter).
+   Colours: the --gb-print-* tokens (paper and ink never follow a screen colour scheme).
+   ========================================================================== */
+
 @media print {
-  /* shell: no navigation, no actions (core application.css print, plus the theme's own chrome) */
-  #top-menu, #header .mobile-toggle-button, #main-menu, #sidebar, .flyout-menu, #footer,
-  .gb-form-actions, #content > .contextual { display: none; }
-  #main, #content { padding: 0; margin: 0; border: 0; box-shadow: none; max-width: none; }
-  body, #main { background: var(--gb-print-paper); }
+  @page { margin: 14mm 14mm 16mm; }
 
-  /* issue page */
-  body.controller-issues.action-show div.issue > div.attributes { background: none; padding: 0; }
+  /* ---------- page shell: no navigation, white paper, content full width ---------- */
+  :root { --gb-nav-w: 0px; }
+  html, body, #wrapper, #main, #content { background: var(--gb-print-paper); }
+  body { color: var(--gb-print-ink); font-size: 10pt; }
+  #top-menu, #main-menu, #sidebar, .flyout-menu, #footer, #ajax-indicator, #ajax-modal,
+  #header .mobile-toggle-button, #header #quick-search, #header .gb-proj-avatar,
+  #flash_notice, #flash_error, .flash, #errorExplanation { display: none; }
+  #wrapper, #main { display: block; }
+  #main, #content {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+    max-width: none;
+    width: auto;
+    float: none;
+  }
 
-  /* wiki: clean prose */
-  div.wiki { --gbw-fs: 11pt; color: var(--gb-print-ink); max-width: none; }
-  div.wiki pre { white-space: pre-wrap; }
-  .gb-wiki-tree-section, .gb-wiki-split-item, div.pre-wrapper a.copy-pre-content-link { display: none; }
+  /* project name as a small kicker above the page title (core hides #header on print) */
+  #header:has(.current-project) {
+    display: block;
+    padding: 0 0 1.5mm;
+    margin: 0 0 4mm;
+    border-bottom: 0.5pt solid var(--gb-print-rule-header);
+  }
+  #header h1 { display: block; font-size: 9pt; font-weight: normal; line-height: 1.4; color: var(--gb-print-ink-2); }
+  #header h1 .breadcrumbs, #header h1 .breadcrumbs a { display: inline; font-size: 9pt; color: var(--gb-print-ink-2); }
+  #header h1 .gb-header-title { display: block; }
+
+  /* ---------- controls: buttons, menus, inputs (content such as task-list ticks stays) ---------- */
+  .contextual, .gb-form-actions, p.other-formats, .drdn,
+  .gb-sec__add, .reaction, .journal-actions, .gb-comment-cta, #update, #add_notes,
+  .gb-wiki-tree-section, .gb-wiki-split-item, .gb-wiki-history-link,
+  div.pre-wrapper a.copy-pre-content-link, a.wiki-anchor, .gb-scroll-btn,
+  :is(a, button).icon-only, span.icon-actions, .sort-handle, .tabs-buttons,
+  table.list :is(td, th).checkbox, table.list :is(td, th).buttons, form p.buttons { display: none; }
+
+  /* avatars are decoration; on paper the name is enough */
+  .gb-avatar { display: none; }
+
+  /* ---------- page-break hygiene (long tables and comments may split; rows and code may not) ---------- */
+  h1, h2, h3, h4, h5, h6, .gb-sec__title, .journal-header { break-after: avoid; }
+  pre, blockquote, tr, img, .gb-issue-head, .journal-header { break-inside: avoid; }
+  thead { display: table-header-group; }
+  p, li { orphans: 3; widows: 3; }
+
+  /* ---------- labels: outlined black text instead of coloured fills (mono printers, "no backgrounds") ---------- */
+  .gb-tracker, .gb-status, .badge {
+    background: var(--gb-print-paper);
+    color: var(--gb-print-ink);
+    border: 0.5pt solid var(--gb-print-rule-strong);
+    font-weight: 600;
+  }
+  table.progress, table.progress td {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* relative times (「4分前に更新」) get their absolute time: .gb-when-abs spans are added by 50-issue-detail.js /
+     65-wiki.js and hidden on screen (below, outside this block) */
+  .gb-when-abs { display: inline; }
+
+  /* ---------- issue detail: subject + attributes table ---------- */
+  .gb-issue-head { margin-bottom: 2mm; }
+  .gb-issue-head .badge:not(.badge-private) { display: none; } /* 未完了: repeats the ステータス row (非公開 stays) */
+  div.issue { border: 0; box-shadow: none; padding: 0; background: none; }
+  div.issue .subject h3 { font-size: 16pt; line-height: 1.35; color: var(--gb-print-ink); }
+  div.issue p.author, #history .journal-header, #history .journal-header *, .wiki-update-info, div.wiki blockquote,
+  div.wiki blockquote :is(p, li, dt, dd) { color: var(--gb-print-ink-2); }
+
+  /* attributes as a ruled two-column table: label cell shaded, value cell plain */
+  div.issue > div.attributes {
+    margin: 4mm 0;
+    padding: 0;
+    background: none;
+    border: 0.5pt solid var(--gb-print-rule);
+    border-radius: 0;
+    break-inside: avoid;
+  }
+  div.issue > div.attributes .splitcontent { display: flex; gap: 0; }
+  div.issue > div.attributes .splitcontentleft,
+  div.issue > div.attributes .splitcontentright { flex: 1 1 0; width: auto; min-width: 0; padding: 0; margin: 0; }
+  div.issue > div.attributes .splitcontentleft + :is(.splitcontentleft, .splitcontentright) { border-left: 0.5pt solid var(--gb-print-rule); }
+  div.issue > div.attributes .attribute {
+    display: grid;
+    grid-template-columns: 30mm 1fr;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border-bottom: 0.5pt solid var(--gb-print-rule-light);
+    break-inside: avoid;
+  }
+  div.issue > div.attributes .splitcontent:not(:has(~ .splitcontent)) > div > .attribute:last-child { border-bottom: 0; }
+  /* full-width custom fields (long text: <hr><p><strong>label</strong></p><div.value>) sit outside .splitcontent: stacked, not the 2-column grid */
+  div.issue > div.attributes > .attribute { display: block; padding: 1.2mm 2mm; border-top: 0.5pt solid var(--gb-print-rule); border-bottom: 0; }
+  div.issue > div.attributes > .attribute > hr { display: none; }
+  div.issue > div.attributes > .attribute > p { margin: 0 0 1mm; font-size: 9.5pt; }
+  div.issue > div.attributes > .attribute > .value { display: block; padding: 0; }
+  div.issue > div.attributes .attribute :is(.label, .value) { width: auto; padding: 1.2mm 2mm; font-size: 9.5pt; }
+  div.issue > div.attributes .attribute .label {
+    background: var(--gb-print-label-bg);
+    border-right: 0.5pt solid var(--gb-print-rule-light);
+    color: var(--gb-print-ink-3);
+    white-space: normal;
+    overflow: visible;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  div.issue > div.attributes .attribute .value {
+    color: var(--gb-print-ink);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2mm;
+  }
+  div.issue > div.attributes .attribute .value a { color: var(--gb-print-ink); text-decoration: none; }
+
+  /* sections: the section title outranks the headings inside the description */
+  div.issue .gb-sec { margin-top: 5mm; padding: 0; border: 0; }
+  div.issue .gb-sec__title { margin: 0 0 2mm; padding-bottom: 1mm; border-bottom: 0.5pt solid var(--gb-print-rule); }
+  div.issue .gb-sec__title, div.issue .gb-sec__title > strong { font-size: 12pt; font-weight: 600; color: var(--gb-print-ink); }
+  div.issue div.wiki h1 { font-size: 13pt; }
+  div.issue div.wiki h2 { font-size: 12pt; border-bottom: 0; padding-bottom: 0; }
+  div.issue div.wiki h3 { font-size: 11pt; }
+
+  /* subtasks / related issues: plain ruled rows; an empty section (heading only) is left out */
+  #relations:not(:has(table)), #issue_tree:not(:has(table)) { display: none; }
+  #issue_tree table.list, #relations table.list { border-collapse: collapse; width: 100%; }
+  #issue_tree table.list tr, #relations table.list tr { background: none; }
+  #issue_tree table.list td, #relations table.list td { border-bottom: 0.5pt solid var(--gb-print-rule-light); padding: 1mm 1.5mm; }
+
+  /* history: print what the selected tab shows, with the tab's name as the section heading */
+  #history { margin-top: 6mm; }
+  #history > h3 { display: none; } /* 履歴: the selected tab's name below is the heading */
+  #history > .tabs { display: block; margin: 0 0 2mm; padding: 0 0 1mm; border: 0; border-bottom: 0.5pt solid var(--gb-print-rule); }
+  #history > .tabs ul { display: block; margin: 0; padding: 0; border: 0; }
+  #history > .tabs li:not(:has(a.selected)) { display: none; }
+  #history > .tabs li { display: block; margin: 0; }
+  #history > .tabs a.selected {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--gb-print-ink);
+    font-size: 12pt;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  #history > .tabs a.selected::after { content: none; }
+  #history .journal { padding: 2mm 0; border-bottom: 0.5pt solid var(--gb-print-rule-light); }
+  #history .journal:last-child { border-bottom: 0; }
+  #history .journal > .note { margin: 0; padding: 0; }
+  #history .journal .wiki { --gbw-fs: 10.5pt; }
+
+  /* ---------- prose (description, notes, wiki, news, documents): black, paper idioms ---------- */
+  div.wiki { --gbw-fs: 11pt; max-width: none; }
+  div.wiki, div.wiki :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, td, th, pre, code) { color: var(--gb-print-ink); }
+  div.wiki :not(pre) > code { background: none; border: 0.5pt solid var(--gb-print-rule-light); padding: 0 1mm; }
+  div.wiki pre, div.pre-wrapper { border-radius: 0; background: none; }
+  div.wiki pre { white-space: pre-wrap; overflow-wrap: anywhere; border: 0.5pt solid var(--gb-print-rule-light); }
+  div.wiki .gb-wiki-table-scroll, div.wiki .autoscroll { overflow: visible; }
+  div.wiki table { border-collapse: collapse; }
+  div.wiki table :is(td, th) { border: 0.5pt solid var(--gb-print-rule); }
+  /* task lists: black box and tick (the screen's green fill is a background, dropped on paper) */
+  div.wiki input.task-list-item-checkbox { border-color: var(--gb-print-ink); background-color: var(--gb-print-paper); }
+  div.wiki input.task-list-item-checkbox:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  div.wiki .task-list-item:has(> input.task-list-item-checkbox:checked) { color: var(--gb-print-ink-2); }
+
+  /* links: black underlined text; an external link prints its address after it instead of the underline
+     (65-wiki.js marks bare autolinks with .gb-print-bare so their URL is not printed twice) */
+  #content a, #content a:link, #content a:visited { color: var(--gb-print-ink); }
+  /* metadata lines stay grey, links included */
+  #content :is(div.issue p.author, .wiki-update-info, #history .journal-header) a { color: var(--gb-print-ink-2); }
+  .wiki a, .wiki a:link, .wiki a:visited { text-decoration: underline; text-decoration-thickness: 0.5pt; }
+  /* the screen's 12px "opens elsewhere" icon (65-wiki.css) means nothing on paper */
+  div.wiki a.external::after { content: none; }
+  div.wiki a.external[href^="http"]:not(.gb-print-bare) { text-decoration: none; font-weight: 600; }
+  div.wiki a.external[href^="http"]:not(.gb-print-bare)::after {
+    content: " (" attr(href) ")";
+    display: inline;
+    width: auto;
+    height: auto;
+    margin: 0;
+    vertical-align: baseline;
+    background: none;
+    -webkit-mask: none;
+    mask: none;
+    opacity: 1;
+    color: var(--gb-print-ink-2);
+    font-size: 0.85em;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
 }
+
+/* print-only absolute times (see "relative times" above) */
+@media screen { .gb-when-abs { display: none; } }

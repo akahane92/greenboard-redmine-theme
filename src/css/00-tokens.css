@@ -89,6 +89,13 @@
   /* print: always black on white paper */
   --gb-print-paper: #fff;
   --gb-print-ink: #000;
+  --gb-print-ink-2: #444;          /* metadata lines, quotes, the project kicker */
+  --gb-print-ink-3: #333;          /* attribute labels */
+  --gb-print-rule: #999;           /* table and section rules */
+  --gb-print-rule-light: #ccc;     /* row rules, code frames */
+  --gb-print-rule-strong: #666;    /* outlined tracker / status labels */
+  --gb-print-rule-header: #bbb;    /* line under the project kicker */
+  --gb-print-label-bg: #f2f2f2;    /* attribute label cells */
 
   /* ---- tracker badges (tracker id of the Japanese default data) ---- */
   --gb-tr-1: #e0625b; /* バグ */
