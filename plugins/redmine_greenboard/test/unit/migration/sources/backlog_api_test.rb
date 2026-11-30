@@ -14,7 +14,7 @@ class GreenboardMigrationBacklogApiTest < ActiveSupport::TestCase
     @run.destroy
   end
 
-  def collect(wikis:, documents:)
+  def collect(wikis:, documents:, extra: {})
     routes = {
       '/projects/PRJ' => { 'id' => 1, 'name' => 'Project', 'useWiki' => true, 'useDocument' => true },
       '/projects/1/statuses' => [],
@@ -24,7 +24,7 @@ class GreenboardMigrationBacklogApiTest < ActiveSupport::TestCase
       '/issues/10/relatedIssues' => [],
       '/wikis' => wikis,
       '/documents' => documents
-    }
+    }.merge(extra)
     source = Migration::Sources::Backlog.new({ url: 'example.backlog.jp', api_key: 'k', project: 'PRJ' }, @run)
     source.instance_variable_set(:@http, GreenboardFakeHttp.new(routes))
     source.collect
@@ -46,6 +46,13 @@ class GreenboardMigrationBacklogApiTest < ActiveSupport::TestCase
     data = collect(wikis: [], documents: error(404))
     assert_equal ['Kept issue'], data['issues'].map { |i| i['subject'] }
     assert_includes @run.logs, 'Backlog: documents not available (404)'
+  end
+
+  def test_a_page_deleted_while_collecting_skips_only_that_page
+    data = collect(wikis: [{ 'id' => 1, 'name' => 'Gone' }, { 'id' => 2, 'name' => 'Home' }], documents: [],
+                   extra: { '/wikis/1' => error(404), '/wikis/2' => { 'name' => 'Home', 'content' => 'hello' } })
+    assert_equal ['Home'], data['wiki_pages'].map { |p| p['path'] }
+    assert_includes @run.logs, 'Backlog: wiki Gone skipped (404)'
   end
 
   def test_other_errors_still_fail_the_collection

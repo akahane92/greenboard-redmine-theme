@@ -27,8 +27,10 @@ jobs:
       fail-fast: false
       matrix:
         # Exact releases, so a new Redmine release cannot turn a pull request red on its own;
-        # raise them together with tests/redmine-versions/.
+        # the same minor versions as tests/redmine-versions/ (init.rb requires 6.0 or later).
         include:
+          - redmine: "6.0.9"
+            ruby: "3.3"
           - redmine: "6.1.6"
             ruby: "3.4"
           - redmine: "7.0.3"

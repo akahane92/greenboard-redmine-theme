@@ -168,7 +168,7 @@ RAILS_ENV=test bin/rails db:create db:migrate
 bin/rails redmine:plugins:test NAME=redmine_greenboard
 ```
 
-PR で `plugins/` を変更すると、GitHub Actions（`.github/workflows/plugin-tests.yml`）が Redmine 6.1 と 7.0 で同じテストを動かし、失敗すると PR も失敗します。
+PR で `plugins/` を変更すると、GitHub Actions（`.github/workflows/plugin-tests.yml`）が Redmine 6.0 / 6.1 / 7.0 で同じテストを動かし、失敗すると PR も失敗します。
 
 移行機能のテストは `plugins/redmine_greenboard/test/unit/migration/` にあります。各ツールのサンプル CSV（`test/fixtures/migration/`）を読み込み、取り込みの結果（「移行元キー」による二重取り込みの防止、元の日時の保持、通知メールを送らないこと）を確かめます。
 

@@ -18,14 +18,14 @@ class GreenboardMigrationJiraApiTest < ActiveSupport::TestCase
     { 'key' => key, 'fields' => { 'summary' => "Summary of #{key}", 'created' => '2026-11-01T00:00:00.000+0000' } }
   end
 
-  def collect(worklog)
+  def collect(worklog, second_worklog = worklog)
     routes = {
       '/rest/api/3/project/SHOP' => { 'name' => 'Shop', 'versions' => [] },
       '/rest/api/3/search/jql' => { 'issues' => [issue('SHOP-1'), issue('SHOP-2')], 'isLast' => true },
       '/rest/api/3/issue/SHOP-1/comment' => { 'comments' => [], 'total' => 0 },
       '/rest/api/3/issue/SHOP-2/comment' => { 'comments' => [], 'total' => 0 },
       '/rest/api/3/issue/SHOP-1/worklog' => worklog,
-      '/rest/api/3/issue/SHOP-2/worklog' => worklog
+      '/rest/api/3/issue/SHOP-2/worklog' => second_worklog
     }
     @http = GreenboardFakeHttp.new(routes)
     source = Migration::Sources::Jira.new({ url: 'example.atlassian.net', email: 'a@example.com', api_key: 'k',
@@ -42,6 +42,14 @@ class GreenboardMigrationJiraApiTest < ActiveSupport::TestCase
       assert_equal 1, @http.calls.count { |c| c.end_with?('/worklog') }, 'asked once, then work logs are off for the run'
       assert_includes @run.logs, "Jira: work logs not available (#{status})"
     end
+  end
+
+  def test_after_work_logs_came_back_a_refusal_skips_only_that_issue
+    ok = { 'total' => 1, 'worklogs' => [{ 'author' => { 'accountId' => 'u1' }, 'started' => '2026-11-01T01:00:00.000+0000',
+                                          'timeSpentSeconds' => 3600 }] }
+    data = collect(ok, Migration::Http::Error.new('HTTP 404', 404))
+    assert_equal [1, 0], data['issues'].map { |i| i['time_entries'].size }
+    assert_includes @run.logs, 'SHOP-2: work logs skipped (404)'
   end
 
   def test_other_errors_still_fail_the_collection

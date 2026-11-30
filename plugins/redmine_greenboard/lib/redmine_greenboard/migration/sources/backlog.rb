@@ -158,6 +158,16 @@ module RedmineGreenboard
           []
         end
 
+        # One page deleted or restricted while collecting skips that page, not the rest
+        def refusable(where)
+          yield
+        rescue Http::Error => e
+          raise unless [403, 404].include?(e.status)
+
+          @run.log("Backlog: #{where} skipped (#{e.status})")
+          nil
+        end
+
         # Related issues came to Backlog in 2025; an older or restricted server answers 404,
         # and then we stop asking.
         def related(issue)
@@ -178,7 +188,7 @@ module RedmineGreenboard
           list = @http.get_json('/wikis', 'projectIdOrKey' => pid)
           @run.log("Backlog: #{list.size} wiki pages")
           list.filter_map do |w|
-            page = @http.get_json("/wikis/#{w['id']}")
+            page = refusable("wiki #{w['name']}") { @http.get_json("/wikis/#{w['id']}") } or next
             files = Array(page['attachments']).filter_map do |a|
               fetch("/api/v2/wikis/#{w['id']}/attachments/#{a['id']}", "blw-#{a['id']}", a, "wiki #{w['name']}")
             end
@@ -206,7 +216,7 @@ module RedmineGreenboard
           paths = document_paths(pid)
           root = Base.wiki_page(path: 'ドキュメント', text: '{{child_pages}}')
           [root] + list.filter_map do |d|
-            doc = @http.get_json("/documents/#{d['id']}")
+            doc = refusable("document #{d['title'] || d['id']}") { @http.get_json("/documents/#{d['id']}") } or next
             json = parse_json(doc['json'])
             body = json.is_a?(Hash) && json['content'].present? ? Adf.to_markdown(json) : doc['plain'].to_s
             files = Array(doc['attachments']).filter_map do |a|
