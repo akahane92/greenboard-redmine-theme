@@ -980,14 +980,36 @@
   // 未完了 and すべて (*) and applies the form like 適用 does; Redmine keeps the query in the session, so the choice
   // sticks for this project until it is changed or cleared. Any other status filter (= / ! / c) is the user's own
   // choice and the switch stays out of the way.
+  // The state comes from the filter the server rendered this board with (core's inline `addFilter("status_id", …)`),
+  // not from the form: Back can restore an edited operator into the form while the board still shows the old one.
+  // The form is only the fallback when that script is not found.
+  function renderedStatusOp() {
+    var found;
+    Array.prototype.some.call(document.scripts, function (sc) {
+      if (sc.src || sc.text.indexOf('initFilters') < 0) return false;
+      var m = /addFilter\(\s*["']status_id["']\s*,\s*["']([^"']*)["']/.exec(sc.text);
+      found = m ? m[1] : '';  // initFilters without a status row: no status filter
+      return true;
+    });
+    return found;
+  }
+
   function statusFilterState(form) {
-    var cb = form.querySelector('#cb_status_id');
-    if (!cb || !cb.checked) return 'all';  // no status filter: every status already has a column
-    var op = form.querySelector('#operators_status_id');
-    if (!op) return null;
-    if (op.value === 'o') return 'open';
-    if (op.value === '*') return 'all';
+    var op = renderedStatusOp();
+    if (op === undefined) {
+      var cb = form.querySelector('#cb_status_id');
+      var sel = form.querySelector('#operators_status_id');
+      op = cb && cb.checked ? (sel ? sel.value : null) : '';
+    }
+    if (op === '' || op === '*') return 'all';  // no status filter / すべて: every status already has a column
+    if (op === 'o') return 'open';
     return null;
+  }
+
+  var statusBefore = null;  // the status row as it was before the switch last changed it
+
+  function removeStatusFields(form) {
+    form.querySelectorAll('input.gb-board-closed-field').forEach(function (h) { h.remove(); });
   }
 
   function setStatusFilter(form, op) {
@@ -995,15 +1017,19 @@
     var sel = form.querySelector('#operators_status_id');
     if (!cb || !sel) {
       // no status row yet: core's addFilter fetches the status list first (async), so send the filter as plain fields
+      // (drop any left by an earlier try, e.g. a page restored from the back/forward cache, so no stale op wins)
+      removeStatusFields(form);
       [['f[]', 'status_id'], ['op[status_id]', op]].forEach(function (nv) {
         var h = document.createElement('input');
         h.type = 'hidden';
+        h.className = 'gb-board-closed-field';
         h.name = nv[0];
         h.value = nv[1];
         form.appendChild(h);
       });
       return true;
     }
+    statusBefore = { checked: cb.checked, op: sel.value };  // put back if Back restores this page (pageshow below)
     cb.checked = true;
     sel.value = op;
     if (typeof window.toggleFilter === 'function') window.toggleFilter('status_id');  // enables the row's inputs
@@ -1042,13 +1068,34 @@
   }
 
   // core builds the filter rows in a jQuery ready handler registered after this script: read them once it ran
-  var closedQueued = false;
+  // (until then an AJAX re-run must not read the half-built form: no status row would read as すべて)
+  var closedQueued = false, closedReady = false;
   function queueClosedToggle() {
-    if (closedQueued) { closedToggle(); return; }
+    if (closedQueued) { if (closedReady) closedToggle(); return; }
     closedQueued = true;
-    var later = function () { window.setTimeout(closedToggle, 0); };
+    var later = function () { window.setTimeout(function () { closedReady = true; closedToggle(); }, 0); };
     if (window.jQuery) window.jQuery(later); else later();
   }
+
+  // Back / Forward can restore the page from the bfcache with the switch still disabled mid-submit: re-enable it,
+  // drop the hidden fields that submit added and read the (restored) form again
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted || !isBoard()) return;
+    var form = document.getElementById('query_form');
+    if (form) removeStatusFields(form);
+    var cb = form && form.querySelector('#cb_status_id');
+    var sel = form && form.querySelector('#operators_status_id');
+    if (statusBefore && cb && sel) {
+      // the board on screen still shows the old filter: put the row back so the switch reads it again
+      cb.checked = statusBefore.checked;
+      sel.value = statusBefore.op;
+      if (typeof window.toggleFilter === 'function') window.toggleFilter('status_id');
+    }
+    statusBefore = null;
+    var input = document.getElementById('gb-board-closed');
+    if (input) input.disabled = false;
+    if (closedReady) closedToggle();
+  });
 
   function run(root) {
     if (!isBoard()) return;
