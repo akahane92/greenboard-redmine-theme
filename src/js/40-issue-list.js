@@ -17,6 +17,16 @@
   })();
 
   // ---------- shared helpers ----------
+  // Issue report headings / chart titles come from core's field_version (「バージョン」 / "Version"), while the
+  // overrides call versions マイルストーン / "Milestone" everywhere else: swap the word in any locale (gb-data text)
+  function milestoneWording(text) {
+    var d = typeof GB.pageData === 'function' ? GB.pageData() || {} : {};
+    var t = d.text || {};
+    if (t.version_label && t.milestone_label && t.version_label !== t.milestone_label) {
+      return text.replace(t.version_label, t.milestone_label);
+    }
+    return text.replace('バージョン', 'マイルストーン');
+  }
   function avatarIndex(name) {
     if (typeof GB.avatarIndex === 'function') return GB.avatarIndex(name);
     var s = String(name || '').trim(), sum = 0;
@@ -296,7 +306,7 @@
       if (br && br.tagName === 'BR') br.remove();
       // one term on every issue page: the version report is 「マイルストーン」 like the attributes / columns
       if (h3 && h3.tagName === 'H3' && h3.firstChild && h3.firstChild.nodeType === 3) {
-        h3.firstChild.textContent = h3.firstChild.textContent.replace('バージョン', 'マイルストーン');
+        h3.firstChild.textContent = milestoneWording(h3.firstChild.textContent);
       }
       // 「[なし]」 rows read like the list's blank group headers (担当者なし / 作成者なし / 未設定)
       var kind = (h3 && h3.querySelector('a[href*="/issues/report/"]') || { getAttribute: function () { return ''; } })
@@ -343,7 +353,7 @@
     if (!m) return;
     document.querySelectorAll('#content > h3, #content > h2').forEach(function (h) {
       var t = h.lastChild;
-      if (t && t.nodeType === 3 && /バージョン/.test(t.textContent)) t.textContent = t.textContent.replace('バージョン', 'マイルストーン');
+      if (t && t.nodeType === 3) t.textContent = milestoneWording(t.textContent);
     });
     document.querySelectorAll('#content table.issue-report, #content table.issue-report-detailed').forEach(function (t) {
       relabelBlankRows(t, m[1]);
@@ -479,7 +489,7 @@
     o.plugins = o.plugins || {};
     var title = o.plugins.title;
     if (title) {
-      if (typeof title.text === 'string') title.text = title.text.replace('バージョン', 'マイルストーン').replace(/\s+別/, '別');
+      if (typeof title.text === 'string') title.text = milestoneWording(title.text).replace(/\s+別/, '別');
       title.color = cssVar('--gb-text', '#2f3a37');
       title.font = { family: font, size: 14, weight: '600' };
       title.padding = { top: 4, bottom: 12 };
