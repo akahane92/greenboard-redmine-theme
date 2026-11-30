@@ -975,8 +975,84 @@
     });
   }
 
+  // ---- 「完了も表示」: the plugin shows a column per status the status filter lets through, and the default
+  // filter is 未完了 (operator o), so closed statuses never get a column. The switch flips that filter between
+  // 未完了 and すべて (*) and applies the form like 適用 does; Redmine keeps the query in the session, so the choice
+  // sticks for this project until it is changed or cleared. Any other status filter (= / ! / c) is the user's own
+  // choice and the switch stays out of the way.
+  function statusFilterState(form) {
+    var cb = form.querySelector('#cb_status_id');
+    if (!cb || !cb.checked) return 'all';  // no status filter: every status already has a column
+    var op = form.querySelector('#operators_status_id');
+    if (!op) return null;
+    if (op.value === 'o') return 'open';
+    if (op.value === '*') return 'all';
+    return null;
+  }
+
+  function setStatusFilter(form, op) {
+    var cb = form.querySelector('#cb_status_id');
+    var sel = form.querySelector('#operators_status_id');
+    if (!cb || !sel) {
+      // no status row yet: core's addFilter fetches the status list first (async), so send the filter as plain fields
+      [['f[]', 'status_id'], ['op[status_id]', op]].forEach(function (nv) {
+        var h = document.createElement('input');
+        h.type = 'hidden';
+        h.name = nv[0];
+        h.value = nv[1];
+        form.appendChild(h);
+      });
+      return true;
+    }
+    cb.checked = true;
+    sel.value = op;
+    if (typeof window.toggleFilter === 'function') window.toggleFilter('status_id');  // enables the row's inputs
+    if (typeof window.toggleOperator === 'function') window.toggleOperator('status_id');
+    return sel.value === op;
+  }
+
+  function closedToggle() {
+    var form = document.getElementById('query_form');
+    var bar = form && form.querySelector('#query_form_with_buttons > p.buttons');
+    if (!bar) return;
+    var state = statusFilterState(form);
+    var wrap = bar.querySelector(':scope > .gb-board-closed');
+    if (!state) { if (wrap) wrap.remove(); return; }
+    if (!wrap) {
+      wrap = document.createElement('label');
+      wrap.className = 'gb-board-closed';
+      wrap.title = GB.t('board.closedTitle');
+      var input = document.createElement('input');
+      input.type = 'checkbox';
+      input.id = 'gb-board-closed';
+      // not a query field: without a name it is never submitted
+      wrap.appendChild(input);
+      var text = document.createElement('span');
+      text.textContent = GB.t('board.closedToggle');
+      wrap.appendChild(text);
+      bar.appendChild(wrap);
+      input.addEventListener('change', function () {
+        if (!setStatusFilter(form, input.checked ? '*' : 'o')) { input.checked = !input.checked; return; }
+        input.disabled = true;
+        if (window.jQuery) window.jQuery(form).trigger('submit');
+        else form.submit();
+      });
+    }
+    wrap.querySelector('input').checked = state === 'all';
+  }
+
+  // core builds the filter rows in a jQuery ready handler registered after this script: read them once it ran
+  var closedQueued = false;
+  function queueClosedToggle() {
+    if (closedQueued) { closedToggle(); return; }
+    closedQueued = true;
+    var later = function () { window.setTimeout(closedToggle, 0); };
+    if (window.jQuery) window.jQuery(later); else later();
+  }
+
   function run(root) {
     if (!isBoard()) return;
+    queueClosedToggle();
     (root || document).querySelectorAll('table.issues-panel').forEach(function (table) {
       decorateHeaders(table);
       decorateGroups(table);
