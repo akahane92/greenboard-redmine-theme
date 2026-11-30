@@ -114,8 +114,7 @@
           the native checkbox already follows the system colours, so hand it back ---- */
   div.wiki input.task-list-item-checkbox,
   div.wiki input.task-list-item-checkbox:checked {
-    -webkit-appearance: auto;
-            appearance: auto;
+    appearance: auto;
     background: none;
     border: 0;
   }
