@@ -87,9 +87,9 @@ no raw colour in feature CSS (hex, `rgb()`/`rgba()`, `hsl()`, named colours). Tr
   /* priority NEW (text/arrow colour only, never row backgrounds) */
   --gb-prio-low: #4488c5; --gb-prio-normal: var(--gb-muted); --gb-prio-high: #e0625b; /* 高め/急いで/今すぐ all use high */
 
-  /* avatar palette NEW (8 colours, white text) */
-  --gb-av-0:#4a9d7c; --gb-av-1:#4488c5; --gb-av-2:#c9772e; --gb-av-3:#8a6bb8;
-  --gb-av-4:#c85a7c; --gb-av-5:#3d93a8; --gb-av-6:#8a9a2e; --gb-av-7:#b06045;
+  /* avatar palette NEW (8 colours, white text >= 4.5:1 in light and dark; dark values in 00-tokens.css) */
+  --gb-av-0:#3d8166; --gb-av-1:#3879b4; --gb-av-2:#a96427; --gb-av-3:#8665b5;
+  --gb-av-4:#c34b70; --gb-av-5:#347e90; --gb-av-6:#6f7b25; --gb-av-7:#8c4c36;
 }
 ```
 
