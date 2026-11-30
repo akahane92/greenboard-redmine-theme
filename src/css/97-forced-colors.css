@@ -75,10 +75,11 @@
   /* icons painted as a mask over a background colour: the background would be forced to Canvas */
   div.flash::before, #errorExplanation::before, .conflict::before, div.warning::before, p.warning::before,
   p.nodata::before, div.nodata::before, a.wiki-anchor::before, div.wiki a.external::after,
-  #content > h2:has(+ p#errorExplanation)::before {
+  #content > h2:has(+ p#errorExplanation)::before, table.list.issues th:is(.priority, .assigned_to) > a::before {
     forced-color-adjust: none;
     background: CanvasText;
   }
+  table.list.issues th:is(.priority, .assigned_to) > a::before { background: currentColor; } /* the header link's forced colour (LinkText, VisitedText, ...) */
 
   /* ---- buttons drawn by fill alone get a border ---- */
   input[type=submit], button[type=submit], .gb-btn, .gb-btn--primary, .button-positive,

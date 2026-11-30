@@ -317,6 +317,9 @@ Never mix S and T inside one form.
 - Primary text column (subject/title/name) takes the remaining width, `min-width: 240px`, link colour `--gb-text` with
   `--gb-primary-strong` on hover, weight 500. Wraps to max 2 lines.
 - Group rows (`tr.group`): bg `--gb-surface-2`, 13px/600, count as a grey pill.
+- Icon-only columns (issue list narrower than 900px: priority arrow, assignee avatar): the header shows a 14px icon
+  (flag / person) in the header colour instead of the text, which stays in the link for screen readers; the sort link's
+  `title` is the tooltip. Sorted by it, the column widens to show the arrow after the icon.
 - Totals/pagination below: §2.14.
 
 ### 2.6 Cards / boxes
