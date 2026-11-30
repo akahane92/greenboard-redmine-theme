@@ -224,8 +224,8 @@
   vertical-align: middle;
 }
 .controller-versions #roadmap .badge-status-open { background: var(--gb-info-soft); color: var(--gb-info); }
-.controller-versions #roadmap .badge-status-closed { background: var(--gb-success-soft); color: var(--gb-success); }
-.controller-versions #roadmap .badge-status-locked { background: var(--gb-warning-soft); color: var(--gb-warning); }
+.controller-versions #roadmap .badge-status-closed { background: var(--gb-success-soft); color: var(--gb-success-text); }
+.controller-versions #roadmap .badge-status-locked { background: var(--gb-warning-soft); color: var(--gb-warning-text); }
 
 /* overview: due, progress, counts — both pages */
 .controller-versions .version-overview { margin: 0 0 16px; max-width: 640px; }
@@ -240,7 +240,7 @@
 .controller-versions .version-overview > p:empty { display: none; }
 .controller-versions .version-overview > p strong { color: var(--gb-text); font-weight: var(--gb-fw-bold); }
 .controller-versions .version-incompleted.version-overdue .version-overview > p:first-child strong,
-.controller-versions #roadmap .version-overdue .version-overview > p:first-child strong { color: var(--gb-danger); }
+.controller-versions #roadmap .version-overdue .version-overview > p:first-child strong { color: var(--gb-danger-fg); }
 .controller-versions .version-overview table.progress {
   display: inline-table;
   width: calc(100% - 56px);
@@ -542,7 +542,7 @@
   font-weight: var(--gb-fw-bold);
   color: var(--gb-text-2);
 }
-.controller-calendars #content ul.cal > li.calhead:nth-child(2) { color: var(--gb-danger); }
+.controller-calendars #content ul.cal > li.calhead:nth-child(2) { color: var(--gb-danger-fg); }
 .controller-calendars #content ul.cal > li.calhead:nth-child(8) { color: var(--gb-info); }
 .controller-calendars #content ul.cal > li.week-number,
 .mypage-box ul.cal > li.week-number {
@@ -727,7 +727,7 @@
 .controller-gantts #content .gantt_subjects .version-name a { color: var(--gb-text); font-weight: var(--gb-fw-bold); }
 .controller-gantts #content .gantt_subjects .issue-subject a.issue { color: var(--gb-link); font-weight: var(--gb-fw-medium); }
 .controller-gantts #content .gantt_subjects .issue-closed a.issue { color: var(--gb-muted); text-decoration: line-through; }
-.controller-gantts #content .gantt_subjects .issue-overdue a.issue { color: var(--gb-danger); }
+.controller-gantts #content .gantt_subjects .issue-overdue a.issue { color: var(--gb-danger-fg); }
 .controller-gantts #content .gantt_subjects div.issue-subject:hover,
 .controller-gantts #content .gantt_subjects div.version-name:hover,
 .controller-gantts #content .gantt_subjects div.project-name:hover { background: var(--gb-primary-softer); }
@@ -974,7 +974,7 @@
   vertical-align: middle;
 }
 .controller-timelog #content table.time-entries td.buttons a.icon-only:hover { background: var(--gb-surface-3); color: var(--gb-text); }
-.controller-timelog #content table.time-entries td.buttons a.icon-del:hover { background: var(--gb-danger-soft); color: var(--gb-danger); }
+.controller-timelog #content table.time-entries td.buttons a.icon-del:hover { background: var(--gb-danger-soft); color: var(--gb-danger-fg); }
 .controller-timelog #content table.time-entries td.buttons svg { width: 16px; height: 16px; stroke: currentColor; }
 .controller-timelog table.time-entries td.issue a.issue { font-weight: var(--gb-fw-medium); }
 .controller-timelog table.time-entries td.comments { color: var(--gb-text-2); }
@@ -1179,7 +1179,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
   cursor: pointer;
 }
 .controller-calendars #content ul.cal .gb-cal-more:hover { background: var(--gb-primary-soft); }
-.controller-calendars #content ul.cal .gb-cal-more:focus-visible { outline: none; box-shadow: var(--gb-focus); }
+.controller-calendars #content ul.cal .gb-cal-more:focus-visible { outline: none; box-shadow: var(--gb-focus-ring-inset); }
 /* tablet widths: keep each day >= ~96px wide and scroll sideways instead of squeezing */
 @media screen and (min-width: 900px) and (max-width: 1279.98px) {
   .controller-calendars .gb-cal-scroll { overflow-x: auto; padding-bottom: 4px; }
@@ -1353,7 +1353,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
   margin: 4px 0 0;
   font-size: var(--gb-fs-xs);
   line-height: 16px;
-  color: var(--gb-danger);
+  color: var(--gb-danger-fg);
   white-space: nowrap; /* the 時間 column is narrow; the message may run into the free space beside it */
 }
 

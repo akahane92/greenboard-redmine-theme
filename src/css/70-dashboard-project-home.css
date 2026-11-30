@@ -575,7 +575,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   color: var(--gb-text-2);
   font-variant-numeric: tabular-nums;
 }
-.gb-milestones__due.is-late { color: var(--gb-danger); font-weight: var(--gb-fw-bold); }
+.gb-milestones__due.is-late { color: var(--gb-danger-fg); font-weight: var(--gb-fw-bold); }
 .gb-milestone-box .gb-progress { height: 8px; }
 .gb-milestones__meta {
   display: flex;
