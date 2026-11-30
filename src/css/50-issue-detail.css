@@ -867,7 +867,7 @@ body.controller-issues.action-show div#sticky-issue-header .issue-heading { disp
 body.controller-issues.action-show div#sticky-issue-header .subject { font-weight: var(--gb-fw-bold); color: var(--gb-text); }
 
 /* phones: the strip spans the whole width right under the top bar, opaque, one line */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-issues.action-show div#sticky-issue-header {
     left: 0;
     right: 0;
@@ -889,7 +889,7 @@ body.controller-issues.action-show #history div[id^="change-"],
 body.controller-issues.action-show #update { scroll-margin-top: calc(var(--gb-topbar-h) + 44px + 12px); }
 
 /* the right sidebar card sticks below the sticky issue header instead of under it */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   /* at rest the card lines up with the content card; it glides down only while the sticky strip is shown */
   body.controller-issues.action-show #main #sidebar { transition: top var(--gb-dur-2) var(--gb-ease); }
   body.controller-issues.action-show:has(#sticky-issue-header.is-visible) #main #sidebar {
@@ -987,7 +987,7 @@ body.controller-issues.action-show .gb-when { white-space: nowrap; }
 }
 
 /* phones */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* author line: avatar | name / 「さんが…追加・…更新」 on the next line (never cut mid-phrase) */
   body.controller-issues.action-show div.issue > p.author {
     display: grid;
@@ -1042,7 +1042,7 @@ body.controller-issues.action-show #relations td.subject .gb-rel-type { height: 
 }
 
 /* ---------- title on phones: no single orphan character on the last line ---------- */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body.controller-issues.action-show div.issue div.subject h3 {
     font-size: 20px;
     line-height: 1.4;
@@ -1055,7 +1055,7 @@ body.controller-issues.action-show div.issue .estimated-hours .gb-est-total { co
 /* ---------- files: meta line under the file name, same 16px bottom as the other sections ---------- */
 body.controller-issues.action-show div.issue .gb-sec--files { padding-bottom: 16px; }
 body.controller-issues.action-show div.issue .gb-sec--files .attachments > table tr:last-child td { padding-bottom: 0; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body.controller-issues.action-show div.issue .gb-sec--files .attachments table tr:last-child { padding-bottom: 0; }
   body.controller-issues.action-show div.issue .gb-sec--files .attachments table td:has(> span.author) { padding-left: 22px; }
   /* stacked rows: the desktop 36px cell height would leave a blank band under the meta line */
@@ -1089,7 +1089,7 @@ body.controller-issues.action-show #history .journal .journal-meta > a.icon-only
 }
 
 /* ---------- phones: prev / next sits on the author line, left of the like button (moved there by JS) ---------- */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-issues.action-show #content > div.issue > .next-prev-links.gb-np--inline {
     float: right;
     display: flex;

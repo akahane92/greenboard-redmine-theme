@@ -22,7 +22,7 @@
   --gb-editor-min: 240px;
   --gb-editor-max: min(70vh, 720px);
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   :root { --gb-editor-max: 60vh; }
 }
 

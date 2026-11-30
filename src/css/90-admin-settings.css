@@ -12,7 +12,7 @@
 body:has(#admin-menu) { --gb-form-label-w: 240px; --gb-t-label: var(--gb-form-label-w); --gb-t-col: calc(var(--gb-form-label-w) + 16px); }
 /* just above the 900px tier boundary the card next to the left nav and the admin menu is only ~350px wide:
    the label column gives way (240px from ~1000px up) so label + 200px control still fit on one row */
-@media screen and (900px <= width < 1280px) {
+@media screen and (min-width: 900px) and (max-width: 1279.98px) {
   body:has(#admin-menu) { --gb-form-label-w: clamp(136px, calc(100vw - 764px), 240px); }
 }
 
@@ -1275,7 +1275,7 @@ body:has(#admin-menu) #content .tab-content > .box.tabular:first-child { padding
 /* =====================================================================
    10. Narrow screens: Pattern T falls back to stacked; admin nav on top
    ===================================================================== */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body:has(#sidebar #admin-menu) #main { flex-direction: column; align-items: stretch; }
   body:has(#sidebar #admin-menu) #sidebar,
   body:has(#sidebar #admin-menu) #main.collapsedsidebar #sidebar {
@@ -1330,10 +1330,10 @@ body.controller-roles:has(#admin-menu) #content #role-permissions-trackers table
 
 /* core prints desktop + mobile copies of some submits (.mobile-hide / .mobile-show, e.g. tracker edit);
    the generic button rule would otherwise display both on desktop */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body:has(#admin-menu) #content .mobile-show { display: none; }
 }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body:has(#admin-menu) #content .mobile-hide { display: none; }
 }
 
@@ -1367,7 +1367,7 @@ body.controller-settings #content .tabs .tabs-buttons { display: none; }
    spacing (13px, padding 0 6px, like the issue-history tabs on narrow widths) brings them to ~775px; the rest
    scrolls sideways with a fade on the side that still has tabs (gb-tabs-more-left / -right, 90-admin-settings.js).
    Phones keep the scrolling row with the right-edge fade from 95-responsive. */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-settings #content .tabs ul { column-gap: 0; }
   body.controller-settings #content .tabs ul > li > a,
   body.controller-settings #content .tabs ul > li > a:is(:link, :visited) { padding-left: 6px; padding-right: 6px; font-size: 13px; }
@@ -1386,7 +1386,7 @@ body.controller-settings #content .tabs .tabs-buttons { display: none; }
 }
 
 /* --- 11.2 Project settings tables: scroll inside the tab on narrow screens --- */
-@media screen and (width < 1280px) {
+@media screen and (max-width: 1279.98px) {
   body.controller-projects.action-settings #content .tab-content:has(> table.list, > .autoscroll, > form table.list) {
     overflow-x: auto;
   }
@@ -1479,7 +1479,7 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.inline 
 body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> input[type=hidden][name="settings[non_working_week_days][]"]) {
   grid-template-columns: var(--gb-t-label) repeat(7, max-content);
 }
-@media screen and (width < 1280px) {
+@media screen and (max-width: 1279.98px) {
   body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> input[type=hidden][name="settings[non_working_week_days][]"]) {
     grid-template-columns: var(--gb-t-label) repeat(4, max-content);
   }
@@ -1592,7 +1592,7 @@ body.controller-custom_fields.action-new #content form > .box > p > label > inpu
 body.controller-custom_fields.action-new #content form > .box > p:first-child { margin: 0 0 12px; padding: 0; font-weight: var(--gb-fw-bold); }
 
 /* --- 11.5 Edit forms with two columns (user / tracker / custom field): one save row under both columns --- */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body:has(#admin-menu) #content form:has(> .mobile-show) .splitcontentleft > .mobile-hide,
   body:has(#admin-menu) #content form:has(> .mobile-show) .splitcontentleft > input.mobile-hide { display: none; }
   body:has(#admin-menu) #content form > p.mobile-show {
@@ -1685,7 +1685,7 @@ body.controller-settings #content table#commit-keywords th:last-child { width: 4
 body.controller-settings #content fieldset.enabled_scm :is(th, td) { text-align: left; }
 
 /* ≤900px: the grids above fall back to stacked (label row on top) like the rest of Pattern T */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.block),
   body:has(#admin-menu) #content .splitcontent :is(.tabular, fieldset.box) p:has(> label.block) { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   body:has(#admin-menu) #content .splitcontent :is(.tabular, fieldset.box) p:has(> label.block) > label:first-child:not(.block) { grid-column: 1 / -1; grid-row: auto; margin-bottom: 4px; }
@@ -1856,7 +1856,7 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label:first-c
   height: 36px;
   vertical-align: middle;
 }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label:first-child:last-child)::before { display: none; }
 }
 
@@ -1867,7 +1867,7 @@ body:has(#admin-menu) #content fieldset.box:not(.tabular):not(:has(> p > label:f
   margin: 4px 0 0;
   padding-left: var(--gb-t-col);
 }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body:has(#admin-menu) #content fieldset.box:not(.tabular):not(:has(> p > label:first-child:not(.hidden-for-sighted))) > p:has(> em.info:only-child) { padding-left: 0; }
 }
 
@@ -2039,7 +2039,7 @@ body:has(#admin-menu) #content form p:has(> a[onclick^="checkAll"]) {
 
 /* --- R3.15 Phones: the user edit action bar fits one row (削除 no longer wraps alone);
        the workflow selector lines its selects up on a label column --- */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body.controller-users:has(#admin-menu) #content > .contextual {
     display: flex;
     flex-wrap: nowrap;
@@ -2074,7 +2074,7 @@ body:has(#admin-menu) #content table.list td.buttons:has(> a.icon-only:only-chil
    the lower-priority システム管理者 column is dropped (the システム管理者 filter still finds admins), dates use the 12px
    meta size, cells 5px, and the e-mail column takes all the remaining width (ellipsis only when even that is not
    enough). Measured on the table box, so a collapsed main nav (~911px) or a wide screen keeps all nine columns. */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-users.action-index:has(#sidebar #admin-menu) #content .autoscroll:has(> table.list.users) { container: gb-users / inline-size; }
   @container gb-users (max-width: 879px) {
     body.controller-users.action-index:has(#sidebar #admin-menu) #content table.list.users :is(th:not(:empty), td:not(.buttons)) { padding-left: 5px; padding-right: 5px; }
@@ -2101,7 +2101,7 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> input[type=ra
 }
 body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> input[type=radio]):not(:has(> label.block)) > input[type=radio] { margin: 0 6px 0 0; vertical-align: middle; }
 body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> input[type=radio]):not(:has(> label.block)) > label.inline { vertical-align: middle; }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> input[type=radio]):not(:has(> label.block))::before { display: none; }
 }
 
@@ -2125,7 +2125,7 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > em.info {
 
 /* --- R4.2 Matrices (workflow transitions / field permissions / permission report): one page scroll,
        no inner scroll box; the header rows stick under the top bar instead --- */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body:has(#admin-menu) #content .autoscroll:has(> :is(table.permissions, table.transitions, table.fields_permissions)),
   body.controller-roles.action-permissions:has(#admin-menu) #content .autoscroll:has(> table.permissions) {
     max-height: none;
@@ -2140,7 +2140,7 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > em.info {
   body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) tbody tr:last-child > td:first-child { border-bottom-left-radius: calc(var(--gb-radius) - 1px); }
   body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) tbody tr:last-child > td:last-child { border-bottom-right-radius: calc(var(--gb-radius) - 1px); }
 }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   /* phones: the matrix still scrolls sideways, but never vertically inside the page */
   body:has(#admin-menu) #content .autoscroll:has(> :is(table.permissions, table.transitions, table.fields_permissions)),
   body.controller-roles.action-permissions:has(#admin-menu) #content .autoscroll:has(> table.permissions) {
@@ -2172,7 +2172,7 @@ body.controller-roles:has(#admin-menu) #content #permissions fieldset:has(> labe
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 }
 body.controller-roles:has(#admin-menu) #content #permissions label.floating { white-space: nowrap; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body.controller-roles:has(#admin-menu) #content #permissions fieldset:has(> label.floating) { grid-template-columns: minmax(0, 1fr); }
   body.controller-roles:has(#admin-menu) #content #permissions label.floating { white-space: normal; }
 }
@@ -2202,7 +2202,7 @@ body.controller-users:is(.action-edit, .action-new, .action-update, .action-crea
   padding-left: 0;
 }
 body.controller-users:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentright fieldset.box:not(.tabular) select { width: 100%; max-width: 480px; }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body.controller-users:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentright fieldset.box:not(.tabular):not(:has(> p > label:first-child:not(.hidden-for-sighted))) > :is(p, div) { padding-left: 0; }
 }
 
@@ -2275,7 +2275,7 @@ body:has(#admin-menu) #content table.list.enumerations { table-layout: auto; }
 /* =====================================================================
    R4 — phones (≤ 600px)
    ===================================================================== */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* R4.12 page title + action bar: the actions stay one unit (95-responsive.js then moves the whole
      bar under the title when it does not fit beside it — no lone 「権限レポート」 under 「新しいロール」);
      a bar that is wider than the screen (user edit) starts at the left edge instead of being cut there */
@@ -2378,7 +2378,7 @@ body:has(#admin-menu) #content table.list.enumerations { table-layout: auto; }
     overflow-x: auto;
   }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* R4.19 phones: columns that are empty in every row are dropped; ✓ columns are narrower */
   body:has(#admin-menu) #content table.list .gb-col-empty,
   body.controller-projects.action-settings #content table.list .gb-col-empty { display: none; }
@@ -2391,7 +2391,7 @@ body:has(#admin-menu) #content table.list.enumerations { table-layout: auto; }
   body:has(#admin-menu) #content .sort-handle,
   body.controller-projects.action-settings #content .sort-handle { width: 32px; height: 32px; margin: 0; }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* R4.20 phones: names don't reserve the 160px desktop minimum; ✓ headers may wrap; the status
      workflow warning shows as its icon (full text in the title tooltip) so the row fits */
   body:has(#admin-menu) #content table.list td:is(.name, .description),
@@ -2407,12 +2407,12 @@ body:has(#admin-menu) #content table.list.enumerations { table-layout: auto; }
   body.controller-issue_statuses:has(#admin-menu) #content table.list td > span.icon-warning svg { margin: 0; }
   body.controller-issue_statuses:has(#admin-menu) #content table.list td:has(> span.icon-warning) { padding-left: 4px; padding-right: 4px; }
 }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   /* R4.21 single boolean rows (checkbox + label): the Pattern T clearfix pseudo was a flex item between
      the checkbox and its label and doubled the gap (16px instead of 8px) */
   body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label:first-child + input[type=hidden] + input[type=checkbox]):not(:has(> select, > textarea, > input[type=text]))::after { display: none; }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* R4.22 role edit: the two 「すべて…」 buttons share one row */
   body.controller-roles:has(#admin-menu) #content #permissions > p.gb-checkall { flex-wrap: nowrap; }
   body.controller-roles:has(#admin-menu) #content #permissions > p.gb-checkall > a { flex: 1 1 0; justify-content: center; min-width: 0; padding: 0 6px; white-space: nowrap; }
@@ -2421,7 +2421,7 @@ body:has(#admin-menu) #content table.list.enumerations { table-layout: auto; }
 body.controller-admin.action-plugins:has(#admin-menu) #content table.list.plugins td.version > span.icon { display: inline; padding-left: 0; }
 /* R4.24 /admin/info: core's <br> between the check list and the environment block added a second gap */
 body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { display: none; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* R4.25 project settings > フォーラム (div rows): the name hugs its text so the description gets the width */
   body.controller-projects.action-settings #content #tab-content-boards .table-list .table-list-cell.name,
   body.controller-projects.action-settings #content #tab-content-boards .table-list-header .table-list-cell.name { flex: 0 0 25%; }
@@ -2433,7 +2433,7 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
    ===================================================================== */
 /* R5.2 tracker edit: the left column gets the room (the right one only lists projects);
    標準フィールド checkboxes in two columns instead of one long list */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-trackers:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentleft { flex: 3 1 0; }
   body.controller-trackers:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentright { flex: 2 1 0; }
   body.controller-trackers:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontent :is(.tabular, fieldset.box) p:has(> label.block) {
@@ -2443,7 +2443,7 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
 }
 /* R5.3 /roles/permissions on phones: role headers never break per character; the permission column
    stays sticky and leaves room for at least two role columns (the matrix scrolls sideways) */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body.controller-roles.action-permissions:has(#admin-menu) #content table.permissions :is(thead th, tr.group td.role) {
     white-space: nowrap;
     min-width: 72px;
@@ -2458,7 +2458,7 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
   }
   body.controller-roles.action-permissions:has(#admin-menu) #content table.permissions tbody td:first-child { min-width: 0; }
 }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   /* wrapped permission names hang under their text (not under the row toggle) and break between phrases */
   body.controller-roles.action-permissions:has(#admin-menu) #content table.permissions tbody tr:not(.group) td:first-child {
     padding-left: 40px;
@@ -2471,7 +2471,7 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
 }
 /* R5.4 settings > リポジトリ 修正用キーワード on phones: each keyword row is a small card of labelled
    fields (column titles come from data-gb-label, set by 90-admin-settings.js); no squeezed selects */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body.controller-settings:has(#admin-menu) #content table#commit-keywords {
     display: block;
     width: 100%;
@@ -2551,7 +2551,7 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
 }
 /* R5.6 simple filter rows on phones (/groups, project settings > マイルストーン): label | control rows with
    one shared label width, then 適用 + クリア side by side with the same 8px gap on every page */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body:has(#admin-menu) #content > form > fieldset:has(> legend):not(:has(table)):not(.box),
   body.controller-projects.action-settings #content #tab-content-versions > form fieldset {
     display: flex;
@@ -2570,7 +2570,7 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
 }
 /* R5.7 action bars on phones follow one rule everywhere: right-aligned, one row, 8px apart,
    the primary button second from the right and the secondary link / 「…」 at the right edge */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body.controller-projects.action-settings #content .tab-content:has(> .contextual):has(> p > a.icon-add) > p:has(> a.icon-add) { margin: 0 0 12px auto; }
   body.controller-projects.action-settings #content .tab-content:has(> .contextual):has(> p > a.icon-add) > .contextual { margin: 0 0 12px 0; }
   /* マイルストーン: the long 「完了したマイルストーンを終了にする」 link becomes a 32px icon button (label kept for
@@ -2600,7 +2600,7 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
   body.controller-users.action-index:has(#admin-menu) #content > .contextual > a { padding-left: 10px; padding-right: 14px; }
 }
 /* R5.8 /admin/plugins (desktop): author and version hug their text, the name/description column takes the rest */
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   body.controller-admin.action-plugins:has(#admin-menu) #content table.list.plugins td:is(.author, .version) { width: 1%; white-space: nowrap; padding-left: 16px; }
   body.controller-admin.action-plugins:has(#admin-menu) #content table.list.plugins td.name { width: 100%; }
   body.controller-admin.action-plugins:has(#admin-menu) #content table.list.plugins thead th:not(:first-child) { white-space: nowrap; padding-left: 16px; }
@@ -2632,7 +2632,7 @@ body.controller-workflows:has(#admin-menu) #content fieldset.collapsible:not(.co
 /* R5.10 settings > リポジトリ (desktop): the SCM table, its note and the 修正用キーワード table share one
    720px measure (right edges line up; the note stays on one line) */
 body.controller-settings:has(#admin-menu) #content fieldset.enabled_scm > p:has(> em.info:only-child) > em.info { max-width: 720px; }
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   body.controller-settings:has(#admin-menu) #content table#commit-keywords { width: 100%; max-width: 720px; }
   body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr:not(.commit-keywords) em.info { white-space: nowrap; }
 }
@@ -2644,7 +2644,7 @@ body.controller-projects.action-settings #content table.list td:is(.tick, .gb-co
 /* R5.13 settings > プロジェクト / 課題トラッキング: the column chooser keeps the normal field gap under the
    「表示形式」 radios (it sat 8px under them, other fields are ~20px apart) */
 body:has(#admin-menu) #content fieldset.box > p:has(> input[type=radio]) + #list-definition { margin-top: 12px; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* phones use 32px options (16px text): 6 whole rows + padding/border, no option cut in half */
   body:has(#admin-menu) #content #list-definition .query-columns select { height: 202px; }
 }
@@ -2685,13 +2685,13 @@ body.controller-settings:has(#admin-menu) #content p > textarea:is(#settings_mai
   width: 100%;
   max-width: 480px;
 }
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-settings:has(#admin-menu) #content p:has(> textarea:is(#settings_mail_handler_body_delimiters, #settings_mail_handler_excluded_filenames)) {
     grid-template-columns: calc(var(--gb-t-col) - 12px) minmax(0, 1fr);
   }
 }
 /* API key + 「キーの生成」 together end on the 480px edge (no inline whitespace between them) */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-settings:has(#admin-menu) #content p:has(> input:is(#settings_sys_api_key, #settings_mail_handler_api_key)) > input:is(#settings_sys_api_key, #settings_mail_handler_api_key) {
     width: calc(100% - 96px);
     max-width: 384px;
@@ -2739,7 +2739,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.descripti
 body.controller-issue_statuses:has(#admin-menu) #content table.list:not(:has(td.description:not(.gb-col-empty))) > thead > tr > th:nth-child(4) { width: 100%; }
 
 /* R6.6 custom field edit: the left column gets the room, like tracker edit (3:2) */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-custom_fields:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentleft { flex: 3 1 0; }
   body.controller-custom_fields:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentright { flex: 2 1 0; }
 }
@@ -2781,7 +2781,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list:not(:has(td.
 #ajax-modal #principals_for_new_member #principals label > .avatar { font-size: 12px; line-height: 20px; }
 
 /* R6.8 リポジトリ 修正用キーワード on phones: one 12px rhythm, rows 2–3 span the whole card */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr.commit-keywords {
     row-gap: 12px;
     align-items: end;
@@ -2799,7 +2799,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list:not(:has(td.
 }
 
 /* R6.9 help text uses the control column's whole width (no lone word on a second line) */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p > em.info {
     max-width: none;
   }
@@ -2825,7 +2825,7 @@ body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) >
   font-size: 12px;
   line-height: 18px;
 }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) > p:has(> em.info:only-child) { padding-left: 0; }
 }
 /* the notice sits 8px under the select (core's section-note margin would push it 16px away) */
@@ -2850,7 +2850,7 @@ body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p
 body.controller-settings:has(#admin-menu) #content p > textarea:is(#settings_mail_handler_body_delimiters, #settings_mail_handler_excluded_filenames) { width: 100%; max-width: 100%; }
 body.controller-settings:has(#admin-menu) #content fieldset.box p:has(> select[id$="default_query"], > select[id*="query"]) > select { max-width: 100%; }
 body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) > p > em.info:only-child { max-width: none; }
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-settings:has(#admin-menu) #content p:has(> input:is(#settings_sys_api_key, #settings_mail_handler_api_key)) > input:is(#settings_sys_api_key, #settings_mail_handler_api_key) {
     width: calc(100% - 96px);
     max-width: none;
@@ -2871,7 +2871,7 @@ body.controller-settings:has(#admin-menu) #content table#commit-keywords {
   max-width: var(--gb-s-edge);
   box-sizing: border-box;
 }
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   body.controller-settings:has(#admin-menu) #content table#commit-keywords { max-width: var(--gb-s-edge); }
   body.controller-settings:has(#admin-menu) #content table#commit-keywords td :is(select, input[type=text]) { max-width: none; }
 }
@@ -2906,7 +2906,7 @@ body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p
 }
 body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p:is(:has(> label.inline > input[type=checkbox]), :has(> label.block > input[type=checkbox])):not(:has(> textarea)) > label:is(.inline, .block) > input { flex: none; margin: 0; }
 body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p:is(:has(> label.inline > input[type=checkbox]), :has(> label.block > input[type=checkbox])):not(:has(> textarea)):has(> input[type=hidden]:is([name="settings[default_projects_modules][]"], [name="settings[default_users_auto_watch_on][]"])) > label.block:not(:first-child) { grid-column: auto / span 2; }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   /* phones / tablets: the row label on its own line, then as many 96px+ tracks as fit (all items visible) */
   body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p:is(:has(> label.inline > input[type=checkbox]), :has(> label.block > input[type=checkbox])):not(:has(> textarea)) {
     grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
@@ -2925,7 +2925,7 @@ body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p
 
 /* R7.3 column chooser on phones / tablets: one column — 利用できる項目 (full width), the ↓↑ move buttons
    centred under it, then 選択された項目 with its four reorder buttons in a 32px column on the right */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body:has(#admin-menu) #content #list-definition > div:has(> .query-columns) {
     grid-template-columns: minmax(0, 1fr) 32px;
     column-gap: 8px;
@@ -2990,7 +2990,7 @@ body.controller-projects.action-settings #content #tab-content-versions > form f
 /* R7.8 /issue_statuses on phones: the workflow warning is readable text under the status name (JS mirrors it),
    the ⚠-only column is dropped */
 body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .gb-status-warn { display: none; }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .gb-status-warn {
     display: block;
     margin-top: 2px;
@@ -3018,7 +3018,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 /* R8.1 ≤900px (Pattern T → S fallback): every admin form stacks its controls at the full card width,
    like /settings — no 480px cap leaving the right of the card empty on user / role / tracker / custom field forms.
    Short fields (size 2–8, number) keep their compact width. */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   html body:has(#admin-menu) #content :is(.tabular, fieldset.box) p :is(input[type=text], input[type=email], input[type=password], input[type=url], input[type=date], input:not([type]), select:not([multiple]), textarea) {
     max-width: 100%;
   }
@@ -3031,7 +3031,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 
 /* R9.1 /enumerations ≤600px: every table keeps the same column set (デフォルト値 is shown even when no value
    is the default, as a quiet –) and both ✓ columns get fixed widths, so 有効 sits on one x across all tables */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-enumerations.action-index:has(#admin-menu) #content table.list.enumerations .gb-col-empty.gb-col-bool { display: table-cell; }
   html body.controller-enumerations.action-index:has(#admin-menu) #content table.list.enumerations > thead > tr > th.gb-col-bool { white-space: nowrap; }
   html body.controller-enumerations.action-index:has(#admin-menu) #content table.list.enumerations > thead > tr > th.gb-col-bool:nth-child(2),

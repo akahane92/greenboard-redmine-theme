@@ -929,7 +929,7 @@ div.flash.notice.gb-toast {
 div.flash.notice.gb-toast.gb-toast--raised { bottom: max(80px, var(--gb-toast-bottom, 0px)); }
 /* the footer scrolled into view: the toast floats above it (JS sets --gb-toast-bottom), never over its text */
 /* with the left project nav, centre the toast on the page area beside it (not on the whole window) */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body:has(#main-menu) div.flash.notice.gb-toast { left: calc(50% + var(--gb-nav-w, 0px) / 2); }
 }
 div.flash.notice.gb-toast.is-leaving { opacity: 0; transform: translate(-50%, 8px); transition: opacity var(--gb-dur-2) var(--gb-ease), transform var(--gb-dur-2) var(--gb-ease); }
@@ -1655,7 +1655,7 @@ div.modal p.buttons > a:not(.icon-only):hover { background: var(--gb-primary-sof
 
 /* save toast: bottom-left of the page area (a snackbar), never over the right-aligned export links
    (p.other-formats) or the title-row actions */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   html body div.flash.notice.gb-toast,
   html body:has(#main-menu) div.flash.notice.gb-toast {
     left: calc(var(--gb-nav-w, 0px) + 24px);
@@ -1755,7 +1755,7 @@ div.modal p.buttons > a:not(.icon-only):hover { background: var(--gb-primary-sof
   --gb-editor-min: 240px;
   --gb-editor-max: min(70vh, 720px);
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   :root { --gb-editor-max: 60vh; }
 }
 
@@ -2324,7 +2324,7 @@ body.textarea-monospace .jstBlock .jstEditor textarea.wiki-edit {
 #query_form_with_buttons > p.buttons > a:focus-visible { outline: none; box-shadow: var(--gb-focus); }
 
 /* ---------- 600–899px: filter rows wrap (label row, then operator / values) ---------- */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   #filters-table .filter {
     grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
     row-gap: 6px;
@@ -2341,7 +2341,7 @@ body.textarea-monospace .jstBlock .jstEditor textarea.wiki-edit {
 
 /* ---------- phones (< 600px): both fieldsets folded on load (js), 36px controls,
    each filter = label row + full-width controls, 「＋ フィルタを追加」 full width under the rows ---------- */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   #query_form_with_buttons > p.buttons { --gb-filter-btn-h: var(--gb-control-h); flex-wrap: nowrap; }
   #content #query_form_content input[type=text],
   #content #query_form_content input[type=date],
@@ -3286,7 +3286,7 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
 #quick-search { color: var(--gb-text-2); }
 
 /* the bar only exists inside projects; no duplicate site title elsewhere */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body:not(:has(#main-menu)) #header { display: none; }
   #header:not(:has(.current-project)) { padding: 0; }
   #header:not(:has(.current-project)) > h1 { display: none; }
@@ -3295,10 +3295,10 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
 
 /* fit the top bar on one row at narrower desktop widths (no horizontal scroll at 1024px) */
 .gb-user__name, .gb-user__chev { display: none; }
-@media screen and (width >= 1280px) {
+@media screen and (min-width: 1280px) {
   .gb-user__name, .gb-user__chev { display: inline-block; }
 }
-@media screen and (900px <= width < 1280px) {
+@media screen and (min-width: 900px) and (max-width: 1279.98px) {
   /* search and project jump give way just above the 900px boundary (the bar was ~90px too wide at 900) */
   html.gb-header-ready #quick-search input#q, html.gb-header-ready #quick-search input#q:focus { width: clamp(96px, calc(100vw - 820px), 180px); }
   html.gb-header-ready #project-jump.drdn, #project-jump.drdn .drdn-trigger { max-width: clamp(120px, calc(100vw - 790px), 160px); }
@@ -3312,7 +3312,7 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
    so the bar is only shown in full when the nav is collapsed to the rail. With the nav expanded, a
    subproject keeps a compact 12px breadcrumb (parent » current); a top-level project keeps the h1 for
    assistive tech only. */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   html:not(.gb-nav-collapsed) body:has(#main-menu) #header:has(.current-project):not(:has(.breadcrumbs)) { padding: 0; }
   html:not(.gb-nav-collapsed) body:has(#main-menu) #header:has(.current-project):not(:has(.breadcrumbs)) > h1 {
     position: absolute;
@@ -3339,7 +3339,7 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
 
 /* collapsed left nav: the rail already carries the project avatar at its top, so the title bar shows the
    name only (one avatar on screen, not two side by side) */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   html.gb-nav-collapsed body:has(#main-menu) #header > h1 > .gb-proj-avatar { display: none; }
 }
 
@@ -3350,7 +3350,7 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
    ========================================================================== */
 
 /* ---------- left project nav (desktop) ---------- */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   :root { --gb-nav-w: var(--gb-sidebar-w); }
   html.gb-nav-collapsed { --gb-nav-w: var(--gb-sidebar-rail); }
 
@@ -3605,7 +3605,7 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
 }
 
 /* ---------- right #sidebar card (desktop) ---------- */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   #main #sidebar {
     position: sticky;
     top: calc(var(--gb-topbar-h) + 16px);
@@ -3947,10 +3947,10 @@ table.list.issues > thead > tr > th:is(.assigned_to, .author, .last_updated_by),
 /* inline-flex: the chip sizes the column to the name instead of filling a fixed 150px cell */
 table.list.issues td:is(.assigned_to, .author, .last_updated_by) .gb-user-chip { display: inline-flex; align-items: center; max-width: 200px; min-width: 0; }
 /* desktop: full names (題名 absorbs the rest); ellipsis only when the window gets narrow */
-@media screen and (width >= 1280px) {
+@media screen and (min-width: 1280px) {
   table.list.issues td.assigned_to { max-width: none; overflow: visible; }
 }
-@media screen and (width < 1280px) {
+@media screen and (max-width: 1279.98px) {
   table.list.issues td:is(.assigned_to, .author, .last_updated_by) .gb-user-chip { max-width: 106px; }
 }
 table.list.issues td:is(.assigned_to, .author, .last_updated_by) .gb-user-chip > a { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -4294,7 +4294,7 @@ body.controller-reports .gb-report-scroll > table.list > tbody > tr:hover > td:f
 body.controller-reports #content .issue-report-graph { position: relative; width: 100%; max-width: none; height: 320px; margin: 24px 0 0; }
 body.controller-reports #content .issue-report-graph canvas { max-width: 100%; }
 body.controller-reports #content .gb-report-br { display: none; }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body.controller-reports .splitcontent { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -4304,7 +4304,7 @@ body.controller-issues #context-menu > ul > li > a:not(:has(> .icon-svg)),
 body.controller-issues #context-menu > ul > li > a.submenu { padding-left: 34px; }
 
 /* list footer: 「(1-17/17)」 + pages on the left, export links on the right — one row, not two */
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   body.controller-issues.action-index #content > span.pagination {
     float: left;
     min-height: 28px;
@@ -4319,7 +4319,7 @@ body.controller-issues #context-menu > ul > li > a.submenu { padding-left: 34px;
    At 1273px the default columns + a project column leave 題名 ~256px; the key prefix (WEBSITE-11) and this
    line already name the project, so the separate column is hidden on desktop and 題名 gets >= 320px. */
 table.list.issues .gb-subj-proj { display: none; }
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   table.list.issues:has(> thead th.project) > thead > tr > th.project,
   table.list.issues:has(> thead th.project) > tbody > tr > td.project { display: none; }
   table.list.issues:has(> thead th.project) td.subject { min-width: 320px; }
@@ -4339,7 +4339,7 @@ table.list.issues .gb-subj-proj { display: none; }
   }
 }
 /* phones (cards from 95-responsive.css): project chip at the start of the meta line, before the assignee */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.project:not(:empty) {
     display: block;
     order: 6;
@@ -4389,7 +4389,7 @@ body.controller-reports #content .gb-sr-only {
 }
 /* phones: shorter charts; the detailed table's number columns are narrower so 未対応・処理中・処理済み fit beside the
    pinned name column (the rest scrolls); summary cards never scroll — their tables fit the card */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body.controller-reports #content .issue-report-graph { height: 300px; }
   body.controller-reports .gb-report-scroll > table.list > thead > tr > th:not(:first-child),
   body.controller-reports .gb-report-scroll > table.list > :is(tbody, tfoot) > tr > td:not(:first-child) { min-width: 56px; padding-left: 8px; padding-right: 8px; }
@@ -4406,7 +4406,7 @@ body.controller-reports #content .gb-sr-only {
 
 /* issue list (desktop/tablet table): one rhythm between columns — every cell 8px left/right, so the text of
    neighbouring columns is always >= 16px apart (キー→種別 was 8px, 担当者→更新日 12px); 題名 gives up ~30px */
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   body.controller-issues.action-index table.list.issues > thead > tr > th:is(.id, .tracker, .status, .priority, .subject, .assigned_to, .author, .last_updated_by, .project, .category, .fixed_version, .updated_on, .created_on, .closed_on, .start_date, .due_date, .done_ratio, .estimated_hours, .spent_hours, .total_spent_hours, .total_estimated_hours, .estimated_remaining_hours),
   body.controller-issues.action-index table.list.issues > tbody > tr > td:is(.id, .tracker, .status, .priority, .subject, .assigned_to, .author, .last_updated_by, .project, .category, .fixed_version, .updated_on, .created_on, .closed_on, .start_date, .due_date, .done_ratio, .estimated_hours, .spent_hours, .total_spent_hours, .total_estimated_hours, .estimated_remaining_hours) { padding-left: 8px; padding-right: 8px; }
   body.controller-issues.action-index table.list.issues > tbody > tr > td:is(.assigned_to, .author, .last_updated_by):empty { padding-left: 8px; padding-right: 8px; }
@@ -5285,7 +5285,7 @@ body.controller-issues.action-show div#sticky-issue-header .issue-heading { disp
 body.controller-issues.action-show div#sticky-issue-header .subject { font-weight: var(--gb-fw-bold); color: var(--gb-text); }
 
 /* phones: the strip spans the whole width right under the top bar, opaque, one line */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-issues.action-show div#sticky-issue-header {
     left: 0;
     right: 0;
@@ -5307,7 +5307,7 @@ body.controller-issues.action-show #history div[id^="change-"],
 body.controller-issues.action-show #update { scroll-margin-top: calc(var(--gb-topbar-h) + 44px + 12px); }
 
 /* the right sidebar card sticks below the sticky issue header instead of under it */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   /* at rest the card lines up with the content card; it glides down only while the sticky strip is shown */
   body.controller-issues.action-show #main #sidebar { transition: top var(--gb-dur-2) var(--gb-ease); }
   body.controller-issues.action-show:has(#sticky-issue-header.is-visible) #main #sidebar {
@@ -5405,7 +5405,7 @@ body.controller-issues.action-show .gb-when { white-space: nowrap; }
 }
 
 /* phones */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* author line: avatar | name / 「さんが…追加・…更新」 on the next line (never cut mid-phrase) */
   body.controller-issues.action-show div.issue > p.author {
     display: grid;
@@ -5460,7 +5460,7 @@ body.controller-issues.action-show #relations td.subject .gb-rel-type { height: 
 }
 
 /* ---------- title on phones: no single orphan character on the last line ---------- */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body.controller-issues.action-show div.issue div.subject h3 {
     font-size: 20px;
     line-height: 1.4;
@@ -5473,7 +5473,7 @@ body.controller-issues.action-show div.issue .estimated-hours .gb-est-total { co
 /* ---------- files: meta line under the file name, same 16px bottom as the other sections ---------- */
 body.controller-issues.action-show div.issue .gb-sec--files { padding-bottom: 16px; }
 body.controller-issues.action-show div.issue .gb-sec--files .attachments > table tr:last-child td { padding-bottom: 0; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body.controller-issues.action-show div.issue .gb-sec--files .attachments table tr:last-child { padding-bottom: 0; }
   body.controller-issues.action-show div.issue .gb-sec--files .attachments table td:has(> span.author) { padding-left: 22px; }
   /* stacked rows: the desktop 36px cell height would leave a blank band under the meta line */
@@ -5507,7 +5507,7 @@ body.controller-issues.action-show #history .journal .journal-meta > a.icon-only
 }
 
 /* ---------- phones: prev / next sits on the author line, left of the like button (moved there by JS) ---------- */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-issues.action-show #content > div.issue > .next-prev-links.gb-np--inline {
     float: right;
     display: flex;
@@ -6823,8 +6823,8 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
 /* ==========================================================================
    10. Narrow widths
    ========================================================================== */
-/* compact panel, single column (.gb-stack — 55-issue-form.js sets it when the viewport is ≤ 1000px
-   OR the panel itself is narrower than 680px, e.g. 1001–1200px with both sidebars open, where two
+/* compact panel, single column (.gb-stack — 55-issue-form.js sets it below the desktop tier (< 900px)
+   OR when the panel itself is narrower than 680px, e.g. 900–1200px with both sidebars open, where two
    columns left the editor ~110px wide): no inner scroll trap, the panel just flows */
 #update.gb-compact.gb-stack { position: static; max-height: none; overflow: visible; }
 #update.gb-compact.gb-stack #issue-form .box {
@@ -6840,7 +6840,7 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
 #update.gb-compact.gb-stack #attributes .splitcontentleft,
 #update.gb-compact.gb-stack #attributes .splitcontentright { display: contents; }
 #update.gb-compact.gb-stack #attributes .splitcontent p { margin: 0; }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   #issue-form #attributes .splitcontent,
   #bulk_edit_form .attributes .splitcontent { grid-template-columns: minmax(0, 1fr); }
   #issue-form #attributes { padding: 16px 16px 4px; }
@@ -6851,7 +6851,7 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
   #issue-form .gb-kbd-hint,
   #bulk_edit_form .gb-kbd-hint { display: none; }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   #issue-form #all_attributes > p:has(> #issue_project_id),
   #issue-form #all_attributes > p:has(> #issue_tracker_id) { flex: 1 1 100%; }
   #issue-form #all_attributes > #issue_is_private_wrap { margin-left: 0; padding-left: 0; }
@@ -6963,14 +6963,14 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 16px;
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* phones — 2 tracks: regular fields full width, dates / hours / % side by side */
   #issue-form#issue-form #attributes .splitcontent,
   #bulk_edit_form#bulk_edit_form .attributes .splitcontent { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
   /* bulk 予定工数 has no 進捗率 partner: full width instead of a lone half */
   #bulk_edit_form#bulk_edit_form .attributes .splitcontent p:has(> #issue_estimated_hours):not(:has(~ p > #issue_done_ratio)) { grid-column: 1 / -1; }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* トラッカー and プライベート share the first row (no lone checkbox row) */
   #issue-form #all_attributes > p:has(> #issue_tracker_id) { flex: 1 1 0; }
   #issue-form #all_attributes > #issue_is_private_wrap {
@@ -7035,7 +7035,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   #issue-form .gb-drop .gb-drop__text { display: none; }
 }
 
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* compact panel footer divider spans the content width, as on desktop */
   #content #update.gb-compact #issue-form .gb-form-actions { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
   /* watcher search modal: one column, full names */
@@ -7045,7 +7045,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   /* sub-dialog dates are as wide as every other field */
   .ui-dialog #ajax-modal#ajax-modal input[type=date] { width: 100%; }
 }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   /* bulk attribute card: same inner padding as the issue form's card on narrow screens */
   #bulk_edit_form .box > fieldset.attributes .splitcontent { padding: 16px 16px 4px; }
 }
@@ -7075,7 +7075,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   line-height: 16px;
   vertical-align: bottom;
 }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   #issue-form fieldset#log_time > p:has(#time_entry_comments) { margin-top: 16px; } /* same row gap as the attribute grid */
 }
 
@@ -7117,7 +7117,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 .controller-issues_panel #content table.issues-panel.gb-board--many { --gb-board-col-min: 260px; }
 /* phones: one column at a time, snapping (DESIGN.md §4). From 600px up the 260px minimum stays,
    so the board shows as many columns as the scroller can fit and scrolls sideways for the rest. */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-issues_panel #content,
   .controller-issues_panel #content table.issues-panel.gb-board--many { --gb-board-col-min: 84vw; }
   .controller-issues_panel #content form[data-cm-url] > .autoscroll {
@@ -7147,7 +7147,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 }
 /* phones: no inner vertical scroll (it nested a short scroller inside the page and cut cards under the sticky
    lane titles); the page scrolls, the board only scrolls sideways column by column */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-issues_panel #content form[data-cm-url] > .autoscroll {
     max-height: none;
     min-height: 0;
@@ -7795,7 +7795,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 }
 /* from 600px: a centred 720px dialog with 16px room on each side (JS sizes and centres it). Below 600px it is
    the shared full-screen sheet of 95-responsive.css (left 0, 100vw, square corners), so no cap here. */
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   .controller-issues_panel .ui-dialog.gb-card-modal,
   .controller-issues_panel .ui-dialog:has(#new-issue-card-modal) {
     max-width: calc(100vw - 32px);
@@ -7987,13 +7987,13 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 .controller-issues_panel #new-issue-card-modal form > p.buttons > a:hover { background: var(--gb-primary-soft); }
 .controller-issues_panel #new-issue-card-modal form > p.buttons > input[type=submit] { min-width: 96px; }
 
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft { grid-template-columns: minmax(0, 1fr); }
 }
 /* phones: the dialog is the full-screen sheet of 95-responsive.css. The sheet body scrolls (the rule above
    sets overflow: visible for the centred dialog) and the form fills it, so [キャンセル] [作成] sit on the sheet's
    bottom edge however short the form is, and stay pinned there while a long form scrolls under them. */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-issues_panel .ui-dialog.ui-widget > #new-issue-card-modal.ui-dialog-content {
     display: flex;
     flex-direction: column;
@@ -8051,7 +8051,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 }
 .controller-issues_panel #content form.gb-board-frame--more-left::before,
 .controller-issues_panel #content form.gb-board-frame--more-right::after { opacity: 1; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-issues_panel #content form.gb-board-frame::before,
   .controller-issues_panel #content form.gb-board-frame::after { content: none; }
 }
@@ -8100,7 +8100,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
    column reaches the bottom of the board, as tall as the longest one: no white area under a short column.
    Grouped: the lanes stack their statuses (see the end of this file); there the cell is transparent and the
    card list carries the column look, so each status box is only as tall as its own cards. */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-issues_panel #content table.gb-board--grouped tr[class^="issue-card-receivers"] td.issue-card-receiver {
     height: auto;
     padding: 0 !important;
@@ -8130,7 +8130,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
 /* ---------- phones: pinned copy of the column headers (60-board.js) ----------
    Shown only once the real header row has gone under the top bar; slides sideways with the board. */
 .controller-issues_panel #content .gb-board-heads { display: none; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-issues_panel #content .gb-board-heads {
     display: block;
     position: sticky;
@@ -8206,7 +8206,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
    lane title, then 「未対応 2」 heading + its cards, 「処理中 1」 + cards … Statuses without cards in that lane
    are left out, except the one holding the plugin's 「新しい課題」 button (the lane's assignee filled in).
    The header row and its pinned copy are not shown: every cell carries its own heading. */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-issues_panel #content form[data-cm-url]:has(table.gb-board--grouped) > .autoscroll {
     width: 100%;
     margin: 0;
@@ -8680,7 +8680,7 @@ div.wiki th, div.wiki td {
 div.wiki td { min-width: 8em; }
 div.wiki td:empty { min-width: 3em; }
 /* phones: off-screen columns of wide tables (4+ columns) wrap less, so rows stay even */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   div.wiki table:has(tr > :nth-child(4)) :is(th, td) { min-width: 10em; max-width: 20em; }
   div.wiki table:has(tr > :nth-child(4)) td:empty { min-width: 3em; }
 }
@@ -9268,7 +9268,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
   pointer-events: none;
 }
 .gb-wiki-preview-status.is-busy { opacity: 1; }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   .gb-wiki-split-item { display: none !important; }
   .jstBlock.gb-wiki-split .jstEditor { display: block; }
   .jstBlock.gb-wiki-split .jstEditor > .wiki-preview { display: none !important; }
@@ -9773,7 +9773,7 @@ pre.text-diff,
 /* =====================================================================
    Narrow screens (component-level only; page layout lives in 95-responsive)
    ===================================================================== */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   .controller-wiki form#wiki_form > .box.tabular { display: block; }
   .controller-wiki form#wiki_form > p:has(> input[type=submit]) { margin: 8px -16px -16px; padding: 12px 16px; }
   .gb-wiki-kbd-hint { display: none; }
@@ -9949,7 +9949,7 @@ table.list.wiki-page-versions td.buttons a { vertical-align: middle; }
 .controller-wiki.action-diff #content > h2 + p,
 .controller-wiki.action-diff .gb-wiki-diff-legend { max-width: var(--gb-prose-max); }
 
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* wiki page footer: meta and 履歴 left-aligned on their own rows instead of an orphan right-aligned link */
   .controller-wiki p.wiki-update-info:has(> a.gb-wiki-history-link) {
     display: grid;
@@ -10119,7 +10119,7 @@ html body .contextual .drdn-items > .gb-wiki-menu-sep {
 .controller-wiki form#wiki_form > div.tabular { max-width: none; }
 
 /* touch / phones: no drag & drop copy — just the file button with the size limit centred under it */
-@media screen and (width < 600px), (hover: none) {
+@media screen and (max-width: 599.98px), (hover: none) {
   .controller-wiki :is(#wiki_form, #wiki_add_attachment) span.add_attachment.gb-drop {
     flex-direction: column;
     flex-wrap: nowrap;
@@ -10135,7 +10135,7 @@ html body .contextual .drdn-items > .gb-wiki-menu-sep {
 }
 
 /* drawer (≤ 899px): the page tree keeps its hierarchy and the current page uses the drawer's selected row */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section ul.gb-wiki-tree ul {
     margin: 0;
     padding: 0;
@@ -10180,7 +10180,7 @@ html body .contextual .drdn-items > .gb-wiki-menu-sep {
 /* indexes: the short 「新規ページ」 label is for phones only */
 .controller-wiki #content > .contextual .gb-wiki-label-short { display: none; }
 /* phones: title and actions on one row (like the desktop header), no right-aligned orphan action row */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-wiki:is(.action-index, .action-date_index) #content {
     flex-flow: row wrap;
     align-items: center;
@@ -10208,7 +10208,7 @@ html body .contextual .drdn-items > .gb-wiki-menu-sep {
 }
 
 /* phones (#content padding 16px 12px): the sticky 保存 bar spans exactly the card's inner width */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-wiki form#wiki_form > p:has(> input[type=submit]) { margin: 8px -12px -16px; padding: 12px; }
 }
 
@@ -10227,7 +10227,7 @@ html body.controller-wiki table.annotate tr.bloc-1 + tr.bloc-0 > th.line-num { b
 
 /* 「サイドバーを編集」: right edge on the card's right line (count pills / 追加), and the Wiki heading row
    moves just below the collapse toggle so the two buttons never overlap */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-wiki #sidebar:has(#sidebar-switch-panel) #sidebar-wrapper > .contextual:has(> a.icon-edit[href$="/sidebar/edit"]) { padding-right: 0; }
   body.controller-wiki #sidebar:has(#sidebar-switch-panel) #sidebar-wrapper > .contextual:has(> a.icon-edit[href$="/sidebar/edit"]) + h3 { margin-top: 30px; }
 }
@@ -10414,7 +10414,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 #content .gbd-title-row > .contextual > a.icon-edit:hover { background: var(--gbd-green-hover); color: #fff; }
 #content .gbd-title-row > .contextual > a.icon-edit:focus-visible { outline: none; box-shadow: var(--gbd-focus); }
 #content .gbd-title-row > .contextual > a.icon-edit .icon-svg { width: 16px; height: 16px; stroke: #fff; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   #content .gbd-title-row > h2 { font-size: 20px; }
   #content .gbd-title-row > .contextual { gap: 0; margin-right: -6px; }
   #content .gbd-title-row > .contextual > a:not(.icon-edit) { padding: 0 6px; }
@@ -10422,7 +10422,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 }
 /* very narrow (topic, news, document detail alike): only 編集 keeps its label; every other action
    (ウォッチ / ウォッチをやめる / 引用 / 削除) is a 32px icon button — label stays for screen readers + tooltip */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   #content .gbd-title-row:not(.gbd-title-row--list) > .contextual > a:not(.icon-edit) { width: 32px; height: 32px; padding: 0; justify-content: center; }
   #content .gbd-title-row:not(.gbd-title-row--list) > .contextual > a:not(.icon-edit) > .icon-label {
     position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
@@ -10448,7 +10448,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 #content .gbd-title-row--list > .contextual > a.icon-add:hover { background: var(--gbd-green-hover); color: #fff; }
 #content .gbd-title-row--list > .contextual > a.icon-add:focus-visible { outline: none; box-shadow: var(--gbd-focus); }
 #content .gbd-title-row--list > .contextual > a.icon-add .icon-svg { stroke: #fff; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* next to the create button, secondary actions (ウォッチ / 設定) become 32px icon buttons */
   #content .gbd-title-row--list > .contextual:has(> a.icon-add) > a:not(.icon-add) { width: 32px; height: 32px; padding: 0; justify-content: center; }
   #content .gbd-title-row--list > .contextual:has(> a.icon-add) > a:not(.icon-add) > .icon-label {
@@ -11022,7 +11022,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 .gbd-last-line .gbd-last-name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .gbd-last-line .gbd-last-sep { color: var(--gbd-muted); }
 .gbd-last-line .gbd-last-time { flex: none; }
-@media screen and (width < 1280px) {
+@media screen and (max-width: 1279.98px) {
   .controller-boards.action-show table.list.messages :is(td.last_message, thead th:nth-child(5)) { display: none; }
   /* …and let the date / headers wrap instead of pushing the action buttons out of the card */
   .controller-files.action-index table.list.files td.filename { min-width: 120px; }
@@ -11092,7 +11092,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 .gbd-tl-item .journal-meta .reaction-button-wrapper a.reaction-button { border-color: transparent; }
 
 /* ================= narrow widths ================= */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   .controller-documents.action-index .document-item {
     grid-template-columns: 32px minmax(0, 1fr);
     grid-template-areas: "icon title" "icon desc" "icon date";
@@ -11104,7 +11104,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
   .gbd-tl-item .journal-content.wiki,
   .controller-messages.action-show #replies .gbd-post--reply .journal-content.wiki { margin-left: 0; }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* reply / comment headers (forum replies + news comments, one rule): a single non-wrapping row —
      author block shrinks (its "さんが…前に追加" text wraps inside it), the action icons stay on the author row */
   .gbd-tl-item h4.journal-header { flex-wrap: nowrap; gap: 8px; }
@@ -11279,7 +11279,7 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-green-stro
 #sidebar #sidebar-wrapper > #watchers.gbd-watchers:first-child { padding-right: 0; }
 #sidebar #sidebar-wrapper > #watchers.gbd-watchers:first-child > h3 { min-height: 28px; margin-top: -6px; padding-right: 92px; }
 #sidebar #sidebar-wrapper > #watchers.gbd-watchers:first-child > .contextual { top: 0; right: 26px; display: flex; align-items: center; height: 28px; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* in-page panels (reply / comment / news edit / add): 16px inner padding on phones */
   #content > .gbd-add-panel,
   .controller-news.action-show #content > #edit-news,
@@ -12059,16 +12059,16 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 .gb-members__chip:hover { border-color: var(--gb-primary-border); background: var(--gb-primary-softer); color: var(--gb-primary-strong); }
 .gb-members__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   .controller-projects.action-show #content .splitcontent { grid-template-columns: minmax(0, 1fr); }
   #my-page.splitcontent { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "left" "right"; }
 }
 /* desktop tier: the dashboard is two columns only while its card is wide enough for two ~350px blocks. Just above
    900px (left nav open) it is ~640px and the issue blocks squeezed subjects to two characters a line, so the
    switch follows the content width (a container query) rather than the viewport */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-my.action-page #content { container: gb-mypage / inline-size; }
-  @container gb-mypage (width < 720px) {
+  @container gb-mypage (max-width: 719.98px) {
     #my-page.splitcontent { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "left" "right"; }
   }
 }
@@ -12113,7 +12113,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   #my-page .mypage-box table.list td.subject .gb-subj__status { display: inline-flex; }
 }
 @supports not (container-type: inline-size) {
-  @media screen and (width < 1280px) {
+  @media screen and (max-width: 1279.98px) {
     #my-page .mypage-box table.list th.project,
     #my-page .mypage-box table.list td.project { display: none; }
     #my-page .mypage-box table.list:not(.gb-one-project) td.subject > .gb-subj__meta { display: flex; }
@@ -12222,14 +12222,14 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 }
 .gb-box-foot > a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: var(--gb-radius-sm); color: var(--gb-primary-strong); text-decoration: none; }
 .gb-box-foot > a:hover { background: var(--gb-primary-soft); text-decoration: none; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   #my-page .mypage-box > .gb-box-foot { display: block; }
 }
 
 /* project home, stacked (one column): 状態 and マイルストーン come before the timeline, so the summary is on
    the first screens; the timeline keeps 8 updates (70-dashboard-project-home.js marks the rest) and ends
    with 「すべて見る」. Two columns: the timeline ends level with the summary column (--fit). */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   html body.controller-projects.action-show #content .splitcontent { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
   .controller-projects.action-show #content .splitcontent > :is(.splitcontentleft, .splitcontentright) { display: contents; }
   .controller-projects.action-show .splitcontentleft > .wiki { order: -20; }
@@ -12242,7 +12242,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 }
 .controller-projects.action-show .gb-activity :is(.gb-timeline__item--fit, .gb-timeline__list--fit, .gb-timeline__day--fit) { display: none; }
 .controller-projects.action-show .gb-activity .gb-timeline__item:has(+ .gb-timeline__item--fit) { border-bottom: 0; }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   .controller-projects.action-show .gb-activity :is(.gb-timeline__item--extra, .gb-timeline__list--extra, .gb-timeline__day--extra) { display: none; }
   .controller-projects.action-show .gb-activity > .gb-box-foot { display: block; }
   /* the last shown update ends the list: no separator above the footer's own rule */
@@ -12259,7 +12259,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
    ========================================================================== */
 /* dashboard issue tables: fixed column widths, so stacked blocks (担当している課題 / ウォッチしている課題 …)
    put #, ステータス and the badges of 題名 on the same vertical lines whatever their content */
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   #my-page .mypage-box table.list.issues { table-layout: fixed; }
   #my-page .mypage-box table.list.issues :is(th, td) { box-sizing: border-box; }
   #my-page .mypage-box table.list.issues :is(th, td).id { width: 84px; }
@@ -13304,7 +13304,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 .controller-timelog .box.tabular > p > label { white-space: nowrap; }
 .controller-timelog form.new_time_entry > input[type="submit"],
 .controller-timelog form.edit_time_entry > input[type="submit"] { margin-right: 8px; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog form.new_time_entry > .box.tabular,
   .controller-timelog form.edit_time_entry > .box.tabular { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; }
   .controller-timelog .box.tabular #time_entry_spent_on,
@@ -13313,7 +13313,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   .controller-timelog .box.tabular #time_entry_activity_id,
   .controller-timelog .box.tabular #time_entry_project_id { max-width: 100%; }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog form.new_time_entry > .box.tabular,
   .controller-timelog form.edit_time_entry > .box.tabular { grid-template-columns: minmax(0, 1fr); }
   .controller-timelog .box.tabular > p:has(> #time_entry_spent_on),
@@ -13452,13 +13452,13 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 .controller-calendars #content ul.cal .gb-cal-more:hover { background: var(--gb-primary-soft); }
 .controller-calendars #content ul.cal .gb-cal-more:focus-visible { outline: none; box-shadow: var(--gb-focus); }
 /* tablet widths: keep each day >= ~96px wide and scroll sideways instead of squeezing */
-@media screen and (900px <= width < 1280px) {
+@media screen and (min-width: 900px) and (max-width: 1279.98px) {
   .controller-calendars .gb-cal-scroll { overflow-x: auto; padding-bottom: 4px; }
   .controller-calendars .gb-cal-scroll > ul.cal { min-width: 720px; }
 }
 /* phones (core stacks the days as a list below 900px): an agenda — one row per day, 「11/22（日）」 label
    on the left, full-width chips on the right; days without issues collapse to a slim 32px row */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   .controller-calendars .gb-cal-scroll > ul.cal { min-width: 0; }
   .controller-calendars #content ul.cal { display: block; overflow: hidden; border-top: 0; background: var(--gb-surface); }
   .controller-calendars #content ul.cal > li.calhead,
@@ -13684,7 +13684,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 
 /* gantt: label of an issue without a bar (no dates) reads as secondary */
 .controller-gantts #content .task.label.gb-task-label--nobar { color: var(--gb-muted); }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog #time-report.gb-report--c2 th:nth-child(2),
   .controller-timelog #time-report.gb-report--c2 td:nth-child(2) { position: static; width: 160px; min-width: 160px; max-width: 160px; box-shadow: none; }
   .controller-timelog #time-report.gb-report--c2 th:first-child,
@@ -13733,7 +13733,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 @container gb-version (max-width: 480px) {
   .controller-versions.action-show #roadmap table.related-issues td.subject > .gb-tracker { display: inline-block; }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* two ids: beats 95-responsive's one-line ellipsis for related-issue subjects */
   body.controller-versions #content #roadmap table.list.related-issues td.subject {
     white-space: normal;
@@ -13799,7 +13799,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-calendars #content ul.cal div.version > a { display: block; }
 /* phones (agenda): a month of empty rows before the first issue was a wall of grey dates —
    only days with issues (and today) are listed */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   .controller-calendars #content ul.cal > li.calbody.gb-cal-empty:not(.today) { display: none; }
 }
 
@@ -13931,7 +13931,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-timelog.action-report #query_form > p:has(#columns) > a.icon-reload { margin: 0; flex: none; }
 /* phones: no pinned 合計 column (it covered the month columns); the table scrolls as a whole and only
    the first (user) column stays pinned */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog #time-report th.total,
   .controller-timelog #time-report td:last-child,
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report th.total,
@@ -13948,7 +13948,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 /* roadmap / version related issues on phones: row 1 = avatar, tracker, key … status, …;
    row 2 = the subject (up to 2 lines) — the same two-tier row as the dashboard.
    Three ids: this replaces the generic phone layout of 95-responsive for these rows. */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-versions #wrapper #main #content table.list.related-issues tr {
     grid-template-columns: 24px auto auto minmax(0, 1fr) auto 28px;
     column-gap: 8px;
@@ -14068,7 +14068,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 /* time report: issue cell = [バグ] DEMO-1 件名 (75-project-pages.js), like the list tab */
 /* one badge width (= 「サポート」) so the keys start on one line in every row */
 .controller-timelog #time-report .gb-report-issue > .gb-tracker { min-width: 64px; margin-right: 2px; vertical-align: 1px; }
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   .controller-timelog #time-report.gb-report--c2 th:nth-child(2),
   .controller-timelog #time-report.gb-report--c2 td:nth-child(2) { width: 300px; min-width: 300px; max-width: 300px; }
 }
@@ -14089,11 +14089,11 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px rgba(15, 23, 42, .22);
 }
 /* phones: the pinned user column is wide enough for a full name (「プレビュー 確認用」 was cut) */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog #content #time-report.gb-report--c2 th:first-child,
   .controller-timelog #content #time-report.gb-report--c2 td:first-child { width: 136px; min-width: 136px; max-width: 136px; padding-left: 8px; padding-right: 8px; }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog #time-report th.total,
   .controller-timelog #time-report td:last-child,
   .controller-timelog #time-report thead th.total,
@@ -14105,13 +14105,13 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 }
 /* phones: toolbar = two full rows, 「詳細 [日]」 and 「追加 [項目を追加] クリア」 (no lone クリア row); the
    selects fill the row and start on one edge (both labels are two characters) */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog.action-report #query_form > p:has(#columns) > .gb-report-pair { flex: 1 1 0; min-width: 0; }
   .controller-timelog.action-report #query_form > p:has(#columns) > .gb-report-pair:first-child { flex-basis: 100%; }
   .controller-timelog.action-report #query_form > p:has(#columns) > .gb-report-pair > select { flex: 1 1 auto; min-width: 0; }
 }
 /* phones: issue cell = DEMO-1 件名 in up to 2 lines; the tracker badge gives way (it stays in the title) */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog #content #time-report.gb-report--c2 th:nth-child(2),
   .controller-timelog #content #time-report.gb-report--c2 td:nth-child(2) { width: 160px; min-width: 160px; max-width: 160px; padding-left: 8px; padding-right: 8px; }
   .controller-timelog #time-report td.name:has(> .gb-report-issue) { white-space: normal; }
@@ -14123,7 +14123,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-versions table.related-issues td.subject > .gb-tracker { box-sizing: border-box; min-width: 64px; justify-content: center; }
 /* phones: roadmap cards use the same 12px inner gutter as every other card, so their text starts on
    the page heading's left edge (21px) */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-versions.action-index #roadmap article.version-article { padding: 16px 12px; }
   .controller-versions.action-index #roadmap article.version-article > .contextual { top: 12px; right: 8px; }
 }
@@ -14157,7 +14157,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 /* time report, two criteria: on phones the first column (ユーザー) folds into the second as a group
    heading row (75-project-pages.js); 課題 is pinned on the left, 合計 on the right */
 .controller-timelog #time-report .gb-report-grp { display: none; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog .gb-report-scroll:has(> #time-report.gb-report--grp) {
     scroll-snap-type: x proximity;
     scroll-padding-left: 128px;
@@ -14226,7 +14226,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 
 /* gantt on phones: the subject column (160px, 75-project-pages.js) shows avatar + key only — the subject
    is in the row / link title — so the chart gets the rest of the width */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* core's responsive.css forces 60% with !important; one step above it */
   html body.controller-gantts #content table.gantt-table td.gantt_subjects_column { width: 160px !important; min-width: 160px; }
   .controller-gantts #content .gantt_subjects .issue-subject > span { font-size: 0; }
@@ -14891,7 +14891,7 @@ body.controller-users.action-show table.list.projects td:last-child,
 body.controller-users.action-show table.list.projects th,
 body.controller-users.action-show table.list.issue-report td.name,
 body.controller-users.action-show table.list.issue-report th { white-space: nowrap; }
-@media screen and (width < 1280px) {
+@media screen and (max-width: 1279.98px) {
   body.controller-users.action-show #content > .splitcontent { flex-direction: column; gap: 24px; }
   body.controller-users.action-show #content > .splitcontent > .splitcontentleft,
   body.controller-users.action-show #content > .splitcontent > .splitcontentright { flex: none; width: 100%; box-sizing: border-box; }
@@ -14961,7 +14961,7 @@ body.controller-welcome .splitcontentright .news a.gb-home-news__all:hover { bac
 /* list: same cells as /admin/projects — identifier in mono 13px (as on the project settings field),
    an empty 説明 shows a quiet 「–」 (desktop table only; the phone rows drop the empty part) */
 body.controller-projects.action-index table.list.projects td.identifier { font-family: var(--gb-font-mono); font-size: 13px; color: var(--gb-text-2); white-space: nowrap; }
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   body.controller-projects.action-index table.list.projects td.short_description:empty::before { content: "–"; color: var(--gb-muted); }
   /* rows with and without the マイプロジェクト icon are one height (the icon made them 49px vs 44px), as on /admin/projects */
   body.controller-projects.action-index table.list.projects > tbody > tr > td { height: 49px; box-sizing: border-box; }
@@ -15000,7 +15000,7 @@ body.controller-my.action-account fieldset.box p:has(> input[type=checkbox]) > l
 #content > p#errorExplanation { text-align: center; }
 
 /* ---------- phones ---------- */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* projects list: stacked rows (name / identifier · description) instead of a squeezed 3-column table */
   body.controller-projects.action-index table.list.projects,
   body.controller-projects.action-index table.list.projects tbody { display: block; width: 100%; }
@@ -15080,7 +15080,7 @@ body.action-login #login-form > form::before {
    ========================================================================== */
 body.controller-search #content > p.buttons { margin: 4px 0 12px; }
 
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* mobile submit = lg (44px), the same height as the 44px inputs beside / above it */
   body.controller-search #wrapper #search-form .gb-search-bar input[type=submit],
   body.controller-my:is(.action-account, .action-password) #wrapper #content form input[type=submit] {
@@ -15128,7 +15128,7 @@ body.controller-search #content > p.buttons { margin: 4px 0 12px; }
    ========================================================================== */
 /* search 「オプション」: geometry and colour come from the shared disclosure-legend rule in 10-global.css */
 
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* search: the scope select spans the full row, the same edges as the input + 検索 row above */
   body.controller-search #wrapper #search-form .box > p > select#scope { flex: 1 1 100%; width: 100%; max-width: none; }
   /* search: 検索対象 in two even columns instead of a ragged 3/2/2 wrap */
@@ -15146,7 +15146,7 @@ body.controller-search #content > p.buttons { margin: 4px 0 12px; }
    Round 6 polish (strict review round 3, 2026-11-24)
    ========================================================================== */
 /* search: the query field uses the 14px of the scope select and 検索 beside it (phones keep the 16px touch size) */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-search #search-form #search-input,
   body.controller-search #search-form input[type=text] { font-size: var(--gb-fs-md); }
 }
@@ -15170,7 +15170,7 @@ body.controller-users.action-show table.list.issue-report td:not(.name) { width:
 body.controller-users.action-show table.list.issue-report th:first-child,
 body.controller-users.action-show table.list.issue-report td.name { width: auto; white-space: nowrap; }
 
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* search rows: project and date share one centred line (no 5px step between them) */
   html body #wrapper #content dl#search-results > dt > svg.icon-svg { margin-top: 0; }
   html body #wrapper #content dl#search-results > dt > .gb-search-date { align-self: center; line-height: 20px; }
@@ -15281,7 +15281,7 @@ html body dl#search-results > dt { column-gap: 12px; }
 body:has(#admin-menu) { --gb-form-label-w: 240px; --gb-t-label: var(--gb-form-label-w); --gb-t-col: calc(var(--gb-form-label-w) + 16px); }
 /* just above the 900px tier boundary the card next to the left nav and the admin menu is only ~350px wide:
    the label column gives way (240px from ~1000px up) so label + 200px control still fit on one row */
-@media screen and (900px <= width < 1280px) {
+@media screen and (min-width: 900px) and (max-width: 1279.98px) {
   body:has(#admin-menu) { --gb-form-label-w: clamp(136px, calc(100vw - 764px), 240px); }
 }
 
@@ -16544,7 +16544,7 @@ body:has(#admin-menu) #content .tab-content > .box.tabular:first-child { padding
 /* =====================================================================
    10. Narrow screens: Pattern T falls back to stacked; admin nav on top
    ===================================================================== */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body:has(#sidebar #admin-menu) #main { flex-direction: column; align-items: stretch; }
   body:has(#sidebar #admin-menu) #sidebar,
   body:has(#sidebar #admin-menu) #main.collapsedsidebar #sidebar {
@@ -16599,10 +16599,10 @@ body.controller-roles:has(#admin-menu) #content #role-permissions-trackers table
 
 /* core prints desktop + mobile copies of some submits (.mobile-hide / .mobile-show, e.g. tracker edit);
    the generic button rule would otherwise display both on desktop */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body:has(#admin-menu) #content .mobile-show { display: none; }
 }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body:has(#admin-menu) #content .mobile-hide { display: none; }
 }
 
@@ -16636,7 +16636,7 @@ body.controller-settings #content .tabs .tabs-buttons { display: none; }
    spacing (13px, padding 0 6px, like the issue-history tabs on narrow widths) brings them to ~775px; the rest
    scrolls sideways with a fade on the side that still has tabs (gb-tabs-more-left / -right, 90-admin-settings.js).
    Phones keep the scrolling row with the right-edge fade from 95-responsive. */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-settings #content .tabs ul { column-gap: 0; }
   body.controller-settings #content .tabs ul > li > a,
   body.controller-settings #content .tabs ul > li > a:is(:link, :visited) { padding-left: 6px; padding-right: 6px; font-size: 13px; }
@@ -16655,7 +16655,7 @@ body.controller-settings #content .tabs .tabs-buttons { display: none; }
 }
 
 /* --- 11.2 Project settings tables: scroll inside the tab on narrow screens --- */
-@media screen and (width < 1280px) {
+@media screen and (max-width: 1279.98px) {
   body.controller-projects.action-settings #content .tab-content:has(> table.list, > .autoscroll, > form table.list) {
     overflow-x: auto;
   }
@@ -16748,7 +16748,7 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.inline 
 body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> input[type=hidden][name="settings[non_working_week_days][]"]) {
   grid-template-columns: var(--gb-t-label) repeat(7, max-content);
 }
-@media screen and (width < 1280px) {
+@media screen and (max-width: 1279.98px) {
   body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> input[type=hidden][name="settings[non_working_week_days][]"]) {
     grid-template-columns: var(--gb-t-label) repeat(4, max-content);
   }
@@ -16861,7 +16861,7 @@ body.controller-custom_fields.action-new #content form > .box > p > label > inpu
 body.controller-custom_fields.action-new #content form > .box > p:first-child { margin: 0 0 12px; padding: 0; font-weight: var(--gb-fw-bold); }
 
 /* --- 11.5 Edit forms with two columns (user / tracker / custom field): one save row under both columns --- */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body:has(#admin-menu) #content form:has(> .mobile-show) .splitcontentleft > .mobile-hide,
   body:has(#admin-menu) #content form:has(> .mobile-show) .splitcontentleft > input.mobile-hide { display: none; }
   body:has(#admin-menu) #content form > p.mobile-show {
@@ -16954,7 +16954,7 @@ body.controller-settings #content table#commit-keywords th:last-child { width: 4
 body.controller-settings #content fieldset.enabled_scm :is(th, td) { text-align: left; }
 
 /* ≤900px: the grids above fall back to stacked (label row on top) like the rest of Pattern T */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.block),
   body:has(#admin-menu) #content .splitcontent :is(.tabular, fieldset.box) p:has(> label.block) { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   body:has(#admin-menu) #content .splitcontent :is(.tabular, fieldset.box) p:has(> label.block) > label:first-child:not(.block) { grid-column: 1 / -1; grid-row: auto; margin-bottom: 4px; }
@@ -17125,7 +17125,7 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label:first-c
   height: 36px;
   vertical-align: middle;
 }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label:first-child:last-child)::before { display: none; }
 }
 
@@ -17136,7 +17136,7 @@ body:has(#admin-menu) #content fieldset.box:not(.tabular):not(:has(> p > label:f
   margin: 4px 0 0;
   padding-left: var(--gb-t-col);
 }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body:has(#admin-menu) #content fieldset.box:not(.tabular):not(:has(> p > label:first-child:not(.hidden-for-sighted))) > p:has(> em.info:only-child) { padding-left: 0; }
 }
 
@@ -17308,7 +17308,7 @@ body:has(#admin-menu) #content form p:has(> a[onclick^="checkAll"]) {
 
 /* --- R3.15 Phones: the user edit action bar fits one row (削除 no longer wraps alone);
        the workflow selector lines its selects up on a label column --- */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body.controller-users:has(#admin-menu) #content > .contextual {
     display: flex;
     flex-wrap: nowrap;
@@ -17343,7 +17343,7 @@ body:has(#admin-menu) #content table.list td.buttons:has(> a.icon-only:only-chil
    the lower-priority システム管理者 column is dropped (the システム管理者 filter still finds admins), dates use the 12px
    meta size, cells 5px, and the e-mail column takes all the remaining width (ellipsis only when even that is not
    enough). Measured on the table box, so a collapsed main nav (~911px) or a wide screen keeps all nine columns. */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-users.action-index:has(#sidebar #admin-menu) #content .autoscroll:has(> table.list.users) { container: gb-users / inline-size; }
   @container gb-users (max-width: 879px) {
     body.controller-users.action-index:has(#sidebar #admin-menu) #content table.list.users :is(th:not(:empty), td:not(.buttons)) { padding-left: 5px; padding-right: 5px; }
@@ -17370,7 +17370,7 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> input[type=ra
 }
 body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> input[type=radio]):not(:has(> label.block)) > input[type=radio] { margin: 0 6px 0 0; vertical-align: middle; }
 body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> input[type=radio]):not(:has(> label.block)) > label.inline { vertical-align: middle; }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> input[type=radio]):not(:has(> label.block))::before { display: none; }
 }
 
@@ -17394,7 +17394,7 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > em.info {
 
 /* --- R4.2 Matrices (workflow transitions / field permissions / permission report): one page scroll,
        no inner scroll box; the header rows stick under the top bar instead --- */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body:has(#admin-menu) #content .autoscroll:has(> :is(table.permissions, table.transitions, table.fields_permissions)),
   body.controller-roles.action-permissions:has(#admin-menu) #content .autoscroll:has(> table.permissions) {
     max-height: none;
@@ -17409,7 +17409,7 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > em.info {
   body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) tbody tr:last-child > td:first-child { border-bottom-left-radius: calc(var(--gb-radius) - 1px); }
   body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) tbody tr:last-child > td:last-child { border-bottom-right-radius: calc(var(--gb-radius) - 1px); }
 }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   /* phones: the matrix still scrolls sideways, but never vertically inside the page */
   body:has(#admin-menu) #content .autoscroll:has(> :is(table.permissions, table.transitions, table.fields_permissions)),
   body.controller-roles.action-permissions:has(#admin-menu) #content .autoscroll:has(> table.permissions) {
@@ -17441,7 +17441,7 @@ body.controller-roles:has(#admin-menu) #content #permissions fieldset:has(> labe
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 }
 body.controller-roles:has(#admin-menu) #content #permissions label.floating { white-space: nowrap; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body.controller-roles:has(#admin-menu) #content #permissions fieldset:has(> label.floating) { grid-template-columns: minmax(0, 1fr); }
   body.controller-roles:has(#admin-menu) #content #permissions label.floating { white-space: normal; }
 }
@@ -17471,7 +17471,7 @@ body.controller-users:is(.action-edit, .action-new, .action-update, .action-crea
   padding-left: 0;
 }
 body.controller-users:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentright fieldset.box:not(.tabular) select { width: 100%; max-width: 480px; }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body.controller-users:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentright fieldset.box:not(.tabular):not(:has(> p > label:first-child:not(.hidden-for-sighted))) > :is(p, div) { padding-left: 0; }
 }
 
@@ -17544,7 +17544,7 @@ body:has(#admin-menu) #content table.list.enumerations { table-layout: auto; }
 /* =====================================================================
    R4 — phones (≤ 600px)
    ===================================================================== */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* R4.12 page title + action bar: the actions stay one unit (95-responsive.js then moves the whole
      bar under the title when it does not fit beside it — no lone 「権限レポート」 under 「新しいロール」);
      a bar that is wider than the screen (user edit) starts at the left edge instead of being cut there */
@@ -17647,7 +17647,7 @@ body:has(#admin-menu) #content table.list.enumerations { table-layout: auto; }
     overflow-x: auto;
   }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* R4.19 phones: columns that are empty in every row are dropped; ✓ columns are narrower */
   body:has(#admin-menu) #content table.list .gb-col-empty,
   body.controller-projects.action-settings #content table.list .gb-col-empty { display: none; }
@@ -17660,7 +17660,7 @@ body:has(#admin-menu) #content table.list.enumerations { table-layout: auto; }
   body:has(#admin-menu) #content .sort-handle,
   body.controller-projects.action-settings #content .sort-handle { width: 32px; height: 32px; margin: 0; }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* R4.20 phones: names don't reserve the 160px desktop minimum; ✓ headers may wrap; the status
      workflow warning shows as its icon (full text in the title tooltip) so the row fits */
   body:has(#admin-menu) #content table.list td:is(.name, .description),
@@ -17676,12 +17676,12 @@ body:has(#admin-menu) #content table.list.enumerations { table-layout: auto; }
   body.controller-issue_statuses:has(#admin-menu) #content table.list td > span.icon-warning svg { margin: 0; }
   body.controller-issue_statuses:has(#admin-menu) #content table.list td:has(> span.icon-warning) { padding-left: 4px; padding-right: 4px; }
 }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   /* R4.21 single boolean rows (checkbox + label): the Pattern T clearfix pseudo was a flex item between
      the checkbox and its label and doubled the gap (16px instead of 8px) */
   body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label:first-child + input[type=hidden] + input[type=checkbox]):not(:has(> select, > textarea, > input[type=text]))::after { display: none; }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* R4.22 role edit: the two 「すべて…」 buttons share one row */
   body.controller-roles:has(#admin-menu) #content #permissions > p.gb-checkall { flex-wrap: nowrap; }
   body.controller-roles:has(#admin-menu) #content #permissions > p.gb-checkall > a { flex: 1 1 0; justify-content: center; min-width: 0; padding: 0 6px; white-space: nowrap; }
@@ -17690,7 +17690,7 @@ body:has(#admin-menu) #content table.list.enumerations { table-layout: auto; }
 body.controller-admin.action-plugins:has(#admin-menu) #content table.list.plugins td.version > span.icon { display: inline; padding-left: 0; }
 /* R4.24 /admin/info: core's <br> between the check list and the environment block added a second gap */
 body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { display: none; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* R4.25 project settings > フォーラム (div rows): the name hugs its text so the description gets the width */
   body.controller-projects.action-settings #content #tab-content-boards .table-list .table-list-cell.name,
   body.controller-projects.action-settings #content #tab-content-boards .table-list-header .table-list-cell.name { flex: 0 0 25%; }
@@ -17702,7 +17702,7 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
    ===================================================================== */
 /* R5.2 tracker edit: the left column gets the room (the right one only lists projects);
    標準フィールド checkboxes in two columns instead of one long list */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-trackers:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentleft { flex: 3 1 0; }
   body.controller-trackers:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentright { flex: 2 1 0; }
   body.controller-trackers:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontent :is(.tabular, fieldset.box) p:has(> label.block) {
@@ -17712,7 +17712,7 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
 }
 /* R5.3 /roles/permissions on phones: role headers never break per character; the permission column
    stays sticky and leaves room for at least two role columns (the matrix scrolls sideways) */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body.controller-roles.action-permissions:has(#admin-menu) #content table.permissions :is(thead th, tr.group td.role) {
     white-space: nowrap;
     min-width: 72px;
@@ -17727,7 +17727,7 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
   }
   body.controller-roles.action-permissions:has(#admin-menu) #content table.permissions tbody td:first-child { min-width: 0; }
 }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   /* wrapped permission names hang under their text (not under the row toggle) and break between phrases */
   body.controller-roles.action-permissions:has(#admin-menu) #content table.permissions tbody tr:not(.group) td:first-child {
     padding-left: 40px;
@@ -17740,7 +17740,7 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
 }
 /* R5.4 settings > リポジトリ 修正用キーワード on phones: each keyword row is a small card of labelled
    fields (column titles come from data-gb-label, set by 90-admin-settings.js); no squeezed selects */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body.controller-settings:has(#admin-menu) #content table#commit-keywords {
     display: block;
     width: 100%;
@@ -17820,7 +17820,7 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
 }
 /* R5.6 simple filter rows on phones (/groups, project settings > マイルストーン): label | control rows with
    one shared label width, then 適用 + クリア side by side with the same 8px gap on every page */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body:has(#admin-menu) #content > form > fieldset:has(> legend):not(:has(table)):not(.box),
   body.controller-projects.action-settings #content #tab-content-versions > form fieldset {
     display: flex;
@@ -17839,7 +17839,7 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
 }
 /* R5.7 action bars on phones follow one rule everywhere: right-aligned, one row, 8px apart,
    the primary button second from the right and the secondary link / 「…」 at the right edge */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body.controller-projects.action-settings #content .tab-content:has(> .contextual):has(> p > a.icon-add) > p:has(> a.icon-add) { margin: 0 0 12px auto; }
   body.controller-projects.action-settings #content .tab-content:has(> .contextual):has(> p > a.icon-add) > .contextual { margin: 0 0 12px 0; }
   /* マイルストーン: the long 「完了したマイルストーンを終了にする」 link becomes a 32px icon button (label kept for
@@ -17869,7 +17869,7 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
   body.controller-users.action-index:has(#admin-menu) #content > .contextual > a { padding-left: 10px; padding-right: 14px; }
 }
 /* R5.8 /admin/plugins (desktop): author and version hug their text, the name/description column takes the rest */
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   body.controller-admin.action-plugins:has(#admin-menu) #content table.list.plugins td:is(.author, .version) { width: 1%; white-space: nowrap; padding-left: 16px; }
   body.controller-admin.action-plugins:has(#admin-menu) #content table.list.plugins td.name { width: 100%; }
   body.controller-admin.action-plugins:has(#admin-menu) #content table.list.plugins thead th:not(:first-child) { white-space: nowrap; padding-left: 16px; }
@@ -17901,7 +17901,7 @@ body.controller-workflows:has(#admin-menu) #content fieldset.collapsible:not(.co
 /* R5.10 settings > リポジトリ (desktop): the SCM table, its note and the 修正用キーワード table share one
    720px measure (right edges line up; the note stays on one line) */
 body.controller-settings:has(#admin-menu) #content fieldset.enabled_scm > p:has(> em.info:only-child) > em.info { max-width: 720px; }
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   body.controller-settings:has(#admin-menu) #content table#commit-keywords { width: 100%; max-width: 720px; }
   body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr:not(.commit-keywords) em.info { white-space: nowrap; }
 }
@@ -17913,7 +17913,7 @@ body.controller-projects.action-settings #content table.list td:is(.tick, .gb-co
 /* R5.13 settings > プロジェクト / 課題トラッキング: the column chooser keeps the normal field gap under the
    「表示形式」 radios (it sat 8px under them, other fields are ~20px apart) */
 body:has(#admin-menu) #content fieldset.box > p:has(> input[type=radio]) + #list-definition { margin-top: 12px; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* phones use 32px options (16px text): 6 whole rows + padding/border, no option cut in half */
   body:has(#admin-menu) #content #list-definition .query-columns select { height: 202px; }
 }
@@ -17954,13 +17954,13 @@ body.controller-settings:has(#admin-menu) #content p > textarea:is(#settings_mai
   width: 100%;
   max-width: 480px;
 }
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-settings:has(#admin-menu) #content p:has(> textarea:is(#settings_mail_handler_body_delimiters, #settings_mail_handler_excluded_filenames)) {
     grid-template-columns: calc(var(--gb-t-col) - 12px) minmax(0, 1fr);
   }
 }
 /* API key + 「キーの生成」 together end on the 480px edge (no inline whitespace between them) */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-settings:has(#admin-menu) #content p:has(> input:is(#settings_sys_api_key, #settings_mail_handler_api_key)) > input:is(#settings_sys_api_key, #settings_mail_handler_api_key) {
     width: calc(100% - 96px);
     max-width: 384px;
@@ -18008,7 +18008,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.descripti
 body.controller-issue_statuses:has(#admin-menu) #content table.list:not(:has(td.description:not(.gb-col-empty))) > thead > tr > th:nth-child(4) { width: 100%; }
 
 /* R6.6 custom field edit: the left column gets the room, like tracker edit (3:2) */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-custom_fields:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentleft { flex: 3 1 0; }
   body.controller-custom_fields:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentright { flex: 2 1 0; }
 }
@@ -18050,7 +18050,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list:not(:has(td.
 #ajax-modal #principals_for_new_member #principals label > .avatar { font-size: 12px; line-height: 20px; }
 
 /* R6.8 リポジトリ 修正用キーワード on phones: one 12px rhythm, rows 2–3 span the whole card */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr.commit-keywords {
     row-gap: 12px;
     align-items: end;
@@ -18068,7 +18068,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list:not(:has(td.
 }
 
 /* R6.9 help text uses the control column's whole width (no lone word on a second line) */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p > em.info {
     max-width: none;
   }
@@ -18094,7 +18094,7 @@ body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) >
   font-size: 12px;
   line-height: 18px;
 }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) > p:has(> em.info:only-child) { padding-left: 0; }
 }
 /* the notice sits 8px under the select (core's section-note margin would push it 16px away) */
@@ -18119,7 +18119,7 @@ body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p
 body.controller-settings:has(#admin-menu) #content p > textarea:is(#settings_mail_handler_body_delimiters, #settings_mail_handler_excluded_filenames) { width: 100%; max-width: 100%; }
 body.controller-settings:has(#admin-menu) #content fieldset.box p:has(> select[id$="default_query"], > select[id*="query"]) > select { max-width: 100%; }
 body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) > p > em.info:only-child { max-width: none; }
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body.controller-settings:has(#admin-menu) #content p:has(> input:is(#settings_sys_api_key, #settings_mail_handler_api_key)) > input:is(#settings_sys_api_key, #settings_mail_handler_api_key) {
     width: calc(100% - 96px);
     max-width: none;
@@ -18140,7 +18140,7 @@ body.controller-settings:has(#admin-menu) #content table#commit-keywords {
   max-width: var(--gb-s-edge);
   box-sizing: border-box;
 }
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   body.controller-settings:has(#admin-menu) #content table#commit-keywords { max-width: var(--gb-s-edge); }
   body.controller-settings:has(#admin-menu) #content table#commit-keywords td :is(select, input[type=text]) { max-width: none; }
 }
@@ -18175,7 +18175,7 @@ body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p
 }
 body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p:is(:has(> label.inline > input[type=checkbox]), :has(> label.block > input[type=checkbox])):not(:has(> textarea)) > label:is(.inline, .block) > input { flex: none; margin: 0; }
 body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p:is(:has(> label.inline > input[type=checkbox]), :has(> label.block > input[type=checkbox])):not(:has(> textarea)):has(> input[type=hidden]:is([name="settings[default_projects_modules][]"], [name="settings[default_users_auto_watch_on][]"])) > label.block:not(:first-child) { grid-column: auto / span 2; }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   /* phones / tablets: the row label on its own line, then as many 96px+ tracks as fit (all items visible) */
   body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p:is(:has(> label.inline > input[type=checkbox]), :has(> label.block > input[type=checkbox])):not(:has(> textarea)) {
     grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
@@ -18194,7 +18194,7 @@ body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p
 
 /* R7.3 column chooser on phones / tablets: one column — 利用できる項目 (full width), the ↓↑ move buttons
    centred under it, then 選択された項目 with its four reorder buttons in a 32px column on the right */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body:has(#admin-menu) #content #list-definition > div:has(> .query-columns) {
     grid-template-columns: minmax(0, 1fr) 32px;
     column-gap: 8px;
@@ -18259,7 +18259,7 @@ body.controller-projects.action-settings #content #tab-content-versions > form f
 /* R7.8 /issue_statuses on phones: the workflow warning is readable text under the status name (JS mirrors it),
    the ⚠-only column is dropped */
 body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .gb-status-warn { display: none; }
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .gb-status-warn {
     display: block;
     margin-top: 2px;
@@ -18287,7 +18287,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 /* R8.1 ≤900px (Pattern T → S fallback): every admin form stacks its controls at the full card width,
    like /settings — no 480px cap leaving the right of the card empty on user / role / tracker / custom field forms.
    Short fields (size 2–8, number) keep their compact width. */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   html body:has(#admin-menu) #content :is(.tabular, fieldset.box) p :is(input[type=text], input[type=email], input[type=password], input[type=url], input[type=date], input:not([type]), select:not([multiple]), textarea) {
     max-width: 100%;
   }
@@ -18300,7 +18300,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 
 /* R9.1 /enumerations ≤600px: every table keeps the same column set (デフォルト値 is shown even when no value
    is the default, as a quiet –) and both ✓ columns get fixed widths, so 有効 sits on one x across all tables */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-enumerations.action-index:has(#admin-menu) #content table.list.enumerations .gb-col-empty.gb-col-bool { display: table-cell; }
   html body.controller-enumerations.action-index:has(#admin-menu) #content table.list.enumerations > thead > tr > th.gb-col-bool { white-space: nowrap; }
   html body.controller-enumerations.action-index:has(#admin-menu) #content table.list.enumerations > thead > tr > th.gb-col-bool:nth-child(2),
@@ -18325,7 +18325,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
    button becomes the hamburger at the left of the bar.
    ========================================================================== */
 
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   /* no left nav column below 900px: everything offset by the nav width (sticky bars …) starts at 0 */
   :root, html.gb-nav-collapsed { --gb-nav-w: 0px; }
   :root {
@@ -18920,7 +18920,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 /* issue page, 子課題 / 関連する課題 rows while the section is wide enough for one-line rows (50-issue-detail switches
    to two-line rows at a 600px container): undo core's < 900 phone layout (floated block cells, the actions
    absolutely positioned over the due date, 1em row spacing), so the rows are the desktop table rows */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   @container (min-width: 601px) {
     html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues { table-layout: auto; border-spacing: 0; }
     html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td:is(.subject, .status, .assigned_to, .due_date, .buttons) {
@@ -18944,7 +18944,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
    Inside a project the drawer's project menu shows as icons only in a fixed dark column under the hamburger
    (same width, so the two line up); the hamburger still expands it to the full 280px drawer with labels,
    search, sidebar and the global links. Outside a project (no project menu) nothing changes. */
-@media screen and (600px <= width < 900px) {
+@media screen and (min-width: 600px) and (max-width: 899.98px) {
   :root { --gb-m-burger: 56px; }
   html:has(body .flyout-menu .js-project-menu > ul > li),
   html.gb-nav-collapsed:has(body .flyout-menu .js-project-menu > ul > li) { --gb-nav-w: var(--gb-sidebar-rail); }
@@ -18981,7 +18981,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 
 /* roadmap / version pages: #content is not a card there, so the title row gets the card inset itself
    (12px: the same x as the titles inside the card pages) */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   html body.controller-versions #wrapper #content > h2 { padding-left: 12px; }
   html body.controller-versions #wrapper #content > .contextual:first-of-type { margin-right: 4px; margin-left: 8px; gap: 0; }
   html body.controller-versions #wrapper #content > .contextual:first-of-type > .drdn > .drdn-trigger { width: 36px; min-width: 36px; }
@@ -18994,7 +18994,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 /* board swimlane title wrapper (95-responsive.js): no box of its own on wider screens */
 .controller-issues_panel #content table.issues-panel tr.group > td > .gb-m-lane { display: contents; }
 .controller-issues_panel #content table.issues-panel tr.group > td > .gb-m-lane > * { vertical-align: middle; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* phones: the lane title stays at the left edge while the board snaps to the 2nd, 3rd … column */
   html body.controller-issues_panel #content table.issues-panel tr.group > td > .gb-m-lane {
     display: inline-flex;
@@ -19007,7 +19007,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 }
 
 /* ---------- < 600: issue list as stacked cards (DESIGN §3.9) ---------- */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-issues.action-index #content .autoscroll:has(> table.list.issues) {
     overflow: visible;
     border: 0;
@@ -19152,7 +19152,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
    95-responsive.js): the prev / next pager leaves the subject row and sits at the right end of header row 1
    (tracker · key · status … actions), so the subject gets the full width and no row is left holding the pager
    alone. The header keeps that corner free. Phones (< 600) put it on the author line (50-issue-detail). */
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) { position: relative; }
   /* >= 600 the secondary actions are visible: they take row 2 as a whole (as they already do when wrapped),
      the title bar keeps the pager's corner of row 1 free */
@@ -19166,10 +19166,10 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
     margin: 0;
   }
 }
-@media screen and (600px <= width < 900px) {
+@media screen and (min-width: 600px) and (max-width: 899.98px) {
   html body.controller-issues.action-show #content > div.issue.gb-m-np-head > .next-prev-links:not(.gb-np--inline) { top: 18px; right: 16px; }
 }
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   html body #content .contextual .drdn-items > a.gb-m-mirror { display: none; }
 }
 /* issue list in table layout (>= 600) whose card is narrower than 900px — 600–899 with the icon rail, but also
@@ -19177,10 +19177,10 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
    widest and least needed ones and go; the subject gets the rest of the row: the assignee shows its avatar only
    (name as tooltip / for screen readers) and the priority its arrow only (the 「優先度」 / 「担当者」 header texts
    stay for screen readers), so subjects stay on one line instead of breaking mid-word next to half-empty columns */
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   html body.controller-issues.action-index #content .autoscroll:has(> table.list.issues) { container: gb-issue-list / inline-size; }
 }
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   @container gb-issue-list (max-width: 899px) {
     html body.controller-issues.action-index #content table.list.issues :is(th, td):is(.updated_on, .created_on, .closed_on) { display: none; }
     html body.controller-issues.action-index #content table.list.issues td.subject {
@@ -19239,7 +19239,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 
 /* tablet (600–899) top bar: 課題の追加 is the icon-only square already (as on phones) and the search pill gives way,
    so the project jump keeps its full label instead of being squeezed under the add button */
-@media screen and (600px <= width < 900px) {
+@media screen and (min-width: 600px) and (max-width: 899.98px) {
   html.gb-header-ready body #top-menu #quick-search { flex: 1 1 auto; }
   html.gb-header-ready body #top-menu #quick-search form { flex: 1 1 auto; min-width: 0; }
   html.gb-header-ready body #top-menu #quick-search input#q { width: 100%; min-width: 0; }
@@ -19282,7 +19282,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
    stripe at the left — so the chips keep their outline on today's tint, weekends and other-month days
    (the grey chip vanished into those backgrounds). The list has the room: every issue of a day is shown,
    no 「+n件」 toggle */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   html body.controller-calendars #content ul.cal div.issue {
     padding-right: 12px;
     border: 1px solid var(--gb-border);
@@ -19296,14 +19296,14 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 
 /* time report toolbar (< 600): the two 44px select rows are 12px apart like every other form row
    (8px read as touching); クリア stays centred on the 追加 select */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-timelog.action-report #content #query_form > p:has(#columns) { row-gap: 12px; align-items: center; }
 }
 
 /* (text editor heights < 600px: C-editor, 15-c-editor.css) */
 
 /* ---------- phones ---------- */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body .gb-brand__name { display: none; }
   html body #wrapper #top-menu a.gb-brand,
   html body #wrapper #top-menu a.gb-brand:link,
@@ -19572,7 +19572,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 }
 
 /* ---------- small phones ---------- */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body #main.nosidebar #content,
   html body div#content { padding: 16px 12px; }
   /* sticky submit bar: flush with the card edges (card padding 12px) and its bottom corners */
@@ -19640,7 +19640,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 /* time entries (< 600): every entry is a card instead of a squeezed table row —
    line 1: tracker badge + key … hours (bold) + 「…」, line 2: the whole subject at full width (no clamp),
    line 3: avatar + date + comment (one line, 12px grey). The header row stays for screen readers only */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-timelog #content table.time-entries,
   html body.controller-timelog #content table.time-entries > tbody { display: block; width: 100%; min-width: 0; }
   html body.controller-timelog #content table.time-entries > thead {
@@ -19732,7 +19732,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 /* calendar day list (< 600): the date is the heading of its day block (full width, 13px/600, 8px above
    the chips) and the chips take the whole card width; key and subject run on as one text
    (「DEMO-15 [UIテスト] ボードレビュー用カード」), wrapping only where the line is full */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-calendars #content ul.cal > li.calbody {
     display: block;
     padding: 12px 10px;
@@ -19775,7 +19775,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
   html body.controller-calendars #content ul.cal > li.calbody div.issue .gb-cal-chip__subject { margin-top: 2px; }
 }
 /* milestone markers in the day list: the same 34px chip height, radius and text size as the issue chips */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-calendars #content ul.cal > li.calbody > span.icon-package {
     padding: 7px 10px 7px 8px;
     border-radius: 6px;
@@ -19789,7 +19789,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
    edge, 12px top corners, at most 85% of the screen; 閉じる / 登録 stay visible at its bottom while the
    sheet scrolls. One white surface: no card inside the sheet. The dimmed backdrop (tap = 閉じる) and the
    page scroll lock come from 95-responsive.js (html.gb-m-sheet-open) */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-issues #content #update.gb-compact:has(> #issue-form) {
     position: fixed;
     inset: auto 0 0 0;
@@ -19845,14 +19845,14 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
     background: rgba(20, 30, 27, .45);
   }
 }
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   .gb-m-sheet-backdrop { display: none; }
 }
 
 /* dashboard (< 600): the block header keeps 「すべて見る」 at its right end on every width; the drag handle
    and × (block layout editing) are desktop tools and go — the options gear stays, as a 40px button at
    the header's right end */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-my.action-page #my-page .mypage-box > .contextual:has(.sort-handle) { display: none; }
   html body.controller-my.action-page #my-page .mypage-box > .contextual:has(.icon-settings) {
     top: 14px;
@@ -19874,7 +19874,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 
 /* gantt on phones (< 600): the subject column is min(62vw, 240px) and shows key + subject on one line
    (the tracker name is in the title); rows end on the column edge */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-gantts #content table.gantt-table td.gantt_subjects_column {
     width: min(62vw, 240px) !important; /* beats the inline width 75-project-pages.js / core write */
     min-width: min(62vw, 240px) !important;
@@ -19891,7 +19891,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 }
 /* gantt toolbar 600–899: 「[年] [月] から [6] ヶ月分」 + 適用 / クリア / save (icon) on one row,
    zoom and 「« 10月」「12月 »」 on the next, right-aligned */
-@media screen and (600px <= width < 900px) {
+@media screen and (min-width: 600px) and (max-width: 899.98px) {
   html body.controller-gantts #content #query_form p.buttons::before { display: none; }
   html body.controller-gantts #content #query_form p.buttons { flex-wrap: wrap; column-gap: 8px; }
   html body.controller-gantts #query_form_with_buttons > p.contextual {
@@ -19903,7 +19903,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 
 /* time report toolbar (< 600): 詳細 and 追加 are one label column + one full-width select column, so both
    selects end on the same right edge; クリア sits under them at the right */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-timelog.action-report #content #query_form > p:has(#columns) {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -19934,7 +19934,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 /* ==========================================================================
    Round 7 (strict review round 4, 2026-11-24)
    ========================================================================== */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* issue titles on /search, as the mobile issue card (DESIGN 3.9):
      line 1 = tracker badge + status pill, line 2 = key + subject from the left edge */
   html body dl#search-results > dt > .gb-issue-title {
@@ -19976,10 +19976,10 @@ html body #content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
    link beside it becomes a 32px outlined icon button (same as the lock on settings/versions): /projects 管理, settings/members 管理 ….
    /projects: 80-account-search-misc collapsed 新しいプロジェクト to an icon — undone here, 管理 collapses instead. */
 /* an empty helper form in the action bar (/projects renders one) is not a flex item: no phantom 8px gap */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   html body #content > .contextual > form:not(:has(*)) { display: none; }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* 「プロジェクト」 + both actions fit one 375px row with an 8px (not 12px) gap before the actions */
   html body.controller-projects.action-index #wrapper #content > .contextual:first-of-type { margin-left: 8px; }
   html body.controller-projects.action-index #wrapper #content > .contextual > a.icon-add {
@@ -20013,7 +20013,7 @@ html body #content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
   html body.controller-projects.action-index #wrapper #content > .contextual > a.icon-settings .icon-svg,
   html body.controller-projects.action-settings #content .tab-content:has(> p > a.icon-add) > .contextual > a.icon .icon-svg { margin: 0; }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* search: the issue title takes line 2 under 「icon  project … date」, as every other result's title does */
   html body #wrapper #content #search-results > dt > .gb-issue-title {
     order: 3;
@@ -20026,7 +20026,7 @@ html body #content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
 
 /* ---------- tables wider than their card (marked by 95-responsive.js below 1280, e.g. settings → マイルストーン
    in a clipping tab panel): their own thin scroller with the same edge fade as .autoscroll ---------- */
-@media screen and (width < 1280px) {
+@media screen and (max-width: 1279.98px) {
   html body #content table.gb-m-wide {
     display: block;
     width: auto;

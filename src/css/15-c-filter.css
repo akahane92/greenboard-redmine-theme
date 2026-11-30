@@ -262,7 +262,7 @@
 #query_form_with_buttons > p.buttons > a:focus-visible { outline: none; box-shadow: var(--gb-focus); }
 
 /* ---------- 600–899px: filter rows wrap (label row, then operator / values) ---------- */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   #filters-table .filter {
     grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
     row-gap: 6px;
@@ -279,7 +279,7 @@
 
 /* ---------- phones (< 600px): both fieldsets folded on load (js), 36px controls,
    each filter = label row + full-width controls, 「＋ フィルタを追加」 full width under the rows ---------- */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   #query_form_with_buttons > p.buttons { --gb-filter-btn-h: var(--gb-control-h); flex-wrap: nowrap; }
   #content #query_form_content input[type=text],
   #content #query_form_content input[type=date],

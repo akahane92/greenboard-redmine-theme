@@ -335,7 +335,7 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
 #quick-search { color: var(--gb-text-2); }
 
 /* the bar only exists inside projects; no duplicate site title elsewhere */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   body:not(:has(#main-menu)) #header { display: none; }
   #header:not(:has(.current-project)) { padding: 0; }
   #header:not(:has(.current-project)) > h1 { display: none; }
@@ -344,10 +344,10 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
 
 /* fit the top bar on one row at narrower desktop widths (no horizontal scroll at 1024px) */
 .gb-user__name, .gb-user__chev { display: none; }
-@media screen and (width >= 1280px) {
+@media screen and (min-width: 1280px) {
   .gb-user__name, .gb-user__chev { display: inline-block; }
 }
-@media screen and (900px <= width < 1280px) {
+@media screen and (min-width: 900px) and (max-width: 1279.98px) {
   /* search and project jump give way just above the 900px boundary (the bar was ~90px too wide at 900) */
   html.gb-header-ready #quick-search input#q, html.gb-header-ready #quick-search input#q:focus { width: clamp(96px, calc(100vw - 820px), 180px); }
   html.gb-header-ready #project-jump.drdn, #project-jump.drdn .drdn-trigger { max-width: clamp(120px, calc(100vw - 790px), 160px); }
@@ -361,7 +361,7 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
    so the bar is only shown in full when the nav is collapsed to the rail. With the nav expanded, a
    subproject keeps a compact 12px breadcrumb (parent » current); a top-level project keeps the h1 for
    assistive tech only. */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   html:not(.gb-nav-collapsed) body:has(#main-menu) #header:has(.current-project):not(:has(.breadcrumbs)) { padding: 0; }
   html:not(.gb-nav-collapsed) body:has(#main-menu) #header:has(.current-project):not(:has(.breadcrumbs)) > h1 {
     position: absolute;
@@ -388,6 +388,6 @@ html.gb-header-ready body:not(:has(#loggedas)) #top-menu #account { margin-left:
 
 /* collapsed left nav: the rail already carries the project avatar at its top, so the title bar shows the
    name only (one avatar on screen, not two side by side) */
-@media screen and (width >= 900px) {
+@media screen and (min-width: 900px) {
   html.gb-nav-collapsed body:has(#main-menu) #header > h1 > .gb-proj-avatar { display: none; }
 }

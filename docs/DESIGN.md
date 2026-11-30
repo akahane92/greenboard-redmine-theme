@@ -889,15 +889,18 @@ Breakpoints — four tiers, the **only** viewport widths used in `src/css` (`@me
 
 | Tier | Width | Query | Layout |
 |---|---|---|---|
-| phone | < 600 | `screen and (width < 600px)` | left nav = off-canvas drawer (hamburger at the left of the top bar, overlay `rgba(20,30,27,.45)`, 280px, focus-trapped, Esc closes); top bar = brand mark, hamburger, search icon (expands to a full-width field), `＋` icon button (課題の追加), avatar; global links move into the drawer; tables → stacked cards |
-| tablet | 600–899 | `screen and (600px <= width < 900px)` | left nav = 56px icon rail inside a project (hamburger expands it to the drawer); compact top bar (課題の追加 icon-only); dashboard and project home → 1 column (issue-form field pairs stay side by side); right `#sidebar` in the drawer |
-| desktop | 900–1279 | `screen and (900px <= width < 1280px)` | full left nav; right `#sidebar` beside the content, collapsible; dashboard 2 columns once its card is ≥ 720px wide (`@container`), project home 2 columns |
-| wide | ≥ 1280 | `screen and (width >= 1280px)` | full layout, user name in the top bar, issue-list sidebar open by default |
+| phone | < 600 | `screen and (max-width: 599.98px)` | left nav = off-canvas drawer (hamburger at the left of the top bar, overlay `rgba(20,30,27,.45)`, 280px, focus-trapped, Esc closes); top bar = brand mark, hamburger, search icon (expands to a full-width field), `＋` icon button (課題の追加), avatar; global links move into the drawer; tables → stacked cards |
+| tablet | 600–899 | `screen and (min-width: 600px) and (max-width: 899.98px)` | left nav = 56px icon rail inside a project (hamburger expands it to the drawer); compact top bar (課題の追加 icon-only); dashboard and project home → 1 column (issue-form field pairs stay side by side); right `#sidebar` in the drawer |
+| desktop | 900–1279 | `screen and (min-width: 900px) and (max-width: 1279.98px)` | full left nav; right `#sidebar` beside the content, collapsible; dashboard 2 columns once its card is ≥ 720px wide (`@container`), project home 2 columns |
+| wide | ≥ 1280 | `screen and (min-width: 1280px)` | full layout, user name in the top bar, issue-list sidebar open by default |
 
-- Write queries with the range syntax and these exact numbers only: `(width < 600px)` / `(width >= 600px)`,
-  `(width < 900px)` / `(width >= 900px)`, `(width < 1280px)` / `(width >= 1280px)`, or a band such as
-  `(600px <= width < 900px)`. `<` / `>=` on the same number never overlap and leave no 1px (or sub-pixel, when
-  zoomed) gap — do not write `max-width: 899px` / `min-width: 900px` pairs.
+- Write queries with these exact numbers only: from a boundary `(min-width: 600px | 900px | 1280px)`, below it
+  `(max-width: 599.98px | 899.98px | 1279.98px)`, or a band combining the two. The 0.02px step leaves no 1px gap
+  and no overlap at a boundary (even at fractional widths when zoomed) — do not write `max-width: 899px` /
+  `min-width: 901px`. The range syntax (`width < 900px`) is not used because it needs Safari 16.4+.
+- Core's `responsive.css` switches its own mobile layout at `max-width: 899px`; between 899 and 900px (only
+  reachable with browser zoom) core and theme can disagree. The theme draws the hamburger and drawer itself, so
+  this band is accepted.
 - Always `screen and` (print gets its own `@media print`). In JS use `GB.mq.<tier>` / `GB.media(name)`, never a
   literal width.
 - A component whose layout depends on its own width (a card, a panel, a table that may sit next to an open

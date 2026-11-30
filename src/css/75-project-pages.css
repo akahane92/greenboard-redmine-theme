@@ -1031,7 +1031,7 @@
 .controller-timelog .box.tabular > p > label { white-space: nowrap; }
 .controller-timelog form.new_time_entry > input[type="submit"],
 .controller-timelog form.edit_time_entry > input[type="submit"] { margin-right: 8px; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog form.new_time_entry > .box.tabular,
   .controller-timelog form.edit_time_entry > .box.tabular { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; }
   .controller-timelog .box.tabular #time_entry_spent_on,
@@ -1040,7 +1040,7 @@
   .controller-timelog .box.tabular #time_entry_activity_id,
   .controller-timelog .box.tabular #time_entry_project_id { max-width: 100%; }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog form.new_time_entry > .box.tabular,
   .controller-timelog form.edit_time_entry > .box.tabular { grid-template-columns: minmax(0, 1fr); }
   .controller-timelog .box.tabular > p:has(> #time_entry_spent_on),
@@ -1179,13 +1179,13 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 .controller-calendars #content ul.cal .gb-cal-more:hover { background: var(--gb-primary-soft); }
 .controller-calendars #content ul.cal .gb-cal-more:focus-visible { outline: none; box-shadow: var(--gb-focus); }
 /* tablet widths: keep each day >= ~96px wide and scroll sideways instead of squeezing */
-@media screen and (900px <= width < 1280px) {
+@media screen and (min-width: 900px) and (max-width: 1279.98px) {
   .controller-calendars .gb-cal-scroll { overflow-x: auto; padding-bottom: 4px; }
   .controller-calendars .gb-cal-scroll > ul.cal { min-width: 720px; }
 }
 /* phones (core stacks the days as a list below 900px): an agenda — one row per day, 「11/22（日）」 label
    on the left, full-width chips on the right; days without issues collapse to a slim 32px row */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   .controller-calendars .gb-cal-scroll > ul.cal { min-width: 0; }
   .controller-calendars #content ul.cal { display: block; overflow: hidden; border-top: 0; background: var(--gb-surface); }
   .controller-calendars #content ul.cal > li.calhead,
@@ -1411,7 +1411,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 
 /* gantt: label of an issue without a bar (no dates) reads as secondary */
 .controller-gantts #content .task.label.gb-task-label--nobar { color: var(--gb-muted); }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog #time-report.gb-report--c2 th:nth-child(2),
   .controller-timelog #time-report.gb-report--c2 td:nth-child(2) { position: static; width: 160px; min-width: 160px; max-width: 160px; box-shadow: none; }
   .controller-timelog #time-report.gb-report--c2 th:first-child,
@@ -1460,7 +1460,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 @container gb-version (max-width: 480px) {
   .controller-versions.action-show #roadmap table.related-issues td.subject > .gb-tracker { display: inline-block; }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* two ids: beats 95-responsive's one-line ellipsis for related-issue subjects */
   body.controller-versions #content #roadmap table.list.related-issues td.subject {
     white-space: normal;
@@ -1526,7 +1526,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-calendars #content ul.cal div.version > a { display: block; }
 /* phones (agenda): a month of empty rows before the first issue was a wall of grey dates —
    only days with issues (and today) are listed */
-@media screen and (width < 900px) {
+@media screen and (max-width: 899.98px) {
   .controller-calendars #content ul.cal > li.calbody.gb-cal-empty:not(.today) { display: none; }
 }
 
@@ -1658,7 +1658,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-timelog.action-report #query_form > p:has(#columns) > a.icon-reload { margin: 0; flex: none; }
 /* phones: no pinned 合計 column (it covered the month columns); the table scrolls as a whole and only
    the first (user) column stays pinned */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog #time-report th.total,
   .controller-timelog #time-report td:last-child,
   .controller-timelog .gb-report-scroll.gb-scroll-more #time-report th.total,
@@ -1675,7 +1675,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 /* roadmap / version related issues on phones: row 1 = avatar, tracker, key … status, …;
    row 2 = the subject (up to 2 lines) — the same two-tier row as the dashboard.
    Three ids: this replaces the generic phone layout of 95-responsive for these rows. */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-versions #wrapper #main #content table.list.related-issues tr {
     grid-template-columns: 24px auto auto minmax(0, 1fr) auto 28px;
     column-gap: 8px;
@@ -1795,7 +1795,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 /* time report: issue cell = [バグ] DEMO-1 件名 (75-project-pages.js), like the list tab */
 /* one badge width (= 「サポート」) so the keys start on one line in every row */
 .controller-timelog #time-report .gb-report-issue > .gb-tracker { min-width: 64px; margin-right: 2px; vertical-align: 1px; }
-@media screen and (width >= 600px) {
+@media screen and (min-width: 600px) {
   .controller-timelog #time-report.gb-report--c2 th:nth-child(2),
   .controller-timelog #time-report.gb-report--c2 td:nth-child(2) { width: 300px; min-width: 300px; max-width: 300px; }
 }
@@ -1816,11 +1816,11 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px rgba(15, 23, 42, .22);
 }
 /* phones: the pinned user column is wide enough for a full name (「プレビュー 確認用」 was cut) */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog #content #time-report.gb-report--c2 th:first-child,
   .controller-timelog #content #time-report.gb-report--c2 td:first-child { width: 136px; min-width: 136px; max-width: 136px; padding-left: 8px; padding-right: 8px; }
 }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog #time-report th.total,
   .controller-timelog #time-report td:last-child,
   .controller-timelog #time-report thead th.total,
@@ -1832,13 +1832,13 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 }
 /* phones: toolbar = two full rows, 「詳細 [日]」 and 「追加 [項目を追加] クリア」 (no lone クリア row); the
    selects fill the row and start on one edge (both labels are two characters) */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog.action-report #query_form > p:has(#columns) > .gb-report-pair { flex: 1 1 0; min-width: 0; }
   .controller-timelog.action-report #query_form > p:has(#columns) > .gb-report-pair:first-child { flex-basis: 100%; }
   .controller-timelog.action-report #query_form > p:has(#columns) > .gb-report-pair > select { flex: 1 1 auto; min-width: 0; }
 }
 /* phones: issue cell = DEMO-1 件名 in up to 2 lines; the tracker badge gives way (it stays in the title) */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog #content #time-report.gb-report--c2 th:nth-child(2),
   .controller-timelog #content #time-report.gb-report--c2 td:nth-child(2) { width: 160px; min-width: 160px; max-width: 160px; padding-left: 8px; padding-right: 8px; }
   .controller-timelog #time-report td.name:has(> .gb-report-issue) { white-space: normal; }
@@ -1850,7 +1850,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-versions table.related-issues td.subject > .gb-tracker { box-sizing: border-box; min-width: 64px; justify-content: center; }
 /* phones: roadmap cards use the same 12px inner gutter as every other card, so their text starts on
    the page heading's left edge (21px) */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-versions.action-index #roadmap article.version-article { padding: 16px 12px; }
   .controller-versions.action-index #roadmap article.version-article > .contextual { top: 12px; right: 8px; }
 }
@@ -1884,7 +1884,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 /* time report, two criteria: on phones the first column (ユーザー) folds into the second as a group
    heading row (75-project-pages.js); 課題 is pinned on the left, 合計 on the right */
 .controller-timelog #time-report .gb-report-grp { display: none; }
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   .controller-timelog .gb-report-scroll:has(> #time-report.gb-report--grp) {
     scroll-snap-type: x proximity;
     scroll-padding-left: 128px;
@@ -1953,7 +1953,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 
 /* gantt on phones: the subject column (160px, 75-project-pages.js) shows avatar + key only — the subject
    is in the row / link title — so the chart gets the rest of the width */
-@media screen and (width < 600px) {
+@media screen and (max-width: 599.98px) {
   /* core's responsive.css forces 60% with !important; one step above it */
   html body.controller-gantts #content table.gantt-table td.gantt_subjects_column { width: 160px !important; min-width: 160px; }
   .controller-gantts #content .gantt_subjects .issue-subject > span { font-size: 0; }

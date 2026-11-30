@@ -6,10 +6,11 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$ROOT/src"
 OUT_CSS="$ROOT/themes/greenboard/stylesheets/application.css"
 OUT_JS="$ROOT/themes/greenboard/javascripts/theme.js"
-# Breakpoints (docs/DESIGN.md §3.9): viewport queries use only 600 / 900 / 1280px in the range syntax.
-BAD_MQ="$(grep -nE '@media[^{]*(min-|max-)?width' "$SRC"/css/*.css | grep -vE '@media screen and \((([0-9]+px <= )?width (<|>=) (600|900|1280)px|(600|900)px <= width < (900|1280)px)\)' || true)"
+# Breakpoints (docs/DESIGN.md §3.9): viewport queries use only 600 / 900 / 1280px
+# (min-width: N / max-width: N - 0.02px). @container sizes are not checked.
+BAD_MQ="$(grep -nE '@media[^{]*width' "$SRC"/css/*.css | grep -vE '@media screen and (\(max-width: (599|899|1279)\.98px\)|\(min-width: (600|900|1280)px\)|\(min-width: 600px\) and \(max-width: (899|1279)\.98px\)|\(min-width: 900px\) and \(max-width: 1279\.98px\))( *, *\([a-z-]+: *[a-z-]+\))* *\{' || true)"
 if [ -n "$BAD_MQ" ]; then
-  echo "breakpoints: only screen and (width < / >= 600|900|1280px) are allowed (docs/DESIGN.md §3.9):" >&2
+  echo "breakpoints: only screen and (min-width: 600|900|1280px) / (max-width: 599.98|899.98|1279.98px) are allowed (docs/DESIGN.md §3.9):" >&2
   echo "$BAD_MQ" >&2
   exit 1
 fi

@@ -17,14 +17,15 @@
   GB.ready = function (fn) { if (isReady) fn(); else readyFns.push(fn); };
   GB.onAjax = function (fn) { ajaxFns.push(fn); };
 
-  // layout tiers (DESIGN.md §3.9). Range syntax, so there is no 1px gap or overlap at a boundary
+  // layout tiers (DESIGN.md §3.9). max-width is the next boundary minus 0.02px, so there is no 1px gap or overlap
+  // at a boundary (the range syntax `width < 900px` would say the same but needs Safari 16.4+)
   GB.mq = {
-    phone: '(width < 600px)',
-    tablet: '(600px <= width < 900px)',
-    mobile: '(width < 900px)',       // phone + tablet: the left nav is a drawer / icon rail
-    desktop: '(width >= 900px)',
-    belowWide: '(width < 1280px)',
-    wide: '(width >= 1280px)'
+    phone: 'screen and (max-width: 599.98px)',
+    tablet: 'screen and (min-width: 600px) and (max-width: 899.98px)',
+    mobile: 'screen and (max-width: 899.98px)',       // phone + tablet: the left nav is a drawer / icon rail
+    desktop: 'screen and (min-width: 900px)',
+    belowWide: 'screen and (max-width: 1279.98px)',
+    wide: 'screen and (min-width: 1280px)'
   };
   GB.media = function (name) { return window.matchMedia ? window.matchMedia(GB.mq[name]) : null; };
 
