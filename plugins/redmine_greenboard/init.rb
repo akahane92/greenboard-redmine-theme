@@ -13,7 +13,7 @@ Redmine::Plugin.register :redmine_greenboard do
   name 'Greenboard'
   author 'nerosui'
   description 'Greenboard テーマ用のダッシュボードブロックと既定値を提供します。'
-  version '0.4.1'
+  version '0.5.0'
   requires_redmine version_or_higher: '6.0'
 
   # Administration → Plugins → Greenboard → Configure: status / tracker colours (RedmineGreenboard::Colors)
