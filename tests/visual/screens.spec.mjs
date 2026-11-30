@@ -3,8 +3,8 @@ import { test, expect } from '@playwright/test';
 // The browser clock matches the server's fake clock (FAKE_NOW in compose.yaml).
 const FAKE_NOW = new Date('2026-06-15T10:00:00+09:00');
 
-// Main pages from docs/screenshots and docs/ACCEPTANCE.md. Each is captured at 375px (phone), 1024px (tablet)
-// and 1280px (desktop); the ones marked dark are also captured in dark mode at 375px and 1280px
+// Main pages from docs/screenshots and docs/ACCEPTANCE.md. Each is captured at 375px (phone), 768px (tablet),
+// 1024px (laptop) and 1280px (desktop); the ones marked dark are also captured in dark mode at 375px and 1280px
 // (projects phone-dark / desktop-dark in playwright.config.mjs).
 const SCREENS = [
   { name: 'dashboard', path: '/my/page' },

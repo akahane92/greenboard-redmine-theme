@@ -1,4 +1,4 @@
-// Visual regression tests: screenshots of the main pages at phone, tablet and desktop widths (light), plus
+// Visual regression tests: screenshots of the main pages at phone, tablet, laptop and desktop widths (light), plus
 // the screens tagged @dark in dark mode at phone and desktop widths, compared with the committed baselines
 // in tests/visual/screenshots/. Run through tests/visual/run.sh (or CI) so that
 // the browser, fonts and Redmine are the same every time.
@@ -53,9 +53,17 @@ export default defineConfig({
       dependencies: ['setup'],
       use: { viewport: { width: 1280, height: 800 }, storageState: AUTH_FILE },
     },
+    // The two middle tiers of docs/DESIGN.md §3.9, between phone (< 600px) and wide (>= 1280px, desktop above).
     {
-      // Between the phone and wide tiers (600-1279px): sidebar collapsed, two-column issue page.
+      // tablet tier (600-899px): 56px icon rail, right #sidebar in the drawer, one-column dashboard.
       name: 'tablet',
+      testMatch: /screens\.spec\.mjs/,
+      dependencies: ['setup'],
+      use: { viewport: { width: 768, height: 1024 }, storageState: AUTH_FILE },
+    },
+    {
+      // desktop tier (900-1279px): full left nav, right #sidebar beside the content, compact top bar.
+      name: 'laptop',
       testMatch: /screens\.spec\.mjs/,
       dependencies: ['setup'],
       use: { viewport: { width: 1024, height: 768 }, storageState: AUTH_FILE },
