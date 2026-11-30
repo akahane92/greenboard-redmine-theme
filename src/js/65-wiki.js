@@ -3,28 +3,8 @@
 (function () {
   var GB = window.GB || {};
 
-  // JS fallback copy (locale request filed for each string).
-  var T = {
-    split: '並べて表示',
-    splitTitle: 'エディタとプレビューを並べて表示',
-    previewEmpty: 'プレビューする内容がありません。',
-    previewBusy: '更新中…',
-    commentsPh: '変更内容のメモ（任意）',
-    toSave: 'で保存',
-    pages: 'ページ',
-    expand: '子ページを表示',
-    collapse: '子ページを隠す',
-    added: '追加',
-    removed: '削除',
-    cancel: 'キャンセル',
-    sidebarEdit: 'サイドバーを編集',
-    anchor: 'この見出しへのリンク',
-    actions: '操作',
-    revision: 'リビジョン',
-    next: '次へ',
-    newShort: '新規ページ',
-    deleteWiki: 'Wikiを削除'
-  };
+  // UI copy: see js/01-i18n.js (keys wiki.*).
+  var T = GB.tScope('wiki');
 
   var LANGS = {
     js: 'JavaScript', javascript: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript', rb: 'Ruby', ruby: 'Ruby',
@@ -106,7 +86,7 @@
       if (copy && !copy.hasAttribute('href')) {
         copy.setAttribute('role', 'button');
         copy.setAttribute('tabindex', '0');
-        if (!copy.getAttribute('aria-label')) copy.setAttribute('aria-label', copy.getAttribute('title') || 'コピー');
+        if (!copy.getAttribute('aria-label')) copy.setAttribute('aria-label', copy.getAttribute('title') || T.copy);
         copy.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copy.click(); }
         });
@@ -736,9 +716,7 @@
     });
     // switching to the preview tab while split is on is not possible (tab hidden); keep state sane anyway
     pTab.addEventListener('click', function () { if (on()) setSplit(false, false); });
-    if (window.MutationObserver) {
-      new MutationObserver(function () { if (!on()) untabbable(); }).observe(pv, { childList: true });
-    }
+    GB.observe(pv, { childList: true }, function () { if (!on()) untabbable(); });
     if (splitPref() && window.matchMedia('(min-width: 1024px)').matches) setSplit(true, false);
   }
 

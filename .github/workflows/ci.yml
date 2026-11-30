@@ -1,0 +1,116 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      update_baselines:
+        description: "Update the screenshot baselines and commit them to this branch (not main)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  # Exact Redmine release for the screenshots; raise it together with new baselines.
+  REDMINE_IMAGE: redmine:6.1.6
+
+jobs:
+  build:
+    name: Build drift and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Rebuild the theme from src/
+        run: ./src/build.sh
+      - name: Check that themes/greenboard matches src/
+        run: |
+          if [ -n "$(git status --porcelain -- themes/greenboard)" ]; then
+            git --no-pager diff --stat -- themes/greenboard
+            echo "::error::themes/greenboard/ does not match src/. Run npm ci and ./src/build.sh (not --dev), then commit the result (edit src/, not the built files)."
+            exit 1
+          fi
+      - name: stylelint
+        run: npm run lint:css
+      - name: eslint
+        run: npm run lint:js
+
+  visual:
+    name: Visual regression (375px / 1280px)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # only used to commit new baselines on workflow_dispatch
+      pull-requests: write # comment the result on the pull request
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: ${{ inputs.update_baselines == true }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Refuse to update baselines on main
+        if: inputs.update_baselines == true && github.ref == 'refs/heads/main'
+        run: |
+          echo "::error::Update baselines on a branch and merge them through a pull request."
+          exit 1
+      - name: Take screenshots and compare
+        id: run
+        run: tests/visual/run.sh ${{ inputs.update_baselines == true && '--update' || '' }}
+      - name: Upload the report
+        id: upload
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: visual-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Write the summary
+        if: ${{ !cancelled() }}
+        env:
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          node tests/visual/summary.mjs test-results/results.json "$ARTIFACT_URL" > visual-summary.md
+          cat visual-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment on the pull request
+        if: ${{ !cancelled() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('visual-summary.md', 'utf8');
+            const marker = '<!-- greenboard-visual -->';
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const mine = comments.find((c) => c.user.type === 'Bot' && c.body.startsWith(marker));
+            if (mine) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            } else if (!body.includes('変化はありません')) {
+              // Stay quiet on pull requests that never changed anything on screen.
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+      - name: Commit new baselines
+        if: inputs.update_baselines == true && steps.run.outcome == 'success'
+        run: |
+          git add tests/visual/screenshots
+          if git diff --cached --quiet; then echo "Baselines already up to date."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update visual regression baselines"
+          git push

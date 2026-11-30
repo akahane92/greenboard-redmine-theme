@@ -173,7 +173,7 @@
   div.wiki, div.wiki :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, td, th, pre, code) { color: #000 !important; }
   div.wiki :not(pre) > code { background: none !important; border: 0.5pt solid #ccc; padding: 0 1mm; }
   div.wiki pre, div.pre-wrapper { border-radius: 0 !important; background: none !important; }
-  div.wiki pre { white-space: pre-wrap; word-break: break-word; border: 0.5pt solid #ccc; }
+  div.wiki pre { white-space: pre-wrap; overflow-wrap: anywhere; border: 0.5pt solid #ccc; }
   div.wiki .gb-wiki-table-scroll, div.wiki .autoscroll { overflow: visible !important; }
   div.wiki table { border-collapse: collapse; }
   div.wiki table :is(td, th) { border: 0.5pt solid #999 !important; }
