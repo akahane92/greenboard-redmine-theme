@@ -136,7 +136,7 @@ Overdue dates: `--gb-danger` + bold. Never use background colour on whole issue 
 --gb-ease: cubic-bezier(.2,.7,.3,1); --gb-dur-1:120ms; --gb-dur-2:200ms;
 ```
 
-- Page gutter: `#content` padding 24px (16px ≤ 900px). Card padding 20px 24px. Gap between cards 16px.
+- Page gutter: `#content` padding 24px (16px < 900px). Card padding 20px 24px. Gap between cards 16px.
 - Vertical rhythm inside a card: 16px between blocks, 8px between a label and its field, 20px between form rows.
 - Motion: colour/border/shadow transitions `--gb-dur-1`; panel open/close `--gb-dur-2`. Respect `prefers-reduced-motion`
   (no transitions). No bouncing, no parallax.
@@ -217,12 +217,12 @@ project new/info, my account. Implementation on Redmine's `.tabular`:
 - `fieldset` inside forms: no border; `legend` becomes a section title 14px/600 with a 1px `--gb-border` top divider and
   24px top padding (first one has none). Collapsible fieldsets keep their chevron, left of the legend.
 - Multi-column: CSS grid, `grid-template-columns: repeat(2, minmax(0, 1fr))`, gap `0 24px`; short fields
-  (dates, hours, %) may sit in a 4-column sub-grid. Collapse to 1 column ≤ 900px.
+  (dates, hours, %) may sit in a 4-column sub-grid. Collapse to 1 column < 900px.
 
 **Pattern T — Tabular (label left, 200px column). Only for dense settings screens**: Administration → Settings tabs,
 custom field / role / tracker / workflow / auth-source / enumeration forms, project settings sub-forms with many
 boolean rows. Spec: label column 200px, left-aligned, 13px/600, vertically centred to the 36px control; row gap 12px;
-field max-width 480px; the form sits in a white card with 20px 24px padding (no grey box). ≤ 900px falls back to Pattern S.
+field max-width 480px; the form sits in a white card with 20px 24px padding (no grey box). < 900px falls back to Pattern S.
 
 **Pattern I — Inline filter row**: query filters and list toolbars (§3.3).
 
@@ -585,13 +585,13 @@ Acceptance — issue-form
 - [ ] New category/version modal matches §2.16 and creating one updates the select.
 - [ ] Bulk edit uses the same grid and sticky bar.
 - [ ] Full keyboard pass: every field reachable in the order above with visible focus; the sticky bar never hides the focused field.
-- [ ] At 1024px and 768px the grid collapses to one column without horizontal scroll.
+- [ ] At 1024px (desktop) and 768px (tablet) the form has no horizontal scroll; on phones (< 600) the grid is one column.
 
 ### 3.3 issue-list-detail
 
 Issue list (`/projects/demo/issues`, `/issues`)
 - **P0 width**: the list card takes the full content width; the right sidebar (カスタムクエリ) is the sticky card from
-  §3.1 and is **collapsed by default on list pages narrower than 1440px** (state remembered by core's cookie —
+  §3.1 and is **collapsed by default on list pages below the wide tier (< 1280px)** (state remembered by core's cookie —
   if that is not possible without a core change, keep it open but ensure 題名 ≥ 320px wide by letting the table scroll horizontally).
 - Header row: `h2` 「課題」 left; right = primary 「新しい課題」 32px + `…` menu.
 - **P0 Filter bar** (`#query_form_with_buttons`): a `--gb-surface-2` panel, radius 8px, padding `12px 16px`,
@@ -887,27 +887,43 @@ Acceptance — admin-settings
 
 ### 3.9 responsive (`95-responsive.css`) — loaded last; only layout overrides, no new visual language
 
-Breakpoints: **≥ 1280** full layout; **1024–1279** right `#sidebar` drops below content as a full-width card
-(or stays collapsed), dashboard stays 2 columns; **768–1023** left nav becomes the 56px icon rail, all 2-column form
-grids → 1 column, dashboard/project home → 1 column, compact comment panel → single column; **< 768** left nav becomes
-an off-canvas drawer opened by a hamburger icon button at the left of the top bar (overlay `rgba(20,30,27,.45)`,
-280px, focus-trapped, Esc closes); top bar shows brand mark, hamburger, search icon (expands to full-width field),
-`＋` icon button (課題の追加), avatar; global links move into the drawer.
+Breakpoints — four tiers, the **only** viewport widths used in `src/css` (`@media`) and `src/js` (`GB.mq` in `00-core.js`):
+
+| Tier | Width | Query | Layout |
+|---|---|---|---|
+| phone | < 600 | `screen and (max-width: 599.98px)` | left nav = off-canvas drawer (hamburger at the left of the top bar, overlay `rgba(20,30,27,.45)`, 280px, focus-trapped, Esc closes); top bar = brand mark, hamburger, search icon (expands to a full-width field), `＋` icon button (課題の追加), avatar; global links move into the drawer; tables → stacked cards |
+| tablet | 600–899 | `screen and (min-width: 600px) and (max-width: 899.98px)` | left nav = 56px icon rail inside a project (hamburger expands it to the drawer); compact top bar (課題の追加 icon-only); dashboard and project home → 1 column (issue-form field pairs stay side by side); right `#sidebar` in the drawer |
+| desktop | 900–1279 | `screen and (min-width: 900px) and (max-width: 1279.98px)` | full left nav; right `#sidebar` beside the content, collapsible; dashboard 2 columns once its card is ≥ 720px wide (`@container`), project home 2 columns |
+| wide | ≥ 1280 | `screen and (min-width: 1280px)` | full layout, user name in the top bar, issue-list sidebar open by default |
+
+- Write queries with these exact numbers only: from a boundary `(min-width: 600px | 900px | 1280px)`, below it
+  `(max-width: 599.98px | 899.98px | 1279.98px)`, or a band combining the two. The 0.02px step leaves no 1px gap
+  and no overlap at a boundary (even at fractional widths when zoomed) — do not write `max-width: 899px` /
+  `min-width: 901px`. The range syntax (`width < 900px`) is not used because it needs Safari 16.4+.
+- Core's `responsive.css` switches its own mobile layout at `max-width: 899px`; between 899 and 900px (only
+  reachable with browser zoom) core and theme can disagree. The theme draws the hamburger and drawer itself, so
+  this band is accepted.
+- Always `screen and` (print gets its own `@media print`). In JS use `GB.mq.<tier>` / `GB.media(name)`, never a
+  literal width.
+- A component whose layout depends on its own width (a card, a panel, a table that may sit next to an open
+  sidebar) switches with `@container` on its own box instead of a viewport query; container sizes are free and
+  are not breakpoints (the build check in `src/build.sh` deliberately ignores `@container`; it only rejects other
+  viewport widths in `@media` and literal widths in `matchMedia` / `innerWidth` comparisons).
 
 Rules
-- No horizontal page scroll at 1280 / 1024 / 768 / 375. Wide tables scroll inside `.autoscroll` with a right-edge fade.
-- `#content` padding 16px < 900px, 12px < 480px; cards radius 8px kept; page gutter 12px.
-- Touch (`pointer: coarse` or < 768): controls 44px high, table rows ≥ 48px, icon buttons 40px, 16px input font
+- No horizontal page scroll at 1440 / 1280 / 1024 / 768 / 640 / 375. Wide tables scroll inside `.autoscroll` with a right-edge fade.
+- `#content` padding 16px < 900px, 12px < 600px; cards radius 8px kept; page gutter 12px.
+- Touch (`pointer: coarse` or < 600): controls 44px high, table rows ≥ 48px, icon buttons 40px, 16px input font
   (prevents iOS zoom).
-- Issue list < 768: table → stacked cards via CSS (each `tr` a card: line 1 tracker badge + key + status pill right,
+- Issue list < 600: table → stacked cards via CSS (each `tr` a card: line 1 tracker badge + key + status pill right,
   line 2 subject 15px/500, line 3 assignee avatar + due date + priority; other columns hidden). Checkbox column hidden;
   context menu via the `…` button.
-- Issue detail < 768: attributes grid 1 column (`96px 1fr` rows); action bar → primary 「編集」 + `…` menu; journals full width.
-- Issue form < 768: single column; date pair stays side by side (2 × 1fr); sticky action bar full-width with primary
+- Issue detail < 600: attributes grid 1 column (`96px 1fr` rows); action bar → primary 「編集」 + `…` menu; journals full width.
+- Issue form < 600: single column; date pair stays side by side (2 × 1fr); sticky action bar full-width with primary
   button `flex: 1`; compact comment panel becomes a bottom sheet (fixed, radius `12px 12px 0 0`, max-height 85vh).
-- Board < 768: columns 84vw wide with horizontal scroll-snap (`x mandatory`), column headers sticky.
+- Board < 600: columns 84vw wide with horizontal scroll-snap (`x mandatory`), column headers sticky.
 - Wiki/document prose: 15px kept; `pre` and tables scroll; TOC not floated.
-- Calendar < 768: switch to list of days with issues (CSS: rows as blocks, empty days hidden) — P2; minimum is horizontal scroll with 96px columns.
+- Calendar < 600: switch to list of days with issues (CSS: rows as blocks, empty days hidden) — P2; minimum is horizontal scroll with 96px columns.
 - Gantt: horizontal scroll inside its container; subject column 200px.
 - Modals < 600: full-screen sheet (radius 0, footer sticky). Menus: full-width bottom sheets are optional (P2).
 - Print (`@media print`, all rules in `css/97-print.css`): hide nav, top bar, sidebars, action bars, sticky bars, tabs other
@@ -917,7 +933,7 @@ Rules
 
 Acceptance — responsive
 - [ ] At 1024, 768 and 375 wide: no horizontal page scrollbar on dashboard, issue list, issue detail, new issue, board, wiki page, document list, settings.
-- [ ] 768: nav is an icon rail; forms are single column; sidebar is below/hidden.
+- [ ] 768 (tablet): nav is an icon rail; dashboard / project home are one column; sidebar is in the drawer.
 - [ ] 375: hamburger opens a drawer with all project menu items; top bar fits on one row; primary actions reachable.
 - [ ] 375 issue list renders as cards with pill + subject; issue form fields are 44px tall with sticky full-width submit.
 - [ ] 375 board scrolls column-by-column with snap.
@@ -1147,7 +1163,7 @@ Same markup contract on issues, board, time entries, calendar, gantt, `/projects
   N = 0); options → 「グループ: 〈name〉」 when grouping is set, else nothing. No count badge.
 - **Buttons row** (always visible, also when both fieldsets are folded), left-aligned, 8px gaps, one line:
   `[適用]` primary · `[クリア]` secondary · **save-query = square outlined icon button, as high as the two
-  buttons beside it** (controls in this row are 28px high at ≥ 768px and 36px on phones; sprite `save`,
+  buttons beside it** (controls in this row are 28px high at ≥ 600px and 36px on phones; sprite `save`,
   `title` and `aria-label` 「カスタムクエリを保存」, no visible text) **immediately after 「クリア」 at every width**.
   Pages without a save link simply have two buttons (no gap, no placeholder).
 - **Page toolbars** (gantt months / zoom, calendar month nav, time-report selects) are a separate row *below*
@@ -1155,8 +1171,8 @@ Same markup contract on issues, board, time entries, calendar, gantt, `/projects
 
 | Content width | Default state on load | Filter rows |
 |---|---|---|
-| ≥ 768px | フィルタ open, オプション folded (core default; a saved query / user toggle is respected) | grid `180px 140px minmax(0, 1fr)`; 「＋ フィルタを追加」 select top-right of the fieldset, 220px |
-| < 768px (phones) | **both folded** on every load, with the summaries; opening is one tap; state is not persisted | each filter = two lines: checkbox + label, then operator + value full width; 「＋ フィルタを追加」 full width under the rows |
+| ≥ 600px | フィルタ open, オプション folded (core default; a saved query / user toggle is respected) | grid `180px 140px minmax(0, 1fr)`; 「＋ フィルタを追加」 select top-right of the fieldset, 220px |
+| < 600px (phones) | **both folded** on every load, with the summaries; opening is one tap; state is not persisted | each filter = two lines: checkbox + label, then operator + value full width; 「＋ フィルタを追加」 full width under the rows |
 
 - Folding never drops or changes a filter; a validation error or an `f[]` row without value opens フィルタ.
 - **Test Q1**: at 375px, on each of the eight pages: both fieldsets have class `collapsed` after load, the
@@ -1190,7 +1206,7 @@ Same markup contract on issues, board, time entries, calendar, gantt, `/projects
   - This runs for every `.jstBlock` (issue, wiki, documents, news, forums, project settings), not only
     inside `#issue-form`.
 - **Height**: the textarea grows with its content between `--gb-editor-min` and `--gb-editor-max`, then scrolls
-  inside; the preview pane uses the same min. Defaults: min 240px, max `min(70vh, 720px)`; phones (< 768px)
+  inside; the preview pane uses the same min. Defaults: min 240px, max `min(70vh, 720px)`; phones (< 600px)
   max `60vh`. Page values (the only thing a page may set): issue description new 240 / edit 200; comment on
   full edit 160; compact panel 120; wiki edit 320; documents / news / forum 200; project settings 160.
   `resize: vertical` stays; a manual resize wins until reload.

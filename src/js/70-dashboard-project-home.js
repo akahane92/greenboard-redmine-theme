@@ -457,7 +457,7 @@
     var items = tl.querySelectorAll('.gb-timeline__item');
     items.forEach(function (li) { li.classList.remove('gb-timeline__item--fit'); });
     markTimelineDays(tl, 'fit');
-    if (window.matchMedia('(max-width: 1023px)').matches) return;
+    if (window.matchMedia(GB.mq.mobile).matches) return;
     var bottomOf = function (col) {
       var b = 0;
       Array.prototype.forEach.call(col.children, function (c) {
