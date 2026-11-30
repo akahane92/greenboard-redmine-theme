@@ -1,6 +1,7 @@
 # Starts Greenboard on several Redmine versions and opens the main pages (tests/redmine-versions/).
-# Released versions must pass. The development version (master) and the newest redmine_issues_panel
-# are reported but do not fail the run: they change without notice and are an early warning.
+# Released versions run on every pull request and must pass. The development version (master) and the
+# newest redmine_issues_panel change without notice, so they run only in the weekly scheduled run (or a
+# manual run with "development" checked) as an early warning, and never appear on pull requests.
 name: Redmine versions
 on:
   pull_request:
@@ -21,6 +22,11 @@ on:
   schedule:
     - cron: "0 18 * * 0" # Monday 03:00 JST: catches changes in Redmine master
   workflow_dispatch:
+    inputs:
+      development:
+        description: "Also run the development targets (Redmine master, redmine_issues_panel master)"
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -31,16 +37,10 @@ jobs:
     name: Redmine ${{ matrix.target }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    continue-on-error: ${{ matrix.experimental }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { target: "6.0", experimental: false }
-          - { target: "6.1", experimental: false }
-          - { target: "7.0", experimental: false }
-          - { target: "master", experimental: true }
-          - { target: "7.0-panel-master", experimental: true }
+        target: ${{ fromJSON((github.event_name == 'schedule' || inputs.development == true) && '["6.0","6.1","7.0","master","7.0-panel-master"]' || '["6.0","6.1","7.0"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
