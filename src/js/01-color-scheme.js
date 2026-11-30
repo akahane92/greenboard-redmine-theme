@@ -62,8 +62,6 @@
     changed();
   });
 
-  var LABELS = { auto: '自動（OS の設定に合わせる）', light: 'ライト', dark: 'ダーク' };
-
   GB.ready(function () {
     var body = document.body;
     if (!body.classList.contains('controller-my') || !body.classList.contains('action-account')) return;
@@ -76,17 +74,17 @@
       var p = document.createElement('p');
       var label = document.createElement('label');
       label.setAttribute('for', 'pref_gb_theme');
-      label.textContent = '配色';
+      label.textContent = GB.t('scheme.label');
       select = document.createElement('select');
       select.id = 'pref_gb_theme'; // no name: never sent to Redmine, kept in this browser only
       ['auto', 'light', 'dark'].forEach(function (v) {
         var o = document.createElement('option');
-        o.value = v; o.textContent = LABELS[v];
+        o.value = v; o.textContent = GB.t('scheme.' + v);
         select.appendChild(o);
       });
       var hint = document.createElement('em');
       hint.className = 'info';
-      hint.textContent = 'このブラウザにだけ保存され、選ぶとすぐに切り替わります。';
+      hint.textContent = GB.t('scheme.local-hint');
       p.appendChild(label); p.appendChild(select); p.appendChild(hint);
       box.appendChild(p);
       select.value = GB.colorScheme.get();

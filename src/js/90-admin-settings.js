@@ -12,28 +12,14 @@
   function isProjectSettings() { return bodyHas('controller-projects', 'action-settings'); }
   function isAdminIndex() { return bodyHas('controller-admin', 'action-index'); }
 
-  // ---- /admin: one-line description under each card label (fallback copy; see report) ----
-  var ADMIN_DESC = {
-    projects: 'プロジェクトの一覧と管理',
-    users: 'ユーザーの追加・ロック・権限',
-    groups: 'ユーザーをまとめて管理',
-    roles: 'ロールごとの権限を設定',
-    trackers: '課題の種類と使用する項目',
-    'issue-statuses': '課題のステータスを定義',
-    workflows: 'ステータスの遷移と項目の権限',
-    'custom-fields': '独自の入力項目を追加',
-    enumerations: '優先度・作業分類などの選択肢',
-    settings: 'システム全体の設定',
-    'ldap-authentication': 'LDAP による認証の設定',
-    plugins: 'インストール済みのプラグイン',
-    info: 'バージョンと動作環境'
-  };
+  // ---- /admin: one-line description under each card label (keys admin.desc.* in js/01-i18n.js) ----
+  var ADMIN_DESC = GB.tScope('admin.desc');
 
   // the 13 links are grouped into titled sections (a flat 4-column grid left one card alone on the last row)
   var ADMIN_GROUPS = [
-    { title: 'プロジェクトと課題', keys: ['projects', 'trackers', 'issue-statuses', 'workflows', 'custom-fields', 'enumerations'] },
-    { title: 'ユーザーと権限', keys: ['users', 'groups', 'roles', 'ldap-authentication'] },
-    { title: 'システム', keys: ['settings', 'plugins', 'info'] }
+    { title: 'admin.group.projects', keys: ['projects', 'trackers', 'issue-statuses', 'workflows', 'custom-fields', 'enumerations'] },
+    { title: 'admin.group.users', keys: ['users', 'groups', 'roles', 'ldap-authentication'] },
+    { title: 'admin.group.system', keys: ['settings', 'plugins', 'info'] }
   ];
   function adminKey(a) {
     var key = null;
@@ -73,7 +59,7 @@
       var h = document.createElement('h3');
       h.className = 'gb-admin-group__title';
       h.id = 'gb-admin-group-' + gi;
-      h.textContent = g.title;
+      h.textContent = GB.t(g.title);
       section.setAttribute('aria-labelledby', h.id);
       var ul = document.createElement('ul');
       g.keys.forEach(function (k) {
@@ -187,14 +173,15 @@
     (root || document).querySelectorAll('body.controller-users.action-index table.list tr.user td.admin').forEach(function (td) {
       if (td.dataset.gbBool) return;
       var text = td.textContent.trim();
-      if (text !== 'はい' && text !== 'いいえ') return;
+      var yes = text === 'はい' || text === 'Yes';
+      if (!yes && text !== 'いいえ' && text !== 'No') return;
       td.dataset.gbBool = '1';
       td.classList.add('tick');
       var sr = document.createElement('span');
       sr.className = 'hidden-for-sighted';
       sr.textContent = text;
       td.textContent = '';
-      if (text === 'はい' && sprite) {
+      if (yes && sprite) {
         var wrap = document.createElement('span');
         wrap.className = 'icon-only icon-checked';
         wrap.appendChild(GB.svgIcon(sprite, 'checked', 's18 icon-svg'));
@@ -256,7 +243,7 @@
   }
 
   // ---- empty admin lists (/auth_sources …): empty state instead of a header-only table ----
-  var EMPTY_COPY = { 'controller-auth_sources': '認証方式はまだ登録されていません' };
+  var EMPTY_COPY = { 'controller-auth_sources': 'admin.noAuthSources' };
   function decorateEmptyLists() {
     var cl = document.body && document.body.classList;
     if (!cl) return;
@@ -267,14 +254,14 @@
       table.dataset.gbEmpty = '1';
       var p = document.createElement('p');
       p.className = 'nodata gb-admin-empty';
-      p.textContent = EMPTY_COPY[bodyClass];
+      p.textContent = GB.t(EMPTY_COPY[bodyClass]);
       table.parentNode.insertBefore(p, table);
     });
   }
 
   // ---- new member / membership modal: core two-letter avatars → one initial (§2.9) ----
   // The modal and its search results arrive through rails-ujs (no jQuery ajaxComplete), so a
-  // MutationObserver on #ajax-modal re-decorates. The name is the text printed after the avatar.
+  // GB.observe on #ajax-modal re-decorates. The name is the text printed after the avatar.
   function decorateModalAvatars() {
     var modal = document.getElementById('ajax-modal');
     if (!modal) return;
@@ -291,14 +278,9 @@
   }
   function observeModal() {
     var modal = document.getElementById('ajax-modal');
-    if (!modal || modal.dataset.gbAvObs || !window.MutationObserver) return;
+    if (!modal || modal.dataset.gbAvObs) return;
     modal.dataset.gbAvObs = '1';
-    var queued = false;
-    new MutationObserver(function () {
-      if (queued) return;
-      queued = true;
-      window.requestAnimationFrame(function () { queued = false; decorateModalAvatars(); });
-    }).observe(modal, { childList: true, subtree: true });
+    GB.observe(modal, { childList: true, subtree: true }, decorateModalAvatars);
   }
 
   // ---- /issue_statuses: the workflow warning is cut with … on narrow screens; keep the full text as a tooltip ----
@@ -490,7 +472,7 @@
     if (first) first.classList.add('name');
     var d = document.createElement('div');
     d.className = 'table-list-cell description';
-    d.textContent = '説明';
+    d.textContent = GB.t('admin.description');
     head.appendChild(d);
   }
 
