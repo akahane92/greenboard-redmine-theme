@@ -61,7 +61,7 @@
 .gb-timeline__who a,
 .gb-timeline__who a:link,
 .gb-timeline__who a:visited { color: var(--gb-text); text-decoration: none; }
-.gb-timeline__who a:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.gb-timeline__who a:hover { color: var(--gb-link); text-decoration: underline; }
 .gb-timeline__project {
   display: inline-block;
   max-width: 100%;
@@ -82,7 +82,7 @@
   line-height: 20px;
   text-decoration: none;
 }
-.gb-timeline__project > a:hover { background: var(--gb-primary-soft); color: var(--gb-primary-strong); }
+.gb-timeline__project > a:hover { background: var(--gb-primary-soft); color: var(--gb-link); }
 
 /* line 2 — title: tracker badge + key + subject (issues) or the plain linked title; 2-line clamp */
 .gb-timeline__title {
@@ -116,9 +116,9 @@
 .gb-timeline__link,
 .gb-timeline__link:link,
 .gb-timeline__link:visited { color: var(--gb-text); text-decoration: none; }
-.gb-timeline__link:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.gb-timeline__link:hover { color: var(--gb-link); text-decoration: underline; }
 .gb-timeline__key {
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

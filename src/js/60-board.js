@@ -589,7 +589,7 @@
     return Math.max(0, Math.round(bottom));
   }
 
-  function phoneQuery() { return window.matchMedia ? window.matchMedia('(max-width: 767px)') : null; }
+  function phoneQuery() { return GB.media('phone'); }
 
   function syncHeads() {
     if (!heads) return;
@@ -747,6 +747,234 @@
     decoratePreview();
   }
 
+  // ---- keyboard move: 「ステータスを変更」 menu on every card (refs #11) ----
+  // Drag & drop needs a pointer. This button lists the other status columns of the card's own row (the same
+  // targets a drop allows) and moves the card with the plugin's own request, so workflow checks and the
+  // re-render of the columns are exactly those of a drop.
+  var moveMenu = null;     // the open menu, if any
+  var moveFocus = null;    // issue id whose button gets focus back after the board re-renders
+
+  // ⇄ (Tabler "arrows-left-right", same stroke style as Redmine's sprite): "move between columns", unlike the
+  // → that marks 通常 priority on the same card
+  function moveIcon() {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'icon-svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    ['M21 17H3', 'M6 10L3 7l3-3', 'M3 7h18', 'M18 20l3-3-3-3'].forEach(function (d) {
+      var path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', d);
+      svg.appendChild(path);
+    });
+    return svg;
+  }
+
+  function statusCells(card) {
+    var td = card.closest('td.issue-card-receiver');
+    var row = td && td.parentNode;
+    if (!row) return [];
+    return Array.prototype.filter.call(row.children, function (c) {
+      return c.matches && c.matches('td.issue-card-receiver[data-status-id]');
+    });
+  }
+
+  // the status a card is in = the status column (cell) holding it
+  function cardStatus(card) {
+    var td = card.closest('td.issue-card-receiver[data-status-id]');
+    return td ? td.getAttribute('data-status-id') : card.getAttribute('data-status-id');
+  }
+
+  function cellName(td) {
+    var n = td.querySelector(':scope > .gb-cell-head .gb-cell-head__name');
+    return n ? n.textContent.trim() : '';
+  }
+
+  function cardKey(card) {
+    var k = card.querySelector('a.gb-issue-key');
+    return k ? k.textContent.trim() : '#' + card.getAttribute('data-issue-id');
+  }
+
+  // the live region must exist before its text changes, or screen readers miss the first announcement
+  function liveRegion() {
+    var live = document.getElementById('gb-board-live');
+    if (!live) {
+      live = document.createElement('div');
+      live.id = 'gb-board-live';
+      live.className = 'gb-sr-only';
+      live.setAttribute('role', 'status');
+      document.body.appendChild(live);
+    }
+    return live;
+  }
+
+  function announce(text) {
+    var live = liveRegion();
+    live.textContent = '';
+    setTimeout(function () { live.textContent = text; }, 50);
+  }
+
+  function closeMoveMenu(restore) {
+    if (!moveMenu) return;
+    var btn = moveMenu.gbButton;
+    // focus inside the menu (Tab, scroll, resize) would fall back to <body> once the menu is gone
+    if (moveMenu.contains(document.activeElement)) restore = true;
+    moveMenu.remove();
+    moveMenu = null;
+    document.removeEventListener('mousedown', outsideMoveMenu, true);
+    window.removeEventListener('resize', closeMoveMenuNoFocus);
+    document.removeEventListener('scroll', closeMoveMenuNoFocus, true);
+    if (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+      btn.title = GB.t('board.moveTitle');
+      if (restore) btn.focus();
+    }
+  }
+  function closeMoveMenuNoFocus() { closeMoveMenu(false); }
+  function outsideMoveMenu(e) {
+    if (moveMenu && !moveMenu.contains(e.target) && e.target !== moveMenu.gbButton && !moveMenu.gbButton.contains(e.target)) closeMoveMenu(false);
+  }
+
+  function moveCard(card, td) {
+    var data = { id: card.getAttribute('data-issue-id'), status_id: td.getAttribute('data-status-id') };
+    var pm = location.pathname.match(/\/projects\/([^/]+)\/issues_panel/);
+    if (pm) data.project_id = decodeURIComponent(pm[1]);
+    if (td.hasAttribute('data-group-key')) data.group_key = td.getAttribute('data-group-key');
+    if (td.hasAttribute('data-group-value')) data.group_value = td.getAttribute('data-group-value');
+    var key = cardKey(card), name = cellName(td), id = data.id;
+    var from = card.closest('td.issue-card-receiver');
+    var targetCellId = td.id, fromCellId = from ? from.id : td.id;
+    // same URL the plugin's drop handler uses, below Redmine's sub-URI if there is one
+    var root = location.pathname.replace(/\/(?:projects\/[^/]+\/)?issues_panel\/?$/, '');
+    moveFocus = id;
+    jQuery.ajax({ url: root + '/move_issue_card.js', type: 'put', data: data, dataType: 'script' })
+      .done(function () {
+        var moved = document.getElementById('issue-card-' + id);
+        // the plugin removes the card and re-renders the target cell; a card the current query no longer shows
+        // is simply gone, which is still a successful move (a refused one is put back in its old cell)
+        var ok = moved ? cardStatus(moved) === data.status_id : true;
+        // a refusal the server explains (workflow, permissions) already shows the plugin's own alert
+        announce(ok ? GB.t('board.moved', { key: key, status: name }) : GB.t('board.moveFailed', { key: key }));
+      })
+      .fail(function () {
+        announce(GB.t('board.moveFailed', { key: key }));
+        window.alert(GB.t('board.moveFailedReload', { key: key })); // same feedback as the plugin's drop
+      })
+      .always(function () {
+        // the plugin re-renders the cells; our ajaxComplete pass rebuilds the buttons, then focus returns
+        setTimeout(function () {
+          var btn = document.querySelector('#issue-card-' + id + ' .gb-card-move');
+          // card no longer on the board: land on the target column's first card, else its original column's
+          if (!btn) btn = document.querySelector('#' + CSS.escape(targetCellId) + ' .gb-card-move') ||
+            document.querySelector('#' + CSS.escape(fromCellId) + ' .gb-card-move');
+          if (btn && moveFocus === id) btn.focus();
+          moveFocus = null;
+        }, 0);
+      });
+  }
+
+  function openMoveMenu(btn, card) {
+    closeMoveMenu(false);
+    var current = cardStatus(card);
+    var cells = statusCells(card);
+    var menu = document.createElement('div');
+    menu.className = 'gb-move-menu';
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('aria-label', GB.t('board.moveMenu', { key: cardKey(card) }));
+    menu.gbButton = btn;
+    var items = [];
+    cells.forEach(function (td) {
+      var sid = td.getAttribute('data-status-id');
+      var item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'gb-move-menu__item gb-col-st-' + sid;
+      item.setAttribute('role', 'menuitemradio');
+      item.setAttribute('aria-checked', sid === current ? 'true' : 'false');
+      item.tabIndex = -1;
+      var dot = document.createElement('span');
+      dot.className = 'gb-move-menu__dot';
+      dot.setAttribute('aria-hidden', 'true');
+      var label = document.createElement('span');
+      label.textContent = cellName(td);
+      item.appendChild(dot);
+      item.appendChild(label);
+      if (sid === current) {
+        var check = icon('checked', 'icon-svg gb-move-menu__check');
+        if (check) item.appendChild(check);
+      }
+      item.addEventListener('click', function () {
+        closeMoveMenu(sid === current);
+        if (sid !== current) moveCard(card, td);
+      });
+      menu.appendChild(item);
+      items.push(item);
+    });
+    if (!items.length) return;
+    menu.addEventListener('keydown', function (e) {
+      var i = items.indexOf(document.activeElement);
+      var next = null;
+      if (e.key === 'ArrowDown') next = items[(i + 1) % items.length];
+      else if (e.key === 'ArrowUp') next = items[(i - 1 + items.length) % items.length];
+      else if (e.key === 'Home') next = items[0];
+      else if (e.key === 'End') next = items[items.length - 1];
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMoveMenu(true); return; }
+      else if (e.key === 'Tab') { closeMoveMenu(true); return; } // focus back on the button, then Tab moves on from it
+      if (next) { e.preventDefault(); next.focus(); }
+    });
+    document.body.appendChild(menu);
+    var r = btn.getBoundingClientRect();
+    var top = r.bottom + window.scrollY + 4;
+    var left = Math.min(r.right - menu.offsetWidth, window.innerWidth - menu.offsetWidth - 8) + window.scrollX;
+    if (r.bottom + menu.offsetHeight + 8 > window.innerHeight && r.top > menu.offsetHeight + 8) top = r.top + window.scrollY - menu.offsetHeight - 4;
+    menu.style.top = top + 'px';
+    menu.style.left = Math.max(8 + window.scrollX, left) + 'px';
+    moveMenu = menu;
+    btn.setAttribute('aria-expanded', 'true');
+    btn.removeAttribute('title'); // the tooltip would sit over the menu
+    document.addEventListener('mousedown', outsideMoveMenu, true);
+    window.addEventListener('resize', closeMoveMenuNoFocus);
+    // the menu is placed on the page, so any scroll (window or the board's own scroller) would detach it
+    document.addEventListener('scroll', closeMoveMenuNoFocus, true);
+    var start = items.filter(function (it) { return it.getAttribute('aria-checked') === 'true'; })[0] || items[0];
+    start.focus({ preventScroll: true });
+  }
+
+  function addMoveButton(card, header) {
+    if (header.querySelector('.gb-card-move')) return;
+    if (statusCells(card).length < 2) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'gb-card-move';
+    btn.setAttribute('aria-haspopup', 'menu');
+    btn.setAttribute('aria-expanded', 'false');
+    var td = card.closest('td.issue-card-receiver');
+    btn.setAttribute('aria-label', GB.t('board.moveLabel', { status: td ? cellName(td) : '' }));
+    btn.title = GB.t('board.moveTitle'); // sighted mouse users learn the button from its tooltip (removed while the menu is open)
+    btn.appendChild(moveIcon());
+    // keep the plugin's drag handle and context menu from treating the button as a card click
+    btn.addEventListener('mousedown', function (e) { e.stopPropagation(); });
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (moveMenu && moveMenu.gbButton === btn) closeMoveMenu(true);
+      else openMoveMenu(btn, card);
+    });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openMoveMenu(btn, card); }
+    });
+    var menuBtn = header.querySelector('.js-contextmenu');
+    header.insertBefore(btn, menuBtn || null);
+  }
+
+  function decorateMoveButtons() {
+    if (moveMenu && !document.body.contains(moveMenu.gbButton)) closeMoveMenu(false);
+    if (document.querySelector('.issue-card[data-issue-id]')) liveRegion();
+    document.querySelectorAll('.issue-card[data-issue-id]').forEach(function (card) {
+      var header = card.querySelector('.card-content > .header');
+      if (header) addMoveButton(card, header);
+    });
+  }
+
   function run(root) {
     if (!isBoard()) return;
     (root || document).querySelectorAll('table.issues-panel').forEach(function (table) {
@@ -767,6 +995,7 @@
       decorated[id] = true;
     });
     cards.forEach(decorateCard);
+    decorateMoveButtons();
     loadDueDates(cards);
     watchPreview();
     sizeModal();

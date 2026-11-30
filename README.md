@@ -19,6 +19,12 @@ Redmine 6 / 7 を、すっきりした緑基調のカード型 UI に作り替�
 
 画面の見本データはすべて架空です。スマホ幅（375px）にも対応しています（`docs/screenshots/phone-issues.webp`、`phone-board.webp`）。
 
+## ダークモード
+
+OS の設定がダークのときは、自動で暗い配色になります。マイアカウント → 設定 の「配色」で「自動 / ライト / ダーク」を選べます。
+`redmine_greenboard` プラグインがあるとアカウントに保存され、ほかの端末でも同じ配色になります。プラグインが無いときは、ブラウザごとに覚えます。
+印刷はいつも明るい配色です。
+
 ## 構成
 
 | パス | 内容 |
@@ -56,6 +62,10 @@ docker compose -f docker/compose.example.yaml up -d --build
 
 `http://localhost:3000` を開き、管理者でログインしてテーマを選んでください。
 既定では Redmine 7 で起動します。Redmine 6 で試すときは `docker compose -f docker/compose.example.yaml build --build-arg REDMINE_IMAGE=redmine:6` でビルドしてください。
+
+## ステータスとトラッカーの色
+
+ステータスとトラッカーの色は「管理 → プラグイン → Greenboard → 設定」で変えられます。あとから追加したステータスやトラッカーにも色を付けられます（`redmine_greenboard` プラグインの機能です。プラグインが無いときは Redmine の日本語の既定データの ID に合わせた色になります）。
 
 ## ほかのツールからの移行
 

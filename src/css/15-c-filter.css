@@ -162,7 +162,7 @@
 #list-definition > div .field { width: auto; font-size: 13px; font-weight: var(--gb-fw-bold); color: var(--gb-text-2); line-height: 28px; }
 #list-definition > div .field label { font-weight: inherit; color: inherit; }
 #list-definition .query-columns label { font-size: var(--gb-fs-sm); color: var(--gb-text-2); margin-bottom: 4px; }
-#list-definition .query-columns select { min-width: 200px; min-height: 180px; background: #fff; }
+#list-definition .query-columns select { min-width: 200px; min-height: 180px; background: var(--gb-surface); }
 #list-definition .buttons { margin: 0; display: flex; flex-direction: column; gap: 4px; align-self: center; font-size: inherit; }
 #list-definition .buttons button,
 #list-definition .buttons button + button {
@@ -241,7 +241,7 @@
 #query_form_with_buttons > p.buttons > a:is(.icon-reload, .icon-save):hover {
   background: var(--gb-surface-2);
   border-color: var(--gb-primary);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 /* save-query: square, as high as 適用 / クリア, icon only (title + aria-label from js/15-c-filter.js),
    immediately after クリア at every width */
@@ -255,14 +255,14 @@
   clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 /* saved query: 編集 / 削除 stay text buttons after the save icon */
-#query_form_with_buttons > p.buttons > a:is(.icon-edit, .icon-del) { padding: 0 8px; color: var(--gb-primary-strong); }
+#query_form_with_buttons > p.buttons > a:is(.icon-edit, .icon-del) { padding: 0 8px; color: var(--gb-link); }
 #query_form_with_buttons > p.buttons > a.icon-edit:hover { background: var(--gb-primary-soft); }
 #query_form_with_buttons > p.buttons > a.icon-del { color: var(--gb-danger); }
 #query_form_with_buttons > p.buttons > a.icon-del:hover { background: var(--gb-danger-soft); }
 #query_form_with_buttons > p.buttons > a:focus-visible { outline: none; box-shadow: var(--gb-focus); }
 
-/* ---------- 768–899px: filter rows wrap (label row, then operator / values) ---------- */
-@media screen and (max-width: 899px) {
+/* ---------- 600–899px: filter rows wrap (label row, then operator / values) ---------- */
+@media screen and (max-width: 899.98px) {
   #filters-table .filter {
     grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
     row-gap: 6px;
@@ -277,9 +277,9 @@
   #filters-table .filter .values > span { min-width: 0; }
 }
 
-/* ---------- phones (< 768px): both fieldsets folded on load (js), 36px controls,
+/* ---------- phones (< 600px): both fieldsets folded on load (js), 36px controls,
    each filter = label row + full-width controls, 「＋ フィルタを追加」 full width under the rows ---------- */
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   #query_form_with_buttons > p.buttons { --gb-filter-btn-h: var(--gb-control-h); flex-wrap: nowrap; }
   #content #query_form_content input[type=text],
   #content #query_form_content input[type=date],

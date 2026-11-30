@@ -8,8 +8,10 @@
 /* ---------- private aliases (fall back to DESIGN §1 values) ---------- */
 #issue-form, #bulk_edit_form, #bulk-selection, #new-watcher-form,
 body.controller-issues #content > h2 {
-  --f-strong: var(--gb-primary-strong, #1a7f5e);
+  --f-strong: var(--gb-primary-strong, #197959);
   --f-hover: var(--gb-primary-hover, #146b4f);
+  --f-link: var(--gb-link, #1a7f5e);
+  --f-link-hover: var(--gb-link-hover, #146b4f);
   --f-soft: var(--gb-primary-soft, #e8f6f1);
   --f-softer: var(--gb-primary-softer, #f3faf7);
   --f-pborder: var(--gb-primary-border, #b9e0d2);
@@ -17,8 +19,8 @@ body.controller-issues #content > h2 {
   --f-s3: var(--gb-surface-3, #eef1f0);
   --f-bs: var(--gb-border-strong, #c9d1ce);
   --f-text2: var(--gb-text-2, #55625e);
-  --f-muted: var(--gb-muted, #74807c);
-  --f-danger: var(--gb-danger, #d64545);
+  --f-muted: var(--gb-muted, #636d6a);
+  --f-danger: var(--gb-danger, #c73639);
   --f-danger-soft: var(--gb-danger-soft, #fdeceb);
   --f-focus: var(--gb-focus, 0 0 0 3px rgba(63, 174, 138, .30));
   --f-focus-danger: 0 0 0 3px rgba(214, 69, 69, .2);
@@ -107,7 +109,7 @@ body.controller-issues #content > h2 {
   border-radius: var(--gb-radius-sm, 4px);
 }
 #issue-form :is(input, select):not([type=checkbox]):not([type=radio]):not([type=file]):not(.filename):not(.description):not(:disabled):hover,
-#bulk_edit_form :is(input, select):not([type=checkbox]):not([type=radio]):not(:disabled):hover { border-color: #aab5b1; }
+#bulk_edit_form :is(input, select):not([type=checkbox]):not([type=radio]):not(:disabled):hover { border-color: var(--gb-border-hover); }
 #issue-form :is(input, select):not([type=checkbox]):not([type=radio]):not([type=file]):not(.filename):focus,
 #bulk_edit_form :is(input, select):not([type=checkbox]):not([type=radio]):focus {
   outline: none;
@@ -174,12 +176,9 @@ body.controller-issues #content > h2 {
 
 /* tracker = 種別: coloured marker on the select */
 #issue-form #all_attributes > p:has(> #issue_tracker_id) select {
-  border-left: 4px solid var(--gbf-tracker, var(--gb-tr-default, #6b8fb5));
+  border-left: 4px solid var(--gb-tr-x, var(--gb-tr-default));
   font-weight: 600;
 }
-#issue-form p[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #e0625b); }
-#issue-form p[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #7fa32b); }
-#issue-form p[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #e09a2f); }
 
 /* ---------- 2.2 題名 ---------- */
 #issue-form input#issue_subject {
@@ -245,7 +244,7 @@ body.controller-issues #content > h2 {
 }
 #issue-form a.gb-desc-edit > span { display: inline-flex; align-items: center; gap: 6px; }
 #issue-form a.gb-desc-edit:hover {
-  color: var(--f-strong);
+  color: var(--f-link);
   background: var(--f-s2);
   border-color: var(--gb-primary);
 }
@@ -311,8 +310,8 @@ body.controller-issues #content > h2 {
   font-weight: 600;
   line-height: 1.4;
 }
-#issue-form #attributes p > :is(.assign-to-me-link, .gb-quick) { color: var(--f-strong); text-decoration: none; }
-#issue-form #attributes p > :is(.assign-to-me-link, .gb-quick):hover { color: var(--f-hover); text-decoration: underline; }
+#issue-form #attributes p > :is(.assign-to-me-link, .gb-quick) { color: var(--f-link); text-decoration: none; }
+#issue-form #attributes p > :is(.assign-to-me-link, .gb-quick):hover { color: var(--f-link-hover); text-decoration: underline; }
 #bulk_edit_form .attributes p > label.inline {
   display: inline-flex;
   align-items: center;
@@ -331,7 +330,7 @@ body.controller-issues #content > h2 {
   height: 24px;
   margin: 0 0 3px;
   border-radius: var(--gb-radius-sm, 4px);
-  color: var(--f-strong);
+  color: var(--f-link);
 }
 #issue-form #attributes p > a.icon-add:hover { background: var(--f-soft); }
 #issue-form #attributes p > a.icon-add svg { width: 16px; height: 16px; margin: 0; stroke: currentColor; opacity: 1; }
@@ -422,7 +421,7 @@ body.controller-issues #content > h2 {
   height: var(--f-ctl-sm);
   padding: 0 8px;
   font-weight: 600;
-  color: var(--f-strong);
+  color: var(--f-link);
   border-radius: var(--gb-radius-sm, 4px);
   text-decoration: none;
 }
@@ -453,7 +452,7 @@ body.controller-issues #content > h2 {
 }
 #new-watcher-form #users_for_watcher label:hover { background: var(--gb-primary-softer, #f3faf7); }
 #new-watcher-form #users_for_watcher label:has(input:checked) { background: var(--gb-primary-soft, #e8f6f1); font-weight: 500; }
-#new-watcher-form #users_for_watcher input[type=checkbox] { margin: 0; accent-color: var(--gb-primary-strong, #1a7f5e); }
+#new-watcher-form #users_for_watcher input[type=checkbox] { margin: 0; accent-color: var(--gb-primary-strong, #197959); }
 
 
 /* ==========================================================================
@@ -520,7 +519,7 @@ body.controller-issues #content > h2 {
   cursor: pointer;
   transition: border-color var(--f-dur), color var(--f-dur);
 }
-#issue-form .gb-drop__btn:hover { color: var(--f-strong); border-color: var(--gb-primary); }
+#issue-form .gb-drop__btn:hover { color: var(--f-link); border-color: var(--gb-primary); }
 #issue-form .gb-drop:has(> input.file_selector:focus-visible) .gb-drop__btn {
   border-color: var(--gb-primary);
   box-shadow: var(--f-focus);
@@ -584,7 +583,7 @@ body.controller-issues #content > h2 {
 }
 #issue-form .attachments_fields input.description::placeholder { color: var(--f-muted); }
 #issue-form .attachments_fields input.description:hover { border-color: var(--f-bs); }
-#issue-form .attachments_fields input.description:focus { outline: none; background: #fff; border-color: var(--gb-primary); box-shadow: var(--f-focus); }
+#issue-form .attachments_fields input.description:focus { outline: none; background: var(--gb-surface); border-color: var(--gb-primary); box-shadow: var(--f-focus); }
 #issue-form .attachments_fields a.remove-upload {
   flex: none;
   display: inline-flex;
@@ -676,7 +675,7 @@ body.controller-issues #content > h2 {
   height: var(--f-ctl-sm);
   padding: 0 8px;
   font-weight: 600;
-  color: var(--f-strong);
+  color: var(--f-link);
   background: transparent;
   border-radius: var(--gb-radius-sm, 4px);
   text-decoration: none;
@@ -721,7 +720,7 @@ body.controller-issues #content > h2 {
   transition: transform var(--f-dur);
 }
 #issue-form fieldset.gb-collapsible.gb-collapsed > legend::before { transform: rotate(-45deg); margin-bottom: 0; }
-#issue-form fieldset.gb-collapsible > legend:hover { color: var(--f-strong); }
+#issue-form fieldset.gb-collapsible > legend:hover { color: var(--f-link); }
 #issue-form fieldset.gb-collapsible > legend:focus-visible { outline: none; box-shadow: var(--f-focus); }
 #issue-form fieldset.gb-collapsible > legend .gb-legend-hint { font-size: 12px; font-weight: 400; color: var(--f-muted); }
 #issue-form#issue-form fieldset.gb-collapsible.gb-collapsed > :not(legend) { display: none; }
@@ -754,7 +753,7 @@ body.controller-issues #content > h2 {
   gap: 8px;
   margin: 24px -24px 0;
   padding: 12px 24px;
-  background: rgba(255, 255, 255, .96);
+  background: var(--gb-surface-glass);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   border-top: 1px solid var(--gb-border);
@@ -781,7 +780,7 @@ body.controller-issues #content > h2 {
 #issue-form .gb-form-actions input[type=submit]:hover,
 #bulk_edit_form .gb-form-actions input[type=submit]:hover { background-color: var(--f-hover); border-color: var(--f-hover); }
 #issue-form .gb-form-actions input[type=submit]:focus-visible,
-#bulk_edit_form .gb-form-actions input[type=submit]:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--gb-primary); }
+#bulk_edit_form .gb-form-actions input[type=submit]:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--gb-surface), 0 0 0 4px var(--gb-primary); }
 /* secondary submit (連続作成) */
 #issue-form .gb-form-actions input[type=submit][name=continue] {
   color: var(--gb-text);
@@ -789,7 +788,7 @@ body.controller-issues #content > h2 {
   border-color: var(--f-bs);
 }
 #issue-form .gb-form-actions input[type=submit][name=continue]:hover {
-  color: var(--f-strong);
+  color: var(--f-link);
   background-color: var(--f-s2);
   border-color: var(--gb-primary);
 }
@@ -818,12 +817,12 @@ body.controller-issues #content > h2 {
   padding: 0 12px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--f-strong);
+  color: var(--f-link);
   border-radius: var(--gb-radius-sm, 4px);
   text-decoration: none;
 }
 #issue-form .gb-form-actions a.gb-cancel:hover,
-#bulk_edit_form .gb-form-actions a.gb-cancel:hover { background: var(--f-soft); color: var(--f-hover); }
+#bulk_edit_form .gb-form-actions a.gb-cancel:hover { background: var(--f-soft); color: var(--f-link-hover); }
 #issue-form .gb-kbd-hint,
 #bulk_edit_form .gb-kbd-hint {
   margin-left: auto;
@@ -907,13 +906,10 @@ body.controller-issues #content > h2 .gb-form-tracker {
   padding: 0 10px;
   font-size: 12px;
   font-weight: 600;
-  color: #fff;
-  background: var(--gbf-tracker, var(--gb-tr-default, #6b8fb5));
+  color: var(--gb-tr-fg, #fff);
+  background: var(--gb-tr-x, var(--gb-tr-default));
   border-radius: 999px;
 }
-body.controller-issues #content > h2[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #e0625b); }
-body.controller-issues #content > h2[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #7fa32b); }
-body.controller-issues #content > h2[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #e09a2f); }
 body.controller-issues #content > h2 .gb-form-eyebrow {
   flex: 0 0 100%;
   font-size: 12px;
@@ -922,7 +918,7 @@ body.controller-issues #content > h2 .gb-form-eyebrow {
   color: var(--f-muted);
   letter-spacing: .02em;
 }
-body.controller-issues #content > h2 .gb-form-key { color: var(--f-strong); font-variant-numeric: tabular-nums; }
+body.controller-issues #content > h2 .gb-form-key { color: var(--f-link); font-variant-numeric: tabular-nums; }
 
 /* ==========================================================================
    8. Bulk edit
@@ -957,21 +953,18 @@ body.controller-issues #content > h2 .gb-form-key { color: var(--f-strong); font
   padding: 0 8px;
   font-size: 12px;
   font-weight: 600;
-  color: #fff;
-  background: var(--gbf-tracker, var(--gb-tr-default, #6b8fb5));
+  color: var(--gb-tr-fg, #fff);
+  background: var(--gb-tr-x, var(--gb-tr-default));
   border-radius: 999px;
 }
-#bulk-selection .gb-bulk-tracker[data-tracker="1"] { --gbf-tracker: var(--gb-tr-1, #e0625b); }
-#bulk-selection .gb-bulk-tracker[data-tracker="2"] { --gbf-tracker: var(--gb-tr-2, #7fa32b); }
-#bulk-selection .gb-bulk-tracker[data-tracker="3"] { --gbf-tracker: var(--gb-tr-3, #e09a2f); }
-#bulk-selection a.issue { flex: none; font-weight: 500; color: var(--f-strong); font-variant-numeric: tabular-nums; }
+#bulk-selection a.issue { flex: none; font-weight: 500; color: var(--f-link); font-variant-numeric: tabular-nums; }
 #bulk-selection .gb-bulk-subject { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--gb-text); }
 #bulk-selection .gb-bulk-more {
   height: var(--f-ctl-sm);
   padding: 0 8px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--f-strong);
+  color: var(--f-link);
   background: transparent;
   border: 0;
   border-radius: var(--gb-radius-sm, 4px);
@@ -1167,7 +1160,7 @@ body.controller-issues.action-show #update:not(.gb-compact) > h3 {
   padding: 0 8px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--f-strong);
+  color: var(--f-link);
   border-radius: var(--gb-radius-sm, 4px);
   text-decoration: none;
 }
@@ -1181,7 +1174,7 @@ body.controller-issues.action-show #update:not(.gb-compact) > h3 {
   border: 1px solid var(--f-bs);
   box-sizing: border-box;
 }
-#update.gb-compact .gb-form-actions a.gb-cancel:hover { color: var(--f-strong); background: var(--f-s2); border-color: var(--gb-primary); }
+#update.gb-compact .gb-form-actions a.gb-cancel:hover { color: var(--f-link); background: var(--f-s2); border-color: var(--gb-primary); }
 
 /* ==========================================================================
    9b. Review round 1 fixes
@@ -1283,8 +1276,8 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
 /* ==========================================================================
    10. Narrow widths
    ========================================================================== */
-/* compact panel, single column (.gb-stack — 55-issue-form.js sets it when the viewport is ≤ 1000px
-   OR the panel itself is narrower than 680px, e.g. 1001–1200px with both sidebars open, where two
+/* compact panel, single column (.gb-stack — 55-issue-form.js sets it below the desktop tier (< 900px)
+   OR when the panel itself is narrower than 680px, e.g. 900–1200px with both sidebars open, where two
    columns left the editor ~110px wide): no inner scroll trap, the panel just flows */
 #update.gb-compact.gb-stack { position: static; max-height: none; overflow: visible; }
 #update.gb-compact.gb-stack #issue-form .box {
@@ -1300,7 +1293,7 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
 #update.gb-compact.gb-stack #attributes .splitcontentleft,
 #update.gb-compact.gb-stack #attributes .splitcontentright { display: contents; }
 #update.gb-compact.gb-stack #attributes .splitcontent p { margin: 0; }
-@media screen and (max-width: 899px) {
+@media screen and (max-width: 899.98px) {
   #issue-form #attributes .splitcontent,
   #bulk_edit_form .attributes .splitcontent { grid-template-columns: minmax(0, 1fr); }
   #issue-form #attributes { padding: 16px 16px 4px; }
@@ -1311,7 +1304,7 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
   #issue-form .gb-kbd-hint,
   #bulk_edit_form .gb-kbd-hint { display: none; }
 }
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   #issue-form #all_attributes > p:has(> #issue_project_id),
   #issue-form #all_attributes > p:has(> #issue_tracker_id) { flex: 1 1 100%; }
   #issue-form #all_attributes > #issue_is_private_wrap { margin-left: 0; padding-left: 0; }
@@ -1423,14 +1416,14 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px 16px;
 }
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   /* phones — 2 tracks: regular fields full width, dates / hours / % side by side */
   #issue-form#issue-form #attributes .splitcontent,
   #bulk_edit_form#bulk_edit_form .attributes .splitcontent { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
   /* bulk 予定工数 has no 進捗率 partner: full width instead of a lone half */
   #bulk_edit_form#bulk_edit_form .attributes .splitcontent p:has(> #issue_estimated_hours):not(:has(~ p > #issue_done_ratio)) { grid-column: 1 / -1; }
 }
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   /* トラッカー and プライベート share the first row (no lone checkbox row) */
   #issue-form #all_attributes > p:has(> #issue_tracker_id) { flex: 1 1 0; }
   #issue-form #all_attributes > #issue_is_private_wrap {
@@ -1460,17 +1453,17 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 #issue-form#issue-form #watchers_inputs { margin: 0; column-gap: 24px; }
 #issue-form#issue-form #watchers_inputs[style*="--gb-w-cols"] { grid-template-columns: repeat(var(--gb-w-cols), minmax(0, 1fr)); }
 #issue-form#issue-form #watchers_inputs label.floating { padding: 0; gap: 8px; background: transparent; }
-#issue-form#issue-form #watchers_inputs label.floating:hover { color: var(--f-strong); }
+#issue-form#issue-form #watchers_inputs label.floating:hover { color: var(--f-link); }
 #issue-form span.search_for_watchers { margin-left: -8px; }
 
 /* ---------- watcher search modal: list starts on the search field's left edge */
 #new-watcher-form#new-watcher-form #users_for_watcher { column-gap: 24px; }
 #new-watcher-form#new-watcher-form #users_for_watcher label { padding: 0; background: transparent; }
-#new-watcher-form#new-watcher-form #users_for_watcher label:hover { color: var(--gb-primary-strong, #1a7f5e); }
+#new-watcher-form#new-watcher-form #users_for_watcher label:hover { color: var(--gb-link, #197959); }
 #new-watcher-form#new-watcher-form #users_for_watcher label:has(input:checked) { font-weight: 500; }
 
 /* ---------- sub-dialogs (新しいカテゴリ / 新しいマイルストーン …): same controls as the form body */
-#ajax-modal#ajax-modal input[type=date].gb-empty { color: var(--gb-muted, #74807c); }
+#ajax-modal#ajax-modal input[type=date].gb-empty { color: var(--gb-muted, #636d6a); }
 
 /* ---------- bulk edit ---------- */
 /* every field takes half the card (予定工数 is no longer a lone quarter-width box) */
@@ -1495,7 +1488,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   #issue-form .gb-drop .gb-drop__text { display: none; }
 }
 
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   /* compact panel footer divider spans the content width, as on desktop */
   #content #update.gb-compact #issue-form .gb-form-actions { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
   /* watcher search modal: one column, full names */
@@ -1505,7 +1498,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   /* sub-dialog dates are as wide as every other field */
   .ui-dialog #ajax-modal#ajax-modal input[type=date] { width: 100%; }
 }
-@media screen and (max-width: 899px) {
+@media screen and (max-width: 899.98px) {
   /* bulk attribute card: same inner padding as the issue form's card on narrow screens */
   #bulk_edit_form .box > fieldset.attributes .splitcontent { padding: 16px 16px 4px; }
 }
@@ -1535,7 +1528,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   line-height: 16px;
   vertical-align: bottom;
 }
-@media screen and (max-width: 899px) {
+@media screen and (max-width: 899.98px) {
   #issue-form fieldset#log_time > p:has(#time_entry_comments) { margin-top: 16px; } /* same row gap as the attribute grid */
 }
 

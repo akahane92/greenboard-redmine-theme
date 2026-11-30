@@ -59,7 +59,7 @@
 }
 .mypage-box > h3 a:not(.gb-box-link),
 .controller-projects.action-show .box > h3 a:not(.gb-box-link):not(.icon-only) { color: var(--gb-text); text-decoration: none; }
-.mypage-box > h3 a:not(.gb-box-link):hover { color: var(--gb-primary-strong); }
+.mypage-box > h3 a:not(.gb-box-link):hover { color: var(--gb-link); }
 .controller-projects.action-show .box > h3 > svg.icon-svg { width: 18px; height: 18px; color: var(--gb-text-2); stroke: currentColor; flex: none; }
 .controller-projects.action-show .box > h3 .icon-label { font-size: inherit; }
 
@@ -91,12 +91,12 @@ a.gb-box-link {
   border-radius: var(--gb-radius-sm);
   font-size: 13px;
   font-weight: var(--gb-fw-medium);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   white-space: nowrap;
   text-decoration: none;
   transition: background-color var(--gb-dur-1) var(--gb-ease);
 }
-.gb-box-link:hover { background: var(--gb-primary-soft); color: var(--gb-primary-hover); text-decoration: none; }
+.gb-box-link:hover { background: var(--gb-primary-soft); color: var(--gb-link-hover); text-decoration: none; }
 
 /* empty states inside cards */
 .mypage-box p.nodata,
@@ -306,7 +306,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 #my-page .mypage-box table.list tbody tr:last-child td { border-bottom: 0; }
 #my-page .mypage-box table.list td.id,
 #my-page .mypage-box table.list td.checkbox { white-space: nowrap; width: 1%; font-variant-numeric: tabular-nums; }
-#my-page .mypage-box table.list td.id a { color: var(--gb-primary-strong); font-weight: var(--gb-fw-medium); }
+#my-page .mypage-box table.list td.id a { color: var(--gb-link); font-weight: var(--gb-fw-medium); }
 #my-page .mypage-box table.list td.project,
 #my-page .mypage-box table.list td.tracker,
 #my-page .mypage-box table.list td.status { white-space: nowrap; width: 1%; }
@@ -377,7 +377,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   text-decoration: none;
   border-radius: var(--gb-radius-sm);
 }
-.gb-project-card__head:hover .gb-project-card__title { color: var(--gb-primary-strong); text-decoration: underline; }
+.gb-project-card__head:hover .gb-project-card__title { color: var(--gb-link); text-decoration: underline; }
 .gb-project-card__name { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
 .gb-project-card__title {
   font-size: 15px;
@@ -444,10 +444,10 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   border-radius: var(--gb-radius-sm);
   font-size: 13px;
   font-weight: var(--gb-fw-medium);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   text-decoration: none;
 }
-.gb-project-card__links a:hover { background: var(--gb-primary-soft); color: var(--gb-primary-hover); }
+.gb-project-card__links a:hover { background: var(--gb-primary-soft); color: var(--gb-link-hover); }
 
 /* other core blocks on the dashboard (news, documents, calendar, timelog, activity) */
 .mypage-box h4 { font-size: 13px; color: var(--gb-text-2); }
@@ -523,12 +523,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   background: var(--gb-surface-3);
 }
 .gb-stackbar__seg { display: block; height: 100%; min-width: 4px; }
-.gb-st-bg-1 { background: var(--gb-st-1); }
-.gb-st-bg-2 { background: var(--gb-st-2); }
-.gb-st-bg-3 { background: var(--gb-st-3); }
-.gb-st-bg-4 { background: var(--gb-st-4); }
-.gb-st-bg-5 { background: var(--gb-st-5); }
-.gb-st-bg-6 { background: var(--gb-st-6); }
+[class*="gb-st-bg-"] { background: var(--gb-st-x, var(--gb-st-6)); } /* id map: 10-global.css */
 .gb-legend,
 .gb-milestones,
 .gb-categories { list-style: none; margin: 0; padding: 0; }
@@ -547,7 +542,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   text-decoration: none;
 }
 .gb-legend__row:hover { background: var(--gb-primary-softer); }
-.gb-legend__row:hover .gb-legend__name { color: var(--gb-primary-strong); text-decoration: underline; }
+.gb-legend__row:hover .gb-legend__name { color: var(--gb-link); text-decoration: underline; }
 .gb-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .gb-legend__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gb-legend__count { margin-left: auto; font-weight: var(--gb-fw-bold); font-variant-numeric: tabular-nums; }
@@ -575,7 +570,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   font-weight: var(--gb-fw-bold);
   color: var(--gb-text);
 }
-.gb-milestones__name:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.gb-milestones__name:hover { color: var(--gb-link); text-decoration: underline; }
 .gb-milestones__due {
   margin-left: auto;
   flex: none;
@@ -614,7 +609,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   font-size: var(--gb-fs-md);
   color: var(--gb-text);
 }
-.gb-categories__name:hover { color: var(--gb-primary-strong); text-decoration: underline; }
+.gb-categories__name:hover { color: var(--gb-link); text-decoration: underline; }
 .gb-categories__count {
   text-align: right;
   font-size: var(--gb-fs-sm);
@@ -652,7 +647,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 .controller-projects.action-show .issues.box table.issue-report td.name { text-align: left; font-weight: var(--gb-fw-medium); }
 .controller-projects.action-show .issues.box table.issue-report td.name a { color: var(--gb-text); }
 .controller-projects.action-show .issues.box table.issue-report td.total a { font-weight: var(--gb-fw-bold); }
-.controller-projects.action-show .issues.box table.issue-report td a:hover { color: var(--gb-primary-strong); }
+.controller-projects.action-show .issues.box table.issue-report td a:hover { color: var(--gb-link); }
 .controller-projects.action-show .issues.box table.issue-report tbody tr:hover { background: var(--gb-primary-softer); }
 .controller-projects.action-show .issues.box > h3 .icon-zoom-in {
   margin-left: auto;
@@ -681,7 +676,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   border-radius: var(--gb-radius-sm);
   font-size: 13px;
   font-weight: var(--gb-fw-medium);
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
 }
 .controller-projects.action-show .box > p.gb-linkrow a:hover { background: var(--gb-primary-soft); text-decoration: none; }
 
@@ -726,7 +721,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   font-weight: var(--gb-fw-medium);
   color: var(--gb-text);
 }
-.controller-projects.action-show .news.box > p > a:first-child:hover { color: var(--gb-primary-strong); }
+.controller-projects.action-show .news.box > p > a:first-child:hover { color: var(--gb-link); }
 .controller-projects.action-show .news.box .comments { font-size: var(--gb-fs-sm); color: var(--gb-muted); }
 .controller-projects.action-show .news.box .summary {
   display: -webkit-box;
@@ -766,12 +761,21 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   text-decoration: none;
   max-width: 100%;
 }
-.gb-members__chip:hover { border-color: var(--gb-primary-border); background: var(--gb-primary-softer); color: var(--gb-primary-strong); }
+.gb-members__chip:hover { border-color: var(--gb-primary-border); background: var(--gb-primary-softer); color: var(--gb-link); }
 .gb-members__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-@media screen and (max-width: 1023px) {
+@media screen and (max-width: 899.98px) {
   .controller-projects.action-show #content .splitcontent { grid-template-columns: minmax(0, 1fr); }
   #my-page.splitcontent { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "left" "right"; }
+}
+/* desktop tier: the dashboard is two columns only while its card is wide enough for two ~350px blocks. Just above
+   900px (left nav open) it is ~640px and the issue blocks squeezed subjects to two characters a line, so the
+   switch follows the content width (a container query) rather than the viewport */
+@media screen and (min-width: 900px) {
+  body.controller-my.action-page #content { container: gb-mypage / inline-size; }
+  @container gb-mypage (max-width: 719.98px) {
+    #my-page.splitcontent { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "left" "right"; }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .gb-project-card, .gb-box-link, .mypage-box > .contextual { transition: none; }
@@ -789,13 +793,10 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   font-size: var(--gb-fs-xs);
   font-weight: var(--gb-fw-bold);
   line-height: 1;
-  color: #fff;
-  background: var(--gb-tr-default);
+  color: var(--gb-tr-fg, #fff);
+  background: var(--gb-tr-x, var(--gb-tr-default));
   white-space: nowrap;
 }
-#my-page table.list td .gb-tracker-1 { background: var(--gb-tr-1); }
-#my-page table.list td .gb-tracker-2 { background: var(--gb-tr-2); }
-#my-page table.list td .gb-tracker-3 { background: var(--gb-tr-3); }
 /* the block's own width decides (sidebars and the 2-column grid change it, not only the viewport):
    below 560px the プロジェクト column folds into a muted second line under the subject, unless every issue of
    the block is in one project (table.gb-one-project, 70-dashboard-project-home.js; §6.7) */
@@ -814,7 +815,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   #my-page .mypage-box table.list td.subject .gb-subj__status { display: inline-flex; }
 }
 @supports not (container-type: inline-size) {
-  @media screen and (max-width: 1199px) {
+  @media screen and (max-width: 1279.98px) {
     #my-page .mypage-box table.list th.project,
     #my-page .mypage-box table.list td.project { display: none; }
     #my-page .mypage-box table.list:not(.gb-one-project) td.subject > .gb-subj__meta { display: flex; }
@@ -850,7 +851,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   border: 0;
   border-radius: var(--gb-radius-sm);
   background: transparent;
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font: inherit;
   font-size: 13px;
   font-weight: var(--gb-fw-medium);
@@ -878,7 +879,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-medium);
   line-height: 18px;
-  color: var(--gb-primary-strong);
+  color: var(--gb-link);
   font-variant-numeric: tabular-nums;
 }
 @container (max-width: 419px) {
@@ -921,16 +922,16 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   font-size: 13px;
   font-weight: var(--gb-fw-medium);
 }
-.gb-box-foot > a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: var(--gb-radius-sm); color: var(--gb-primary-strong); text-decoration: none; }
+.gb-box-foot > a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: var(--gb-radius-sm); color: var(--gb-link); text-decoration: none; }
 .gb-box-foot > a:hover { background: var(--gb-primary-soft); text-decoration: none; }
-@media screen and (max-width: 479px) {
+@media screen and (max-width: 599.98px) {
   #my-page .mypage-box > .gb-box-foot { display: block; }
 }
 
 /* project home, stacked (one column): 状態 and マイルストーン come before the timeline, so the summary is on
    the first screens; the timeline keeps 8 updates (70-dashboard-project-home.js marks the rest) and ends
    with 「すべて見る」. Two columns: the timeline ends level with the summary column (--fit). */
-@media screen and (max-width: 1023px) {
+@media screen and (max-width: 899.98px) {
   html body.controller-projects.action-show #content .splitcontent { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
   .controller-projects.action-show #content .splitcontent > :is(.splitcontentleft, .splitcontentright) { display: contents; }
   .controller-projects.action-show .splitcontentleft > .wiki { order: -20; }
@@ -943,7 +944,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 }
 .controller-projects.action-show .gb-activity :is(.gb-timeline__item--fit, .gb-timeline__list--fit, .gb-timeline__day--fit) { display: none; }
 .controller-projects.action-show .gb-activity .gb-timeline__item:has(+ .gb-timeline__item--fit) { border-bottom: 0; }
-@media screen and (max-width: 1023px) {
+@media screen and (max-width: 899.98px) {
   .controller-projects.action-show .gb-activity :is(.gb-timeline__item--extra, .gb-timeline__list--extra, .gb-timeline__day--extra) { display: none; }
   .controller-projects.action-show .gb-activity > .gb-box-foot { display: block; }
   /* the last shown update ends the list: no separator above the footer's own rule */
@@ -960,7 +961,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
    ========================================================================== */
 /* dashboard issue tables: fixed column widths, so stacked blocks (担当している課題 / ウォッチしている課題 …)
    put #, ステータス and the badges of 題名 on the same vertical lines whatever their content */
-@media screen and (min-width: 480px) {
+@media screen and (min-width: 600px) {
   #my-page .mypage-box table.list.issues { table-layout: fixed; }
   #my-page .mypage-box table.list.issues :is(th, td) { box-sizing: border-box; }
   #my-page .mypage-box table.list.issues :is(th, td).id { width: 84px; }

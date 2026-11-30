@@ -9,12 +9,27 @@
 //   (known === true when the display name came from the cache; otherwise name is the login until fetched)
 //   GB.isRedmine7() -> true on Redmine 7+ (new top menu markup)
 //   GB.observe(target, options, fn) -> { target, disconnect(), quiet(work) }: the one shared MutationObserver
+//   GB.mq.{phone,tablet,mobile,desktop,belowWide,wide} -> media query strings, GB.media(name) -> MediaQueryList|null
+//   (the four layout tiers of DESIGN.md §3.9: phone < 600 / tablet 600–899 / desktop 900–1279 / wide >= 1280;
+//   keep in sync with the @media queries in src/css)
 (function () {
   var GB = window.GB = window.GB || {};
   var readyFns = [], ajaxFns = [], isReady = false;
 
   GB.ready = function (fn) { if (isReady) fn(); else readyFns.push(fn); };
   GB.onAjax = function (fn) { ajaxFns.push(fn); };
+
+  // layout tiers (DESIGN.md §3.9). max-width is the next boundary minus 0.02px, so there is no 1px gap or overlap
+  // at a boundary (the range syntax `width < 900px` would say the same but needs Safari 16.4+)
+  GB.mq = {
+    phone: 'screen and (max-width: 599.98px)',
+    tablet: 'screen and (min-width: 600px) and (max-width: 899.98px)',
+    mobile: 'screen and (max-width: 899.98px)',       // phone + tablet: the left nav is a drawer / icon rail
+    desktop: 'screen and (min-width: 900px)',
+    belowWide: 'screen and (max-width: 1279.98px)',
+    wide: 'screen and (min-width: 1280px)'
+  };
+  GB.media = function (name) { return window.matchMedia ? window.matchMedia(GB.mq[name]) : null; };
 
   GB.spriteHref = function () {
     var use = document.querySelector('#icon-copy-source use') || document.querySelector('svg.icon-svg use');

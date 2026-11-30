@@ -1,0 +1,148 @@
+<%#
+  Administration → Plugins → Greenboard → Configure (RedmineGreenboard::Colors).
+  One row per status / tracker: a live preview badge, a colour picker (the submitted value) with its hex code,
+  and 「元の色に戻す」 (shown only when the colour differs from the theme's). A colour equal to the theme default is neither saved nor written to the page, so later theme updates still apply.
+%>
+<%
+  colors = RedmineGreenboard::Colors
+  groups = [
+    { kind: 'status_colors', title: l(:gb_colors_statuses), head: l(:field_status), badge: 'gb-status', var: '--gb-st-x', fg: '--gb-st-fg',
+      items: IssueStatus.sorted.to_a, color: ->(o) { colors.status_color(o.id) }, theme: ->(o) { colors.theme_status(o.id) } },
+    { kind: 'tracker_colors', title: l(:gb_colors_trackers), head: l(:field_tracker), badge: 'gb-tracker', var: '--gb-tr-x', fg: '--gb-tr-fg',
+      items: Tracker.sorted.to_a, color: ->(o) { colors.tracker_color(o.id) }, theme: ->(o) { colors.theme_tracker(o.id) } }
+  ]
+%>
+<style>
+  .gb-colors-help { margin: 0 0 16px; color: var(--gb-text-2, #555); }
+  .gb-colors-group + .gb-colors-group { margin-top: 24px; }
+  .gb-colors-group > h3 { margin: 0 0 8px; }
+  /* both tables share one column grid, so the pickers line up across ステータス and トラッカー */
+  #content table.list.gb-colors { width: 100%; max-width: 560px; table-layout: fixed; }
+  #content table.list.gb-colors col.gb-colors-c-pick { width: 168px; }
+  #content table.list.gb-colors col.gb-colors-c-act { width: 132px; }
+  #content table.list.gb-colors :is(th, td) { text-align: left; vertical-align: middle; }
+  #content table.list.gb-colors > tbody > tr > th { font-weight: normal; background: none; }
+  #content table.list.gb-colors .gb-colors-act { text-align: right; white-space: nowrap; }
+  .gb-colors-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+  .gb-colors-name > :first-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .gb-colors-pick { display: inline-flex; align-items: center; gap: 8px; }
+  .gb-colors-pick input[type="color"] {
+    inline-size: 36px; block-size: 28px; padding: 2px; box-sizing: border-box; cursor: pointer;
+    border: 1px solid var(--gb-border, #ccc); border-radius: var(--gb-radius-sm, 4px); background: var(--gb-surface, #fff);
+  }
+  .gb-colors-pick input.gb-colors-hex { inline-size: 7.5em; font-family: var(--gb-font-mono, monospace); text-transform: lowercase; }
+  .gb-colors-pick input.gb-colors-hex:invalid { border-color: var(--gb-danger, #d64545); }
+  .gb-colors-modified { font-size: 12px; color: var(--gb-text-2, #555); white-space: nowrap; }
+  .gb-colors-modified[hidden] { display: none; }
+  /* only the rows that differ from the theme offer 元の色に戻す; the others keep the column width */
+  .gb-colors-reset:disabled { visibility: hidden; }
+  /* phones: name on its own line, picker and 元の色に戻す below it, 44px touch targets */
+  @media (max-width: 599px) {
+    #content table.list.gb-colors, #content table.list.gb-colors > tbody { display: block; }
+    #content table.list.gb-colors > colgroup, #content table.list.gb-colors > thead { display: none; }
+    #content table.list.gb-colors > tbody > tr {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 8px;
+      padding: 12px 0; border-bottom: 1px solid var(--gb-border, #ddd);
+    }
+    #content table.list.gb-colors > tbody > tr > :is(th, td) { display: block; padding: 0; border: 0; min-height: 0; height: auto; }
+    #content table.list.gb-colors > tbody > tr > th { grid-column: 1 / -1; }
+    #content table.list.gb-colors .gb-colors-pick input[type="color"] { inline-size: 44px; block-size: 44px; }
+    #content table.list.gb-colors .gb-colors-reset { min-height: 44px; }
+  }
+</style>
+
+<div class="gb-colors-help"><%= l(:gb_colors_help) %></div>
+
+<% groups.each do |g| %>
+  <div class="gb-colors-group">
+    <h3><%= g[:title] %></h3>
+    <table class="list gb-colors">
+      <colgroup><col><col class="gb-colors-c-pick"><col class="gb-colors-c-act"></colgroup>
+      <thead>
+        <tr>
+          <th scope="col"><%= g[:head] %></th>
+          <th scope="col"><%= l(:gb_colors_color) %></th>
+          <th scope="col" class="gb-colors-act"><span class="hidden-for-sighted"><%= l(:gb_colors_reset) %></span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% g[:items].each do |o| %>
+          <% value = g[:color].call(o); theme = g[:theme].call(o); field_id = "gb_#{g[:kind]}_#{o.id}" %>
+          <tr data-gb-color-row data-default="<%= theme %>" data-var="<%= g[:var] %>" data-fg="<%= g[:fg] %>">
+            <th scope="row">
+              <span class="gb-colors-name">
+              <span class="<%= g[:badge] %>" data-gb-color-preview style="<%= g[:var] %>: <%= value %>;<%= " #{g[:fg]}: #{colors::DARK_TEXT};" if colors.light?(value) %>"><%= o.name %></span>
+              <span class="gb-colors-modified" data-gb-color-modified<%= ' hidden' if value == theme %>><%= l(:gb_colors_modified) %></span>
+              </span>
+            </th>
+            <td>
+              <span class="gb-colors-pick">
+                <%= color_field_tag "settings[#{g[:kind]}][#{o.id}]", value, id: field_id,
+                                    'aria-label': l(:gb_colors_pick_label, name: o.name), data: { gb_color_input: true } %>
+                <%= text_field_tag nil, value, id: "#{field_id}_hex", class: 'gb-colors-hex', maxlength: 7, size: 7, spellcheck: false,
+                                   autocomplete: 'off', pattern: '#?[0-9a-fA-F]{6}',
+                                   'aria-label': l(:gb_colors_hex_label, name: o.name), data: { gb_color_hex: true } %>
+              </span>
+            </td>
+            <td class="gb-colors-act">
+              <button type="button" class="gb-colors-reset" data-gb-color-reset<%= ' disabled' if value == theme %>
+                      aria-label="<%= l(:gb_colors_reset_label, name: o.name) %>"><%= l(:gb_colors_reset) %></button>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
+<%= javascript_tag do %>
+(function () {
+  var MIN_WHITE_CONTRAST = <%= RedmineGreenboard::Colors::MIN_WHITE_CONTRAST %>, DARK_TEXT = '<%= RedmineGreenboard::Colors::DARK_TEXT %>';
+  // same rule as RedmineGreenboard::Colors.light?: white text on this colour is too faint -> dark text
+  function light(hex) {
+    var l = hex.slice(1).match(/../g).map(function (c) {
+      var v = parseInt(c, 16) / 255;
+      return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 1.05 / (0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2] + 0.05) < MIN_WHITE_CONTRAST;
+  }
+  function sync(row, hex, from) {
+    var input = row.querySelector('[data-gb-color-input]');
+    var text = row.querySelector('[data-gb-color-hex]');
+    var preview = row.querySelector('[data-gb-color-preview]');
+    var same = hex.toLowerCase() === row.getAttribute('data-default').toLowerCase();
+    if (from !== 'input') input.value = hex;
+    if (from !== 'text') text.value = hex;
+    preview.style.setProperty(row.getAttribute('data-var'), hex);
+    if (light(hex)) preview.style.setProperty(row.getAttribute('data-fg'), DARK_TEXT);
+    else preview.style.removeProperty(row.getAttribute('data-fg'));
+    row.querySelector('[data-gb-color-reset]').disabled = same;
+    row.querySelector('[data-gb-color-modified]').hidden = same;
+  }
+  // a colour still equal to the theme's is not submitted, so the saved settings hold only real choices and a later
+  // change of the theme's own colours is not pinned to the old value
+  var first = document.querySelector('[data-gb-color-row]');
+  var form = first && first.closest('form');
+  if (form) form.addEventListener('formdata', function (e) {
+    form.querySelectorAll('[data-gb-color-row]').forEach(function (row) {
+      var input = row.querySelector('[data-gb-color-input]');
+      if (input.value.toLowerCase() === row.getAttribute('data-default').toLowerCase()) e.formData.delete(input.name);
+    });
+  });
+  document.querySelectorAll('[data-gb-color-row]').forEach(function (row) {
+    var input = row.querySelector('[data-gb-color-input]');
+    var text = row.querySelector('[data-gb-color-hex]');
+    input.addEventListener('input', function () { sync(row, input.value, 'input'); });
+    text.addEventListener('input', function () {
+      var v = text.value.trim();
+      if (/^[0-9a-f]{6}$/i.test(v)) v = '#' + v;
+      if (/^#[0-9a-f]{6}$/i.test(v)) sync(row, v.toLowerCase(), 'text');
+    });
+    text.addEventListener('blur', function () { text.value = input.value; });
+    row.querySelector('[data-gb-color-reset]').addEventListener('click', function () {
+      sync(row, row.getAttribute('data-default'));
+      input.focus(); // the button hides itself; keep keyboard users in the row
+    });
+  });
+})();
+<% end %>

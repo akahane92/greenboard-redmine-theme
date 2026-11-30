@@ -7,12 +7,14 @@
   --color-current-marker: var(--gb-primary-strong);
   /* ---- brand green ---- */
   --gb-primary: #3fae8a;         /* accents, active indicators, progress fill, focus ring base */
-  --gb-primary-strong: #1a7f5e;  /* filled-button bg, link text (4.9:1 on white) */
+  --gb-primary-strong: #197959;  /* filled-button bg, link text (5.4:1 on white, 4.8:1 on --gb-primary-soft) */
   --gb-primary-hover: #146b4f;   /* hover of filled buttons / links */
   --gb-primary-dark: #2c8f70;    /* borders/icons only, not text-on-fill */
   --gb-primary-soft: #e8f6f1;    /* selected rows, hover tint, soft buttons */
   --gb-primary-softer: #f3faf7;  /* table row hover, subtle panels */
   --gb-primary-border: #b9e0d2;  /* border of soft/outlined green things */
+  --gb-link: var(--gb-primary-strong);        /* green text (links, text buttons); split from fills for dark mode */
+  --gb-link-hover: var(--gb-primary-hover);
 
   /* ---- neutrals ---- */
   --gb-bg: #f2f4f3;
@@ -24,7 +26,7 @@
   --gb-border-hover: #aab5b1;
   --gb-text: #2f3a37;
   --gb-text-2: #55625e;
-  --gb-muted: #74807c;
+  --gb-muted: #636d6a;
   --gb-disabled: #a9b3b0;
 
   /* ---- left nav ---- */
@@ -33,15 +35,15 @@
   --gb-nav-active: #3f524e;
 
   /* ---- status colours (ids of Redmine's Japanese default data) ---- */
-  --gb-st-1: #ed8077; /* 未対応 */
-  --gb-st-2: #4488c5; /* 処理中 */
-  --gb-st-3: #5eb5a6; /* 処理済み */
-  --gb-st-4: #f0a24a; /* フィードバック */
-  --gb-st-5: #a1af2f; /* 完了 */
-  --gb-st-6: #a5a5a5; /* 却下 */
+  --gb-st-1: #bc544e; /* 未対応 */
+  --gb-st-2: #3579b5; /* 処理中 */
+  --gb-st-3: #258275; /* 処理済み */
+  --gb-st-4: #b45309; /* フィードバック */
+  --gb-st-5: #6f7b00; /* 完了 */
+  --gb-st-6: #757575; /* 却下 */
 
   /* ---- semantic ---- */
-  --gb-danger: #d64545;  --gb-danger-hover: #b93636; --gb-danger-soft: #fdeceb; --gb-danger-border: #f3bcb8; --gb-danger-text: #8f2a2a;
+  --gb-danger: #c73639;  --gb-danger-hover: #b93636; --gb-danger-soft: #fdeceb; --gb-danger-border: #f3bcb8; --gb-danger-text: #8f2a2a;
   --gb-warning: #b7791f; --gb-warning-soft: #fff6e0; --gb-warning-border: #f1d99a; --gb-warning-text: #7a5211;
   --gb-info: #2f6fb0;    --gb-info-soft: #eaf3fb;    --gb-info-border: #bcd6ee;
   --gb-success: #1a7f5e; --gb-success-soft: #e8f6f1; --gb-success-border: #b9e0d2; --gb-success-text: #14553f;
@@ -49,19 +51,36 @@
   --gb-tooltip-bg: #2f3a37;
 
   /* ---- tracker badges (tracker id of the Japanese default data) ---- */
-  --gb-tr-1: #e0625b; /* バグ */
-  --gb-tr-2: #7fa32b; /* 機能 */
-  --gb-tr-3: #e09a2f; /* サポート */
-  --gb-tr-default: #6b8fb5;
+  --gb-tr-1: #c74b46; /* バグ */
+  --gb-tr-2: #5e8000; /* 機能 */
+  --gb-tr-3: #a86500; /* サポート */
+  --gb-tr-default: #55789d;
 
   /* ---- priority (text/arrow colour only) ---- */
   --gb-prio-low: #4488c5;
-  --gb-prio-normal: #74807c;
+  --gb-prio-normal: var(--gb-muted);
   --gb-prio-high: #e0625b;
 
   /* ---- avatar palette (white text) ---- */
   --gb-av-0: #4a9d7c; --gb-av-1: #4488c5; --gb-av-2: #c9772e; --gb-av-3: #8a6bb8;
   --gb-av-4: #c85a7c; --gb-av-5: #3d93a8; --gb-av-6: #8a9a2e; --gb-av-7: #b06045;
+
+  /* ---- misc surfaces that used to be raw colours in feature files ---- */
+  --gb-nav-hover: #283633;       /* brand / nav toggle hover */
+  --gb-surface-raised: #ffffff;  /* inputs, chips and cards that must stay lighter than --gb-surface-2 */
+  --gb-surface-glass: rgba(255, 255, 255, .96); /* sticky action bars */
+  --gb-nonwork-bg: #fbfcfc;      /* calendar non-working days */
+  --gb-diff-in: #dff5ea;         /* diff / search highlight: added */
+  --gb-diff-out: #fde4e1;        /* diff / search highlight: removed */
+  --gb-code-keyword: #8250df;
+  --gb-code-string: #0a6e4f;
+  --gb-code-number: #b35900;
+  --gb-code-name: #2f6fb0;
+  --gb-code-inline: #b3404a;
+  --gb-edge-shade: rgba(20, 40, 34, .10); /* scroll-edge fades */
+  --gb-sticky-shade: rgba(15, 23, 42, .22); /* shadow beside sticky columns */
+  --gb-gantt-todo: rgba(68, 136, 197, .30); /* gantt remaining-work bar */
+  --gb-core-glyph: transparent;  /* dark mode repaints Redmine's black SVG icons (jsToolbar) in this colour */
 
   /* ---- typography ---- */
   --gb-font: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
@@ -90,6 +109,7 @@
   --gb-radius-pill: 999px;
 
   /* ---- shadows ---- */
+  --gb-shadow-sm: 0 2px 4px rgba(0, 0, 0, .06);
   --gb-shadow: 0 1px 2px rgba(20, 40, 34, .06), 0 2px 8px rgba(20, 40, 34, .05);
   --gb-shadow-md: 0 4px 16px rgba(20, 40, 34, .12);
   --gb-shadow-lg: 0 12px 40px rgba(20, 40, 34, .22);
@@ -127,7 +147,108 @@
   /* ---- icons (data-URI) ---- */
   --gb-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2355625e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   --gb-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2374807c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+  --gb-chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2355625e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
+  /* phone header (95-responsive): burger / close */
+  --gb-m-icon-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%232f3a37' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E");
+  --gb-m-icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%232f3a37' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
 }
+
+/* ---- dark mode (issue #4) ----------------------------------------------------------------
+   One block, written once. build.sh emits it twice:
+     @media screen { :root[data-theme="dark"] }                                          (the user picked ダーク)
+     @media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }  (自動 = follow the OS)
+   Fill colours (status / tracker / avatar / filled buttons) keep white text at >= 4.5:1;
+   text colours keep >= 4.5:1 on --gb-surface. Only colour tokens change here. */
+@media screen { /* print always uses the light tokens */
+/* @gb-dark-start */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --gb-primary: #4cc39b;
+  --gb-primary-strong: #1a7f5e;  /* stays a fill colour: white text 4.9:1 */
+  --gb-primary-hover: #166e52;   /* darker on hover: a lighter green would drop white text below 4.5:1 (6.2:1) */
+  --gb-primary-dark: #3fae8a;
+  --gb-primary-soft: #1d3a31;
+  --gb-primary-softer: #182b25;
+  --gb-primary-border: #2f5c4d;
+  --gb-link: #5cc9a2;            /* 8.0:1 on --gb-surface */
+  --gb-link-hover: #84dcbc;
+
+  --gb-bg: #121816;
+  --gb-surface: #1a211f;
+  --gb-surface-2: #212a27;
+  --gb-surface-3: #26302d;
+  --gb-border: #2e3936;
+  --gb-border-strong: #4a5853;
+  --gb-border-hover: #566561;
+  --gb-text: #e3ebe8;            /* 13.5:1 */
+  --gb-text-2: #b5c2be;          /* 8.9:1 */
+  --gb-muted: #8e9b97;           /* 5.7:1 */
+  --gb-disabled: #7a8783;
+
+  --gb-nav-bg: #14261f;           /* green-tinted so the nav keeps its own identity against --gb-bg */
+  --gb-nav-text: #cfe0da;
+  --gb-nav-active: #213a31;
+  --gb-nav-hover: #1a3028;
+
+  --gb-st-1: #bf4470;             /* raspberry: keeps 新規 apart from the バグ red */
+  --gb-st-2: #3a77b3;
+  --gb-st-3: #2a8273;
+  --gb-st-4: #b3590f;
+  --gb-st-5: #7a7210;             /* yellow-olive, apart from 機能 */
+  --gb-st-6: #6f7673;
+
+  --gb-danger: #cf4744;  --gb-danger-hover: #b93c39; --gb-danger-soft: #3a1f1e; --gb-danger-border: #6b3532; --gb-danger-text: #f1a09b;
+  --gb-warning: #d9a03f; --gb-warning-soft: #3a2f17; --gb-warning-border: #6b5420; --gb-warning-text: #ecc77a;
+  --gb-info: #6aa8e6;    --gb-info-soft: #1b2b3c;    --gb-info-border: #2f4d6b;
+  --gb-success: #3fae8a; --gb-success-soft: #183a2f; --gb-success-border: #2f5c4d; --gb-success-text: #7fd8b5;
+  --gb-overlay: rgba(0, 0, 0, .6);
+  --gb-tooltip-bg: #3a4643;
+
+  --gb-tr-1: #c4504a;
+  --gb-tr-2: #4d7a2a;
+  --gb-tr-3: #8f6f14;
+  --gb-tr-default: #4f73a0;
+
+  --gb-prio-low: #7fb3e6;
+  --gb-prio-normal: #8e9b97;
+  --gb-prio-high: #f08a83;
+
+  --gb-av-0: #2f8064; --gb-av-1: #3a77b3; --gb-av-2: #a65f1f; --gb-av-3: #7556a8;
+  --gb-av-4: #b04568; --gb-av-5: #2c7a8e; --gb-av-6: #69761c; --gb-av-7: #9a4f36;
+
+  --gb-surface-raised: #222b28;
+  --gb-surface-glass: rgba(26, 33, 31, .96);
+  --gb-nonwork-bg: #161d1b;
+  --gb-diff-in: #1d3d31;
+  --gb-diff-out: #4a2523;
+  --gb-code-keyword: #c3a6ff;
+  --gb-code-string: #7fd8b5;
+  --gb-code-number: #f0a868;
+  --gb-code-name: #8cbcec;
+  --gb-code-inline: #f29ba1;
+  --gb-edge-shade: rgba(0, 0, 0, .35);
+  --gb-sticky-shade: rgba(0, 0, 0, .5);
+  --gb-gantt-todo: #35587a;
+  --gb-core-glyph: var(--gb-text);
+
+  --gb-shadow-sm: 0 2px 4px rgba(0, 0, 0, .3);
+  --gb-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 8px rgba(0, 0, 0, .25);
+  --gb-shadow-md: 0 4px 16px rgba(0, 0, 0, .45);
+  --gb-shadow-lg: 0 12px 40px rgba(0, 0, 0, .6);
+  --gb-focus: 0 0 0 3px rgba(76, 195, 155, .35);
+  --gb-focus-danger: 0 0 0 3px rgba(207, 71, 68, .35);
+
+  --gb-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23b5c2be' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --gb-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238e9b97' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+  --gb-chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b5c2be' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");
+  --gb-m-icon-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23e3ebe8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E");
+  --gb-m-icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23e3ebe8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E");
+}
+/* @gb-dark-end */
+}
+
+:root { color-scheme: light; }
 
 @media (prefers-reduced-motion: reduce) {
   :root { --gb-dur-1: 0ms; --gb-dur-2: 0ms; }

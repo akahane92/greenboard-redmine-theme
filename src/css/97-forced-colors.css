@@ -1,0 +1,99 @@
+/* 97-forced-colors — Windows high contrast and other forced-colour modes (refs #11).
+   In forced colours the browser removes every box-shadow and swaps author colours for a few system colours.
+   The theme draws focus rings, the selected state, pills and dots with exactly those, so they would vanish.
+   This file brings each one back with outlines, borders and system colours (Highlight, CanvasText, ...).
+   Loaded last; nothing here applies outside forced-colours mode. */
+@media (forced-colors: active) {
+  /* ---- focus: every ring in the theme is a box-shadow, so draw a real outline instead ---- */
+  :focus-visible,
+  input:not([type=checkbox]):not([type=radio]):focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
+  /* fields and tabs sit inside clipped containers: keep the outline inside them */
+  :is(input, select, textarea):focus,
+  .tabs a:focus-visible,
+  .jstElements button:focus-visible,
+  #main-menu a:focus-visible,
+  table.list :focus-visible { outline-offset: -2px !important; }
+
+  /* ---- selected: issue rows and board cards picked for the context menu (was a pale green fill) ---- */
+  /* the left bar's width is reserved on every row, so selecting a row never shifts the columns */
+  table.list tr.hascontextmenu > td:first-child { border-left: 6px solid transparent !important; }
+  tr.context-menu-selection > td {
+    border-top: 2px solid Highlight !important;
+    border-bottom: 2px solid Highlight !important;
+  }
+  table.list tr.context-menu-selection > td:first-child { border-left-color: Highlight !important; }
+  .controller-issues_panel #content .issue-card:has(> .context-menu-selection),
+  .context-menu-selection:not(tr) { outline: 3px solid Highlight; outline-offset: -1px; }
+
+  /* ---- current page / tab / toggle: was a fill or a coloured underline ---- */
+  #main-menu > ul > li > a.selected,
+  #sidebar a.selected,
+  .tabs ul li a.selected,
+  .jstBlock .jstTabs.tabs li a.selected,
+  a[aria-current="page"],
+  button[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+    border-color: Highlight !important;
+  }
+  :is(#main-menu > ul > li > a.selected, #sidebar a.selected, .tabs ul li a.selected, a[aria-current="page"], button[aria-pressed="true"]) svg {
+    color: HighlightText !important;
+    stroke: HighlightText !important;
+  }
+  /* a Highlight outline would vanish on the Highlight fill: draw it in HighlightText, inside the fill */
+  :is(#main-menu > ul > li > a.selected, #sidebar a.selected, .tabs ul li a.selected, .jstBlock .jstTabs.tabs li a.selected,
+      a[aria-current="page"], button[aria-pressed="true"]):focus-visible {
+    outline: 2px solid HighlightText !important;
+    outline-offset: -4px !important;
+  }
+
+  /* ---- board status menu: hover and focus both get the system selection look ---- */
+  .gb-move-menu .gb-move-menu__item:is(:hover, :focus-visible) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    outline: none !important;
+  }
+  .gb-move-menu .gb-move-menu__item:is(:hover, :focus-visible) svg { stroke: HighlightText !important; }
+
+  /* ---- pills and badges keep their outline (the fill colour carried the shape) ---- */
+  .gb-status, .gb-tracker, .badge, span.badge, .gb-avatar, .gb-proj-avatar {
+    border: 1px solid CanvasText;
+  }
+
+  /* ---- icons: several are stroked white for filled buttons, which would vanish on Canvas ---- */
+  svg.icon-svg, #top-menu .gb-add-issue svg { stroke: currentColor !important; }
+  /* icons painted as a mask over a background colour: the background would be forced to Canvas */
+  div.flash::before, #errorExplanation::before, .conflict::before, div.warning::before, p.warning::before,
+  p.nodata::before, div.nodata::before, a.wiki-anchor::before, div.wiki a.external::after,
+  #content > h2:has(+ p#errorExplanation)::before {
+    forced-color-adjust: none;
+    background: CanvasText !important;
+  }
+
+  /* ---- buttons drawn by fill alone get a border ---- */
+  input[type=submit], button[type=submit], .gb-btn, .gb-btn--primary, .button-positive,
+  #top-menu a.gb-add-issue, #content > .contextual > a.icon-add, #new-object,
+  body.controller-issues.action-show :is(#content > .contextual:first-child, .gb-issue-head > .contextual) > a.icon-edit {
+    border: 1px solid ButtonText !important;
+  }
+
+  /* ---- colour dots and bars that sit next to their own label: keep the colour (decorative, never the only cue) ---- */
+  .gb-dot, .gb-move-menu__dot, table.issues-panel thead th::before, td.issue-card-receiver > .gb-cell-head::before,
+  table.progress td.closed, table.progress td.done, .ui-progressbar .ui-progressbar-value {
+    forced-color-adjust: none;
+  }
+  /* progress fill must stay visible against Canvas whatever the theme colour is */
+  table.progress td.closed, table.progress td.done, .ui-progressbar .ui-progressbar-value { background: Highlight !important; }
+  table.progress, .ui-progressbar,
+  body.controller-issues.action-show div.issue .attributes table.progress {
+    border: 1px solid CanvasText !important;
+    border-collapse: separate !important; /* a collapsed border is not painted inside the rounded clip */
+  }
+}
