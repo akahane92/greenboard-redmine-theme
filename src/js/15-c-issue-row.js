@@ -34,7 +34,7 @@
   // The column is measured on the gantt table, not the window: max(280px, min(420px, 45% of the table)).
   // At 1273px with the right sidebar open the table is ~710px -> 320px, which shows avatar / icon + key +
   // at least 12 full-width characters of every top-level subject; the chart keeps the remaining 55%+.
-  // Phones (<= 480px) keep a narrow column (95-responsive.css sizes it; the subject is in the row title).
+  // Phones (< 600px) keep a narrow column (95-responsive.css sizes it; the subject is in the row title).
   // Every element core sized to the column width moves by the same delta (as core's own column resize does);
   // bars are untouched. Re-measured when the table width changes, never on core's own drag-resize.
   var GANTT_MIN = 280;
@@ -43,7 +43,7 @@
   var GANTT_PHONE = 160;
 
   function ganttTarget(tableW) {
-    if (window.matchMedia('(max-width: 480px)').matches) return GANTT_PHONE;
+    if (window.matchMedia(GB.mq.phone).matches) return GANTT_PHONE;
     return Math.max(GANTT_MIN, Math.min(GANTT_MAX, Math.floor(tableW * GANTT_SHARE)));
   }
 

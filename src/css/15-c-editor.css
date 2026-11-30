@@ -4,7 +4,7 @@
 
    Public API for page files (the only things a page may set around the unit):
      --gb-editor-min   min height of the textarea and the preview   (default 240px)
-     --gb-editor-max   height at which the textarea stops growing  (default min(70vh, 720px); < 768px: 60vh)
+     --gb-editor-max   height at which the textarea stops growing  (default min(70vh, 720px); < 600px: 60vh)
      width / margin / grid placement of .jstBlock
    Custom properties inherit, so a page may set them on any ancestor (form, fieldset, #content).
 
@@ -22,7 +22,7 @@
   --gb-editor-min: 240px;
   --gb-editor-max: min(70vh, 720px);
 }
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   :root { --gb-editor-max: 60vh; }
 }
 

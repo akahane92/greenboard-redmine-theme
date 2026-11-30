@@ -13,7 +13,7 @@
    button becomes the hamburger at the left of the bar.
    ========================================================================== */
 
-@media screen and (max-width: 899px) {
+@media screen and (max-width: 899.98px) {
   /* no left nav column below 900px: everything offset by the nav width (sticky bars …) starts at 0 */
   :root, html.gb-nav-collapsed { --gb-nav-w: 0px; }
   :root {
@@ -608,7 +608,7 @@
 /* issue page, 子課題 / 関連する課題 rows while the section is wide enough for one-line rows (50-issue-detail switches
    to two-line rows at a 600px container): undo core's < 900 phone layout (floated block cells, the actions
    absolutely positioned over the due date, 1em row spacing), so the rows are the desktop table rows */
-@media screen and (max-width: 899px) {
+@media screen and (max-width: 899.98px) {
   @container (min-width: 601px) {
     html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues { table-layout: auto; border-spacing: 0; }
     html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td:is(.subject, .status, .assigned_to, .due_date, .buttons) {
@@ -628,11 +628,11 @@
   }
 }
 
-/* ---------- 768–899: the closed drawer stays on screen as the 56px icon rail (DESIGN §3.9) ----------
+/* ---------- 600–899: the closed drawer stays on screen as the 56px icon rail (DESIGN §3.9) ----------
    Inside a project the drawer's project menu shows as icons only in a fixed dark column under the hamburger
    (same width, so the two line up); the hamburger still expands it to the full 280px drawer with labels,
    search, sidebar and the global links. Outside a project (no project menu) nothing changes. */
-@media screen and (min-width: 768px) and (max-width: 899px) {
+@media screen and (min-width: 600px) and (max-width: 899.98px) {
   :root { --gb-m-burger: 56px; }
   html:has(body .flyout-menu .js-project-menu > ul > li),
   html.gb-nav-collapsed:has(body .flyout-menu .js-project-menu > ul > li) { --gb-nav-w: var(--gb-sidebar-rail); }
@@ -669,7 +669,7 @@
 
 /* roadmap / version pages: #content is not a card there, so the title row gets the card inset itself
    (12px: the same x as the titles inside the card pages) */
-@media screen and (max-width: 899px) {
+@media screen and (max-width: 899.98px) {
   html body.controller-versions #wrapper #content > h2 { padding-left: 12px; }
   html body.controller-versions #wrapper #content > .contextual:first-of-type { margin-right: 4px; margin-left: 8px; gap: 0; }
   html body.controller-versions #wrapper #content > .contextual:first-of-type > .drdn > .drdn-trigger { width: 36px; min-width: 36px; }
@@ -682,7 +682,7 @@
 /* board swimlane title wrapper (95-responsive.js): no box of its own on wider screens */
 .controller-issues_panel #content table.issues-panel tr.group > td > .gb-m-lane { display: contents; }
 .controller-issues_panel #content table.issues-panel tr.group > td > .gb-m-lane > * { vertical-align: middle; }
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   /* phones: the lane title stays at the left edge while the board snaps to the 2nd, 3rd … column */
   html body.controller-issues_panel #content table.issues-panel tr.group > td > .gb-m-lane {
     display: inline-flex;
@@ -694,8 +694,8 @@
   html body.controller-issues_panel #content table.issues-panel tr.group > td > .gb-m-lane > .name { min-width: 0; }
 }
 
-/* ---------- < 768: issue list as stacked cards (DESIGN §3.9) ---------- */
-@media screen and (max-width: 767px) {
+/* ---------- < 600: issue list as stacked cards (DESIGN §3.9) ---------- */
+@media screen and (max-width: 599.98px) {
   html body.controller-issues.action-index #content .autoscroll:has(> table.list.issues) {
     overflow: visible;
     border: 0;
@@ -839,10 +839,10 @@
 /* issue detail, narrow issue column (< 640px: right sidebar open at 1024, tablets; marked .gb-m-np-head by
    95-responsive.js): the prev / next pager leaves the subject row and sits at the right end of header row 1
    (tracker · key · status … actions), so the subject gets the full width and no row is left holding the pager
-   alone. The header keeps that corner free. Phones (<= 480) put it on the author line (50-issue-detail). */
-@media screen and (min-width: 481px) {
+   alone. The header keeps that corner free. Phones (< 600) put it on the author line (50-issue-detail). */
+@media screen and (min-width: 600px) {
   html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) { position: relative; }
-  /* >= 768 the secondary actions are visible: they take row 2 as a whole (as they already do when wrapped),
+  /* >= 600 the secondary actions are visible: they take row 2 as a whole (as they already do when wrapped),
      the title bar keeps the pager's corner of row 1 free */
   html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .gb-issue-titlebar { padding-right: 156px; }
   html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .contextual { flex: 1 0 100%; justify-content: flex-start; }
@@ -854,27 +854,21 @@
     margin: 0;
   }
 }
-@media screen and (min-width: 481px) and (max-width: 899px) {
+@media screen and (min-width: 600px) and (max-width: 899.98px) {
   html body.controller-issues.action-show #content > div.issue.gb-m-np-head > .next-prev-links:not(.gb-np--inline) { top: 18px; right: 16px; }
 }
-/* 481–767: only 「編集」 and … are left in the action bar; they stay on row 1, left of the pager */
-@media screen and (min-width: 481px) and (max-width: 767px) {
-  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head { flex-wrap: nowrap; padding-right: 156px; }
-  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .gb-issue-titlebar { padding-right: 0; }
-  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .contextual { flex: none; }
-}
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 600px) {
   html body #content .contextual .drdn-items > a.gb-m-mirror { display: none; }
 }
-/* issue list in table layout (>= 768) whose card is narrower than 900px — 768–899 with the icon rail, but also
+/* issue list in table layout (>= 600) whose card is narrower than 900px — 600–899 with the icon rail, but also
    900–1279 with the left nav expanded (a container query, so both cases get it): the date-time columns are the
    widest and least needed ones and go; the subject gets the rest of the row: the assignee shows its avatar only
    (name as tooltip / for screen readers) and the priority its arrow only (the 「優先度」 / 「担当者」 header texts
    stay for screen readers), so subjects stay on one line instead of breaking mid-word next to half-empty columns */
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 600px) {
   html body.controller-issues.action-index #content .autoscroll:has(> table.list.issues) { container: gb-issue-list / inline-size; }
 }
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 600px) {
   @container gb-issue-list (max-width: 899px) {
     html body.controller-issues.action-index #content table.list.issues :is(th, td):is(.updated_on, .created_on, .closed_on) { display: none; }
     html body.controller-issues.action-index #content table.list.issues td.subject {
@@ -931,9 +925,9 @@
   }
 }
 
-/* 600–767 top bar: 課題の追加 is the icon-only square already (as on phones) and the search pill gives way,
+/* tablet (600–899) top bar: 課題の追加 is the icon-only square already (as on phones) and the search pill gives way,
    so the project jump keeps its full label instead of being squeezed under the add button */
-@media screen and (min-width: 600px) and (max-width: 767px) {
+@media screen and (min-width: 600px) and (max-width: 899.98px) {
   html.gb-header-ready body #top-menu #quick-search { flex: 1 1 auto; }
   html.gb-header-ready body #top-menu #quick-search form { flex: 1 1 auto; min-width: 0; }
   html.gb-header-ready body #top-menu #quick-search input#q { width: 100%; min-width: 0; }
@@ -976,7 +970,7 @@
    stripe at the left — so the chips keep their outline on today's tint, weekends and other-month days
    (the grey chip vanished into those backgrounds). The list has the room: every issue of a day is shown,
    no 「+n件」 toggle */
-@media screen and (max-width: 899px) {
+@media screen and (max-width: 899.98px) {
   html body.controller-calendars #content ul.cal div.issue {
     padding-right: 12px;
     border: 1px solid var(--gb-border);
@@ -988,16 +982,16 @@
   html body.controller-calendars #content ul.cal li > .gb-cal-more { display: none; }
 }
 
-/* time report toolbar (< 768): the two 44px select rows are 12px apart like every other form row
+/* time report toolbar (< 600): the two 44px select rows are 12px apart like every other form row
    (8px read as touching); クリア stays centred on the 追加 select */
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-timelog.action-report #content #query_form > p:has(#columns) { row-gap: 12px; align-items: center; }
 }
 
-/* (text editor heights < 768px: C-editor, 15-c-editor.css) */
+/* (text editor heights < 600px: C-editor, 15-c-editor.css) */
 
 /* ---------- phones ---------- */
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   html body .gb-brand__name { display: none; }
   html body #wrapper #top-menu a.gb-brand,
   html body #wrapper #top-menu a.gb-brand:link,
@@ -1266,7 +1260,7 @@
 }
 
 /* ---------- small phones ---------- */
-@media screen and (max-width: 479px) {
+@media screen and (max-width: 599.98px) {
   html body #main.nosidebar #content,
   html body div#content { padding: 16px 12px; }
   /* sticky submit bar: flush with the card edges (card padding 12px) and its bottom corners */
@@ -1328,16 +1322,13 @@
   html body.controller-my.action-page #wrapper #my-page .block-receiver { margin-left: -1px; margin-right: -1px; }
 }
 
-@media screen and (max-width: 374px) {
-  html body #project-jump.drdn .drdn-trigger { max-width: 110px; }
-}
 
 /* ---------- round 3 ---------- */
 
-/* time entries (< 768): every entry is a card instead of a squeezed table row —
+/* time entries (< 600): every entry is a card instead of a squeezed table row —
    line 1: tracker badge + key … hours (bold) + 「…」, line 2: the whole subject at full width (no clamp),
    line 3: avatar + date + comment (one line, 12px grey). The header row stays for screen readers only */
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-timelog #content table.time-entries,
   html body.controller-timelog #content table.time-entries > tbody { display: block; width: 100%; min-width: 0; }
   html body.controller-timelog #content table.time-entries > thead {
@@ -1426,10 +1417,10 @@
   html body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.issue .gb-te-note:empty { display: none; }
 }
 
-/* calendar day list (< 768): the date is the heading of its day block (full width, 13px/600, 8px above
+/* calendar day list (< 600): the date is the heading of its day block (full width, 13px/600, 8px above
    the chips) and the chips take the whole card width; key and subject run on as one text
    (「DEMO-15 [UIテスト] ボードレビュー用カード」), wrapping only where the line is full */
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-calendars #content ul.cal > li.calbody {
     display: block;
     padding: 12px 10px;
@@ -1472,7 +1463,7 @@
   html body.controller-calendars #content ul.cal > li.calbody div.issue .gb-cal-chip__subject { margin-top: 2px; }
 }
 /* milestone markers in the day list: the same 34px chip height, radius and text size as the issue chips */
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-calendars #content ul.cal > li.calbody > span.icon-package {
     padding: 7px 10px 7px 8px;
     border-radius: 6px;
@@ -1482,11 +1473,11 @@
   html body.controller-calendars #content ul.cal > li.calbody > span.icon-package > svg { width: 14px; height: 14px; }
 }
 
-/* issue detail, compact comment panel (< 768): a bottom sheet over a dimmed page — fixed to the bottom
+/* issue detail, compact comment panel (< 600): a bottom sheet over a dimmed page — fixed to the bottom
    edge, 12px top corners, at most 85% of the screen; 閉じる / 登録 stay visible at its bottom while the
    sheet scrolls. One white surface: no card inside the sheet. The dimmed backdrop (tap = 閉じる) and the
    page scroll lock come from 95-responsive.js (html.gb-m-sheet-open) */
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-issues #content #update.gb-compact:has(> #issue-form) {
     position: fixed;
     inset: auto 0 0 0;
@@ -1542,14 +1533,14 @@
     background: rgba(20, 30, 27, .45);
   }
 }
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 600px) {
   .gb-m-sheet-backdrop { display: none; }
 }
 
-/* dashboard (< 768): the block header keeps 「すべて見る」 at its right end on every width; the drag handle
+/* dashboard (< 600): the block header keeps 「すべて見る」 at its right end on every width; the drag handle
    and × (block layout editing) are desktop tools and go — the options gear stays, as a 40px button at
    the header's right end */
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-my.action-page #my-page .mypage-box > .contextual:has(.sort-handle) { display: none; }
   html body.controller-my.action-page #my-page .mypage-box > .contextual:has(.icon-settings) {
     top: 14px;
@@ -1569,9 +1560,9 @@
   html body.controller-my.action-page #my-page .mypage-box table.list tr:has(td.subject .gb-subj__status) > td.buttons { vertical-align: top; padding-top: 0; }
 }
 
-/* gantt on phones (<= 480): the subject column is min(62vw, 240px) and shows key + subject on one line
+/* gantt on phones (< 600): the subject column is min(62vw, 240px) and shows key + subject on one line
    (the tracker name is in the title); rows end on the column edge */
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-gantts #content table.gantt-table td.gantt_subjects_column {
     width: min(62vw, 240px) !important; /* beats the inline width 75-project-pages.js / core write */
     min-width: min(62vw, 240px) !important;
@@ -1586,9 +1577,9 @@
   }
   html body.controller-gantts #content .gantt_subjects .issue-subject > span { font-size: 13px; }
 }
-/* gantt toolbar 481–899: 「[年] [月] から [6] ヶ月分」 + 適用 / クリア / save (icon) on one row,
+/* gantt toolbar 600–899: 「[年] [月] から [6] ヶ月分」 + 適用 / クリア / save (icon) on one row,
    zoom and 「« 10月」「12月 »」 on the next, right-aligned */
-@media screen and (min-width: 481px) and (max-width: 899px) {
+@media screen and (min-width: 600px) and (max-width: 899.98px) {
   html body.controller-gantts #content #query_form p.buttons::before { display: none; }
   html body.controller-gantts #content #query_form p.buttons { flex-wrap: wrap; column-gap: 8px; }
   html body.controller-gantts #query_form_with_buttons > p.contextual {
@@ -1598,9 +1589,9 @@
   }
 }
 
-/* time report toolbar (< 768): 詳細 and 追加 are one label column + one full-width select column, so both
+/* time report toolbar (< 600): 詳細 and 追加 are one label column + one full-width select column, so both
    selects end on the same right edge; クリア sits under them at the right */
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   html body.controller-timelog.action-report #content #query_form > p:has(#columns) {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -1623,7 +1614,7 @@
 /* ==========================================================================
    Round 7 (strict review round 4, 2026-11-24)
    ========================================================================== */
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 599.98px) {
   /* issue titles on /search, as the mobile issue card (DESIGN 3.9):
      line 1 = tracker badge + status pill, line 2 = key + subject from the left edge */
   html body dl#search-results > dt > .gb-issue-title {
@@ -1665,10 +1656,10 @@ html body #content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
    link beside it becomes a 32px outlined icon button (same as the lock on settings/versions): /projects 管理, settings/members 管理 ….
    /projects: 80-account-search-misc collapsed 新しいプロジェクト to an icon — undone here, 管理 collapses instead. */
 /* an empty helper form in the action bar (/projects renders one) is not a flex item: no phantom 8px gap */
-@media screen and (max-width: 899px) {
+@media screen and (max-width: 899.98px) {
   html body #content > .contextual > form:not(:has(*)) { display: none; }
 }
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 599.98px) {
   /* 「プロジェクト」 + both actions fit one 375px row with an 8px (not 12px) gap before the actions */
   html body.controller-projects.action-index #wrapper #content > .contextual:first-of-type { margin-left: 8px; }
   html body.controller-projects.action-index #wrapper #content > .contextual > a.icon-add {
@@ -1702,7 +1693,7 @@ html body #content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
   html body.controller-projects.action-index #wrapper #content > .contextual > a.icon-settings .icon-svg,
   html body.controller-projects.action-settings #content .tab-content:has(> p > a.icon-add) > .contextual > a.icon .icon-svg { margin: 0; }
 }
-@media screen and (max-width: 599px) {
+@media screen and (max-width: 599.98px) {
   /* search: the issue title takes line 2 under 「icon  project … date」, as every other result's title does */
   html body #wrapper #content #search-results > dt > .gb-issue-title {
     order: 3;
@@ -1715,7 +1706,7 @@ html body #content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
 
 /* ---------- tables wider than their card (marked by 95-responsive.js below 1280, e.g. settings → マイルストーン
    in a clipping tab panel): their own thin scroller with the same edge fade as .autoscroll ---------- */
-@media screen and (max-width: 1279px) {
+@media screen and (max-width: 1279.98px) {
   html body #content table.gb-m-wide {
     display: block;
     width: auto;
