@@ -334,6 +334,8 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   text-overflow: ellipsis;
 }
 #my-page .mypage-box table.list td.subject .gb-subj__status { display: none; flex: none; }
+/* off-screen copy of a status pill, measured by 70-dashboard-project-home.js */
+#my-page .gb-status.gb-status-probe { position: absolute; top: 0; left: -9999px; visibility: hidden; pointer-events: none; }
 #my-page .mypage-box table.list td.buttons { width: 36px; padding-right: 0; text-align: right; }
 /* DESIGN §3.7: no coloured priority stripes in dashboard tables */
 #my-page table.list.issues tr td.id,
@@ -964,7 +966,18 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   #my-page .mypage-box table.list.issues :is(th, td).id { width: 84px; }
   #my-page .mypage-box table.list.issues :is(th, td).project { width: 152px; }
   #my-page .mypage-box table.list.issues :is(th, td).tracker { width: 96px; }
-  #my-page .mypage-box table.list.issues :is(th, td).status { width: 88px; }
+  /* wide enough for the longest status pill on the page (--gb-mypage-status-pill, 70-dashboard-project-home.js)
+     plus the cell padding, so 「フィードバック」 does not run into the subject; 88px when every status is short,
+     at most 136px (about 9 characters) so the subject keeps its width; longer names end in an ellipsis */
+  #my-page .mypage-box table.list.issues :is(th, td).status { width: clamp(88px, calc(var(--gb-mypage-status-pill, 0px) + 16px), 136px); }
+  #my-page .mypage-box table.list.issues td.status .gb-status {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    line-height: 22px;
+    text-align: center;
+    text-overflow: ellipsis;
+  }
   #my-page .mypage-box table.list.issues :is(th, td).subject { width: auto; }
   #my-page .mypage-box table.list.issues :is(th, td).buttons { width: 36px; }
 }

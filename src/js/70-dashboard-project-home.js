@@ -178,10 +178,50 @@
     table.classList.toggle('gb-one-project', Object.keys(names).length <= 1);
   }
 
+  // ステータス column: one width for every issue block (the tables are table-layout: fixed so their columns
+  // line up), wide enough for the longest status pill shown, so 「フィードバック」 or a long custom status no
+  // longer runs into the subject. Measured off-screen, because the column is display: none in narrow blocks.
+  // 70-dashboard-project-home.css caps the width; past the cap the pill ends in an ellipsis (full name in title).
+  var statusWidths = {};
+  function sizeStatusColumn() {
+    var page = document.getElementById('my-page');
+    if (!page) return;
+    var pills = page.querySelectorAll('table.list.issues td.status .gb-status');
+    var probe = null;
+    var widest = 0;
+    pills.forEach(function (pill) {
+      var text = pill.textContent;
+      if (pill.getAttribute('title') !== text) pill.setAttribute('title', text);
+      if (statusWidths[text] === undefined) {
+        if (!probe) {
+          probe = document.createElement('span');
+          probe.className = 'gb-status gb-status-probe';
+          probe.setAttribute('aria-hidden', 'true');
+          page.appendChild(probe);
+        }
+        probe.textContent = text;
+        statusWidths[text] = Math.ceil(probe.getBoundingClientRect().width);
+      }
+      widest = Math.max(widest, statusWidths[text]);
+    });
+    if (probe) probe.parentNode.removeChild(probe);
+    var value = widest ? widest + 'px' : '';
+    if (page.style.getPropertyValue('--gb-mypage-status-pill') !== value) {
+      if (value) page.style.setProperty('--gb-mypage-status-pill', value);
+      else page.style.removeProperty('--gb-mypage-status-pill');
+    }
+  }
+  // pill widths depend on the web font: measure again once it has loaded
+  function remeasureAfterFonts() {
+    if (!document.getElementById('my-page') || !document.fonts || !document.fonts.ready) return;
+    document.fonts.ready.then(function () { statusWidths = {}; sizeStatusColumn(); });
+  }
+
   function redecorateDashboard() {
     decorateBlockForm();
     decorateBlocks(document);
     decorateBlockTables();
+    sizeStatusColumn();
   }
 
   // Redmine 6 remote forms/links (block settings, add/remove block) use rails-ujs,
@@ -488,6 +528,8 @@
     decorateBlockForm();
     decorateBlocks(document);
     decorateBlockTables();
+    sizeStatusColumn();
+    remeasureAfterFonts();
     decorateProjectHome();
     watchDrag();
     observeDashboard();
@@ -496,6 +538,7 @@
   GB.onAjax(function () {
     decorateBlocks(document);
     decorateBlockTables();
+    sizeStatusColumn();
     addBlockFooters();
   });
 })();
