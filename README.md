@@ -131,7 +131,7 @@ npm ci            # 初回のみ（圧縮に使う esbuild を入れます。Nod
 
 - **ビルドずれ**: `./src/build.sh` をやり直し、`themes/greenboard/` がコミットされたものと違えば失敗します（ビルド忘れや、ビルド済みファイルだけを直した場合）。
 - **stylelint / eslint**: `src/css` と `src/js` の書き間違いを見つけます（`npm run lint`）。
-- **表示崩れ**: Docker で Redmine を立ち上げ、架空のデータ（`tests/visual/seed.rb`）で主要な 8 画面を 375px と 1280px で撮り、
+- **表示崩れ**: Docker で Redmine を立ち上げ、架空のデータ（`tests/visual/seed.rb`）で主要な 8 画面を 375px・768px・1024px・1280px で撮り（課題一覧・課題・ボードは 375px と 1280px のダークも）、
   `tests/visual/screenshots/` の基準画像と比べます。日付は 2026-06-15 に固定しているので、日によって表示が変わることはありません。
   変化があるとジョブが失敗し、プルリクエストに変わった画面の一覧と、比較画像（基準・今回・差分）へのリンクがコメントされます。
 
