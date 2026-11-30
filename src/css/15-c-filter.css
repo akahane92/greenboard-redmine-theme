@@ -5,7 +5,8 @@
    summaries (.gb-opt-summary, js/15-c-filter.js), filter rows, 「＋ フィルタを追加」, the options block
    (#list-definition) and the buttons row [適用] [クリア] [save-query icon].
    Page files may only add their own toolbar row after p.buttons (gantt zoom / months, calendar month nav,
-   time-report selects) and set the panel's outer margin (see COMPONENTS.md, C-filter).
+   time-report selects), put one right-aligned page control at the end of p.buttons (gantt period,
+   board 「完了も表示」) and set the panel's outer margin (see COMPONENTS.md, C-filter).
    ========================================================================== */
 
 /* ---------- panel ---------- */
