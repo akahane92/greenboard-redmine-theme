@@ -14,7 +14,7 @@ legend .required,
 span.required {
   display: inline-block;
   margin-left: 4px;
-  color: var(--gb-danger);
+  color: var(--gb-danger-fg);
   font-size: inherit;
   font-weight: var(--gb-fw-bold);
 }
