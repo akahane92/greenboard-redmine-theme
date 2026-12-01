@@ -331,6 +331,24 @@
         body.appendChild(fill);
       }
     });
+    // a report with no rows renders 「<h3> + <p><i>表示するデータがありません</i></p>」 instead of a table: give it the
+    // same card, with the usual empty state, so it pairs up in the grid like the others
+    document.querySelectorAll('#content .splitcontent > div > h3').forEach(function (h3) {
+      var p = h3.nextElementSibling;
+      if (!p || p.tagName !== 'P' || h3.parentNode.classList.contains('gb-report-card')) return;
+      var card = document.createElement('section');
+      card.className = 'gb-report-card gb-report-card-empty';
+      h3.parentNode.insertBefore(card, h3);
+      card.appendChild(h3);
+      card.appendChild(p);
+      p.className = 'nodata';
+      p.textContent = p.textContent.trim();
+      var br = card.nextElementSibling;
+      if (br && br.tagName === 'BR') br.remove();
+      if (h3.firstChild && h3.firstChild.nodeType === 3) {
+        h3.firstChild.textContent = milestoneWording(h3.firstChild.textContent);
+      }
+    });
   }
 
   function blankLabel(kind) {
