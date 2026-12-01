@@ -109,5 +109,8 @@ class GreenboardMigrationAsanaApiTest < ActiveSupport::TestCase
     assert_equal [{ 'parent' => 'A', 'opt_fields' => Asana::ATTACHMENT_FIELDS, 'limit' => 100 },
                   { 'parent' => 'A', 'opt_fields' => Asana::ATTACHMENT_FIELDS, 'limit' => 100, 'offset' => 'page1' }],
                  requests_to('/attachments').select { |q| q['parent'] == 'A' }
+    order = @http.calls.select { |p| p == '/attachments' || p.start_with?('https://files.example/') }
+    assert_equal ['/attachments', 'https://files.example/1', '/attachments', 'https://files.example/2'], order.first(4),
+                 "a page's files are downloaded before the next page is listed (signed URLs expire)"
   end
 end
