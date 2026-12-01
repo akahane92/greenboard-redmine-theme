@@ -381,6 +381,26 @@ a.gbd-tag:hover { background: var(--gbd-green-soft); color: var(--gbd-link); tex
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields div.ui-progressbar .ui-progressbar-value {
   margin: 0; background: var(--gbd-green); border: 0;
 }
+/* phones: name on the first row, description / progress bar below it (same as the issue form) */
+@media screen and (max-width: 599.98px) {
+  :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields > span {
+    flex-wrap: wrap; row-gap: 6px; padding-top: 6px; padding-bottom: 8px;
+  }
+  :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields input.filename {
+    flex: 1 1 0; min-width: 0;
+  }
+  /* core's responsive.css pins × to the top-right corner (position: absolute); keep it in the name row */
+  :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields a.remove-upload {
+    position: static;
+  }
+  :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields :is(input.description, div.ui-progressbar) {
+    order: 1; flex: 1 1 100%;
+  }
+  /* no hover on phones: show the field's outline so the description is recognisable as an input */
+  :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields input.description:not(:focus) {
+    border-color: var(--gbd-border);
+  }
+}
 
 /* cancel text button injected next to submits */
 :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content input[type=submit][name=commit] {
