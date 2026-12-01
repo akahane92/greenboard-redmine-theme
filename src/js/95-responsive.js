@@ -269,12 +269,16 @@
   GB.onAjax(wrapLaneTitles);
 
   // ---------- issue detail: narrow issue column (< 640px; the 1273px desktop with the sidebar open is ~710px and keeps its layout)
-  // -> the pager moves to header row 1 (CSS) ----------
+  // -> the pager moves to header row 1 and the actions fold into the … menu (CSS) ----------
   var NP_HEAD = 'gb-m-np-head';
   function syncIssuePager() {
     var issue = document.querySelector('body.controller-issues.action-show #content > div.issue');
     if (!issue) return;
-    issue.classList.toggle(NP_HEAD, issue.clientWidth > 0 && issue.clientWidth < 640);
+    var narrow = issue.clientWidth > 0 && issue.clientWidth < 640;
+    issue.classList.toggle(NP_HEAD, narrow);
+    // the header keeps the pager's corner free (95-responsive.css): its width depends on the 「12/140」 text
+    var nav = narrow && issue.querySelector(':scope > .next-prev-links:not(.gb-np--inline)');
+    if (nav && nav.offsetWidth) issue.parentNode.style.setProperty('--gb-np-w', nav.offsetWidth + 'px');
   }
   GB.ready(function () {
     syncIssuePager();
