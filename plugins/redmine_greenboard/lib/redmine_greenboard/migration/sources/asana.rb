@@ -30,6 +30,7 @@ module RedmineGreenboard
         ].join(',')
         STORY_FIELDS = 'resource_subtype,text,created_at,created_by.name,created_by.email'
         TIME_FIELDS = 'duration_minutes,entered_on,created_at,created_by.name,created_by.email'
+        ATTACHMENT_FIELDS = 'name,download_url,host,created_at'
 
         def self.from_csv(table)
           raise Table::Error, 'missing Name column' unless table.has?(H[:subject])
@@ -170,7 +171,7 @@ module RedmineGreenboard
         # Files stored in Asana come with a short-lived signed download_url (no token needed);
         # links to Google Drive / Dropbox etc. have none and are left out.
         def attachments(gid)
-          list = Array(@http.get_json('/attachments', 'parent' => gid, 'opt_fields' => 'name,download_url,host,created_at')['data'])
+          list = paged('/attachments', { 'parent' => gid }, fields: ATTACHMENT_FIELDS)
           list.filter_map do |a|
             next if a['download_url'].to_s.empty?
 
