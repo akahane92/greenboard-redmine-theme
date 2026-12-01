@@ -1453,7 +1453,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   padding-top: 16px;
   border-top: 1px solid var(--gb-border);
 }
-/* …and no stray bottom space inside a section either: 時間を記録's fields keep no 4px tail and the
+/* …and no stray bottom space inside a section either (時間を記録's rows: see §4): the
    プライベートコメント row is exactly the checkbox's height (the 22px line strut left 4–5px under it) */
 #issue-form#issue-form fieldset#add_notes { line-height: 16px; }
 #issue-form#issue-form fieldset#add_notes > :is(#issue_private_notes, label[for=issue_private_notes]) {
