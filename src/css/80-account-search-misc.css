@@ -224,7 +224,7 @@ body.controller-my #sidebar pre { white-space: pre-wrap; font-size: var(--gb-fs-
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  padding: 0;
+  padding: 0; /* rendered .wiki gets a top padding site-wide; inside a card it would push the line below the no-description line */
 }
 #projects-index ul.projects div.root > .wiki.description p { margin: 0; }
 #projects-index ul.projects div.root > .wiki.description * { font-size: inherit; margin: 0; padding: 0; border: 0; }
@@ -380,7 +380,7 @@ dl#search-results dd {
 }
 dl#search-results dd span.description { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 0; }
 dl#search-results dd span.author:not(.gb-search-date) { font-size: var(--gb-fs-sm); color: var(--gb-muted); font-variant-numeric: tabular-nums; }
-dl#search-results span.highlight { background: var(--gb-warning-soft); color: var(--gb-text); padding: 0 2px; border-radius: 2px; white-space: nowrap; }
+dl#search-results span.highlight { background: var(--gb-warning-soft); color: var(--gb-text); padding: 0 2px; border-radius: 2px; white-space: nowrap; } /* search terms are never split across lines (「デ/ザイン」) */
 dl#search-results dt span.highlight { background: var(--gb-warning-soft); }
 
 /* ---------- user profile (/users/:id) ---------- */
@@ -672,7 +672,6 @@ body.controller-welcome .splitcontentright .news a.gb-home-news__all:hover { bac
 
 /* ---------- projects ---------- */
 /* card without a description: a muted line keeps the cards of a row the same shape */
-/* rendered .wiki gets a top padding site-wide; inside a card it would push the line below the no-description line */
 #projects-index ul.projects div.root > .gb-proj-nodesc { grid-area: desc; margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: var(--gb-muted); }
 /* list: same cells as /admin/projects — identifier in mono 13px (as on the project settings field),
    an empty 説明 shows a quiet 「–」 (desktop table only; the phone rows drop the empty part) */
@@ -963,7 +962,6 @@ html body.controller-search #search-form p#search-types {
   html body.controller-search #search-form p#search-types { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 }
 html body.controller-search #search-form p#search-types > label { display: inline-flex; align-items: center; min-width: 0; min-height: 28px; margin: 0; white-space: nowrap; }
-/* search terms are never split across lines (「デ/ザイン」) */
 
 /* /search result row: [icon] title ……… date / excerpt (activity lists are C-timeline: 15-c-timeline.css) */
 /* issue titles on all three pages: [tracker] KEY subject [status] as one inline run; wrapped lines go back to

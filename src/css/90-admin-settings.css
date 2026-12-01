@@ -2314,7 +2314,6 @@ body:has(#admin-menu) #content table.list.enumerations { table-layout: auto; }
   body.controller-projects.action-settings #content #tab-content-versions > form fieldset {
     display: flex;
     flex-wrap: wrap;
-    grid-template-columns: max-content minmax(0, 1fr);
     align-items: center;
     gap: 8px;
   }
@@ -3006,7 +3005,6 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
 /* R7.9 新しいメンバー dialog: ロール uses the same column grid as the user / group list, so the columns line up */
 #ajax-modal .roles-selection {
   display: grid;
-  flex-wrap: wrap;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 0 16px;
 }
