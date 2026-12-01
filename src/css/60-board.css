@@ -92,7 +92,7 @@
     calc(-.5 * var(--gb-board-gap)) 0 0 0 var(--gb-surface),
     calc(.5 * var(--gb-board-gap)) 0 0 0 var(--gb-surface);
   color: var(--gb-text);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   line-height: 42px; /* 44px row: 1px top border + 43px; a 44px line made the row 46px */
   text-align: left;
@@ -151,7 +151,7 @@
   border-radius: var(--gb-radius-pill);
   background: var(--gb-surface-3);
   color: var(--gb-text-2);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-bold);
   line-height: 18px;
   text-align: center;
@@ -233,7 +233,7 @@
 .controller-issues_panel #content table.issues-panel:not(.gb-board--grouped) td.issue-card-receiver:not(:has(.issue-card:not(.add-issue-card))) > .issue-cards::before {
   content: var(--gb-copy-board-empty);
   color: var(--gb-muted);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   white-space: nowrap;
 }
 
@@ -297,7 +297,7 @@
   align-items: center;
   gap: 8px;
   color: var(--gb-text);
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   font-weight: var(--gb-fw-bold);
 }
 .controller-issues_panel #content table.issues-panel tr.group .name a { color: var(--gb-text); }
@@ -313,7 +313,7 @@
   border-radius: var(--gb-radius-pill);
   background: var(--gb-surface-3);
   color: var(--gb-text-2);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-bold);
   line-height: 18px;
   text-align: center;
@@ -412,7 +412,7 @@
 
 .controller-issues_panel #content .issue-card .card-content {
   padding: 10px 12px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   line-height: var(--gb-lh);
   text-align: left;
 }
@@ -433,7 +433,7 @@
   flex: 0 1000 auto;
   min-width: calc(var(--gb-key-min, 0) * 1ch);
   color: var(--gb-link);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-medium);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -571,7 +571,7 @@
   border-radius: var(--gb-radius-pill);
   background: var(--gb-tr-x, var(--gb-tr-default));
   color: var(--gb-tr-fg, var(--gb-on-accent));
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-bold);
   line-height: 1;
   white-space: nowrap;
@@ -593,7 +593,7 @@
   margin-top: 4px;
   overflow: hidden;
   color: var(--gb-text-2);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   line-height: 1.5;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -612,7 +612,7 @@
   display: flex;
   gap: 4px;
   margin-top: 4px;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   line-height: 1.5;
   color: var(--gb-text);
 }
@@ -647,7 +647,7 @@
   border-radius: 50%;
   background: var(--gb-av-0);
   color: var(--gb-on-accent);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-bold);
   line-height: 1;
   font-style: normal;
@@ -667,7 +667,7 @@
   display: inline-flex;
   align-items: center;
   min-width: 0;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   line-height: 20px;
 }
 
@@ -677,7 +677,7 @@
   gap: 4px;
   margin-left: auto;
   color: var(--gb-text-2);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -721,7 +721,7 @@
   height: 100%;
   justify-content: center;
   color: var(--gb-text-2);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-medium);
   text-decoration: none;
 }
@@ -760,12 +760,12 @@
 }
 .controller-issues_panel #issue_panel_issue_description .issue .subject {
   margin: 0 0 6px;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   font-weight: var(--gb-fw-bold);
 }
 .controller-issues_panel #issue_panel_issue_description .issue .description .wiki,
 .controller-issues_panel #issue_panel_issue_description .issue .description .wiki * {
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   line-height: 1.6;
   color: var(--gb-text);
 }
@@ -804,7 +804,7 @@
   margin: 0;
   flex: 1;
   color: var(--gb-text);
-  font-size: 16px;
+  font-size: var(--gb-fs-lg);
   font-weight: var(--gb-fw-bold);
 }
 .controller-issues_panel .ui-dialog:has(#new-issue-card-modal) .ui-dialog-titlebar-close {
@@ -876,7 +876,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--gb-text);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   line-height: 24px;
 }
@@ -943,7 +943,7 @@
 .controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft > p > a.icon-add .icon-label { display: none; }
 .controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft > p > a.icon-add:hover { background: var(--gb-primary-soft); color: var(--gb-link); }
 .controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft > p > a.icon-add svg { width: 16px; height: 16px; margin: 0; }
-.controller-issues_panel #new-issue-card-modal .assign-to-me-link { font-size: 12px; line-height: 24px; white-space: nowrap; }
+.controller-issues_panel #new-issue-card-modal .assign-to-me-link { font-size: var(--gb-fs-sm); line-height: 24px; white-space: nowrap; }
 .controller-issues_panel #new-issue-card-modal .issue-card-form > #all_attributes > .splitcontentleft > p > .assign-to-me-link:is(.hidden, [hidden]) { display: none; }
 
 /* footer: right-aligned [キャンセル] [作成]; JS puts キャンセル before 作成 in the DOM so Tab follows the eye */
@@ -1071,7 +1071,7 @@
   gap: 8px;
   min-height: var(--gb-filter-btn-h);
   margin: 0 0 0 auto;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-text);
   white-space: nowrap;
   cursor: pointer;
@@ -1176,7 +1176,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
     border-radius: var(--gb-radius);
     box-shadow: inset 0 3px 0 var(--gb-st-x, var(--gb-st-6)), 0 2px 6px var(--gb-edge-shade);
     color: var(--gb-text);
-    font-size: 13px;
+    font-size: var(--gb-fs-sm-plus);
     font-weight: var(--gb-fw-bold);
     white-space: nowrap;
   }
@@ -1200,7 +1200,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
     border-radius: var(--gb-radius-pill);
     background: var(--gb-surface-3);
     color: var(--gb-text-2);
-    font-size: 12px;
+    font-size: var(--gb-fs-sm);
     line-height: 18px;
     text-align: center;
     font-variant-numeric: tabular-nums;
@@ -1270,7 +1270,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
     height: 24px;
     margin: 0 0 6px 4px;
     color: var(--gb-text);
-    font-size: 13px;
+    font-size: var(--gb-fs-sm-plus);
     font-weight: var(--gb-fw-bold);
     line-height: 24px;
   }
@@ -1290,7 +1290,7 @@ html body.controller-issues_panel #content table.issues-panel.gb-board tr.group 
     border-radius: var(--gb-radius-pill);
     background: var(--gb-surface-3);
     color: var(--gb-text-2);
-    font-size: 12px;
+    font-size: var(--gb-fs-sm);
     line-height: 18px;
     text-align: center;
     font-variant-numeric: tabular-nums;

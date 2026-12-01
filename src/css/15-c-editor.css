@@ -93,7 +93,7 @@ label.error + * .jstBlock:focus-within { box-shadow: var(--gb-focus-danger); }
   box-sizing: border-box;
   padding: 2px 12px 0;
   margin: 0;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: 500;
   line-height: 1;
   color: var(--gb-text-2);
@@ -289,7 +289,7 @@ body.textarea-monospace .jstBlock .jstEditor textarea.wiki-edit {
   margin: 0;
   padding: 12px 14px;
   font-family: var(--gb-font);
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   line-height: 1.7;
   color: var(--gb-text);
   background: var(--gb-surface);

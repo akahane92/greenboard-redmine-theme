@@ -169,10 +169,18 @@ Not text: `--gb-primary`, `--gb-primary-strong` (dark 3.3:1), `--gb-primary-dark
 --gb-fs-lg: 16px;   /* card titles (h3), subject input on issue form */
 --gb-fs-xl: 20px;   /* page title (#content > h2) */
 --gb-fs-2xl: 24px;  /* issue subject on detail page, wiki h1 */
+/* in-between steps (#55): feature CSS uses these instead of writing px */
+--gb-fs-sm-plus: 13px;  /* labels, sm buttons, secondary lines, sidebar links */
+--gb-fs-md-plus: 15px;  /* issue description prose, list titles, search input */
+--gb-fs-lg-plus: 18px;  --gb-fs-display: 40px;  --gb-fs-dot: 10px;  /* "!" glyph, not text */
+--gb-fs-avatar-sm: 11px; --gb-fs-avatar-lg: 26px;   /* avatar initials (other sizes use the text scale) */
+--gb-fs-input-touch: 16px;  /* inputs at phone widths: never below 16px (iOS zooms on focus) */
 --gb-lh-tight: 1.35; --gb-lh: 1.6; --gb-lh-prose: 1.8;
 --gb-fw-normal: 400; --gb-fw-medium: 500; --gb-fw-bold: 600;   /* Hiragino W6 */
 ```
 
+- Feature CSS never writes a font size in px: it uses a `--gb-fs-*` token (stylelint
+  `declaration-property-unit-disallowed-list`). Where this document says "13px", read `--gb-fs-sm-plus`.
 - `body` = 14px / 1.6 / `--gb-text`. **Nothing readable is below 12px**, badges included: `--gb-fs-xs` and
   `--gb-fs-sm` are both 12px. Where §2.7 still says 11px (badges, tags), read `--gb-fs-xs`. The one exception is
   the initial in a 20px avatar (§2.9, Redmine's `.avatar.s13`), which stays 11px: it is decorative (`aria-hidden`).
@@ -282,7 +290,7 @@ project new/info, my account. Implementation on Redmine's `.tabular`:
 /* stacked: cancel core's 180px gutter */
 .tabular p { padding-left: 0; margin: 0 0 20px; }
 .tabular p > label:first-child { float: none; display: block; width: auto; margin: 0 0 6px; text-align: left;
-  font-size: 13px; font-weight: 600; color: var(--gb-text); }
+  font-size: var(--gb-fs-sm-plus); font-weight: 600; color: var(--gb-text); }
 ```
 - Required mark: `label .required` → red `--gb-danger-fg` `*` with 2px left gap (keep the asterisk; no "必須" chip needed).
 - Help text (`em.info`): block, 12px, `--gb-text-2`, normal style, margin-top 4px.
