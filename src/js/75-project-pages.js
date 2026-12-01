@@ -576,6 +576,7 @@
         a.appendChild(el('span', 'gb-issue-key__prefix', prefix));
         if (prefix.length > GANTT_KEY_PREFIX) {
           a.classList.add('gb-issue-key--long');
+          a.setAttribute('aria-label', key); // phones hide the full prefix: screen readers still get the whole key
           a.appendChild(el('span', 'gb-issue-key__prefix-short', prefix.slice(0, GANTT_KEY_PREFIX - 1) + '\u2026'));
         }
       }
