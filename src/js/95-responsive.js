@@ -283,7 +283,12 @@
   GB.ready(function () {
     syncIssuePager();
     var issue = document.querySelector('body.controller-issues.action-show #content > div.issue');
-    if (issue && window.ResizeObserver) new ResizeObserver(syncIssuePager).observe(issue);
+    if (!issue || !window.ResizeObserver) return;
+    var ro = new ResizeObserver(syncIssuePager);
+    ro.observe(issue);
+    // the pager's own width (--gb-np-w) can change without the issue column resizing (text zoom, minimum font size)
+    var nav = issue.querySelector(':scope > .next-prev-links');
+    if (nav) ro.observe(nav);
   });
 
   // ---------- issue detail (< 600): the compact comment panel is a bottom sheet (95-responsive.css) — this adds

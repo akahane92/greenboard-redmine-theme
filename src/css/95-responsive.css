@@ -849,7 +849,7 @@
   html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head > .next-prev-links:not(.gb-np--inline)) > .gb-issue-head {
     padding-right: calc(var(--gb-np-w, 140px) + 16px);
   }
-  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .contextual { flex-wrap: nowrap; }
+  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .contextual:has(.gb-m-mirror) { flex-wrap: nowrap; }
   html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .contextual:has(.gb-m-mirror) > a.gb-m-secondary { display: none; }
   html body.controller-issues.action-show #content > div.issue.gb-m-np-head > .next-prev-links:not(.gb-np--inline) {
     position: absolute;
@@ -863,7 +863,9 @@
   html body.controller-issues.action-show #content > div.issue.gb-m-np-head > .next-prev-links:not(.gb-np--inline) { top: 18px; right: 16px; }
 }
 @media screen and (min-width: 600px) {
-  html body #content:not(:has(> div.issue.gb-m-np-head)) .contextual .drdn-items > a.gb-m-mirror { display: none; }
+  html body #content .contextual .drdn-items > a.gb-m-mirror { display: none; }
+  /* narrow issue column: the secondary actions are folded into the … menu (see above), so the copies show */
+  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .contextual .drdn-items > a.gb-m-mirror { display: flex; }
 }
 /* issue list in table layout (>= 600) whose card is narrower than 900px — 600–899 with the icon rail, but also
    900–1279 with the left nav expanded (a container query, so both cases get it): the date-time columns are the
