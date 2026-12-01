@@ -839,13 +839,18 @@
 /* issue detail, narrow issue column (< 640px: right sidebar open at 1024, tablets; marked .gb-m-np-head by
    95-responsive.js): the prev / next pager leaves the subject row and sits at the right end of header row 1
    (tracker · key · status … actions), so the subject gets the full width and no row is left holding the pager
-   alone. The header keeps that corner free. Phones (< 600) put it on the author line (50-issue-detail). */
+   alone. The header keeps that corner free (the pager's width, set as --gb-np-w by 95-responsive.js).
+   The action bar stays on row 1 as on phones — 「編集」 and the … menu, the secondary actions (時間を記録 /
+   ウォッチ / コピー) move into the menu — instead of dropping onto a row of its own under the key; only when
+   even that does not fit (900px with both side columns and the pager) it wraps to row 2, left-aligned.
+   Phones (< 600) put the pager on the author line (50-issue-detail). */
 @media screen and (min-width: 600px) {
   html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) { position: relative; }
-  /* >= 600 the secondary actions are visible: they take row 2 as a whole (as they already do when wrapped),
-     the title bar keeps the pager's corner of row 1 free */
-  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .gb-issue-titlebar { padding-right: 156px; }
-  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .contextual { flex: 1 0 100%; justify-content: flex-start; }
+  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head > .next-prev-links:not(.gb-np--inline)) > .gb-issue-head {
+    padding-right: calc(var(--gb-np-w, 140px) + 16px);
+  }
+  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .contextual:has(.gb-m-mirror) { flex-wrap: nowrap; }
+  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .contextual:has(.gb-m-mirror) > a.gb-m-secondary { display: none; }
   html body.controller-issues.action-show #content > div.issue.gb-m-np-head > .next-prev-links:not(.gb-np--inline) {
     position: absolute;
     top: 26px;
@@ -859,6 +864,8 @@
 }
 @media screen and (min-width: 600px) {
   html body #content .contextual .drdn-items > a.gb-m-mirror { display: none; }
+  /* narrow issue column: the secondary actions are folded into the … menu (see above), so the copies show */
+  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .contextual .drdn-items > a.gb-m-mirror { display: flex; }
 }
 /* issue list in table layout (>= 600) whose card is narrower than 900px — 600–899 with the icon rail, but also
    900–1279 with the left nav expanded (a container query, so both cases get it): the date-time columns are the
