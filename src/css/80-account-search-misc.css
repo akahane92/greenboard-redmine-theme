@@ -834,10 +834,12 @@ body.controller-search #content > p.buttons { margin: 4px 0 12px; }
      (phones give p.buttons links a text-button padding; it is pulled into the gutter) */
   html body.controller-search #content > p.buttons > a.icon { margin-left: -8px; }
 
-  /* /my/account: title and both actions on one row (compact text buttons, as on the desktop) */
+  /* /my/account: compact text buttons, as on the desktop. They wrap onto a 2nd row when they do not fit
+     (Redmine 6 has three: email addresses, change password, authorized applications) instead of
+     running off the left edge of the screen */
   html body.controller-my.action-account #wrapper #content > .contextual:first-of-type {
     max-width: none;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 4px;
     margin-left: 8px;
   }
