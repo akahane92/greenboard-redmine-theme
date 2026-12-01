@@ -584,7 +584,9 @@ body.controller-issues #content > h2 {
 #issue-form .attachments_fields input.description::placeholder { color: var(--f-muted); }
 #issue-form .attachments_fields input.description:hover { border-color: var(--f-bs); }
 #issue-form .attachments_fields input.description:focus { outline: none; background: var(--gb-surface); border-color: var(--gb-focus-color); box-shadow: var(--f-focus); }
+/* core's responsive.css (≤899px) pins × to the span's top-right corner with position: absolute, over the description */
 #issue-form .attachments_fields a.remove-upload {
+  position: static;
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -618,8 +620,6 @@ body.controller-issues #content > h2 {
     padding-bottom: 8px;
   }
   #issue-form:not(#update.gb-compact *) .attachments_fields input.filename { flex: 1 1 0; min-width: 0; }
-  /* core's responsive.css pins × to the top-right corner (position: absolute); keep it in the name row */
-  #issue-form:not(#update.gb-compact *) .attachments_fields a.remove-upload { position: static; }
   #issue-form:not(#update.gb-compact *) .attachments_fields :is(input.description, div.ui-progressbar) { order: 1; flex: 1 1 100%; }
 }
 
