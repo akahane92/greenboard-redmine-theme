@@ -1604,6 +1604,10 @@
     width: auto !important; /* beats the inline row width */
   }
   html body.controller-gantts #content .gantt_subjects .issue-subject > span { font-size: 13px; }
+  /* a long project part of the key shows as its short copy (REDMINE-GREENBOARD-37 -> REDM…-37, 75-project-pages.js)
+     so the number and the subject stay in view (refs #43); the full key is in the link title */
+  html body.controller-gantts #content .gantt_subjects a.issue.gb-issue-key--long > .gb-issue-key__prefix { display: none; }
+  html body.controller-gantts #content .gantt_subjects a.issue.gb-issue-key--long > .gb-issue-key__prefix-short { display: inline; }
 }
 /* gantt toolbar 600–899: 「[年] [月] から [6] ヶ月分」 + 適用 / クリア / save (icon) on one row,
    zoom and 「« 10月」「12月 »」 on the next, right-aligned */
