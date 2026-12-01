@@ -200,10 +200,11 @@
     });
   }
   // ---------- drawer: a section heading whose menu has no links left (profile links live in the top bar) ----------
+  var SLOT_RE = /(^|\s)js-(project|general|profile)-menu(\s|$)/;
   function markEmptySections() {
     Array.prototype.forEach.call(document.querySelectorAll('.flyout-menu h3'), function (h) {
       var menu = h.nextElementSibling;
-      var isMenu = !!menu && /(^|\s)js-(project|general|profile)-menu(\s|$)/.test(menu.className);
+      var isMenu = !!menu && SLOT_RE.test(menu.className);
       h.classList.toggle('gb-m-empty-section', isMenu && !menu.querySelector('a'));
     });
   }
@@ -381,14 +382,21 @@
     markEmptySections();
     railTitles();
     window.addEventListener('load', function () { decorateGeneralMenu(); syncDrawerAvatar(); markEmptySections(); railTitles(); syncState(); });
-    // the global nav rebuilt by 30-sidebar-nav.js can reach the drawer late (first visit): title its rail icons then
-    // (the drawer slot itself may be added late too, so watch the drawer and react to project-menu changes only)
+    // Core responsive.js moves the menus into the drawer from a jQuery ready handler, which may run before or
+    // after window load (refs #63: about 1 load in 6 it ran after, and the 全般 links stayed without icons).
+    // So decorate whenever a menu lands in the drawer, not at fixed moments. The global nav rebuilt by
+    // 30-sidebar-nav.js can reach the drawer late too (first visit), and its slot may be added late as well:
+    // watch the drawer itself and react only to its menu slots changing (not to the icons inserted here).
     GB.observe(menu, { childList: true, subtree: true }, function (list) {
       var hit = list.some(function (m) {
-        return m.target === menu || (m.target.classList && m.target.classList.contains('js-project-menu'));
+        return m.target === menu || SLOT_RE.test(m.target.className || '');
       });
-      if (hit) { markEmptySections(); railTitles(); syncState(); }
+      if (hit) { decorateGeneralMenu(); markEmptySections(); railTitles(); syncState(); }
     });
+    // the top bar avatar is rebuilt when the display name arrives (it may come after load) or, when the profile
+    // fetch fails or is skipped, by 20-header.js's login fallback timer (no GB.onCurrentUser call): follow both
+    var userBtn = document.querySelector('#top-menu .gb-user__btn');
+    if (userBtn) GB.observe(userBtn, { childList: true }, syncDrawerAvatar);
 
     var wasOpen = false;
     GB.observe(html, { attributeFilter: ['class'] }, function () {
