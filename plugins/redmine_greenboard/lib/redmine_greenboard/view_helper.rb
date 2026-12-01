@@ -96,10 +96,9 @@ module RedmineGreenboard
       nil
     end
 
-    # Backlog-style issue key "DEMO-21" (same format as GB.il.issueKey in the theme JS).
+    # Backlog-style issue key "DEMO-21" with the issue's number in its project (refs #75)
     def gb_issue_key(issue)
-      ident = issue.project&.identifier.to_s
-      ident.empty? ? "##{issue.id}" : "#{ident.upcase}-#{issue.id}"
+      RedmineGreenboard::IssueKeys.key(issue)
     end
 
     def gb_tracker_badge(tracker)

@@ -38,12 +38,10 @@ module RedmineGreenboard
     end
 
     # KEY_RE takes everything up to the last "-<digits>" as the identifier, so a hyphenated
-    # one works too: "MY-PROJECT-21" -> project "my-project", issue 21.
-    def self.issue_for(ident, id)
-      project = Project.find_by(identifier: ident.downcase)
-      return nil unless project
-
-      Issue.where(id: id, project_id: project.id).pick(:id)
+    # one works too: "MY-PROJECT-21" -> project "my-project", its issue number 21.
+    # The number is the issue's number in that project (refs #75), not Redmine's id.
+    def self.issue_for(ident, number)
+      RedmineGreenboard::IssueKeys.issue_id_in(ident, number)
     end
   end
 end

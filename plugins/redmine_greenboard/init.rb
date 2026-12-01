@@ -9,6 +9,7 @@ require File.expand_path('lib/redmine_greenboard/user_preference_patch', __dir__
 require File.expand_path('lib/redmine_greenboard/migration/quiet', __dir__)
 require File.expand_path('lib/redmine_greenboard/changeset_key_patch', __dir__)
 require File.expand_path('lib/redmine_greenboard/issue_keys', __dir__)
+require File.expand_path('lib/redmine_greenboard/issue_keys_injector', __dir__)
 
 Redmine::Plugin.register :redmine_greenboard do
   name 'Greenboard'
@@ -48,6 +49,9 @@ Changeset.prepend(RedmineGreenboard::ChangesetKeyPatch) unless Changeset <= Redm
 # Per-project issue numbers behind the "DEMO-5" keys (refs #75)
 Issue.prepend(RedmineGreenboard::IssueKeys::IssuePatch) unless Issue <= RedmineGreenboard::IssueKeys::IssuePatch
 Project.prepend(RedmineGreenboard::IssueKeys::ProjectPatch) unless Project <= RedmineGreenboard::IssueKeys::ProjectPatch
+unless ApplicationController <= RedmineGreenboard::IssueKeysInjector
+  ApplicationController.prepend(RedmineGreenboard::IssueKeysInjector)
+end
 
 ActiveSupport.on_load(:action_view) do
   include RedmineGreenboard::ViewHelper

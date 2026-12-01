@@ -286,10 +286,8 @@
     // 「課題 #22 が作成されました」 -> DEMO-22, the key form used on every page
     var link = n.querySelector('a[href^="/issues/"]');
     var m = link && (link.getAttribute('href') || '').match(/\/issues\/(\d+)$/);
-    var pm = String(document.body.className).match(/(?:^|\s)project-([^\s]+)/);
-    if (m && link.textContent.trim() === '#' + m[1]) {
-      if (pm) link.textContent = GB.issueKey(pm[1], m[1]);
-      else if (GB.il && typeof GB.il.applyKeys === 'function') GB.il.applyKeys([{ el: link, id: m[1] }], null);
+    if (m && link.textContent.trim() === '#' + m[1] && GB.il && typeof GB.il.applyKeys === 'function') {
+      GB.il.applyKeys([{ el: link, id: m[1] }]);
     }
     // a visible sticky form action bar (issue form) sits at the bottom: the toast floats above it
     var bars = document.querySelectorAll('.gb-form-actions');

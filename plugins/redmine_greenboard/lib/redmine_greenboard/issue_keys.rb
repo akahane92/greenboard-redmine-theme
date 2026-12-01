@@ -84,6 +84,14 @@ module RedmineGreenboard
                            .to_h { |id, ident, n| [id, "#{ident.upcase}-#{n}"] }
     end
 
+    # keys_for, limited to the issues the current user can see
+    def visible_keys_for(ids)
+      ids = Array(ids).map(&:to_i).select(&:positive?).uniq
+      return {} if ids.empty?
+
+      keys_for(Issue.visible.where(id: ids).pluck(:id))
+    end
+
     # The id of the issue that "DEMO-5" names (an old key from before a move counts too), or nil.
     # Visibility is the caller's job.
     def issue_id_for(key)

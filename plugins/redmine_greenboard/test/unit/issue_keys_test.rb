@@ -124,4 +124,11 @@ class GreenboardIssueKeysTest < ActiveSupport::TestCase
     ActiveRecord::Migration.suppress_messages { CreateGreenboardIssueNumbers.new.send(:backfill) }
     assert_equal [1, 1, 2], [a1, b1, a2].map { |i| Keys.number(i) }
   end
+
+  def test_commit_messages_name_issues_by_their_number_in_the_project
+    new_issue(@b)
+    a1 = new_issue(@a)
+    assert_equal "refs ##{a1.id}, UTF-8", RedmineGreenboard::ChangesetKeyPatch.rewrite('refs ALPHA-1, UTF-8')
+    assert_equal 'refs ALPHA-9', RedmineGreenboard::ChangesetKeyPatch.rewrite('refs ALPHA-9')
+  end
 end

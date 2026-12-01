@@ -83,54 +83,9 @@
 
 
   // ---------- issue keys in core text ("バグ #9 (未対応): …" -> "バグ WEBSITE-9 (未対応): …") ----------
-  // Project name -> identifier. The REST API is off on this site (projects.json is empty for the session),
-  // so the map is read from the HTML project list once and cached for the session.
-  var IDENT_KEY = 'greenboard.projIdents';
-  var identMap = null, identWaiters = null;
-  function pageIdents() {
-    var map = {};
-    document.querySelectorAll('a[href^="/projects/"]').forEach(function (a) {
-      var m = (a.getAttribute('href') || '').match(/^\/projects\/([^/?#]+)$/);
-      var name = a.textContent.replace(/\s+/g, ' ').trim();
-      if (m && name && !map[name]) map[name] = decodeURIComponent(m[1]);
-    });
-    return map;
-  }
-  function withIdents(cb) {
-    if (identMap) { cb(identMap); return; }
-    if (identWaiters) { identWaiters.push(cb); return; }
-    try {
-      var c = JSON.parse(sessionStorage.getItem(IDENT_KEY) || 'null');
-      if (c && c.t > Date.now() - 600000) { identMap = c.m; cb(identMap); return; }
-    } catch (e) { identMap = null; }
-    identWaiters = [cb];
-    function done(map) {
-      identMap = map;
-      try { sessionStorage.setItem(IDENT_KEY, JSON.stringify({ t: Date.now(), m: map })); } catch (e) { /* ignore */ }
-      var w = identWaiters; identWaiters = null;
-      w.forEach(function (fn) { fn(map); });
-    }
-    var base = pageIdents();
-    if (!window.fetch) { done(base); return; }
-    fetch('/projects?display_type=list&per_page=100', { credentials: 'same-origin', headers: { Accept: 'text/html' } })
-      .then(function (r) { return r.ok ? r.text() : ''; })
-      .then(function (html) {
-        if (html) {
-          var doc = new DOMParser().parseFromString(html, 'text/html');
-          doc.querySelectorAll('table.list.projects td.name a[href^="/projects/"]').forEach(function (a) {
-            var m = (a.getAttribute('href') || '').match(/^\/projects\/([^/?#]+)$/);
-            var name = a.textContent.replace(/\s+/g, ' ').trim();
-            if (m && name) base[name] = decodeURIComponent(m[1]);
-          });
-        }
-        done(base);
-      })
-      .catch(function () { done(base); });
-  }
-
-  // The "#9" text inside `link` is wrapped in span.gb-key and replaced by the key of `projectName`'s project.
-  // While the name is being resolved the key is kept invisible (no "#9" -> "WEBSITE-9" flicker).
-  function keyifyLink(link, projectName) {
+  // The "#9" text inside `link` is wrapped in span.gb-key and replaced by the issue's key. While the key is
+  // being asked for it is kept invisible (no "#9" -> "WEBSITE-3" flicker).
+  function keyifyLink(link) {
     if (!link || link.dataset.gbKey) return;
     var m = (link.getAttribute('href') || '').match(/\/issues\/(\d+)(?:[?#]|$)/);
     if (!m) return;
@@ -146,21 +101,19 @@
     rest.splitText(('#' + id).length);
     var span = el('span', 'gb-key', '#' + id);
     rest.parentNode.replaceChild(span, rest);
-    var name = String(projectName || '').replace(/\s+/g, ' ').trim();
-    var bodyProj = (String(document.body.className).match(/(?:^|\s)project-([^\s]+)/) || [])[1];
-    if (!name) { if (bodyProj) span.textContent = GB.issueKey(bodyProj, id); return; }
-    var known = pageIdents()[name];
-    if (known) { span.textContent = GB.issueKey(known, id); return; }
+    // the number comes from the plugin (refs #75): from the page, else asked for once
+    var known = GB.knownIssueKey(id);
+    if (known) { span.textContent = known; return; }
     span.classList.add('gb-key--pending');
     var shown = false;
-    var show = function (ident) {
+    var show = function (key) {
       if (shown) return;
       shown = true;
-      if (ident) span.textContent = GB.issueKey(ident, id);
+      if (key) span.textContent = key;
       span.classList.remove('gb-key--pending');
     };
     setTimeout(function () { show(null); }, 1500);
-    withIdents(function (map) { show(map[name]); });
+    GB.loadIssueKeys([id]).then(function (map) { show(map[id]); });
   }
   GB.keyifyIssueLink = keyifyLink;
 
@@ -177,13 +130,13 @@
     for (var i = 0; i < (list || []).length; i++) if (list[i].name === name) return list[i];
     return null;
   }
-  function badgeIssueLink(link, projectName) {
+  function badgeIssueLink(link) {
     if (!link || link.dataset.gbTitle) return;
     var first = link.firstChild;
     var m = first && first.nodeType === 3 ? first.nodeValue.match(ISSUE_PREFIX) : null;
     var d = gbData();
     var tracker = m && byName(d.trackers, m[1]);
-    if (!tracker) { keyifyLink(link, projectName); return; }
+    if (!tracker) { keyifyLink(link); return; }
     link.dataset.gbTitle = '1';
     first.nodeValue = '#' + m[2] + ' ' + first.nodeValue.slice(m[0].length);
     var wrap = el('span', 'gb-issue-title');
@@ -195,7 +148,7 @@
     var st = m[3] && byName(d.statuses, m[3]);
     if (m[3]) wrap.appendChild(GB.statusPill(m[3], st ? st.id : null));
     if (!link.title) link.title = link.textContent.replace(/^#\d+\s*/, '').replace(/\s+/g, ' ').trim();
-    keyifyLink(link, projectName);
+    keyifyLink(link);
   }
 
   // ---------- home (/): Greenboard welcome instead of Redmine's English default text; news rows ----------
@@ -379,8 +332,7 @@
     });
     // issue titles: "バグ #9 (未対応): …" -> project key (WEBSITE-9) like every other page
     document.querySelectorAll('dl#search-results dt.issue > a[href^="/issues/"]').forEach(function (a) {
-      var proj = a.parentNode.querySelector(':scope > span.project');
-      badgeIssueLink(a, proj ? proj.textContent : '');
+      badgeIssueLink(a);
     });
     // excerpts are raw Markdown/Textile source: drop the markup characters for display only
     document.querySelectorAll('dl#search-results dd span.description:not([data-gb-plain])').forEach(function (d) {
