@@ -32,30 +32,12 @@
     return m ? decodeURIComponent(m[1]) : '';
   }
 
-  function sprite() { return GB.spriteHref ? GB.spriteHref() : null; }
-
-  function icon(id, cls) {
-    var href = sprite();
-    return href ? GB.svgIcon(href, id, cls) : null;
-  }
-
-  function avatarIndex(name) {
-    if (typeof GB.avatarIndex === 'function') return GB.avatarIndex(name);
-    var sum = 0;
-    for (var i = 0; i < name.length; i++) sum += name.charCodeAt(i);
-    return sum % 8;
-  }
-
-  function initial(name) {
-    return GB.initial ? GB.initial(name) : (Array.from(String(name).trim())[0] || '?').toUpperCase();
-  }
-
   // Round initial avatar (DESIGN.md §2.9). Same markup as the shared component.
   function avatar(name, label) {
     var av = document.createElement('span');
     av.className = 'gb-avatar gb-avatar--20';
-    av.setAttribute('data-av', String(avatarIndex(name)));
-    av.textContent = initial(name);
+    av.setAttribute('data-av', String(GB.avatarIndex(name)));
+    av.textContent = GB.initial(name);
     if (label) {
       av.setAttribute('role', 'img');
       av.setAttribute('aria-label', label);
@@ -79,7 +61,7 @@
     var arrow = document.createElement('span');
     arrow.className = 'gb-prio__arrow';
     arrow.setAttribute('aria-hidden', 'true');
-    var ic = icon('arrow-narrow-right', 'gb-prio__icon');
+    var ic = GB.icon('arrow-narrow-right', 'gb-prio__icon');
     if (ic) arrow.appendChild(ic);
     else arrow.textContent = level === 'high' ? '↑' : (level === 'low' ? '↓' : '→');
     span.appendChild(arrow);
@@ -134,7 +116,7 @@
     var overdue = inner && inner.classList.contains('overdue');
     if (overdue) due.classList.add('is-overdue');
     due.title = GB.t('board.due', { date: text }) + (overdue && text === dateText ? GB.t('board.overdue') : '');
-    var ic = icon('time', 'icon-svg gb-card-due__icon');
+    var ic = GB.icon('time', 'icon-svg gb-card-due__icon');
     if (ic) due.appendChild(ic);
     var label = document.createElement('span');
     label.textContent = shown;
@@ -913,7 +895,7 @@
       item.appendChild(dot);
       item.appendChild(label);
       if (sid === current) {
-        var check = icon('checked', 'icon-svg gb-move-menu__check');
+        var check = GB.icon('checked', 'icon-svg gb-move-menu__check');
         if (check) item.appendChild(check);
       }
       item.addEventListener('click', function () {

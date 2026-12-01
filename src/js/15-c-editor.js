@@ -14,7 +14,7 @@
   var HELP_ROOM = 32; // css/15-c-editor.css: .jstElements padding-right on the tab line
   var FIELD_SIZING = !!(window.CSS && CSS.supports && CSS.supports('field-sizing', 'content'));
 
-  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  var each = GB.each;
 
   function untab(block) {
     each(block.querySelectorAll('.jstElements button'), function (b) {

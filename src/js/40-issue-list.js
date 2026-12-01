@@ -27,13 +27,6 @@
     }
     return text.replace('バージョン', 'マイルストーン');
   }
-  function avatarIndex(name) {
-    if (typeof GB.avatarIndex === 'function') return GB.avatarIndex(name);
-    var s = String(name || '').trim(), sum = 0;
-    for (var i = 0; i < s.length; i++) sum += s.charCodeAt(i);
-    return sum % 8;
-  }
-
   // Round single-initial avatar (DESIGN §2.9): same markup as GB.avatar in the spec,
   // built with DOM methods (names are never parsed as HTML).
   function avatar(name, size) {
@@ -42,7 +35,7 @@
     span.className = 'gb-avatar gb-avatar--' + size;
     span.setAttribute('aria-hidden', 'true');
     if (name) {
-      span.setAttribute('data-av', String(avatarIndex(name)));
+      span.setAttribute('data-av', String(GB.avatarIndex(name)));
       span.textContent = GB.initial(name);
     } else {
       span.setAttribute('data-av', 'none');
@@ -190,7 +183,7 @@
   GB.il = {
     issueKey: issueKey,
     avatar: avatar,
-    avatarIndex: avatarIndex,
+    avatarIndex: GB.avatarIndex,
     avatarizeUsers: avatarizeUsers,
     trackerIdOf: trackerIdOf,
     trackerPill: trackerPill,

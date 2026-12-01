@@ -3,12 +3,7 @@
 (function () {
   var GB = window.GB;
 
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  }
+  var el = GB.el;
 
   function buildUserMenu(tools, loggedAs, account) {
     var me = GB.currentUser() || { login: loggedAs.textContent.trim(), name: loggedAs.textContent.trim() };

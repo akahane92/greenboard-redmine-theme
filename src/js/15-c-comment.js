@@ -11,7 +11,7 @@
   var GB = window.GB;
 
   function meName() {
-    var me = typeof GB.currentUser === 'function' ? GB.currentUser() : null;
+    var me = GB.currentUser();
     return me ? me.name : '';
   }
 
@@ -30,7 +30,7 @@
     });
     row.appendChild(btn);
 
-    if (!userName && typeof GB.onCurrentUser === 'function') {
+    if (!userName) {
       GB.onCurrentUser(function (me) {
         if (!me || !me.name || !row.contains(avatar)) return;
         var next = GB.avatar(me.name, 28);

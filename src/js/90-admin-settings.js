@@ -79,17 +79,11 @@
   }
 
   // ---- shared avatar markup (DESIGN §2.9): <span class="gb-avatar gb-avatar--20" data-av="N" aria-hidden="true">X</span>
-  // Built with DOM APIs (no HTML strings); colour index from GB.avatarIndex when global-shell provides it.
-  function avatarIndex(name) {
-    if (typeof GB.avatarIndex === 'function') return GB.avatarIndex(name);
-    var sum = 0;
-    for (var i = 0; i < name.length; i++) sum += name.charCodeAt(i);
-    return sum % 8;
-  }
+  // Built with DOM APIs (no HTML strings); colour index from GB.avatarIndex.
   function avatarEl(name, size) {
     var el = document.createElement('span');
     el.className = 'gb-avatar gb-avatar--' + size;
-    el.setAttribute('data-av', String(avatarIndex(name)));
+    el.setAttribute('data-av', String(GB.avatarIndex(name)));
     el.setAttribute('aria-hidden', 'true');
     el.textContent = GB.initial(name);
     return el;
@@ -237,7 +231,7 @@
     if (!name) return;
     av.dataset.gbUserHead = '1';
     av.setAttribute('data-gb-init', av.getAttribute('data-gb-init') || av.textContent.trim());
-    av.setAttribute('data-av', String(avatarIndex(name)));
+    av.setAttribute('data-av', String(GB.avatarIndex(name)));
     av.setAttribute('aria-hidden', 'true');
     av.textContent = GB.initial(name);
   }
@@ -271,7 +265,7 @@
       name = name.replace(/\s+/g, ' ').trim();
       av.setAttribute('data-gb-init', av.textContent.trim());
       if (!name) { av.textContent = GB.initial(av.textContent); return; }
-      av.setAttribute('data-av', String(avatarIndex(name)));
+      av.setAttribute('data-av', String(GB.avatarIndex(name)));
       av.setAttribute('aria-hidden', 'true');
       av.textContent = GB.initial(name);
     });
