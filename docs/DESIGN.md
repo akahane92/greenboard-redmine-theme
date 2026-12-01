@@ -1202,7 +1202,7 @@ Subjects wrap by §6.1 and are cut only by a line clamp; the full subject is alw
 | Cards (board card, phone issue-list card, bulk-edit selection list) | **3-line clamp** |
 | Timelines (§6.5) | **2-line clamp** |
 | Calendar chips | **2-line clamp** at every width |
-| Gantt subject column | **single line with ellipsis** (the chart rows are fixed-height). Column width `clamp(280px, 34%, 420px)` of the gantt table: at 1273px with the sidebar open it shows key + at least 12 full-width characters of every subject |
+| Gantt subject column | **single line with ellipsis** (the chart rows are fixed-height). Column width `clamp(280px, 34%, 420px)` of the gantt table: at 1273px with the sidebar open it shows key + at least 12 full-width characters of every subject. Phones (< 600px): a project part of the key longer than 5 characters shows as its first 4 + 「…」 (「REDM…-37」), the number never shrinks, the full key is in the link `title` (#43) |
 | Page / detail titles (issue subject `h3`, wiki / news / document title) | never clamped |
 | Project name in cards / jump menu, user names in table cells, sidebar links | single line with ellipsis |
 | Board card line 1 (tracker badge + issue key, §3.4) | the key gives way first: its **project part** ends in 「…」 while the **number never shrinks**; the full key is in the link's `title`. The tracker badge keeps its whole text (≤ 45% of the line, ellipsis only beyond that) and shrinks only when a card is too narrow even for the number; the hover buttons never shrink (#35) |
