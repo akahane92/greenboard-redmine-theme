@@ -219,9 +219,12 @@
   // ---------- title row: when the page title would wrap beside the actions, the title gets its own
   // row and the actions move under it, right-aligned (CSS: #content.gb-m-title-stack) ----------
   var STACK = 'gb-m-title-stack';
-  function titleLines(h2) {
+  function titleRange(h2) {
     var range = document.createRange();
     range.selectNodeContents(h2);
+    return range;
+  }
+  function titleLines(range) {
     var rects = range.getClientRects();
     // a line = a band of vertically overlapping boxes, so inline-blocks on the same line (e.g. the
     // avatar chip in 「ユーザー » 太 tanaka」, whose glyph box sits lower than the text) are not counted as a 2nd line
@@ -250,7 +253,20 @@
     var bar = content.querySelector(':scope > .contextual:first-of-type');
     var h2 = bar && bar.nextElementSibling;
     if (!h2 || h2.tagName !== 'H2' || !bar.offsetWidth) return;
-    if (titleLines(h2) > 1) content.classList.add(STACK);
+    var range = titleRange(h2);
+    if (titleLines(range) > 1 || barHitsTitle(bar, range)) content.classList.add(STACK);
+  }
+  // a bar that may not wrap (admin pages keep the actions as one unit) and is capped at max-width
+  // pushes its right-aligned buttons out of its left edge, over the title, while the title itself
+  // still fits on one line (管理 » トラッカー: 「新しいトラッカー」 + 「サマリー」 at 375px)
+  var TITLE_GAP = 8;
+  function barHitsTitle(bar, range) {
+    var title = range.getBoundingClientRect();
+    if (!title.width) return false;
+    return Array.prototype.some.call(bar.children, function (el) {
+      var r = el.getBoundingClientRect();
+      return r.width > 0 && r.top < title.bottom && r.bottom > title.top && r.left < title.right + TITLE_GAP;
+    });
   }
   // ---------- board swimlanes: the lane title (expander, name, count) in one wrapper, so on phones it can
   // stay pinned at the left while the board scrolls column by column (the title cell spans every column,
@@ -269,17 +285,26 @@
   GB.onAjax(wrapLaneTitles);
 
   // ---------- issue detail: narrow issue column (< 640px; the 1273px desktop with the sidebar open is ~710px and keeps its layout)
-  // -> the pager moves to header row 1 (CSS) ----------
+  // -> the pager moves to header row 1 and the actions fold into the … menu (CSS) ----------
   var NP_HEAD = 'gb-m-np-head';
   function syncIssuePager() {
     var issue = document.querySelector('body.controller-issues.action-show #content > div.issue');
     if (!issue) return;
-    issue.classList.toggle(NP_HEAD, issue.clientWidth > 0 && issue.clientWidth < 640);
+    var narrow = issue.clientWidth > 0 && issue.clientWidth < 640;
+    issue.classList.toggle(NP_HEAD, narrow);
+    // the header keeps the pager's corner free (95-responsive.css): its width depends on the 「12/140」 text
+    var nav = narrow && issue.querySelector(':scope > .next-prev-links:not(.gb-np--inline)');
+    if (nav && nav.offsetWidth) issue.parentNode.style.setProperty('--gb-np-w', nav.offsetWidth + 'px');
   }
   GB.ready(function () {
     syncIssuePager();
     var issue = document.querySelector('body.controller-issues.action-show #content > div.issue');
-    if (issue && window.ResizeObserver) new ResizeObserver(syncIssuePager).observe(issue);
+    if (!issue || !window.ResizeObserver) return;
+    var ro = new ResizeObserver(syncIssuePager);
+    ro.observe(issue);
+    // the pager's own width (--gb-np-w) can change without the issue column resizing (text zoom, minimum font size)
+    var nav = issue.querySelector(':scope > .next-prev-links');
+    if (nav) ro.observe(nav);
   });
 
   // ---------- issue detail (< 600): the compact comment panel is a bottom sheet (95-responsive.css) — this adds

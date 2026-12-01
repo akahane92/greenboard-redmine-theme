@@ -2136,6 +2136,31 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > em.info {
   body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) thead tr:first-child > :last-child { border-top-right-radius: calc(var(--gb-radius) - 1px); }
   body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) tbody tr:last-child > td:first-child { border-bottom-left-radius: calc(var(--gb-radius) - 1px); }
   body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) tbody tr:last-child > td:last-child { border-bottom-right-radius: calc(var(--gb-radius) - 1px); }
+  /* a matrix wider than its card (900–1100px with the sidebar, or many roles / statuses): 95-responsive.js marks
+     the box .gb-scroll-x and the matrix scrolls inside its own box (as below 900px and in 11.7) instead of pushing
+     the whole page wide. A sideways scroller is also a vertical one, so the box gets back the 11.7 height cap:
+     the header rows stick to its top (top 0) and its horizontal scrollbar stays on screen. A matrix that fits
+     keeps the one-page scroll above. The sticky first column needs no left fade. */
+  body:has(#admin-menu) #content .autoscroll.gb-scroll-x:has(> :is(table.permissions, table.transitions, table.fields_permissions)) {
+    max-height: calc(100vh - 260px);
+    min-height: 240px;
+    overflow: auto;
+    --gb-fade-l: 0px;
+  }
+  body.controller-roles.action-permissions:has(#admin-menu) #content .autoscroll.gb-scroll-x:has(> table.permissions) {
+    max-height: calc(100vh - 330px);
+    min-height: 240px;
+    overflow: auto;
+  }
+  body:has(#admin-menu) #content .autoscroll.gb-scroll-x > :is(table.permissions, table.transitions, table.fields_permissions) thead tr:first-child :is(th, td) { top: 0; }
+  body:has(#admin-menu) #content .autoscroll.gb-scroll-x > :is(table.permissions, table.transitions, table.fields_permissions) thead tr:nth-child(2) :is(th, td) { top: 37px; }
+  /* the box is the scroller: the matrix stays a table even if 95-responsive.js measured it as wide first */
+  body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions).gb-m-wide {
+    display: table;
+    max-width: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 @media screen and (max-width: 899.98px) {
   /* phones: the matrix still scrolls sideways, but never vertically inside the page */
@@ -2740,6 +2765,22 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list:not(:has(td.
   body.controller-custom_fields:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentleft { flex: 3 1 0; }
   body.controller-custom_fields:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentright { flex: 2 1 0; }
 }
+/* …but only while both columns hold the label column: the left one needs label + a 240px control
+   ((W − 32px gap) × 3/5 ≥ 256 + 240 → W ≥ 860px; 256 = --gb-t-col at the 240px --gb-form-label-w — a container
+   query cannot read the token, so recompute 859.98px if that width changes). Narrower (900–1279px with the admin nav card), the
+   settings column goes under the fields, each at full width, instead of squashing the controls to a few px
+   and pushing the checkboxes out of the card. The form is the container, so a collapsed menu counts too. */
+body.controller-custom_fields:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content form:has(> .splitcontent) {
+  display: block; /* core: form { display: inline } — an inline box cannot be a size container */
+  container: gb-cf-form / inline-size;
+}
+@container gb-cf-form (max-width: 859.98px) {
+  body.controller-custom_fields:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontent { row-gap: 0; }
+  body.controller-custom_fields:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontent > :is(.splitcontentleft, .splitcontentright) { flex: 1 1 100%; }
+}
+/* 最短 - 最大長: the two 96px boxes and the dash stay on one row, shrinking evenly in a narrow control column (900px) */
+body.controller-custom_fields:has(#admin-menu) #content p:has(> #custom_field_min_length) { white-space: nowrap; }
+body.controller-custom_fields:has(#admin-menu) #content p > input:is(#custom_field_min_length, #custom_field_max_length) { width: min(96px, calc(50% - 10px)); }
 
 /* R6.7 新しいメンバー dialog: full-width search, 「ロール ✓」 like every other section title,
    avatars and group icons in the same 20px slot */
