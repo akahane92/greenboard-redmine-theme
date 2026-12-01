@@ -65,7 +65,7 @@ class GreenboardHooksTest < ActiveSupport::TestCase
   def test_text_payload_keeps_every_key_in_order
     %w[ja en].each do |locale|
       ::I18n.with_locale(locale) do
-        expected = EXPECTED_TEXT_KEYS.to_h { |name, key| [name.to_s, ::I18n.t(key)] }
+        expected = EXPECTED_TEXT_KEYS.to_h { |name, key| [name.to_s, ::I18n.t(key, raise: true)] }
         text = gb_data['text']
         assert_equal expected.keys, text.keys, "text keys (#{locale})"
         assert_equal expected, text, "text values (#{locale})"
@@ -78,7 +78,9 @@ class GreenboardHooksTest < ActiveSupport::TestCase
   def gb_data
     with_settings ui_theme: 'greenboard' do
       html = @hooks.view_layouts_base_html_head({})
-      JSON.parse(html[%r{<script type="application/json" id="gb-data">(.*?)</script>}m, 1])
+      json = html[%r{<script type="application/json" id="gb-data">(.*?)</script>}m, 1]
+      assert json, 'gb-data script missing (gb_data_script rescued an error? see the log)'
+      JSON.parse(json)
     end
   end
 end
