@@ -391,7 +391,9 @@
       }
     });
     syncDrawerGeneralIcons();
-    window.addEventListener('load', function () { setTimeout(syncDrawerGeneralIcons, 0); });
+    // core moves the 全般 links into the drawer from a jQuery ready handler, before or after load (refs #63)
+    var general = document.querySelector('.flyout-menu .js-general-menu');
+    if (general) GB.observe(general, { childList: true }, syncDrawerGeneralIcons);
     buildHeader();
     decorateProjectTitle();
     toastify();
