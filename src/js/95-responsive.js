@@ -250,7 +250,21 @@
     var bar = content.querySelector(':scope > .contextual:first-of-type');
     var h2 = bar && bar.nextElementSibling;
     if (!h2 || h2.tagName !== 'H2' || !bar.offsetWidth) return;
-    if (titleLines(h2) > 1) content.classList.add(STACK);
+    if (titleLines(h2) > 1 || barHitsTitle(bar, h2)) content.classList.add(STACK);
+  }
+  // a bar that may not wrap (admin pages keep the actions as one unit) and is capped at max-width
+  // pushes its right-aligned buttons out of its left edge, over the title, while the title itself
+  // still fits on one line (管理 » トラッカー: 「新しいトラッカー」 + 「サマリー」 at 375px)
+  var TITLE_GAP = 8;
+  function barHitsTitle(bar, h2) {
+    var range = document.createRange();
+    range.selectNodeContents(h2);
+    var title = range.getBoundingClientRect();
+    if (!title.width) return false;
+    return Array.prototype.some.call(bar.children, function (el) {
+      var r = el.getBoundingClientRect();
+      return r.width > 0 && r.top < title.bottom && r.bottom > title.top && r.left < title.right + TITLE_GAP;
+    });
   }
   // ---------- board swimlanes: the lane title (expander, name, count) in one wrapper, so on phones it can
   // stay pinned at the left while the board scrolls column by column (the title cell spans every column,
