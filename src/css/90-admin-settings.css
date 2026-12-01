@@ -2741,7 +2741,8 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list:not(:has(td.
   body.controller-custom_fields:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentright { flex: 2 1 0; }
 }
 /* …but only while both columns hold the label column: the left one needs label + a 240px control
-   ((W − 32px gap) × 3/5 ≥ 256 + 240 → W ≥ 860px). Narrower (900–1279px with the admin nav card), the
+   ((W − 32px gap) × 3/5 ≥ 256 + 240 → W ≥ 860px; 256 = --gb-t-col at the 240px --gb-form-label-w — a container
+   query cannot read the token, so recompute 859.98px if that width changes). Narrower (900–1279px with the admin nav card), the
    settings column goes under the fields, each at full width, instead of squashing the controls to a few px
    and pushing the checkboxes out of the card. The form is the container, so a collapsed menu counts too. */
 body.controller-custom_fields:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content form:has(> .splitcontent) {
