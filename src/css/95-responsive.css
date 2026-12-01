@@ -1,13 +1,15 @@
 /* ==========================================================================
    95-responsive.css — narrow widths (DESIGN.md §3.9). owner: responsive
-   Layout overrides only, no new visual language. Everything sits inside
-   max-width media queries, so desktop (>= 900px) rendering is unchanged.
+   Layout overrides only, no new visual language. Most rules sit inside
+   max-width media queries; the (min-width: 600px) blocks, the container
+   queries and the .autoscroll / .gb-m-wide edge fades also apply on desktop.
 
    Cascade: core responsive.css sits in the `redmine` cascade layer (see
    src/build.sh), so every rule here beats it whatever its specificity, and
-   selectors need no `html body` prefix for that. A rule that still starts
-   with `body` or `html body` has to beat another theme rule on the same
-   element; the comment next to it names that rule.
+   selectors need no `html body` prefix for that. A selector that still starts
+   with a bare `body ` or `html body` prefix (not a page scope such as
+   `body.controller-…`) has to beat another theme rule on the same element;
+   the comment next to it names that rule.
 
    Below 900px Redmine moves the project menu, global links, #sidebar and the
    account links into its flyout menu (responsive.js). We keep that mechanism
@@ -1683,7 +1685,7 @@
   dl#search-results > dt > .gb-issue-title > .gb-tracker { order: 1; }
   dl#search-results > dt > .gb-issue-title > .gb-status { order: 2; }
   html body dl#search-results > dt > .gb-issue-title > a,
-  dl#search-results > dt > .gb-issue-title > a:is(:link, :visited) {
+  html body dl#search-results > dt > .gb-issue-title > a:is(:link, :visited) {
     order: 3;
     flex: 1 1 100%;
     display: block;
