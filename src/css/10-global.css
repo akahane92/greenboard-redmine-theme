@@ -1020,6 +1020,9 @@ body #context-menu hr, body #context-menu li.separator { height: 1px; background
 
 /* jQuery UI autocomplete / menus */
 .ui-autocomplete, .ui-menu { padding: 6px; z-index: 1050; font-family: var(--gb-font); font-size: var(--gb-fs-md); max-height: 360px; overflow-y: auto; }
+/* jQuery UI's collision "fit" counts the margin box but places the border box at the input: an inline margin
+   is the 8px gutter that keeps a fitted autocomplete off the viewport edges (15-c-form.js sizes it to fit). */
+.ui-autocomplete { margin-inline: 8px; }
 .ui-menu .ui-menu-item { border-radius: var(--gb-radius-sm); }
 .ui-autocomplete .ui-menu-item > div, .ui-menu .ui-menu-item > div, .ui-menu .ui-menu-item-wrapper {
   padding: 6px 10px;

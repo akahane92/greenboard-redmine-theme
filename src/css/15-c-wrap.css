@@ -70,7 +70,8 @@ table.list td.subject a,
 .gbd-tl-subject,
 dl#search-results > dt,
 .gb-issue-title,
-table.list.projects td.name a {
+table.list.projects td.name a,
+.ui-autocomplete .ui-menu-item-wrapper {
   text-wrap: wrap;
   word-break: auto-phrase;
   overflow-wrap: anywhere;
