@@ -266,13 +266,14 @@
   }
 
   // Busy days: show 3 chips and a 「+n件」 toggle for the rest, so one day cannot stretch the whole week.
+  // Milestones count as chips too (Redmine 6 renders them as span.icon-package straight in the day cell).
   var CAL_MAX_CHIPS = 4;
   var CAL_VISIBLE_CHIPS = 3;
   function collapseCalendarDays(cal) {
     var text = data().text || {};
     cal.querySelectorAll(':scope > li.calbody').forEach(function (li) {
       if (li.querySelector(':scope > .gb-cal-more')) return;
-      var chips = li.querySelectorAll(':scope > div.issue, :scope > div.version');
+      var chips = li.querySelectorAll(':scope > div.issue, :scope > div.version, :scope > span.icon-package');
       if (chips.length <= CAL_MAX_CHIPS) return;
       for (var i = CAL_VISIBLE_CHIPS; i < chips.length; i++) chips[i].classList.add('gb-cal-chip--extra');
       var more = (text.cal_more || '+%{count}').replace('%{count}', String(chips.length - CAL_VISIBLE_CHIPS));

@@ -1552,6 +1552,9 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   font-weight: var(--gb-fw-medium);
   color: var(--gb-link);
 }
+/* busy days: a milestone past the 3rd chip folds into 「+n件」 like the issue chips (75-project-pages.js) */
+.controller-calendars #content ul.cal > li.calbody > span.icon-package.gb-cal-chip--extra { display: none; }
+.controller-calendars #content ul.cal > li.calbody.gb-cal-day--expanded > span.icon-package.gb-cal-chip--extra { display: flex; }
 
 /* ==========================================================================
    Round 6 — strict review fixes
