@@ -1332,7 +1332,9 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
   right: 0;
   z-index: 1;
   background: var(--gb-surface);
-  box-shadow: inset 1px 0 0 var(--gb-border);
+  /* the 2px strip in the row colour beyond the right edge covers the sliver of the scrolled columns that the
+     compositor could leave visible at the scroller's clip edge (phones: none, at the end of this file) */
+  box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface);
 }
 .controller-timelog #time-report thead th.total { background: var(--gb-surface-2); }
 .controller-timelog #time-report tr.total td:last-child { background: var(--gb-surface-2); }
@@ -1764,13 +1766,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 }
 .controller-timelog #time-report .gb-report-issue > a.issue { font-variant-numeric: tabular-nums; }
 .controller-timelog #time-report .gb-report-subj { color: var(--gb-text); }
-/* the pinned 合計 column: a 2px strip in the row colour beyond its right edge covers the sliver of the
-   scrolled columns that the compositor could leave visible at the scroller's clip edge.
-   Not merged into the first th.total / td:last-child rule: it must stay after the phone rule above
-   (box-shadow: none), which it overrides by source order. */
-/* stylelint-disable-next-line no-duplicate-selectors */
-.controller-timelog #time-report th.total,
-.controller-timelog #time-report td:last-child { box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface); }
+/* the pinned 合計 column's 2px strip (see the first th.total / td:last-child rule) in the header / total row colour */
 .controller-timelog #time-report thead th.total,
 .controller-timelog #time-report tr.total td:last-child { box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2); }
 .controller-timelog .gb-report-scroll.gb-scroll-more #time-report th.total,

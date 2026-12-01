@@ -5,8 +5,8 @@ export default {
     // The theme overrides Redmine's own CSS on purpose: rules are grouped by component, not by specificity,
     // and a page file may repeat a selector to adjust a shared component. Revisit with proposal 7 (@layer).
     'no-descending-specificity': null,
-    // One rule per selector within a file (and within the same @media / @container). Where a second rule
-    // has to come later for the cascade, disable the check on that line and say why next to it.
+    // One rule per selector within a file (and within the same @media / @container). When a later rule seems
+    // needed for the cascade, fix the order or specificity in code; no stylelint-disable comments.
     'no-duplicate-selectors': true,
     // Redmine's markup still emits <tt> and <strike>, so the theme has to style them.
     'selector-no-deprecated': null,
