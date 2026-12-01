@@ -25,8 +25,7 @@
   white-space: nowrap;
 }
 .controller-versions .gb-tracker, .controller-timelog .gb-tracker { background: var(--gb-tr-x, var(--gb-tr-default)); color: var(--gb-tr-fg, var(--gb-on-accent)); }
-.controller-versions .gb-status { height: 22px; min-width: 64px; padding: 0 10px; font-size: var(--gb-fs-sm); }
-.controller-versions .gb-status { background: var(--gb-st-x, var(--gb-st-6)); color: var(--gb-st-fg, var(--gb-on-accent)); }
+.controller-versions .gb-status { height: 22px; min-width: 64px; padding: 0 10px; font-size: var(--gb-fs-sm); background: var(--gb-st-x, var(--gb-st-6)); color: var(--gb-st-fg, var(--gb-on-accent)); }
 
 /* prev / next pagination links as secondary sm buttons (activity, gantt) */
 .controller-activities #content > .pagination ul.pages,
@@ -314,7 +313,6 @@
   vertical-align: middle;
 }
 .controller-versions #roadmap table.related-issues td.checkbox { width: 28px; padding-left: 4px; }
-.controller-versions #roadmap table.related-issues td.assigned_to { width: 28px; padding: 0 4px; }
 /* the subject cell is the flexible column. Tracker badge and key sit on line 1 (floats), the subject is its own
    block beside them once C-issue-row's 2-line clamp (§6.7, a block formatting context) applies to it; on phones the cell is display: contents
    and the grid below places the same three children (floats are ignored there) */
@@ -374,13 +372,13 @@
   font-size: var(--gb-fs-xl);
   line-height: 32px;
 }
-.controller-versions.action-show #roadmap > .badge { grid-column: 2; grid-row: 1; justify-self: start; align-self: start; margin-top: 6px; }
+.controller-versions.action-show #roadmap > .badge { grid-column: 2; grid-row: 1; justify-self: start; align-self: start; margin-top: 6px; margin-right: 300px; }
 .controller-versions.action-show #roadmap > .version-overview,
 .controller-versions.action-show #roadmap > .wiki,
 .controller-versions.action-show #roadmap > form,
 .controller-versions.action-show #roadmap > .gb-rel__more { grid-column: 1 / 3; min-width: 0; margin-right: 12px; }
 .controller-versions.action-show #roadmap > .gb-rel__more { justify-self: start; }
-.controller-versions.action-show #roadmap > #version-summary { grid-column: 3; grid-row: 1 / span 6; }
+.controller-versions.action-show #roadmap > #version-summary { grid-column: 3; grid-row: 1 / span 6; margin-top: 48px; }
 
 .controller-versions.action-show #version-summary {
   float: none;
@@ -432,7 +430,7 @@
 }
 .controller-versions.action-show #version-summary .time-tracking tr:last-child th,
 .controller-versions.action-show #version-summary .time-tracking tr:last-child td { border-bottom: 0; }
-.controller-versions.action-show #version-summary .time-tracking td a { color: var(--gb-text); font-weight: var(--gb-fw-bold); font-size: var(--gb-fs-md); }
+.controller-versions.action-show #version-summary .time-tracking td a { color: var(--gb-text); font-weight: var(--gb-fw-bold); font-size: var(--gb-fs-lg); }
 .controller-versions.action-show #version-summary .time-tracking td a:hover { color: var(--gb-link); }
 .controller-versions.action-show #version-summary .time-tracking .hours-dec,
 .controller-versions.action-show #version-summary .time-tracking .hours-int { font-size: inherit; }
@@ -442,7 +440,6 @@
   font-weight: var(--gb-fw-normal);
   color: var(--gb-text-2);
 }
-.controller-versions.action-show #version-summary .time-tracking td a { font-size: var(--gb-fs-lg); }
 .controller-versions.action-show #status_by table td {
   width: auto !important; /* beats the inline style="width:130px; text-align:right" */
   padding: 4px 0;
@@ -634,18 +631,14 @@
   color: var(--gb-link);
 }
 .controller-calendars #content ul.cal div.issue.closed > a { color: var(--gb-muted); text-decoration: line-through; }
-.controller-calendars #content ul.cal div.version {
-  background: var(--gb-surface);
-  box-shadow: inset 0 0 0 1px var(--gb-primary-border);
-  color: var(--gb-link);
-  font-weight: var(--gb-fw-medium);
-}
 /* §: the chip shows one line — icon, #id, subject with ellipsis (the tooltip has everything).
    Only the subject clips, so the chip itself stays overflow:visible and the tooltip can escape it. */
 .controller-calendars #content ul.cal div.issue { display: flex; flex-wrap: nowrap; overflow: visible; white-space: nowrap; }
 .controller-calendars #content ul.cal div.issue .gb-cal-chip__subject {
   flex: 1 1 auto;
   min-width: 0;
+  margin-left: 4px;
+  color: var(--gb-text);
 }
 /* hover tooltip card */
 .controller-calendars #content ul.cal div.issue .tip,
@@ -737,17 +730,6 @@
 /* the row's own ellipsis only works on inline content: core's inline-flex .icon wrapper would be cut hard */
 .controller-gantts #content .gantt_subjects div > span.icon { display: inline; }
 .controller-gantts #content .gantt_subjects div > span.icon > svg { display: inline-block; margin-right: 4px; }
-/* small, spaced avatars so stacked rows do not read as a solid strip */
-.controller-gantts #content .gantt_subjects .avatar {
-  display: inline-grid;
-  place-items: center;
-  width: 14px;
-  height: 14px;
-  min-width: 14px;
-  margin: 3px 4px 3px 0;
-  line-height: 14px;
-  vertical-align: top;
-}
 .controller-gantts #content .gantt_selected_column_content > div { color: var(--gb-text-2); font-size: var(--gb-fs-sm); line-height: 20px; }
 /* bars */
 .controller-gantts #content .task { font-size: var(--gb-fs-sm); }
@@ -863,13 +845,11 @@
 .controller-timelog table.time-entries td.spent_on { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .controller-timelog table.time-entries td.activity { white-space: nowrap; }
 /* compact §2.5 rows: every cell on one line; 課題 is the flexible column, コメント is capped */
-.controller-timelog #content table.time-entries td.user { white-space: nowrap; }
+.controller-timelog #content table.time-entries td.user { white-space: nowrap; min-width: 0; }
 .controller-timelog #content table.time-entries td.user .avatar,
 .controller-timelog #content table.time-entries td.user .gb-avatar { margin-right: 6px; vertical-align: middle; }
 /* 課題 is the key column: it takes the free width and wraps to two lines (clamped) instead of one */
 .controller-timelog #content table.time-entries td.issue { width: 100%; min-width: 0; padding-top: 6px; padding-bottom: 6px; }
-.controller-timelog #content table.time-entries .gb-te-issue { min-width: 260px; }
-.controller-timelog #content table.time-entries .gb-te-issue > .gb-tracker { margin-right: 2px; vertical-align: 1px; }
 .controller-timelog #content table.time-entries .gb-te-issue > a.issue { font-variant-numeric: tabular-nums; }
 /* コメント is the column that gives way: as wide as its text, never more than 220px */
 .controller-timelog #content table.time-entries td.comments { width: auto; }
@@ -891,7 +871,7 @@
 .controller-timelog #content table.time-entries td.buttons { width: 1%; }
 /* one continuous grey header band (no notch before the action column) */
 .controller-timelog #content table.time-entries > thead > tr { background: var(--gb-surface-2); }
-.controller-timelog #content table.time-entries > thead > tr > th { background: var(--gb-surface-2); border-left: 0; border-right: 0; }
+.controller-timelog #content table.time-entries > thead > tr > th { background: var(--gb-surface-2); border-left: 0; border-right: 0; height: 40px; white-space: nowrap; vertical-align: middle; }
 /* the comment repeated under 課題: hidden while the コメント column is visible */
 .controller-timelog #content table.time-entries .gb-te-note {
   display: none;
@@ -902,7 +882,7 @@
   white-space: nowrap;
   text-overflow: ellipsis;
   font-size: var(--gb-fs-sm);
-  line-height: 1.5;
+  line-height: 18px;
   color: var(--gb-text-2);
 }
 .controller-timelog #content table.time-entries td.user .gb-te-user__name {
@@ -921,7 +901,6 @@
   .controller-timelog #content table.time-entries td.comments { display: none; }
   .controller-timelog #content table.time-entries .gb-te-note { display: block; }
   .controller-timelog #content table.time-entries .gb-te-issue { min-width: 180px; }
-  .controller-timelog #content table.time-entries td.user .gb-te-user__name { max-width: 88px; }
 }
 /* very narrow: the avatar alone identifies the row; the name stays in the link title + for screen readers */
 @container (max-width: 640px) {
@@ -953,11 +932,6 @@
   .controller-timelog #content table.time-entries .gb-te-issue { min-width: 0; }
   .controller-timelog #content table.time-entries > thead > tr > th,
   .controller-timelog #content table.time-entries > tbody > tr > td { padding-left: 6px; padding-right: 6px; }
-}
-.controller-timelog #content table.time-entries > thead > tr > th {
-  height: 40px;
-  white-space: nowrap;
-  vertical-align: middle;
 }
 /* total chip: 合計 12:15 時間 */
 .controller-timelog #content p.query-totals .gb-unit { margin-left: -4px; font-size: var(--gb-fs-sm); color: var(--gb-text-2); }
@@ -1017,7 +991,12 @@
   row-gap: 0;
 }
 .controller-timelog .box.tabular p:has(> #time_entry_issue_id) > label { flex: 0 0 100%; }
-.controller-timelog .box.tabular #time_entry_issue_id { flex: 1 1 100%; width: 100%; max-width: 100%; }
+.controller-timelog .box.tabular #time_entry_issue_id {
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: 100%;
+  background-position: 10px center; /* the search icon inside 課題 gets the same inset as the text */
+}
 .controller-timelog .box.tabular #time_entry_issue {
   flex: 1 1 100%;
   min-width: 0;
@@ -1034,7 +1013,7 @@
 .controller-timelog form.edit_time_entry > input[type="submit"] { margin-right: 8px; }
 @media screen and (max-width: 599.98px) {
   .controller-timelog form.new_time_entry > .box.tabular,
-  .controller-timelog form.edit_time_entry > .box.tabular { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; }
+  .controller-timelog form.edit_time_entry > .box.tabular { grid-template-columns: minmax(0, 1fr); column-gap: 12px; }
   .controller-timelog .box.tabular #time_entry_spent_on,
   .controller-timelog .box.tabular #time_entry_hours,
   .controller-timelog .box.tabular #time_entry_user_id,
@@ -1042,22 +1021,11 @@
   .controller-timelog .box.tabular #time_entry_project_id { max-width: 100%; }
 }
 @media screen and (max-width: 599.98px) {
-  .controller-timelog form.new_time_entry > .box.tabular,
-  .controller-timelog form.edit_time_entry > .box.tabular { grid-template-columns: minmax(0, 1fr); }
   .controller-timelog .box.tabular > p:has(> #time_entry_spent_on),
   .controller-timelog .box.tabular > p:has(> #time_entry_hours) { grid-column: 1 / -1; }
 }
 
 /* report */
-.controller-timelog.action-report #query_form > p:has(#columns) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 16px;
-  font-size: 13px;
-  color: var(--gb-text-2);
-}
 .controller-timelog.action-report #query_form > p:has(#columns) select {
   height: var(--gb-control-h-sm);
   font-size: 13px;
@@ -1111,18 +1079,17 @@ table#time-report td.hours, table#time-report th.period, table#time-report th.to
 }
 
 /* version page: action bar pinned top-right so the grid below is not narrowed by the float */
-.controller-versions.action-show #content { position: relative; }
 .controller-versions.action-show #content > .contextual {
   position: absolute;
   top: 24px;
   right: 24px;
   float: none;
   margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-.controller-versions.action-show #roadmap > #version-summary { margin-top: 48px; }
-.controller-versions.action-show #roadmap > .badge { margin-right: 300px; }
 body.controller-versions.action-show div#roadmap table.related-issues { width: 100%; }
-.controller-calendars #content ul.cal div.issue .gb-cal-chip__subject { margin-left: 4px; color: var(--gb-text); }
 .controller-calendars #content ul.cal div.issue.closed .gb-cal-chip__subject { color: var(--gb-muted); }
 /* calendar: let issue tooltips escape the grid; round the corner cells instead of clipping */
 .controller-calendars #content ul.cal { overflow: visible; }
@@ -1148,11 +1115,6 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
    Days narrower than ~140px get a two-line chip: #id on top, the subject below (2-line clamp). */
 .controller-calendars .gb-cal-scroll { container: gb-cal / inline-size; }
 .controller-calendars #content ul.cal .gb-cal-date { display: none; }
-@container gb-cal (max-width: 1000px) {
-  /* narrow days: still one line — the icon goes, #id and the subject (ellipsis) stay inline */
-  .controller-calendars #content ul.cal div.issue > svg { display: none; }
-  .controller-calendars #content ul.cal div.issue { padding-left: 7px; padding-right: 4px; }
-}
 /* milestone chips: one line as well */
 .controller-calendars #content ul.cal div.version > a {
   flex: 1 1 auto;
@@ -1160,6 +1122,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  display: block;
 }
 /* busy days: 3 chips + 「+n件」 toggle (75-project-pages.js) */
 .controller-calendars #content ul.cal div.gb-cal-chip--extra { display: none; }
@@ -1241,7 +1204,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 /* a generic ".buttons { display:flex }" turns the empty action header into a flex box, which breaks the
    header row (70px tall + a notch): keep both action cells real table cells */
 .controller-timelog #content table.time-entries th.buttons,
-.controller-timelog #content table.time-entries td.buttons { display: table-cell; }
+.controller-timelog #content table.time-entries td.buttons { display: table-cell; width: 28px; min-width: 28px; padding-left: 4px; padding-right: 4px; }
 
 /* gantt toolbar: period + 適用 / クリア / 保存 on one row, zoom + month navigation at the right of it.
    When the row is too narrow the right-hand group wraps as a whole (never splitting 保存 off). */
@@ -1292,6 +1255,7 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 /* version page on a narrow content area (sidebars open, tablet, phone): one column —
    title + state, actions, progress, 関連する課題, then 時間管理 / トラッカー別 side by side or stacked */
 .controller-versions.action-show #content {
+  position: relative;
   container: gb-version / inline-size;
   display: flex;
   flex-wrap: wrap;
@@ -1329,7 +1293,6 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
   .controller-versions.action-show #content > p.other-formats { order: 5; }
 }
 @container gb-version (max-width: 480px) {
-  .controller-versions.action-show #roadmap table.related-issues td.subject > .gb-tracker { display: none; }
   .controller-versions.action-show #roadmap table.related-issues .gb-status { min-width: 0; padding: 0 8px; }
 }
 
@@ -1376,10 +1339,6 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
 /* no inline padding on the scroller: sticky cells then sit flush with its clip edge, so no sliver of
    the scrolled columns shows through beside them */
 .controller-timelog .gb-report-scroll { padding-left: 0; padding-right: 0; }
-.controller-timelog .gb-report-scroll.gb-scroll-more #time-report th.total,
-.controller-timelog .gb-report-scroll.gb-scroll-more #time-report td:last-child {
-  box-shadow: inset 1px 0 0 var(--gb-border), -10px 0 10px -6px var(--gb-sticky-shade);
-}
 .controller-timelog #time-report.gb-report--c2 th:first-child,
 .controller-timelog #time-report.gb-report--c2 td:first-child {
   box-sizing: border-box;
@@ -1487,7 +1446,6 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 
 /* version page: 編集 is a real (secondary) button like 編集 on issues / wiki; 削除 stays a quiet
    danger text button; 新しい課題 remains the one primary action */
-.controller-versions.action-show #content > .contextual { display: flex; align-items: center; gap: 8px; }
 .controller-versions.action-show #content > .contextual > a.icon-edit {
   display: inline-flex;
   align-items: center;
@@ -1526,8 +1484,15 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   .controller-calendars #content ul.cal li:not(.gb-cal-day--expanded) div.issue.gb-cal-chip--extra { display: none; }
 }
 /* milestone chips: icon + name on one line (the name wrapped to 「v1.0 リリ / ース」) */
-.controller-calendars #content ul.cal div.version { display: flex; flex-wrap: nowrap; white-space: nowrap; }
-.controller-calendars #content ul.cal div.version > a { display: block; }
+.controller-calendars #content ul.cal div.version {
+  background: var(--gb-surface);
+  box-shadow: inset 0 0 0 1px var(--gb-primary-border);
+  color: var(--gb-link);
+  font-weight: var(--gb-fw-medium);
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
 /* phones (agenda): a month of empty rows before the first issue was a wall of grey dates —
    only days with issues (and today) are listed */
 @media screen and (max-width: 899.98px) {
@@ -1536,6 +1501,9 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 
 /* gantt: assignee avatars readable (initial visible) and aligned with the issue icons */
 .controller-gantts #content .gantt_subjects .avatar {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: top;
   width: 18px;
   height: 18px;
   min-width: 18px;
@@ -1551,10 +1519,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 @container (max-width: 860px) {
   .controller-timelog #content table.time-entries td.user .gb-te-user__name { max-width: 160px; }
 }
-.controller-timelog #content table.time-entries td.user { min-width: 0; }
 
-/* new time entry: the search icon inside 課題 gets the same inset as the text */
-.controller-timelog .box.tabular #time_entry_issue_id { background-position: 10px center; }
 .controller-timelog #content table.time-entries .gb-te-day-avatar { display: none; }
 @container (max-width: 560px) {
   .controller-timelog #content table.time-entries th.user,
@@ -1596,7 +1561,8 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 @container gb-cal (max-width: 1000px) {
   .controller-calendars #content ul.cal div.issue:has(> svg) {
     grid-template-columns: 12px minmax(0, 1fr);
-    column-gap: 4px;
+    padding-right: 4px;
+    column-gap: 3px; /* icon + key fit without clipping the last digit (「DEMO-14」 was cut by 1px) */
   }
   .controller-calendars #content ul.cal div.issue > svg {
     display: block;
@@ -1605,15 +1571,12 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
     align-self: center;
   }
   .controller-calendars #content ul.cal div.issue:has(> svg) > a.issue { grid-row: 1; grid-column: 2; }
-  .controller-calendars #content ul.cal div.issue:has(> svg) > .gb-cal-chip__subject { grid-row: 2; grid-column: 2; }
 }
 
 /* time entries: 課題 is three fixed lines — [バグ] DEMO-1 / subject (1 line) / comment (1 line) —
    so every row has the same height; 編集 / 削除 live in the … menu (one 28px icon column) */
 .controller-timelog #content table.time-entries td.buttons a.icon-only.icon-edit,
 .controller-timelog #content table.time-entries td.buttons a.icon-only.icon-del { display: none; }
-.controller-timelog #content table.time-entries th.buttons,
-.controller-timelog #content table.time-entries td.buttons { width: 28px; min-width: 28px; padding-left: 4px; padding-right: 4px; }
 .controller-timelog #content table.time-entries .gb-te-issue {
   display: block;
   min-width: 0;
@@ -1621,18 +1584,15 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   white-space: nowrap;
   line-height: 20px;
 }
-.controller-timelog #content table.time-entries .gb-te-issue > .gb-tracker { margin-right: 4px; vertical-align: 1px; }
 .controller-timelog #content table.time-entries .gb-te-issue > .gb-te-subj {
   width: 0; /* never widens the column: it follows the 課題 column width */
   min-width: 100%;
   margin-top: 2px;
 }
-.controller-timelog #content table.time-entries .gb-te-note { margin-top: 2px; line-height: 18px; }
 /* the comment line is shown under 課題: rows without a comment keep the same height */
 @container (max-width: 860px) {
   .controller-timelog #content table.time-entries > tbody > tr.time-entry { height: 76px; }
 }
-.controller-timelog #content table.time-entries td.issue { padding-top: 6px; padding-bottom: 6px; }
 
 /* 時間を記録 is the page's main action: the same primary button as 新しいマイルストーン / 新しい課題 */
 #content > .contextual > a.icon-time-add,
@@ -1650,7 +1610,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 
 /* time report toolbar: 「詳細 [月]」 and 「追加 [項目を追加]」 are pairs (75-project-pages.js), クリア follows */
 /* one gap rule for the whole toolbar (pairs, クリア): 8px between rows, 12px between items */
-.controller-timelog.action-report #query_form > p:has(#columns) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.controller-timelog.action-report #query_form > p:has(#columns) { margin: 0 0 16px; font-size: 13px; color: var(--gb-text-2); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .controller-timelog.action-report #query_form > p .gb-report-pair {
   display: inline-flex;
   flex: none;
@@ -1784,10 +1744,6 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 /* ==========================================================================
    Round 7 — strict review verification fixes
    ========================================================================== */
-/* calendar chip: icon + key fit without clipping the last digit (「DEMO-14」 was cut by 1px) */
-@container gb-cal (max-width: 1000px) {
-  .controller-calendars #content ul.cal div.issue:has(> svg) { padding-right: 4px; column-gap: 3px; }
-}
 /* time entries: the 課題 lines start at the same height in every row (with or without the comment
    line), so the date / hours (centred) always sit on the subject line */
 @container (max-width: 860px) {
@@ -1806,7 +1762,9 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 .controller-timelog #time-report .gb-report-issue > a.issue { font-variant-numeric: tabular-nums; }
 .controller-timelog #time-report .gb-report-subj { color: var(--gb-text); }
 /* the pinned 合計 column: a 2px strip in the row colour beyond its right edge covers the sliver of the
-   scrolled columns that the compositor could leave visible at the scroller's clip edge */
+   scrolled columns that the compositor could leave visible at the scroller's clip edge.
+   Not merged into the first th.total / td:last-child rule: it must stay after the phone rule above
+   (box-shadow: none), which it overrides by source order. */
 .controller-timelog #time-report th.total,
 .controller-timelog #time-report td:last-child { box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface); }
 .controller-timelog #time-report thead th.total,
@@ -1861,7 +1819,7 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
 }
 /* time entries: one tracker badge width, so the keys line up; phones: the subject fills each line
    (phrase-aware breaking left 「[UIテスト]」 alone on line 1 and cut the rest) */
-.controller-timelog #content table.time-entries .gb-te-issue > .gb-tracker { box-sizing: border-box; min-width: 64px; justify-content: center; }
+.controller-timelog #content table.time-entries .gb-te-issue > .gb-tracker { margin-right: 4px; vertical-align: 1px; box-sizing: border-box; min-width: 64px; justify-content: center; }
 /* gantt subjects: the issue icon (14px) takes the same 18px + 4px slot as an assignee avatar, and the
    tracker name has one width (= 「サポート」), so the keys of one level start on one line */
 .controller-gantts #content .gantt_subjects .issue-subject span.icon > svg.icon-svg { box-sizing: content-box; flex: none; margin: 0 6px 0 2px; }
@@ -1985,7 +1943,7 @@ html body.controller-versions #content table.related-issues td.gb-rel__status .g
 /* calendar, narrow days: the subject line under the key (2-line clamp: C-issue-row) */
 @container gb-cal (max-width: 1000px) {
   /* …and uses the chip's full inner width (under the start / end icon too): 2 × ~7 characters */
-  .controller-calendars #content ul.cal div.issue:has(> svg) > .gb-cal-chip__subject { grid-column: 1 / -1; }
+  .controller-calendars #content ul.cal div.issue:has(> svg) > .gb-cal-chip__subject { grid-row: 2; grid-column: 1 / -1; }
 }
 
 /* gantt toolbar: core's compact zoom links and the narrow months field (redmine layer) stay */
