@@ -5,34 +5,6 @@
    55-issue-form.js adds.
    ========================================================================== */
 
-/* ---------- private aliases (fall back to DESIGN §1 values) ---------- */
-#issue-form, #bulk_edit_form, #bulk-selection, #new-watcher-form,
-body.controller-issues #content > h2 {
-  --f-strong: var(--gb-primary-strong);
-  --f-hover: var(--gb-primary-hover);
-  --f-link: var(--gb-link);
-  --f-link-hover: var(--gb-link-hover);
-  --f-soft: var(--gb-primary-soft);
-  --f-softer: var(--gb-primary-softer);
-  --f-pborder: var(--gb-primary-border);
-  --f-s2: var(--gb-surface-2);
-  --f-s3: var(--gb-surface-3);
-  --f-bs: var(--gb-border-strong);
-  --f-ib: var(--gb-input-border);  /* fields (DESIGN §2.2) */
-  --f-text2: var(--gb-text-2);
-  --f-muted: var(--gb-muted);
-  --f-danger: var(--gb-danger);
-  --f-danger-fg: var(--gb-danger-fg);   /* red text (DESIGN §1.1) */
-  --f-danger-soft: var(--gb-danger-soft);
-  --f-focus: var(--gb-focus);
-  --f-focus-danger: var(--gb-focus-danger);
-  --f-shadow-md: var(--gb-shadow-md);
-  --f-ctl: var(--gb-control-h);
-  --f-ctl-sm: var(--gb-control-h-sm);
-  --f-dur: var(--gb-dur-1);
-  --f-font: var(--gb-font);
-}
-
 /* 1. The shared editor unit lives in 15-c-editor.css (C-editor). */
 
 /* ==========================================================================
@@ -78,7 +50,7 @@ body.controller-issues #content > h2 {
   margin-top: 4px;
   font-size: 12px;
   font-style: normal;
-  color: var(--f-text2);
+  color: var(--gb-text-2);
 }
 
 /* controls (36px, our border, focus ring) */
@@ -87,15 +59,15 @@ body.controller-issues #content > h2 {
 #issue-form select:not([multiple]),
 #bulk_edit_form select:not([multiple]) {
   box-sizing: border-box;
-  height: var(--f-ctl);
+  height: var(--gb-control-h);
   max-width: 100%;
   margin: 0;
   font-family: inherit;
   font-size: 14px;
   background-color: var(--gb-surface);
-  border: 1px solid var(--f-ib);
+  border: 1px solid var(--gb-input-border);
   border-radius: var(--gb-radius-sm);
-  transition: border-color var(--f-dur), box-shadow var(--f-dur);
+  transition: border-color var(--gb-dur-1), box-shadow var(--gb-dur-1);
 }
 #issue-form :is(input[type=text], input[type=date], input[type=number], input:not([type])):not(.filename):not(.description),
 #bulk_edit_form :is(input[type=text], input[type=date], input[type=number], input:not([type])) { padding: 0 10px; }
@@ -107,7 +79,7 @@ body.controller-issues #content > h2 {
   max-width: 100%;
   min-height: 96px;
   font-size: 14px;
-  border: 1px solid var(--f-ib);
+  border: 1px solid var(--gb-input-border);
   border-radius: var(--gb-radius-sm);
 }
 #issue-form :is(input, select):not([type=checkbox]):not([type=radio]):not([type=file]):not(.filename):not(.description):not(:disabled):hover,
@@ -116,16 +88,16 @@ body.controller-issues #content > h2 {
 #bulk_edit_form :is(input, select):not([type=checkbox]):not([type=radio]):focus {
   outline: none;
   border-color: var(--gb-focus-color);
-  box-shadow: var(--f-focus);
+  box-shadow: var(--gb-focus);
 }
 #issue-form :is(input, select):disabled,
 #bulk_edit_form :is(input, select):disabled {
-  background-color: var(--f-s2);
-  color: var(--f-text2);
+  background-color: var(--gb-surface-2);
+  color: var(--gb-text-2);
   cursor: not-allowed;
 }
 #issue-form input::placeholder,
-#bulk_edit_form input::placeholder { color: var(--f-muted); }
+#bulk_edit_form input::placeholder { color: var(--gb-muted); }
 
 /* autocomplete inputs (親課題): icon inside left; core forces padding-left with !important (answered in 05-core-important.css) */
 #issue-form input.autocomplete,
@@ -153,13 +125,13 @@ body.controller-issues #content > h2 {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: var(--f-ctl);
+  height: var(--gb-control-h);
   margin: 0 0 20px auto;
   padding: 0 12px;
   float: none;
   border-radius: var(--gb-radius-sm);
 }
-#issue-form #all_attributes > #issue_is_private_wrap:has(input:checked) { background: var(--f-danger-soft); }
+#issue-form #all_attributes > #issue_is_private_wrap:has(input:checked) { background: var(--gb-danger-soft); }
 #issue-form #issue_is_private_wrap > input[type=checkbox] { order: 0; }
 #issue-form #issue_is_private_wrap label.inline {
   order: 1;
@@ -170,11 +142,11 @@ body.controller-issues #content > h2 {
   margin: 0;
   font-size: 13px;
   font-weight: 600;
-  color: var(--f-text2);
+  color: var(--gb-text-2);
   line-height: 1;
   cursor: pointer;
 }
-#issue-form #issue_is_private_wrap:has(input:checked) label.inline { color: var(--f-danger-fg); }
+#issue-form #issue_is_private_wrap:has(input:checked) label.inline { color: var(--gb-danger-fg); }
 
 /* tracker = 種別: coloured marker on the select */
 #issue-form #all_attributes > p:has(> #issue_tracker_id) select {
@@ -201,8 +173,8 @@ body.controller-issues #content > h2 {
   padding: 10px 14px;
   font-size: 14px;
   line-height: 1.7;
-  color: var(--f-text2);
-  background: var(--f-s2);
+  color: var(--gb-text-2);
+  background: var(--gb-surface-2);
   border: 1px solid var(--gb-border);
   border-radius: var(--gb-radius);
   cursor: pointer;
@@ -222,7 +194,7 @@ body.controller-issues #content > h2 {
   overflow: hidden;
   font-size: 14px;
   line-height: 1.7;
-  color: var(--f-text2);
+  color: var(--gb-text-2);
   -webkit-mask-image: linear-gradient(to bottom, var(--gb-mask) 60%, transparent);
   mask-image: linear-gradient(to bottom, var(--gb-mask) 60%, transparent);
   pointer-events: none;
@@ -234,20 +206,20 @@ body.controller-issues #content > h2 {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: var(--f-ctl-sm);
+  height: var(--gb-control-h-sm);
   padding: 0 10px;
   font-size: 12px;
   font-weight: 600;
   color: var(--gb-text);
   background: var(--gb-surface);
-  border: 1px solid var(--f-bs);
+  border: 1px solid var(--gb-border-strong);
   border-radius: var(--gb-radius-sm);
   text-decoration: none;
 }
 #issue-form a.gb-desc-edit > span { display: inline-flex; align-items: center; gap: 6px; }
 #issue-form a.gb-desc-edit:hover {
-  color: var(--f-link);
-  background: var(--f-s2);
+  color: var(--gb-link);
+  background: var(--gb-surface-2);
   border-color: var(--gb-primary);
 }
 #issue-form a.gb-desc-edit svg { width: 14px; height: 14px; }
@@ -256,7 +228,7 @@ body.controller-issues #content > h2 {
 #issue-form #attributes {
   margin: 4px 0 24px;
   padding: 20px 24px 4px;
-  background: var(--f-s2);
+  background: var(--gb-surface-2);
   border-radius: var(--gb-radius);
 }
 #issue-form #attributes .splitcontent,
@@ -293,8 +265,18 @@ body.controller-issues #content > h2 {
   column-gap: 8px;
   margin: 0 0 16px;
 }
+/* the label line of every attribute row has one fixed height, with or without a
+   helper (自分に割り当て / ＋ / クリア), so both grid columns stay in step */
 #issue-form #attributes p > label:first-child,
-#bulk_edit_form .attributes p > label:first-child { grid-column: 1; grid-row: 1; align-self: end; }
+#bulk_edit_form .attributes p > label:first-child {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  margin: 0 0 6px;
+}
 #issue-form #attributes p > :not(label:first-child),
 #bulk_edit_form .attributes p > :not(label:first-child) { grid-column: 1 / -1; }
 #issue-form #attributes p > :is(select, input:not([type=checkbox]):not([type=radio])),
@@ -305,22 +287,26 @@ body.controller-issues #content > h2 {
   grid-column: 2;
   grid-row: 1;
   justify-self: end;
-  align-self: end;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 24px;
   margin: 0 0 6px;
   padding: 0;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
 }
-#issue-form #attributes p > :is(.assign-to-me-link, .gb-quick) { color: var(--f-link); text-decoration: none; }
-#issue-form #attributes p > :is(.assign-to-me-link, .gb-quick):hover { color: var(--f-link-hover); text-decoration: underline; }
+#issue-form #attributes p > :is(.assign-to-me-link, .gb-quick) { color: var(--gb-link); text-decoration: none; }
+#issue-form #attributes p > :is(.assign-to-me-link, .gb-quick):hover { color: var(--gb-link-hover); text-decoration: underline; }
 #bulk_edit_form .attributes p > label.inline {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   margin: 0 0 6px;
   font-weight: 500;
-  color: var(--f-text2);
+  color: var(--gb-text-2);
   cursor: pointer;
 }
 /* ＋ new category / version: 24px icon button on the label line */
@@ -330,11 +316,11 @@ body.controller-issues #content > h2 {
   justify-content: center;
   width: 24px;
   height: 24px;
-  margin: 0 0 3px;
+  margin: 0 0 6px;
   border-radius: var(--gb-radius-sm);
-  color: var(--f-link);
+  color: var(--gb-link);
 }
-#issue-form #attributes p > a.icon-add:hover { background: var(--f-soft); }
+#issue-form #attributes p > a.icon-add:hover { background: var(--gb-primary-soft); }
 #issue-form #attributes p > a.icon-add svg { width: 16px; height: 16px; margin: 0; stroke: currentColor; opacity: 1; }
 
 /* hours (+ 時間 suffix) are a flex row so the text node stays beside the input */
@@ -345,7 +331,7 @@ body.controller-issues #content > h2 {
   align-items: center;
   column-gap: 8px;
   font-size: 13px;
-  color: var(--f-text2);
+  color: var(--gb-text-2);
 }
 #issue-form p:has(> #issue_estimated_hours) > label:first-child,
 #issue-form p:has(> #time_entry_hours) > label:first-child { flex: 0 0 100%; }
@@ -365,7 +351,7 @@ body.controller-issues #content > h2 {
   max-height: 160px;
   padding: 6px 10px;
   background: var(--gb-surface);
-  border: 1px solid var(--f-bs);
+  border: 1px solid var(--gb-border-strong);
   border-radius: var(--gb-radius-sm);
 }
 #issue-form .check_box_group label,
@@ -376,7 +362,8 @@ body.controller-issues #content > h2 {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 8px;
+  min-height: 28px;
+  margin: 0 0 4px;
 }
 #issue-form > .box > p:has(> input[type=checkbox]) > input[type=checkbox] { order: 0; }
 #issue-form > .box > p:has(> input[type=checkbox]) > label {
@@ -386,15 +373,18 @@ body.controller-issues #content > h2 {
   font-weight: 500;
   cursor: pointer;
 }
-#issue-form > .box > p:has(> input[type=checkbox]) + p:not(:has(> input[type=checkbox])) { margin-top: 20px; }
+#issue-form > .box > p:has(> input[type=checkbox]) + p:not(:has(> input[type=checkbox])) { margin-top: 0; }
 
 /* ---------- 2.6 watchers ---------- */
 #issue-form #watchers_form { margin-bottom: 8px; }
+/* checkboxes line up with the ウォッチャー label and every field edge
+   (the 8px hover padding moves outside the column) */
 #issue-form #watchers_inputs {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 4px 16px;
   width: auto;
+  margin: 0 -8px;
   overflow: visible;
 }
 #issue-form #watchers_inputs label.floating {
@@ -403,39 +393,54 @@ body.controller-issues #content > h2 {
   gap: 8px;
   float: none;
   width: auto;
+  min-width: 0;
   min-height: 32px;
   padding: 0 8px;
+  overflow: hidden;
   font-size: 14px;
   font-weight: 400;
   text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   border-radius: var(--gb-radius-sm);
   cursor: pointer;
 }
-#issue-form #watchers_inputs label.floating:hover { background: var(--f-softer); }
-#issue-form #watchers_inputs label.floating:has(input:checked) { background: var(--f-soft); font-weight: 500; }
-#issue-form #watchers_inputs :is(.gb-avatar, .gb-f-avatar) { flex: none; }
-#issue-form span.search_for_watchers { display: block; margin-top: 4px; line-height: 1.4; font-size: 13px; }
+#issue-form #watchers_inputs label.floating:hover { background: var(--gb-primary-softer); }
+#issue-form #watchers_inputs label.floating:has(input:checked) { background: var(--gb-primary-soft); font-weight: 500; }
+#issue-form #watchers_inputs .gb-avatar { flex: none; }
+#issue-form span.search_for_watchers { display: block; margin: 4px 0 0 -8px; line-height: 1.4; font-size: 13px; }
 #issue-form span.search_for_watchers a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: var(--f-ctl-sm);
+  height: var(--gb-control-h-sm);
   padding: 0 8px;
   font-weight: 600;
-  color: var(--f-link);
+  color: var(--gb-link);
   border-radius: var(--gb-radius-sm);
   text-decoration: none;
 }
-#issue-form span.search_for_watchers a:hover { background: var(--f-soft); }
+#issue-form span.search_for_watchers a:hover { background: var(--gb-primary-soft); }
 
 /* watcher search modal (＋ ウォッチャーを検索して追加) */
 #new-watcher-form p:has(> #user_search) { margin: 0 0 8px; }
 #new-watcher-form p:has(> #user_search) > label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 600; }
-#new-watcher-form #user_search { box-sizing: border-box; width: 100%; max-width: none; }
+#new-watcher-form #user_search {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: var(--gb-control-h);
+  background-position: 10px 50%;
+}
 #new-watcher-form #users_for_watcher {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2px 12px;
+  align-content: start;
+  gap: 0 12px;
+  /* as tall as its rows (core fixes it at 200px, which left a large blank area under 4 users);
+     min 2 rows so filtering does not make the dialog jump much */
+  height: auto;
+  min-height: 72px;
   max-height: 280px;
   overflow: auto;
   margin: 0 0 8px;
@@ -444,10 +449,14 @@ body.controller-issues #content > h2 {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 32px;
+  box-sizing: border-box;
+  height: 36px;
+  min-height: 36px;
+  min-width: 0;
   padding: 0 8px;
   font-size: 14px;
   font-weight: 400;
+  white-space: nowrap;
   border-radius: var(--gb-radius-sm);
   cursor: pointer;
 }
@@ -474,19 +483,19 @@ body.controller-issues #content > h2 {
   padding: 14px 16px;
   font-size: 14px;
   line-height: 1.5;
-  color: var(--f-text2);
-  background: var(--f-s2);
-  border: 1.5px dashed var(--f-bs);
+  color: var(--gb-text-2);
+  background: var(--gb-surface-2);
+  border: 1.5px dashed var(--gb-border-strong);
   border-radius: var(--gb-radius);
   cursor: pointer;
-  transition: border-color var(--f-dur), background-color var(--f-dur);
+  transition: border-color var(--gb-dur-1), background-color var(--gb-dur-1);
 }
-#issue-form span.add_attachment.gb-drop:hover { border-color: var(--gb-primary); background: var(--f-softer); }
+#issue-form span.add_attachment.gb-drop:hover { border-color: var(--gb-primary); background: var(--gb-primary-softer); }
 #issue-form .fileover span.add_attachment.gb-drop,
 #issue-form.fileover span.add_attachment.gb-drop {
   border-style: solid;
   border-color: var(--gb-primary);
-  background: var(--f-soft);
+  background: var(--gb-primary-soft);
 }
 #issue-form .gb-drop > input.file_selector {
   position: absolute;
@@ -499,7 +508,7 @@ body.controller-issues #content > h2 {
   border: 0;
   white-space: nowrap;
 }
-#issue-form .gb-drop__icon { display: inline-flex; color: var(--f-muted); }
+#issue-form .gb-drop__icon { display: inline-flex; color: var(--gb-muted); }
 #issue-form .gb-drop .gb-drop__compact { display: none; }
 #update.gb-compact .gb-drop .gb-drop__full { display: none; }
 #update.gb-compact .gb-drop .gb-drop__compact { display: inline; }
@@ -509,18 +518,18 @@ body.controller-issues #content > h2 {
   width: auto;
   margin: 0;
   align-items: center;
-  height: var(--f-ctl-sm);
+  height: var(--gb-control-h-sm);
   padding: 0 12px;
   font-size: 12px;
   font-weight: 600;
   color: var(--gb-text);
   background: var(--gb-surface);
-  border: 1px solid var(--f-bs);
+  border: 1px solid var(--gb-border-strong);
   border-radius: var(--gb-radius-sm);
   cursor: pointer;
-  transition: border-color var(--f-dur), color var(--f-dur);
+  transition: border-color var(--gb-dur-1), color var(--gb-dur-1);
 }
-#issue-form .gb-drop__btn:hover { color: var(--f-link); border-color: var(--gb-primary); }
+#issue-form .gb-drop__btn:hover { color: var(--gb-link); border-color: var(--gb-primary); }
 #issue-form .gb-drop:has(> input.file_selector:focus-visible) .gb-drop__btn {
   border-color: var(--gb-focus-color);
   box-shadow: var(--gb-focus-ring);
@@ -528,7 +537,7 @@ body.controller-issues #content > h2 {
 #issue-form .gb-drop__limit {
   flex: 0 0 100%;
   font-size: 12px;
-  color: var(--f-text2);
+  color: var(--gb-text-2);
   text-align: center;
 }
 
@@ -551,7 +560,7 @@ body.controller-issues #content > h2 {
   border-bottom: 1px solid var(--gb-border);
 }
 #issue-form .attachments_fields > span:last-child { border-bottom: 0; }
-#issue-form .attachments_fields > span > svg { flex: none; width: 16px; height: 16px; color: var(--f-muted); }
+#issue-form .attachments_fields > span > svg { flex: none; width: 16px; height: 16px; color: var(--gb-muted); }
 #issue-form .attachments_fields input.filename {
   flex: 0 1 auto;
   width: auto;
@@ -581,9 +590,9 @@ body.controller-issues #content > h2 {
   border-radius: var(--gb-radius-sm);
   box-sizing: border-box;
 }
-#issue-form .attachments_fields input.description::placeholder { color: var(--f-muted); }
-#issue-form .attachments_fields input.description:hover { border-color: var(--f-bs); }
-#issue-form .attachments_fields input.description:focus { outline: none; background: var(--gb-surface); border-color: var(--gb-focus-color); box-shadow: var(--f-focus); }
+#issue-form .attachments_fields input.description::placeholder { color: var(--gb-muted); }
+#issue-form .attachments_fields input.description:hover { border-color: var(--gb-border-strong); }
+#issue-form .attachments_fields input.description:focus { outline: none; background: var(--gb-surface); border-color: var(--gb-focus-color); box-shadow: var(--gb-focus); }
 /* core's responsive.css (≤899px) pins × to the span's top-right corner with position: absolute, over the description */
 #issue-form .attachments_fields a.remove-upload {
   position: static;
@@ -595,15 +604,15 @@ body.controller-issues #content > h2 {
   height: 28px;
   margin-left: auto;
   border-radius: var(--gb-radius-sm);
-  color: var(--f-text2);
+  color: var(--gb-text-2);
 }
-#issue-form .attachments_fields a.remove-upload:hover { background: var(--f-danger-soft); color: var(--f-danger-fg); }
+#issue-form .attachments_fields a.remove-upload:hover { background: var(--gb-danger-soft); color: var(--gb-danger-fg); }
 #issue-form .attachments_fields a.remove-upload svg { width: 16px; height: 16px; margin: 0; }
 #issue-form .attachments_fields div.ui-progressbar {
   flex: 0 0 96px;
   height: 4px;
   margin: 0;
-  background: var(--f-s3);
+  background: var(--gb-surface-3);
   border: 0;
   border-radius: 999px;
   overflow: hidden;
@@ -638,7 +647,7 @@ body.controller-issues #content > h2 {
   padding: 0 12px;
   border-bottom: 1px solid var(--gb-border);
 }
-#issue-form #existing-attachments > span.existing-attachment > svg { width: 16px; height: 16px; flex: none; color: var(--f-muted); }
+#issue-form #existing-attachments > span.existing-attachment > svg { width: 16px; height: 16px; flex: none; color: var(--gb-muted); }
 #issue-form #existing-attachments input.filename {
   flex: 1 1 auto;
   height: 28px;
@@ -648,7 +657,7 @@ body.controller-issues #content > h2 {
   background: transparent;
   border: 0;
 }
-#issue-form #existing-attachments label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--f-danger-fg); cursor: pointer; }
+#issue-form #existing-attachments label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--gb-danger-fg); cursor: pointer; }
 #issue-form #existing-attachments hr { display: none; }
 
 /* ==========================================================================
@@ -680,22 +689,22 @@ body.controller-issues #content > h2 {
   float: right;
   position: relative;
   z-index: 1;
-  margin: -34px 0 0;
+  margin: -38px -8px 0 0; /* section title and 「添付ファイルの編集」 share one centre line; the text ends on the dropzone's right edge */
   padding: 0;
   font-size: 12px;
 }
 #issue-form .box > fieldset > .contextual a {
   display: inline-flex;
   align-items: center;
-  height: var(--f-ctl-sm);
+  height: var(--gb-control-h-sm);
   padding: 0 8px;
   font-weight: 600;
-  color: var(--f-link);
+  color: var(--gb-link);
   background: transparent;
   border-radius: var(--gb-radius-sm);
   text-decoration: none;
 }
-#issue-form .box > fieldset > .contextual a:hover { background: var(--f-soft); }
+#issue-form .box > fieldset > .contextual a:hover { background: var(--gb-primary-soft); }
 
 /* 時間を記録: one row, collapsible */
 /* core's edit.js writes style="display:block" on #log_time after every form update */
@@ -709,7 +718,7 @@ body.controller-issues #content > h2 {
 #issue-form fieldset#log_time > legend { grid-column: 1 / -1; }
 #issue-form fieldset#log_time > .splitcontent,
 #issue-form fieldset#log_time > .splitcontent > div { display: contents; }
-#issue-form fieldset#log_time p { margin-bottom: 4px; }
+#issue-form fieldset#log_time p { margin-bottom: 0; } /* no 4px tail under the last row (see 「no stray bottom space」 below) */
 #issue-form fieldset#log_time p > :is(select, input#time_entry_comments) { width: 100%; }
 #issue-form fieldset#log_time p:has(> #time_entry_hours) > #time_entry_hours { max-width: none; }
 #issue-form fieldset#log_time > p:not(:has(#time_entry_comments)) { grid-column: 1 / -1; }
@@ -729,15 +738,14 @@ body.controller-issues #content > h2 {
   width: 6px;
   height: 6px;
   margin: 0 4px 2px 2px;
-  border-right: 2px solid var(--f-text2);
-  border-bottom: 2px solid var(--f-text2);
+  border-right: 2px solid var(--gb-text-2);
+  border-bottom: 2px solid var(--gb-text-2);
   transform: rotate(45deg);
-  transition: transform var(--f-dur);
+  transition: transform var(--gb-dur-1);
 }
 #issue-form fieldset.gb-collapsible.gb-collapsed > legend::before { transform: rotate(-45deg); margin-bottom: 0; }
-#issue-form fieldset.gb-collapsible > legend:hover { color: var(--f-link); }
+#issue-form fieldset.gb-collapsible > legend:hover { color: var(--gb-link); }
 #issue-form fieldset.gb-collapsible > legend:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
-#issue-form fieldset.gb-collapsible > legend .gb-legend-hint { font-size: 12px; font-weight: 400; color: var(--f-muted); }
 #issue-form#issue-form fieldset.gb-collapsible.gb-collapsed > :not(legend) { display: none; }
 #issue-form fieldset.gb-collapsible.gb-collapsed > legend { margin-bottom: 0; }
 
@@ -776,7 +784,7 @@ body.controller-issues #content > h2 {
 #issue-form .gb-form-actions input[type=submit],
 #bulk_edit_form .gb-form-actions input[type=submit] {
   box-sizing: border-box;
-  height: var(--f-ctl);
+  height: var(--gb-control-h);
   min-width: 96px;
   margin: 0;
   padding: 0 20px;
@@ -785,34 +793,34 @@ body.controller-issues #content > h2 {
   font-weight: 600;
   line-height: 1;
   color: var(--gb-on-accent);
-  background-color: var(--f-strong);
+  background-color: var(--gb-primary-strong);
   background-repeat: no-repeat;
-  border: 1px solid var(--f-strong);
+  border: 1px solid var(--gb-primary-strong);
   border-radius: var(--gb-radius-sm);
   cursor: pointer;
-  transition: background-color var(--f-dur), border-color var(--f-dur);
+  transition: background-color var(--gb-dur-1), border-color var(--gb-dur-1);
 }
 #issue-form .gb-form-actions input[type=submit]:hover,
-#bulk_edit_form .gb-form-actions input[type=submit]:hover { background-color: var(--f-hover); border-color: var(--f-hover); }
+#bulk_edit_form .gb-form-actions input[type=submit]:hover { background-color: var(--gb-primary-hover); border-color: var(--gb-primary-hover); }
 #issue-form .gb-form-actions input[type=submit]:focus-visible,
 #bulk_edit_form .gb-form-actions input[type=submit]:focus-visible { outline: none; box-shadow: var(--gb-focus-ring); }
 /* secondary submit (連続作成) */
 #issue-form .gb-form-actions input[type=submit][name=continue] {
   color: var(--gb-text);
   background-color: var(--gb-surface);
-  border-color: var(--f-bs);
+  border-color: var(--gb-border-strong);
 }
 #issue-form .gb-form-actions input[type=submit][name=continue]:hover {
-  color: var(--f-link);
-  background-color: var(--f-s2);
+  color: var(--gb-link);
+  background-color: var(--gb-surface-2);
   border-color: var(--gb-primary);
 }
 /* in-flight: every submit disabled; the spinner only on the pressed one (.gb-submitting, JS) */
 #issue-form .gb-form-actions input[type=submit]:disabled,
 #bulk_edit_form .gb-form-actions input[type=submit]:disabled {
   color: var(--gb-disabled);
-  background-color: var(--f-s3);
-  border-color: var(--f-s3);
+  background-color: var(--gb-surface-3);
+  border-color: var(--gb-surface-3);
   cursor: progress;
 }
 #issue-form .gb-form-actions input[type=submit].gb-submitting:disabled,
@@ -828,21 +836,22 @@ body.controller-issues #content > h2 {
 #bulk_edit_form .gb-form-actions a.gb-cancel {
   display: inline-flex;
   align-items: center;
-  height: var(--f-ctl);
+  height: var(--gb-control-h);
   padding: 0 12px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--f-link);
+  color: var(--gb-link);
   border-radius: var(--gb-radius-sm);
   text-decoration: none;
 }
 #issue-form .gb-form-actions a.gb-cancel:hover,
-#bulk_edit_form .gb-form-actions a.gb-cancel:hover { background: var(--f-soft); color: var(--f-link-hover); }
+#bulk_edit_form .gb-form-actions a.gb-cancel:hover { background: var(--gb-primary-soft); color: var(--gb-link-hover); }
 #issue-form .gb-kbd-hint,
 #bulk_edit_form .gb-kbd-hint {
   margin-left: auto;
   font-size: 12px;
-  color: var(--f-muted);
+  color: var(--gb-muted);
+  margin-right: max(0px, calc(100% - var(--gb-form-max))); /* ends on the form's right edge, not the card's */
   white-space: nowrap;
 }
 #issue-form .gb-kbd-hint kbd,
@@ -854,8 +863,8 @@ body.controller-issues #content > h2 {
   font-size: 12px;
   line-height: 16px;
   text-align: center;
-  color: var(--f-text2);
-  background: var(--f-s2);
+  color: var(--gb-text-2);
+  background: var(--gb-surface-2);
   border: 1px solid var(--gb-border);
   border-radius: 4px;
 }
@@ -869,12 +878,12 @@ html:has(#issue-form .gb-form-actions, #bulk_edit_form .gb-form-actions) { scrol
 /* doubled ids: must beat the control rules above */
 #issue-form .tabular label.error,
 #bulk_edit_form .tabular label.error,
-#issue-form p.gb-invalid > label:first-child { color: var(--f-danger-fg); }
+#issue-form p.gb-invalid > label:first-child { color: var(--gb-danger-fg); }
 #issue-form#issue-form .tabular label.error + :is(input, select),
 #bulk_edit_form#bulk_edit_form .tabular label.error + :is(input, select),
-#issue-form#issue-form [aria-invalid=true]:is(input, select) { border-color: var(--f-danger); }
+#issue-form#issue-form [aria-invalid=true]:is(input, select) { border-color: var(--gb-danger); }
 #issue-form#issue-form [aria-invalid=true]:is(input, select):focus,
-#issue-form#issue-form .tabular label.error + :is(input, select):focus { border-color: var(--f-danger); box-shadow: var(--f-focus-danger); }
+#issue-form#issue-form .tabular label.error + :is(input, select):focus { border-color: var(--gb-danger); box-shadow: var(--gb-focus-danger); }
 #issue-form .gb-field-error,
 #bulk_edit_form .gb-field-error {
   display: flex;
@@ -885,7 +894,7 @@ html:has(#issue-form .gb-form-actions, #bulk_edit_form .gb-form-actions) { scrol
   margin-top: 6px;
   font-size: 12px;
   font-weight: 500;
-  color: var(--f-danger-fg);
+  color: var(--gb-danger-fg);
 }
 #issue-form .gb-field-error::before {
   content: "!";
@@ -898,11 +907,11 @@ html:has(#issue-form .gb-form-actions, #bulk_edit_form .gb-form-actions) { scrol
   font-size: 10px;
   font-weight: 700;
   color: var(--gb-on-accent);
-  background: var(--f-danger);
+  background: var(--gb-danger);
   border-radius: 50%;
 }
 #issue-form #errorExplanation:focus,
-#bulk_edit_form #errorExplanation:focus { outline: none; box-shadow: var(--f-focus-danger); }
+#bulk_edit_form #errorExplanation:focus { outline: none; box-shadow: var(--gb-focus-danger); }
 #issue-form #errorExplanation { max-width: var(--gb-form-max); box-sizing: border-box; margin-bottom: 20px; }
 
 /* ==========================================================================
@@ -912,7 +921,7 @@ body.controller-issues #content > h2.gb-form-title {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px 8px;
 }
 body.controller-issues #content > h2 .gb-form-tracker {
   display: inline-flex;
@@ -930,10 +939,16 @@ body.controller-issues #content > h2 .gb-form-eyebrow {
   font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
-  color: var(--f-muted);
+  color: var(--gb-muted);
   letter-spacing: .02em;
 }
-body.controller-issues #content > h2 .gb-form-key { color: var(--f-link); font-variant-numeric: tabular-nums; }
+/* the key is secondary metadata (like the show page) */
+body.controller-issues #content > h2 .gb-form-key {
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--gb-text-2);
+}
 
 /* ==========================================================================
    8. Bulk edit
@@ -944,7 +959,7 @@ body.controller-issues #content > h2 .gb-form-key { color: var(--f-link); font-v
   margin: 0 0 24px;
   padding: 4px 0;
   list-style: none;
-  background: var(--f-s2);
+  background: var(--gb-surface-2);
   border-radius: var(--gb-radius);
 }
 #bulk-selection > li {
@@ -972,20 +987,20 @@ body.controller-issues #content > h2 .gb-form-key { color: var(--f-link); font-v
   background: var(--gb-tr-x, var(--gb-tr-default));
   border-radius: 999px;
 }
-#bulk-selection a.issue { flex: none; font-weight: 500; color: var(--f-link); font-variant-numeric: tabular-nums; }
+#bulk-selection a.issue { flex: none; font-weight: 500; color: var(--gb-link); font-variant-numeric: tabular-nums; }
 #bulk-selection .gb-bulk-subject { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--gb-text); }
 #bulk-selection .gb-bulk-more {
-  height: var(--f-ctl-sm);
+  height: var(--gb-control-h-sm);
   padding: 0 8px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--f-link);
+  color: var(--gb-link);
   background: transparent;
   border: 0;
   border-radius: var(--gb-radius-sm);
   cursor: pointer;
 }
-#bulk-selection .gb-bulk-more:hover { background: var(--f-soft); }
+#bulk-selection .gb-bulk-more:hover { background: var(--gb-primary-soft); }
 
 #bulk_edit_form .box > fieldset {
   min-width: 0;
@@ -1010,10 +1025,10 @@ body.controller-issues #content > h2 .gb-form-key { color: var(--f-link); font-v
 #bulk_edit_form .box > fieldset.attributes > legend + * { margin-top: 0; }
 #bulk_edit_form .box > fieldset.attributes .splitcontent {
   padding: 20px 24px 4px;
-  background: var(--f-s2);
+  background: var(--gb-surface-2);
   border-radius: var(--gb-radius);
 }
-#bulk_edit_form select.gb-unchanged { color: var(--f-muted); }
+#bulk_edit_form select.gb-unchanged { color: var(--gb-muted); }
 #bulk_edit_form { --gb-editor-min: 160px; }
 #bulk_edit_form fieldset > label.inline {
   display: inline-flex;
@@ -1033,38 +1048,17 @@ div.issue.gb-desc-first > div.description { margin: 8px 0 4px; }
 div.issue.gb-desc-first > div.description .wiki { font-size: 14px; line-height: 1.8; }
 
 /* the collapsed 「コメントを追加…」 row is the C-comment component (15-c-comment.css) */
-/* fallback avatar (until GB.avatar exists in 00-core.js) — same formula/colours as DESIGN §2.9 */
-.gb-f-avatar {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--gb-on-accent);
-  background: var(--gb-av-0);
-  border-radius: 50%;
-}
-.gb-f-avatar--20 { width: 20px; height: 20px; font-size: 12px; }
-.gb-f-avatar[data-av="1"] { background: var(--gb-av-1); }
-.gb-f-avatar[data-av="2"] { background: var(--gb-av-2); }
-.gb-f-avatar[data-av="3"] { background: var(--gb-av-3); }
-.gb-f-avatar[data-av="4"] { background: var(--gb-av-4); }
-.gb-f-avatar[data-av="5"] { background: var(--gb-av-5); }
-.gb-f-avatar[data-av="6"] { background: var(--gb-av-6); }
-.gb-f-avatar[data-av="7"] { background: var(--gb-av-7); }
 
 /* the inline edit (#update) is a card under the issue body */
 body.controller-issues.action-show #update:has(> #issue-form) {
   margin: 16px 0;
 }
 body.controller-issues.action-show #update:not(.gb-compact) > h3 {
-  margin: 0 0 16px;
+  margin: 0 0 20px;
   font-size: 16px;
   font-weight: 600;
+  line-height: 1.4;
+  color: var(--gb-text);
 }
 
 #update.gb-compact {
@@ -1125,9 +1119,9 @@ body.controller-issues.action-show #update:not(.gb-compact) > h3 {
 #update.gb-compact .fileover span.add_attachment.gb-drop { background: transparent; }
 #update.gb-compact .gb-drop__icon,
 #update.gb-compact .gb-drop__limit { display: none; }
-#update.gb-compact .gb-drop__text { order: 2; color: var(--f-muted); }
+#update.gb-compact .gb-drop__text { order: 2; color: var(--gb-muted); }
 #update.gb-compact .gb-drop__btn { order: 1; }
-#update.gb-compact .fileover .gb-drop__btn { border-color: var(--gb-primary); background: var(--f-soft); }
+#update.gb-compact .fileover .gb-drop__btn { border-color: var(--gb-primary); background: var(--gb-primary-soft); }
 #update.gb-compact #issue-form .box.fileover { outline: 2px dashed var(--gb-primary); outline-offset: 6px; border-radius: 4px; }
 #update.gb-compact .attachments_fields:has(> span) {
   display: flex;
@@ -1142,7 +1136,7 @@ body.controller-issues.action-show #update:not(.gb-compact) > h3 {
   min-height: 28px;
   padding: 0 2px 0 10px;
   gap: 4px;
-  background: var(--f-s3);
+  background: var(--gb-surface-3);
   border: 0;
   border-radius: 999px;
 }
@@ -1169,61 +1163,41 @@ body.controller-issues.action-show #update:not(.gb-compact) > h3 {
 #update.gb-compact .gb-edit-all {
   display: inline-flex;
   align-items: center;
-  height: var(--f-ctl);
+  height: var(--gb-control-h);
   margin-right: auto;
   margin-left: -8px; /* text starts on the editor's left edge; hover pill extends into the gutter */
   padding: 0 8px;
   font-size: 13px;
   font-weight: 600;
-  color: var(--f-link);
+  color: var(--gb-link);
   border-radius: var(--gb-radius-sm);
   text-decoration: none;
 }
-#update.gb-compact .gb-edit-all:hover { background: var(--f-soft); }
+#update.gb-compact .gb-edit-all:hover { background: var(--gb-primary-soft); }
 #update.gb-compact .gb-form-actions a.gb-cancel {
   min-width: 80px;
   justify-content: center;
   padding: 0 16px;
   color: var(--gb-text);
   background: var(--gb-surface);
-  border: 1px solid var(--f-bs);
+  border: 1px solid var(--gb-border-strong);
   box-sizing: border-box;
 }
-#update.gb-compact .gb-form-actions a.gb-cancel:hover { color: var(--f-link); background: var(--f-s2); border-color: var(--gb-primary); }
+#update.gb-compact .gb-form-actions a.gb-cancel:hover { color: var(--gb-link); background: var(--gb-surface-2); border-color: var(--gb-primary); }
 
 /* ==========================================================================
    9b. Review round 1 fixes
    ========================================================================== */
 
-/* label line of every attribute row has one fixed height, with or without a
-   helper (自分に割り当て / ＋ / クリア), so both grid columns stay in step */
-#issue-form #attributes p > label:first-child,
-#bulk_edit_form .attributes p > label:first-child {
-  display: flex;
-  align-items: center;
-  min-height: 24px;
-  margin: 0 0 6px;
-  align-self: center;
-}
-#issue-form #attributes p > :is(.assign-to-me-link, .gb-quick, a.icon-add, label.inline),
-#bulk_edit_form .attributes p > :is(.assign-to-me-link, .gb-quick, a.icon-add, label.inline) {
-  display: inline-flex;
-  align-items: center;
-  box-sizing: border-box;
-  height: 24px;
-  align-self: start;
-}
-#issue-form #attributes p > a.icon-add { margin: 0 0 6px; }
-/* 「私が担当」 hides while the issue is already mine (core .hidden / [hidden]; beats inline-flex above) */
+/* 「私が担当」 hides while the issue is already mine (core .hidden / [hidden]; beats the inline-flex of §2) */
 #issue-form #attributes p > .assign-to-me-link:is(.hidden, [hidden]) { display: none; }
-#bulk_edit_form .attributes p > label.inline { margin: 0 0 6px; }
 
 /* bulk 予定工数: same Pattern S grid as 親課題 — label + 「クリア」 on the label line,
    96px input + 「時間」 below (no `order`, DOM order is kept) */
 #bulk_edit_form .attributes p:has(> #issue_estimated_hours) {
   grid-template-columns: 96px max-content minmax(0, 1fr) auto;
   font-size: 13px;
-  color: var(--f-text2);
+  color: var(--gb-text-2);
 }
 #bulk_edit_form .attributes p:has(> #issue_estimated_hours) > label:first-child { grid-column: 1 / 4; grid-row: 1; }
 #bulk_edit_form .attributes p:has(> #issue_estimated_hours) > label.inline { grid-column: 4; grid-row: 1; }
@@ -1242,21 +1216,7 @@ body.controller-issues.action-show #update:not(.gb-compact):has(> #issue-form) {
 }
 body.controller-issues.action-show #update,
 body.controller-issues.action-show #update #issue-form fieldset { scroll-margin-top: 80px; }
-body.controller-issues.action-show #update:not(.gb-compact) > h3 {
-  margin: 0 0 20px;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--gb-text);
-}
 
-/* edit page title: subject first-class, key as secondary metadata (like the show page) */
-body.controller-issues #content > h2.gb-form-title { row-gap: 4px; }
-body.controller-issues #content > h2 .gb-form-key {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--f-text2);
-}
 /* edit: a single title line 「課題の編集 [種別] DEMO-3」 (the subject is shown once, in 題名) */
 body.controller-issues #content > h2.gb-form-title--edit { flex-wrap: nowrap; gap: 10px; }
 body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
@@ -1267,18 +1227,6 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
 }
 
 /* watcher search modal (＋ ウォッチャーを検索して追加) */
-#new-watcher-form #user_search {
-  height: var(--gb-control-h);
-  background-position: 10px 50%;
-}
-#new-watcher-form #users_for_watcher { gap: 0 12px; align-content: start; }
-#new-watcher-form #users_for_watcher label {
-  box-sizing: border-box;
-  height: 36px;
-  min-height: 36px;
-  min-width: 0;
-  white-space: nowrap;
-}
 #new-watcher-form #users_for_watcher .gb-w-name {
   min-width: 0;
   overflow: hidden;
@@ -1312,7 +1260,7 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
   #bulk_edit_form .attributes .splitcontent { grid-template-columns: minmax(0, 1fr); }
   #issue-form #attributes { padding: 16px 16px 4px; }
   #issue-form fieldset#log_time { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  #issue-form fieldset#log_time > p:has(#time_entry_comments) { grid-column: 1 / -1; }
+  #issue-form fieldset#log_time > p:has(#time_entry_comments) { grid-column: 1 / -1; margin-top: 16px; } /* same row gap as the attribute grid */
   #issue-form .gb-form-actions,
   #bulk_edit_form .gb-form-actions { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
   #issue-form .gb-kbd-hint,
@@ -1321,13 +1269,14 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
 @media screen and (max-width: 599.98px) {
   #issue-form #all_attributes > p:has(> #issue_project_id),
   #issue-form #all_attributes > p:has(> #issue_tracker_id) { flex: 1 1 100%; }
-  #issue-form #all_attributes > #issue_is_private_wrap { margin-left: 0; padding-left: 0; }
+  #issue-form #all_attributes > #issue_is_private_wrap {
+    height: var(--gb-control-h-touch, 44px); /* same centre line as the 44px touch select beside it */
+    margin-left: 0;
+    padding: 0 0 0 4px;
+  }
   #issue-form .gb-form-actions input[type=submit][name=commit] { flex: 1; }
   #update.gb-compact #attributes .splitcontent { grid-template-columns: minmax(0, 1fr); }
   #update.gb-compact .gb-edit-all { flex: 0 0 100%; margin: 0 0 4px; padding: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #issue-form, #bulk_edit_form, #bulk-selection { --f-dur: 0ms; }
 }
 
 /* ==========================================================================
@@ -1386,27 +1335,14 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
   justify-self: end;
   margin-right: 12px;
   font-size: 13px;
-  color: var(--f-muted);
+  color: var(--gb-muted);
   pointer-events: none;
 }
 #bulk_edit_form#bulk_edit_form .attributes p:has(> #issue_estimated_hours) > label:first-child { grid-column: 1; grid-row: 1; }
 #bulk_edit_form#bulk_edit_form .attributes p:has(> #issue_estimated_hours) > label.inline { grid-column: 2; grid-row: 1; }
 
 /* empty values read as placeholders: 「未設定」 selects and 「年/月/日」 dates are muted */
-#issue-form#issue-form input[type=date].gb-empty { color: var(--f-muted); }
-
-/* watchers: checkboxes line up with the ウォッチャー label and every field edge
-   (the 8px hover padding moves outside the column) */
-#issue-form #watchers_inputs { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin: 0 -8px; }
-#issue-form #watchers_inputs label.floating { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#issue-form span.search_for_watchers { margin: 4px 0 0 -8px; }
-
-/* ファイル section title and 「添付ファイルの編集」 share one centre line */
-#issue-form .box > fieldset > .contextual { margin-top: -38px; }
-
-/* sticky bar: the ⌘ + Enter hint ends on the form's right edge, not the card's */
-#issue-form .gb-kbd-hint,
-#bulk_edit_form .gb-kbd-hint { margin-right: max(0px, calc(100% - var(--gb-form-max))); }
+#issue-form#issue-form input[type=date].gb-empty { color: var(--gb-muted); }
 
 /* copy: 「DEMO-3 をコピー」 eyebrow over the title, and a label for the copy options */
 body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
@@ -1417,9 +1353,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   line-height: 1.4;
   color: var(--gb-text);
 }
-#issue-form > .box > p:has(> input[type=checkbox]) { min-height: 28px; margin: 0 0 4px; }
 #issue-form > .box > p:has(> input[type=checkbox]):not(:has(+ p > input[type=checkbox])) { margin-bottom: 24px; }
-#issue-form > .box > p:has(> input[type=checkbox]) + p:not(:has(> input[type=checkbox])) { margin-top: 0; }
 
 /* compact panel: the quick fields keep their own 1- / 2-column layouts */
 #update.gb-compact #issue-form#issue-form #attributes .splitcontent { display: block; }
@@ -1440,17 +1374,8 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 @media screen and (max-width: 599.98px) {
   /* トラッカー and プライベート share the first row (no lone checkbox row) */
   #issue-form #all_attributes > p:has(> #issue_tracker_id) { flex: 1 1 0; }
-  #issue-form #all_attributes > #issue_is_private_wrap {
-    height: var(--gb-control-h-touch, 44px); /* same centre line as the 44px touch select beside it */
-    margin-left: 0;
-    padding: 0 0 0 4px;
-  }
   #update.gb-compact #issue-form#issue-form #attributes .splitcontent { grid-template-columns: minmax(0, 1fr); }
 }
-
-/* watcher search modal: the list is as tall as its rows (core fixes it at 200px, which left
-   a large blank area under 4 users); min 2 rows so filtering does not make the dialog jump much */
-#new-watcher-form #users_for_watcher { height: auto; min-height: 72px; max-height: 280px; }
 
 /* ==========================================================================
    12. Review round 3 — alignment / consistency pass
@@ -1459,16 +1384,12 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 /* ---------- ＋ (カテゴリ / マイルストーン): glyph's right edge on the field's right edge */
 #issue-form#issue-form #attributes p > a.icon-add { margin-right: -7.5px; } /* 24px box, 16px icon, circle r=9 of 24 */
 
-/* ---------- 「添付ファイルの編集」: text ends on the dropzone's right edge */
-#issue-form .box > fieldset > .contextual { margin-right: -8px; }
-
 /* ---------- watchers: flush with the form's left edge, no tinted rows
    (the checkbox + weight carry the state); columns are balanced by 55-issue-form.js */
 #issue-form#issue-form #watchers_inputs { margin: 0; column-gap: 24px; }
 #issue-form#issue-form #watchers_inputs[style*="--gb-w-cols"] { grid-template-columns: repeat(var(--gb-w-cols), minmax(0, 1fr)); }
 #issue-form#issue-form #watchers_inputs label.floating { padding: 0; gap: 8px; background: transparent; }
-#issue-form#issue-form #watchers_inputs label.floating:hover { color: var(--f-link); }
-#issue-form span.search_for_watchers { margin-left: -8px; }
+#issue-form#issue-form #watchers_inputs label.floating:hover { color: var(--gb-link); }
 
 /* ---------- watcher search modal: list starts on the search field's left edge */
 #new-watcher-form#new-watcher-form #users_for_watcher { column-gap: 24px; }
@@ -1532,18 +1453,14 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   padding-top: 16px;
   border-top: 1px solid var(--gb-border);
 }
-/* …and no stray bottom space inside a section either: 時間を記録's fields keep no 4px tail and the
+/* …and no stray bottom space inside a section either (時間を記録's rows: see §4): the
    プライベートコメント row is exactly the checkbox's height (the 22px line strut left 4–5px under it) */
-#issue-form fieldset#log_time p { margin-bottom: 0; }
 #issue-form#issue-form fieldset#add_notes { line-height: 16px; }
 #issue-form#issue-form fieldset#add_notes > :is(#issue_private_notes, label[for=issue_private_notes]) {
   display: inline-block;
   margin-bottom: 0;
   line-height: 16px;
   vertical-align: bottom;
-}
-@media screen and (max-width: 899.98px) {
-  #issue-form fieldset#log_time > p:has(#time_entry_comments) { margin-top: 16px; } /* same row gap as the attribute grid */
 }
 
 /* bulk edit: プライベートコメント row matches the edit form exactly — 12px under the editor,
