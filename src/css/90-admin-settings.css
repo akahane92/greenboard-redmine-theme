@@ -2765,6 +2765,22 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list:not(:has(td.
   body.controller-custom_fields:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentleft { flex: 3 1 0; }
   body.controller-custom_fields:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontentright { flex: 2 1 0; }
 }
+/* …but only while both columns hold the label column: the left one needs label + a 240px control
+   ((W − 32px gap) × 3/5 ≥ 256 + 240 → W ≥ 860px; 256 = --gb-t-col at the 240px --gb-form-label-w — a container
+   query cannot read the token, so recompute 859.98px if that width changes). Narrower (900–1279px with the admin nav card), the
+   settings column goes under the fields, each at full width, instead of squashing the controls to a few px
+   and pushing the checkboxes out of the card. The form is the container, so a collapsed menu counts too. */
+body.controller-custom_fields:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content form:has(> .splitcontent) {
+  display: block; /* core: form { display: inline } — an inline box cannot be a size container */
+  container: gb-cf-form / inline-size;
+}
+@container gb-cf-form (max-width: 859.98px) {
+  body.controller-custom_fields:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontent { row-gap: 0; }
+  body.controller-custom_fields:is(.action-edit, .action-new, .action-update, .action-create):has(#admin-menu) #content .splitcontent > :is(.splitcontentleft, .splitcontentright) { flex: 1 1 100%; }
+}
+/* 最短 - 最大長: the two 96px boxes and the dash stay on one row, shrinking evenly in a narrow control column (900px) */
+body.controller-custom_fields:has(#admin-menu) #content p:has(> #custom_field_min_length) { white-space: nowrap; }
+body.controller-custom_fields:has(#admin-menu) #content p > input:is(#custom_field_min_length, #custom_field_max_length) { width: min(96px, calc(50% - 10px)); }
 
 /* R6.7 新しいメンバー dialog: full-width search, 「ロール ✓」 like every other section title,
    avatars and group icons in the same 20px slot */
