@@ -525,7 +525,12 @@
         window.addEventListener('resize', update);
         // re-measure when the table changes width after this runs (phones fold the user column into
         // group rows in groupReportRows, fonts load …), or a stale .gb-scroll-more keeps the 合計 shade on
-        if (window.ResizeObserver) new window.ResizeObserver(update).observe(table);
+        // and when the scroller itself narrows/widens without a window resize (Redmine's sidebar toggle)
+        if (window.ResizeObserver) {
+          var ro = new window.ResizeObserver(update);
+          ro.observe(table);
+          ro.observe(scroller);
+        }
         update();
       }
     }
