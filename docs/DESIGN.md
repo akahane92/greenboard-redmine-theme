@@ -391,7 +391,9 @@ Tooltips (`.ui-tooltip`): bg `#2f3a37`, text #fff 12px, radius 4px, padding `4px
 - Drag-over (`.fileover`): border `--gb-primary` solid, bg `--gb-primary-soft`.
 - Uploaded list (`.attachments_fields > span`): one row per file, 36px high, bottom divider; file icon, filename input
   (borderless until focus), optional description input (placeholder 説明), size, progress bar 4px while uploading,
-  remove icon button at the far right.
+  remove icon button at the far right. Below 600px the row wraps: icon, filename and remove button stay on the first
+  line and the description (or the progress bar while uploading) takes a full-width line below it (except the compact
+  comment panel, which hides the description).
 - Existing attachments (read views, `.attachments`): rows 36px with file-type icon, name link, size in `--gb-text-2`,
   author + date 12px, download/delete icon buttons on the right; image thumbnails 120px wide, radius 4px, 1px border.
 
