@@ -60,6 +60,8 @@ module RedmineGreenboard
     # The issue's number in its current project, or nil when it has none
     def number(issue)
       return nil unless issue&.id
+      # the plugin's migration has not run yet (an upgrade): no numbers
+      return nil unless GreenboardIssueNumber.table_exists?
 
       GreenboardIssueNumber.where(issue_id: issue.id, project_id: issue.project_id, current: true).pick(:number)
     end
@@ -74,7 +76,7 @@ module RedmineGreenboard
     # { issue id => "DEMO-5" } for the given ids, in one query; ids without a number are left out
     def keys_for(ids)
       ids = Array(ids).map(&:to_i).select(&:positive?).uniq
-      return {} if ids.empty?
+      return {} if ids.empty? || !GreenboardIssueNumber.table_exists?
 
       GreenboardIssueNumber.joins(:project)
                            .joins('INNER JOIN issues ON issues.id = greenboard_issue_numbers.issue_id ' \
@@ -82,6 +84,14 @@ module RedmineGreenboard
                            .where(issue_id: ids, current: true)
                            .pluck(:issue_id, "#{Project.table_name}.identifier", :number)
                            .to_h { |id, ident, n| [id, "#{ident.upcase}-#{n}"] }
+    end
+
+    # keys_for, limited to the issues the current user can see
+    def visible_keys_for(ids)
+      ids = Array(ids).map(&:to_i).select(&:positive?).uniq
+      return {} if ids.empty?
+
+      keys_for(Issue.visible.where(id: ids).pluck(:id))
     end
 
     # The id of the issue that "DEMO-5" names (an old key from before a move counts too), or nil.

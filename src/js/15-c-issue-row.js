@@ -78,9 +78,9 @@
       var m = a.textContent.trim().match(/^(.+?) (\S+-\d+|#\d+)$/);
       if (m) {
         var num = m[2].match(/^#(\d+)$/);
-        var proj = document.body.className.match(/(?:^|\s)project-([^\s]+)/);
         a.textContent = m[2];
-        a.title = m[1] + ' ' + (num && proj ? GB.issueKey(proj[1], num[1]) : m[2]);
+        // the key comes from the plugin's payload, inside a project or not (refs #75)
+        a.title = m[1] + ' ' + (num ? GB.issueKey(null, num[1]) : m[2]);
       }
       var row = a.closest('.issue-subject');
       var subj = row && row.getAttribute('title');
