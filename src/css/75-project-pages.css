@@ -1904,12 +1904,13 @@ body.controller-versions #content a.gb-form-cancel:hover { background: var(--gb-
   }
   .controller-timelog #content #time-report.gb-report--grp thead th.total,
   .controller-timelog #content #time-report.gb-report--grp tr.total td:last-child { box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2); }
-  .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp th.total,
-  .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp td:last-child {
+  /* #content: these must beat the resting rules above (which carry #content), or the shade never shows */
+  .controller-timelog #content .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp th.total,
+  .controller-timelog #content .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp td:last-child {
     box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface), -10px 0 10px -6px var(--gb-sticky-shade);
   }
-  .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp thead th.total,
-  .controller-timelog .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp tr.total td:last-child {
+  .controller-timelog #content .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp thead th.total,
+  .controller-timelog #content .gb-report-scroll.gb-scroll-more #time-report.gb-report--grp tr.total td:last-child {
     box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface-2), -10px 0 10px -6px var(--gb-sticky-shade);
   }
 }

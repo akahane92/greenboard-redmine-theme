@@ -523,6 +523,9 @@
         };
         scroller.addEventListener('scroll', update, { passive: true });
         window.addEventListener('resize', update);
+        // re-measure when the table changes width after this runs (phones fold the user column into
+        // group rows in groupReportRows, fonts load …), or a stale .gb-scroll-more keeps the 合計 shade on
+        if (window.ResizeObserver) new window.ResizeObserver(update).observe(table);
         update();
       }
     }
