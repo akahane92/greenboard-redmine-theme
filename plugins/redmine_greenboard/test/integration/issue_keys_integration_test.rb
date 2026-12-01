@@ -50,4 +50,21 @@ class GreenboardIssueKeysIntegrationTest < Redmine::IntegrationTest
     get '/greenboard/issue_keys', params: { ids: '1,4' }
     assert_equal({ '1' => 'ECOOKBOOK-1', '4' => 'ONLINESTORE-1' }, JSON.parse(response.body))
   end
+
+  def test_the_search_box_jumps_to_a_key
+    get '/search', params: { q: ' ecookbook-3 ' }
+    assert_redirected_to '/issues/3'
+  end
+
+  def test_the_search_box_does_not_jump_to_an_issue_the_user_cannot_see
+    get '/search', params: { q: 'ONLINESTORE-1' }
+    assert_response :success
+  end
+
+  def test_a_key_url_redirects_to_the_issue
+    get '/issues/ECOOKBOOK-2'
+    assert_redirected_to '/issues/2'
+    get '/issues/ECOOKBOOK-99'
+    assert_response :not_found
+  end
 end
