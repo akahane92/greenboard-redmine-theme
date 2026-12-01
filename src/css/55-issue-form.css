@@ -38,7 +38,7 @@
   width: auto;
   margin: 0 0 6px;
   padding: 0;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: 600;
   line-height: 1.4;
   color: var(--gb-text);
@@ -48,7 +48,7 @@
 #bulk_edit_form em.info {
   display: block;
   margin-top: 4px;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-style: normal;
   color: var(--gb-text-2);
 }
@@ -63,7 +63,7 @@
   max-width: 100%;
   margin: 0;
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   background-color: var(--gb-surface);
   border: 1px solid var(--gb-input-border);
   border-radius: var(--gb-radius-sm);
@@ -78,7 +78,7 @@
   box-sizing: border-box;
   max-width: 100%;
   min-height: 96px;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   border: 1px solid var(--gb-input-border);
   border-radius: var(--gb-radius-sm);
 }
@@ -140,7 +140,7 @@
   width: auto;
   min-height: 0;
   margin: 0;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: 600;
   color: var(--gb-text-2);
   line-height: 1;
@@ -159,7 +159,7 @@
   width: 100%;
   height: var(--gb-control-h-lg);
   padding: 0 14px;
-  font-size: 16px;
+  font-size: var(--gb-fs-lg);
   font-weight: 500;
 }
 
@@ -171,7 +171,7 @@
 #issue-form .gb-desc-peek {
   margin: 0 0 10px;
   padding: 10px 14px;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   line-height: 1.7;
   color: var(--gb-text-2);
   background: var(--gb-surface-2);
@@ -192,7 +192,7 @@
 #issue-form .gb-desc-peek > .gb-desc-peek__wiki {
   max-height: calc(1.7em * 3);
   overflow: hidden;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   line-height: 1.7;
   color: var(--gb-text-2);
   -webkit-mask-image: linear-gradient(to bottom, var(--gb-mask) 60%, transparent);
@@ -201,14 +201,14 @@
 }
 #issue-form .gb-desc-peek > .gb-desc-peek__wiki > :first-child { margin-top: 0; }
 #issue-form .gb-desc-peek > .gb-desc-peek__wiki :is(p, ul, ol, pre, blockquote, table, h1, h2, h3, h4) { margin: 0 0 4px; }
-#issue-form .gb-desc-peek > .gb-desc-peek__wiki :is(h1, h2, h3, h4) { font-size: 14px; }
+#issue-form .gb-desc-peek > .gb-desc-peek__wiki :is(h1, h2, h3, h4) { font-size: var(--gb-fs-md); }
 #issue-form a.gb-desc-edit {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   height: var(--gb-control-h-sm);
   padding: 0 10px;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: 600;
   color: var(--gb-text);
   background: var(--gb-surface);
@@ -294,7 +294,7 @@
   height: 24px;
   margin: 0 0 6px;
   padding: 0;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: 600;
   line-height: 1.4;
 }
@@ -330,7 +330,7 @@
   flex-wrap: wrap;
   align-items: center;
   column-gap: 8px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-text-2);
 }
 #issue-form p:has(> #issue_estimated_hours) > label:first-child,
@@ -369,7 +369,7 @@
 #issue-form > .box > p:has(> input[type=checkbox]) > label {
   order: 1;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   font-weight: 500;
   cursor: pointer;
 }
@@ -397,7 +397,7 @@
   min-height: 32px;
   padding: 0 8px;
   overflow: hidden;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   font-weight: 400;
   text-align: left;
   white-space: nowrap;
@@ -408,7 +408,7 @@
 #issue-form #watchers_inputs label.floating:hover { background: var(--gb-primary-softer); }
 #issue-form #watchers_inputs label.floating:has(input:checked) { background: var(--gb-primary-soft); font-weight: 500; }
 #issue-form #watchers_inputs .gb-avatar { flex: none; }
-#issue-form span.search_for_watchers { display: block; margin: 4px 0 0 -8px; line-height: 1.4; font-size: 13px; }
+#issue-form span.search_for_watchers { display: block; margin: 4px 0 0 -8px; line-height: 1.4; font-size: var(--gb-fs-sm-plus); }
 #issue-form span.search_for_watchers a {
   display: inline-flex;
   align-items: center;
@@ -424,7 +424,7 @@
 
 /* watcher search modal (＋ ウォッチャーを検索して追加) */
 #new-watcher-form p:has(> #user_search) { margin: 0 0 8px; }
-#new-watcher-form p:has(> #user_search) > label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+#new-watcher-form p:has(> #user_search) > label { display: block; margin: 0 0 6px; font-size: var(--gb-fs-sm-plus); font-weight: 600; }
 #new-watcher-form #user_search {
   box-sizing: border-box;
   width: 100%;
@@ -454,7 +454,7 @@
   min-height: 36px;
   min-width: 0;
   padding: 0 8px;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   font-weight: 400;
   white-space: nowrap;
   border-radius: var(--gb-radius-sm);
@@ -481,7 +481,7 @@
   width: 100%;
   min-height: 72px;
   padding: 14px 16px;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   line-height: 1.5;
   color: var(--gb-text-2);
   background: var(--gb-surface-2);
@@ -520,7 +520,7 @@
   align-items: center;
   height: var(--gb-control-h-sm);
   padding: 0 12px;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: 600;
   color: var(--gb-text);
   background: var(--gb-surface);
@@ -536,7 +536,7 @@
 }
 #issue-form .gb-drop__limit {
   flex: 0 0 100%;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   color: var(--gb-text-2);
   text-align: center;
 }
@@ -567,7 +567,7 @@
   min-width: 80px;
   height: 28px;
   padding: 0;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   font-weight: 500;
   color: var(--gb-text);
   background: transparent;
@@ -583,7 +583,7 @@
   height: 28px;
   margin: 0;
   padding: 0 8px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-text);
   background: var(--gb-surface);
   border: 1px solid var(--gb-border);
@@ -652,12 +652,12 @@
   flex: 1 1 auto;
   height: 28px;
   padding: 0;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   color: var(--gb-text);
   background: transparent;
   border: 0;
 }
-#issue-form #existing-attachments label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--gb-danger-fg); cursor: pointer; }
+#issue-form #existing-attachments label { display: inline-flex; align-items: center; gap: 6px; font-size: var(--gb-fs-sm-plus); color: var(--gb-danger-fg); cursor: pointer; }
 #issue-form #existing-attachments hr { display: none; }
 
 /* ==========================================================================
@@ -679,7 +679,7 @@
   width: 100%;
   margin: 0 0 14px;
   padding: 0;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   font-weight: 600;
   line-height: 1.4;
   color: var(--gb-text);
@@ -691,7 +691,7 @@
   z-index: 1;
   margin: -38px -8px 0 0; /* section title and 「添付ファイルの編集」 share one centre line; the text ends on the dropzone's right edge */
   padding: 0;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
 }
 #issue-form .box > fieldset > .contextual a {
   display: inline-flex;
@@ -755,7 +755,7 @@
 #issue-form fieldset#add_notes > label[for=issue_private_notes] {
   display: inline;
   margin-left: 8px; /* JS drops the whitespace node before it → 8px checkbox-to-text, same as bulk edit */
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: 500;
   color: var(--gb-text);
   cursor: pointer;
@@ -789,7 +789,7 @@
   margin: 0;
   padding: 0 20px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   font-weight: 600;
   line-height: 1;
   color: var(--gb-on-accent);
@@ -838,7 +838,7 @@
   align-items: center;
   height: var(--gb-control-h);
   padding: 0 12px;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   font-weight: 600;
   color: var(--gb-link);
   border-radius: var(--gb-radius-sm);
@@ -849,7 +849,7 @@
 #issue-form .gb-kbd-hint,
 #bulk_edit_form .gb-kbd-hint {
   margin-left: auto;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   color: var(--gb-muted);
   margin-right: max(0px, calc(100% - var(--gb-form-max))); /* ends on the form's right edge, not the card's */
   white-space: nowrap;
@@ -860,7 +860,7 @@
   min-width: 18px;
   padding: 1px 5px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   line-height: 16px;
   text-align: center;
   color: var(--gb-text-2);
@@ -892,7 +892,7 @@ html:has(#issue-form .gb-form-actions, #bulk_edit_form .gb-form-actions) { scrol
   flex: 0 0 100%;
   grid-column: 1 / -1;
   margin-top: 6px;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: 500;
   color: var(--gb-danger-fg);
 }
@@ -904,7 +904,7 @@ html:has(#issue-form .gb-form-actions, #bulk_edit_form .gb-form-actions) { scrol
   flex: none;
   width: 14px;
   height: 14px;
-  font-size: 10px;
+  font-size: var(--gb-fs-dot);
   font-weight: 700;
   color: var(--gb-on-accent);
   background: var(--gb-danger);
@@ -928,7 +928,7 @@ body.controller-issues #content > h2 .gb-form-tracker {
   align-items: center;
   height: 22px;
   padding: 0 10px;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: 600;
   color: var(--gb-tr-fg, var(--gb-on-accent));
   background: var(--gb-tr-x, var(--gb-tr-default));
@@ -936,7 +936,7 @@ body.controller-issues #content > h2 .gb-form-tracker {
 }
 body.controller-issues #content > h2 .gb-form-eyebrow {
   flex: 0 0 100%;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: 600;
   line-height: 1.4;
   color: var(--gb-muted);
@@ -944,7 +944,7 @@ body.controller-issues #content > h2 .gb-form-eyebrow {
 }
 /* the key is secondary metadata (like the show page) */
 body.controller-issues #content > h2 .gb-form-key {
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--gb-text-2);
@@ -968,7 +968,7 @@ body.controller-issues #content > h2 .gb-form-key {
   gap: 8px;
   min-height: 36px;
   padding: 0 16px;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -981,7 +981,7 @@ body.controller-issues #content > h2 .gb-form-key {
   align-items: center;
   height: 20px;
   padding: 0 8px;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: 600;
   color: var(--gb-tr-fg, var(--gb-on-accent));
   background: var(--gb-tr-x, var(--gb-tr-default));
@@ -992,7 +992,7 @@ body.controller-issues #content > h2 .gb-form-key {
 #bulk-selection .gb-bulk-more {
   height: var(--gb-control-h-sm);
   padding: 0 8px;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: 600;
   color: var(--gb-link);
   background: transparent;
@@ -1017,7 +1017,7 @@ body.controller-issues #content > h2 .gb-form-key {
   width: 100%;
   margin: 0 0 14px;
   padding: 0;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   font-weight: 600;
   color: var(--gb-text);
 }
@@ -1035,7 +1035,7 @@ body.controller-issues #content > h2 .gb-form-key {
   align-items: center;
   gap: 8px;
   margin: 12px 0 0;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: 500;
   cursor: pointer;
 }
@@ -1045,7 +1045,7 @@ body.controller-issues #content > h2 .gb-form-key {
    9. Issue page: comment entry + compact comment panel (DESIGN §3.2.6)
    ========================================================================== */
 div.issue.gb-desc-first > div.description { margin: 8px 0 4px; }
-div.issue.gb-desc-first > div.description .wiki { font-size: 14px; line-height: 1.8; }
+div.issue.gb-desc-first > div.description .wiki { font-size: var(--gb-fs-md); line-height: 1.8; }
 
 /* the collapsed 「コメントを追加…」 row is the C-comment component (15-c-comment.css) */
 
@@ -1055,7 +1055,7 @@ body.controller-issues.action-show #update:has(> #issue-form) {
 }
 body.controller-issues.action-show #update:not(.gb-compact) > h3 {
   margin: 0 0 20px;
-  font-size: 16px;
+  font-size: var(--gb-fs-lg);
   font-weight: 600;
   line-height: 1.4;
   color: var(--gb-text);
@@ -1114,7 +1114,7 @@ body.controller-issues.action-show #update:not(.gb-compact) > h3 {
   padding: 0;
   background: transparent;
   border: 0;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
 }
 #update.gb-compact .fileover span.add_attachment.gb-drop { background: transparent; }
 #update.gb-compact .gb-drop__icon,
@@ -1140,7 +1140,7 @@ body.controller-issues.action-show #update:not(.gb-compact) > h3 {
   border: 0;
   border-radius: 999px;
 }
-#update.gb-compact .attachments_fields input.filename { height: 26px; font-size: 12px; }
+#update.gb-compact .attachments_fields input.filename { height: 26px; font-size: var(--gb-fs-sm); }
 #update.gb-compact .attachments_fields input.description { display: none !important; /* core writes display:inline-flex inline */ }
 #update.gb-compact .attachments_fields a.remove-upload { width: 24px; height: 24px; border-radius: 50%; }
 #update.gb-compact .attachments_fields div.ui-progressbar { flex-basis: 48px; }
@@ -1167,7 +1167,7 @@ body.controller-issues.action-show #update:not(.gb-compact) > h3 {
   margin-right: auto;
   margin-left: -8px; /* text starts on the editor's left edge; hover pill extends into the gutter */
   padding: 0 8px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: 600;
   color: var(--gb-link);
   border-radius: var(--gb-radius-sm);
@@ -1196,7 +1196,7 @@ body.controller-issues.action-show #update:not(.gb-compact) > h3 {
    96px input + 「時間」 below (no `order`, DOM order is kept) */
 #bulk_edit_form .attributes p:has(> #issue_estimated_hours) {
   grid-template-columns: 96px max-content minmax(0, 1fr) auto;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-text-2);
 }
 #bulk_edit_form .attributes p:has(> #issue_estimated_hours) > label:first-child { grid-column: 1 / 4; grid-row: 1; }
@@ -1220,7 +1220,7 @@ body.controller-issues.action-show #update #issue-form fieldset { scroll-margin-
 /* edit: a single title line 「課題の編集 [種別] DEMO-3」 (the subject is shown once, in 題名) */
 body.controller-issues #content > h2.gb-form-title--edit { flex-wrap: nowrap; gap: 10px; }
 body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
-  font-size: 20px;
+  font-size: var(--gb-fs-xl);
   font-weight: 600;
   line-height: 1.4;
   color: var(--gb-text);
@@ -1334,7 +1334,7 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
   grid-row: 2;
   justify-self: end;
   margin-right: 12px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-muted);
   pointer-events: none;
 }
@@ -1348,7 +1348,7 @@ body.controller-issues #content > h2.gb-form-title--edit .gb-form-heading {
 body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
 #issue-form .gb-copy-title {
   margin: 0 0 8px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: 600;
   line-height: 1.4;
   color: var(--gb-text);
@@ -1473,7 +1473,7 @@ body.controller-issues #content > h2 .gb-form-main { flex: 0 0 100%; }
   height: 16px;
   margin: 12px 0 0;
   padding: 0;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: 500;
   line-height: 16px;
   color: var(--gb-text);

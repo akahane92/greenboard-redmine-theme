@@ -16,7 +16,7 @@
   margin: 20px 0 4px;
   padding: 0 0 6px;
   border-bottom: 1px solid var(--gb-border);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   line-height: 20px;
   color: var(--gb-text-2);
@@ -37,7 +37,7 @@
   border-bottom: 1px solid var(--gb-border);
 }
 .gb-timeline__item:last-child { border-bottom: 0; }
-.gb-timeline__item > .gb-avatar { grid-column: 1; grid-row: 1 / span 4; width: 28px; height: 28px; margin: 0; font-size: 13px; }
+.gb-timeline__item > .gb-avatar { grid-column: 1; grid-row: 1 / span 4; width: 28px; height: 28px; margin: 0; font-size: var(--gb-fs-sm-plus); }
 .gb-timeline__item > .gb-avatar--type { background: var(--gb-surface-3); color: var(--gb-text-2); }
 .gb-timeline__item > .gb-avatar--type > svg { width: 16px; height: 16px; stroke: currentColor; fill: none; }
 .gb-timeline__body { display: contents; }
@@ -48,7 +48,7 @@
    to the next line as a whole when it does not fit */
 .gb-timeline__meta {
   min-width: 0;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   line-height: 20px;
   color: var(--gb-text-2);
 }
@@ -146,7 +146,7 @@
   padding: 0;
   border: 0;
   background: none;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-style: normal;
   line-height: 1.6;
   color: var(--gb-text-2);

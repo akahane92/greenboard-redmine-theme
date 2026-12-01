@@ -139,6 +139,16 @@
   --gb-fs-lg: 16px;
   --gb-fs-xl: 20px;
   --gb-fs-2xl: 24px;
+  /* in-between steps of the scale above (feature CSS writes no px font sizes; stylelint checks it) */
+  --gb-fs-sm-plus: 13px;  /* labels, sm buttons, secondary lines, sidebar links */
+  --gb-fs-md-plus: 15px;  /* issue description prose, list titles, search input */
+  --gb-fs-lg-plus: 18px;  /* close glyphs, crumb separators, section headings in settings cards */
+  --gb-fs-display: 40px;  /* status code on error pages */
+  --gb-fs-dot: 10px;      /* "!" glyph inside the 14px error dot (not text) */
+  --gb-fs-avatar-sm: 11px; /* initials in a 20px avatar (DESIGN §1.2: the one text below 12px) */
+  --gb-fs-avatar-lg: 26px; /* initials in a 64px avatar */
+  /* other avatar initials use the text scale above (sm … xl) */
+  --gb-fs-input-touch: 16px; /* inputs at phone widths: iOS Safari zooms in on focus below 16px */
   --gb-lh-tight: 1.35;
   --gb-lh: 1.6;
   --gb-lh-prose: 1.8;

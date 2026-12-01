@@ -44,12 +44,12 @@ body.controller-account #content:has(#login-form), body.controller-account #cont
   align-items: baseline;
   justify-content: space-between;
   margin: 0 0 6px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   color: var(--gb-text);
 }
 #login-form label[for=autologin] { display: inline-flex; gap: 8px; font-weight: var(--gb-fw-normal); font-size: var(--gb-fs-md); margin: 0 0 16px; }
-#login-form a.lost_password { float: none; font-size: 13px; font-weight: var(--gb-fw-normal); }
+#login-form a.lost_password { float: none; font-size: var(--gb-fs-sm-plus); font-weight: var(--gb-fw-normal); }
 #login-form input[type=text], #login-form input[type=password] {
   display: block;
   width: 100%;
@@ -62,11 +62,11 @@ body.controller-account #content:has(#login-form), body.controller-account #cont
   width: 100%;
   height: var(--gb-control-h-lg);
   margin: 4px 0 0;
-  font-size: 15px;
+  font-size: var(--gb-fs-md-plus);
   line-height: calc(var(--gb-control-h-lg) - 2px);
 }
 #login-form #openid-url, #login-form .openid { margin-top: 8px; }
-#login-form + p, #login-form ~ p, .action-login #content > p { text-align: center; font-size: 13px; color: var(--gb-text-2); }
+#login-form + p, #login-form ~ p, .action-login #content > p { text-align: center; font-size: var(--gb-fs-sm-plus); color: var(--gb-text-2); }
 .action-login #footer, .action-lost_password #footer, .action-register #footer { margin-left: 0; }
 
 /* lost password / register / activation forms */
@@ -172,7 +172,7 @@ body.controller-my #sidebar pre { white-space: pre-wrap; font-size: var(--gb-fs-
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 15px;
+  font-size: var(--gb-fs-md-plus);
   font-weight: var(--gb-fw-bold);
   color: var(--gb-text);
   background: none;
@@ -217,7 +217,7 @@ body.controller-my #sidebar pre { white-space: pre-wrap; font-size: var(--gb-fs-
 #projects-index ul.projects div.root > .wiki.description {
   grid-area: desc;
   margin: 12px 0 0;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   line-height: 1.6;
   color: var(--gb-text-2);
   display: -webkit-box;
@@ -246,7 +246,7 @@ body.controller-my #sidebar pre { white-space: pre-wrap; font-size: var(--gb-fs-
   height: 28px;
   padding: 0 8px;
   border-radius: var(--gb-radius-sm);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-medium);
   color: var(--gb-link);
 }
@@ -261,7 +261,7 @@ body.controller-my #sidebar pre { white-space: pre-wrap; font-size: var(--gb-fs-
   border-top: 0;
   border-radius: 0 0 var(--gb-radius) var(--gb-radius);
   list-style: none;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
 }
 #projects-index ul.projects li.root:has(> ul.projects) > div.root { border-radius: var(--gb-radius) var(--gb-radius) 0 0; }
 #projects-index ul.projects ul.projects li { list-style: none; margin: 4px 0; }
@@ -298,7 +298,7 @@ body.controller-projects.action-index table.list.projects td.name > a { vertical
 body.controller-projects.action-index table.list.projects td.name > span.gb-proj-avatar { display: inline-flex; justify-content: center; align-items: center; vertical-align: middle; margin: -2px 8px 0 0; }
 body.controller-projects.action-index table.list.projects td.name a { font-weight: var(--gb-fw-medium); color: var(--gb-text); }
 body.controller-projects.action-index table.list.projects td.name a:hover { color: var(--gb-link); }
-body.controller-projects.action-index table.list.projects td.short_description { color: var(--gb-text-2); font-size: 13px; }
+body.controller-projects.action-index table.list.projects td.short_description { color: var(--gb-text-2); font-size: var(--gb-fs-sm-plus); }
 body.controller-projects.action-index table.list.projects tr.archived td, body.controller-projects.action-index table.list.projects tr.closed td { color: var(--gb-muted); }
 body.controller-projects.action-index table.list.projects td.name span.expander { width: 16px; }
 
@@ -317,9 +317,9 @@ body.controller-search #search-form .box {
   margin: 0;
 }
 body.controller-search #search-form p, body.controller-search #content > form .box > p { margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-body.controller-search #search-input { width: min(420px, 100%); height: var(--gb-control-h); font-size: 15px; }
+body.controller-search #search-input { width: min(420px, 100%); height: var(--gb-control-h); font-size: var(--gb-fs-md-plus); }
 body.controller-search #content > form select#scope, body.controller-search #content > form select { height: var(--gb-control-h); }
-body.controller-search #content > form label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+body.controller-search #content > form label { display: inline-flex; align-items: center; gap: 6px; font-size: var(--gb-fs-sm-plus); }
 body.controller-search #content > form fieldset {
   border: 0;
   padding: 8px 0 0;
@@ -345,12 +345,12 @@ body.controller-search #search-results-counts a {
   border-radius: var(--gb-radius-pill);
   background: var(--gb-surface-3);
   color: var(--gb-text);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-medium);
 }
 body.controller-search #search-results-counts a:hover { background: var(--gb-primary-soft); color: var(--gb-link); text-decoration: none; }
 body.controller-search #search-results-counts a.selected { background: var(--gb-primary-strong); color: var(--gb-on-accent); }
-body.controller-search #content > h3 { font-size: 13px; color: var(--gb-text-2); font-weight: var(--gb-fw-bold); margin: 16px 0 4px; }
+body.controller-search #content > h3 { font-size: var(--gb-fs-sm-plus); color: var(--gb-text-2); font-weight: var(--gb-fw-bold); margin: 16px 0 4px; }
 
 /* results as timeline-like rows */
 dl#search-results { margin: 0; padding: 0; }
@@ -374,7 +374,7 @@ dl#search-results dt span.project { color: var(--gb-text-2); font-size: var(--gb
 dl#search-results dd {
   margin: 0;
   padding: 4px 0 14px 38px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-text-2);
   line-height: 1.6;
 }
@@ -404,7 +404,7 @@ body.controller-users.action-show .gb-profile-head > h2 > .gb-avatar {
   block-size: 64px;
   width: 64px;
   height: 64px;
-  font-size: 26px;
+  font-size: var(--gb-fs-avatar-lg);
   margin: 0;
 }
 body.controller-users.action-show .gb-profile-head__name {
@@ -426,7 +426,7 @@ body.controller-users.action-show .gb-profile-head > ul {
   margin: 4px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-text-2);
 }
 body.controller-users.action-show .gb-profile-head > ul li { list-style: none; }
@@ -466,7 +466,7 @@ body.controller-welcome .splitcontentright h3 svg { width: 18px; height: 18px; }
 body.controller-welcome .splitcontentright ul { list-style: none; margin: 0; padding: 0; }
 body.controller-welcome .splitcontentright li { padding: 10px 0; border-top: 1px solid var(--gb-border); }
 body.controller-welcome .splitcontentright li:first-child { border-top: 0; padding-top: 0; }
-body.controller-welcome .splitcontentright li .wiki, body.controller-welcome .splitcontentright li p { margin: 4px 0 0; font-size: 13px; color: var(--gb-text-2); }
+body.controller-welcome .splitcontentright li .wiki, body.controller-welcome .splitcontentright li p { margin: 4px 0 0; font-size: var(--gb-fs-sm-plus); color: var(--gb-text-2); }
 body.controller-welcome .splitcontentright li .author, body.controller-welcome .splitcontentright p.author { font-size: var(--gb-fs-sm); color: var(--gb-muted); }
 
 /* ---------- error pages (404 / 403 / 422) ---------- */
@@ -483,7 +483,7 @@ body.gb-error-page #main #content {
   box-shadow: var(--gb-shadow);
 }
 #content > h2:has(+ p#errorExplanation) {
-  font-size: 40px;
+  font-size: var(--gb-fs-display);
   line-height: 1.2;
   font-weight: var(--gb-fw-bold);
   color: var(--gb-border-strong);
@@ -536,7 +536,7 @@ body.controller-search #search-form fieldset.box {
 body.controller-search #search-form fieldset.box > legend { float: left; width: 100%; display: flex; align-items: center; gap: 0; margin: 0 0 4px; padding: 0; }
 body.controller-search #search-form fieldset.box > legend a.icon-checked {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 28px; padding: 0 8px; margin-right: 8px;
-  border-radius: var(--gb-radius-sm); color: var(--gb-link); font-size: 13px; font-weight: var(--gb-fw-medium); text-decoration: none;
+  border-radius: var(--gb-radius-sm); color: var(--gb-link); font-size: var(--gb-fs-sm-plus); font-weight: var(--gb-fw-medium); text-decoration: none;
 }
 body.controller-search #search-form fieldset.box > legend a.icon-checked:hover { background: var(--gb-primary-soft); color: var(--gb-link); text-decoration: none; }
 body.controller-search #search-form fieldset.box > legend a.icon-checked svg { width: 16px; height: 16px; stroke: currentColor; margin: 0; }
@@ -553,7 +553,7 @@ body.controller-search #search-form fieldset.collapsible > legend {
   padding: 0 6px 0 2px;
   margin: 0;
   border-radius: var(--gb-radius-sm);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   color: var(--gb-text-2);
   cursor: pointer;
@@ -572,8 +572,8 @@ body.controller-search #search-form .gb-search-bar { display: flex; align-items:
 body.controller-search #search-form .gb-search-bar #search-input { flex: 1 1 auto; width: auto; min-width: 0; }
 body.controller-search #search-form .gb-search-bar input[type=submit] { flex: none; margin: 0; height: var(--gb-control-h); padding: 0 20px; }
 /* 検索対象: caption + plain text button on their own line, checkboxes below */
-body.controller-search #search-form .gb-search-types__caption { font-size: 13px; font-weight: var(--gb-fw-bold); color: var(--gb-text-2); padding-right: 12px; margin-right: 4px; border-right: 1px solid var(--gb-border); line-height: 16px; }
-body.controller-search #search-form fieldset.box > legend a.gb-toggle-all { display: inline-flex; align-items: center; height: 28px; padding: 0 8px; margin: 0; font-size: 13px; font-weight: var(--gb-fw-normal); color: var(--gb-link); }
+body.controller-search #search-form .gb-search-types__caption { font-size: var(--gb-fs-sm-plus); font-weight: var(--gb-fw-bold); color: var(--gb-text-2); padding-right: 12px; margin-right: 4px; border-right: 1px solid var(--gb-border); line-height: 16px; }
+body.controller-search #search-form fieldset.box > legend a.gb-toggle-all { display: inline-flex; align-items: center; height: 28px; padding: 0 8px; margin: 0; font-size: var(--gb-fs-sm-plus); font-weight: var(--gb-fw-normal); color: var(--gb-link); }
 body.controller-search #search-form fieldset.box > legend a.gb-toggle-all:hover { text-decoration: underline; background: transparent; }
 body.controller-search #search-form fieldset.box > p#search-types { clear: both; width: 100%; }
 /* zero hits */
@@ -646,7 +646,7 @@ body.controller-welcome svg.gb-welcome__icon {
 }
 body.controller-welcome .gb-welcome__body { display: flex; flex-direction: column; min-width: 0; }
 body.controller-welcome .gb-welcome__title { font-size: var(--gb-fs-md); font-weight: var(--gb-fw-bold); line-height: 1.5; }
-body.controller-welcome .gb-welcome__text { font-size: 13px; color: var(--gb-text-2); line-height: 1.5; }
+body.controller-welcome .gb-welcome__text { font-size: var(--gb-fs-sm-plus); color: var(--gb-text-2); line-height: 1.5; }
 
 /* ---------- home: latest news rows (project / title + count / summary / meta) ---------- */
 body.controller-welcome .splitcontentright .news .gb-home-news { padding: 12px 0; border-top: 1px solid var(--gb-border); }
@@ -660,22 +660,22 @@ body.controller-welcome a.gb-home-news__title:hover { color: var(--gb-link); }
 body.controller-welcome .gb-home-news__comments {
   flex: none; display: inline-flex; align-items: center; gap: 3px; height: 18px; padding: 0 6px;
   border-radius: var(--gb-radius-pill); background: var(--gb-surface-3); color: var(--gb-text-2);
-  font-size: 12px; font-weight: var(--gb-fw-bold); font-variant-numeric: tabular-nums; white-space: nowrap; align-self: center;
+  font-size: var(--gb-fs-sm); font-weight: var(--gb-fw-bold); font-variant-numeric: tabular-nums; white-space: nowrap; align-self: center;
 }
 body.controller-welcome svg.gb-home-news__cicon { width: 12px; height: 12px; stroke: currentColor; fill: none; }
-body.controller-welcome .gb-home-news__summary { margin: 2px 0 0; font-size: 13px; color: var(--gb-text-2); line-height: 1.6; }
+body.controller-welcome .gb-home-news__summary { margin: 2px 0 0; font-size: var(--gb-fs-sm-plus); color: var(--gb-text-2); line-height: 1.6; }
 body.controller-welcome .splitcontentright .news .gb-home-news__meta { display: block; margin-top: 4px; font-size: var(--gb-fs-sm); color: var(--gb-muted); }
 body.controller-welcome .gb-home-news__meta a.user { color: var(--gb-text-2); font-weight: var(--gb-fw-medium); }
 body.controller-welcome .gb-home-news__meta abbr { text-decoration: none; border: 0; cursor: help; }
-body.controller-welcome .splitcontentright .news a.gb-home-news__all { display: inline-flex; align-items: center; height: 28px; margin: 4px -8px 0; padding: 0 8px; border-radius: var(--gb-radius-sm); font-size: 13px; font-weight: var(--gb-fw-medium); }
+body.controller-welcome .splitcontentright .news a.gb-home-news__all { display: inline-flex; align-items: center; height: 28px; margin: 4px -8px 0; padding: 0 8px; border-radius: var(--gb-radius-sm); font-size: var(--gb-fs-sm-plus); font-weight: var(--gb-fw-medium); }
 body.controller-welcome .splitcontentright .news a.gb-home-news__all:hover { background: var(--gb-primary-soft); text-decoration: none; }
 
 /* ---------- projects ---------- */
 /* card without a description: a muted line keeps the cards of a row the same shape */
-#projects-index ul.projects div.root > .gb-proj-nodesc { grid-area: desc; margin: 12px 0 0; font-size: 13px; line-height: 1.6; color: var(--gb-muted); }
+#projects-index ul.projects div.root > .gb-proj-nodesc { grid-area: desc; margin: 12px 0 0; font-size: var(--gb-fs-sm-plus); line-height: 1.6; color: var(--gb-muted); }
 /* list: same cells as /admin/projects — identifier in mono 13px (as on the project settings field),
    an empty 説明 shows a quiet 「–」 (desktop table only; the phone rows drop the empty part) */
-body.controller-projects.action-index table.list.projects td.identifier { font-family: var(--gb-font-mono); font-size: 13px; color: var(--gb-text-2); white-space: nowrap; }
+body.controller-projects.action-index table.list.projects td.identifier { font-family: var(--gb-font-mono); font-size: var(--gb-fs-sm-plus); color: var(--gb-text-2); white-space: nowrap; }
 @media screen and (min-width: 600px) {
   body.controller-projects.action-index table.list.projects td.short_description:empty::before { content: "–"; color: var(--gb-muted); }
   /* rows with and without the マイプロジェクト icon are one height (the icon made them 49px vs 44px), as on /admin/projects */
@@ -755,7 +755,7 @@ body.controller-my.action-account fieldset.box p:has(> input[type=checkbox]) > l
   /* profile head: avatar + name on one row, meta items below (each item kept whole), edit as a corner button */
   body.controller-users.action-show .gb-profile-head { grid-template-columns: 48px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 8px; }
   body.controller-users.action-show .gb-profile-head > h2 > .avatar,
-  body.controller-users.action-show .gb-profile-head > h2 > .gb-avatar { grid-row: 1; inline-size: 48px; block-size: 48px; width: 48px; height: 48px; font-size: 20px; }
+  body.controller-users.action-show .gb-profile-head > h2 > .gb-avatar { grid-row: 1; inline-size: 48px; block-size: 48px; width: 48px; height: 48px; font-size: var(--gb-fs-xl); }
   body.controller-users.action-show .gb-profile-head__name { grid-row: 1; align-self: center; font-size: var(--gb-fs-lg); }
   body.controller-users.action-show .gb-profile-head > ul { grid-column: 1 / -1; grid-row: 2; flex-direction: column; gap: 2px; margin: 0; }
   body.controller-users.action-show .gb-profile-head > ul li { white-space: nowrap; }

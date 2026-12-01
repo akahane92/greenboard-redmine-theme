@@ -51,7 +51,7 @@ body:has(#sidebar #admin-menu) #sidebar h3 {
   margin: 0 0 6px;
   padding: 12px 12px 8px;
   border-bottom: 1px solid var(--gb-border);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-bold);
   line-height: var(--gb-lh-tight);
   color: var(--gb-text-2);
@@ -347,7 +347,7 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > label.gb-t-label 
   padding-top: 8px;
   box-sizing: border-box;
   text-align: left;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   color: var(--gb-text);
   white-space: normal;
@@ -442,7 +442,7 @@ body.controller-settings #content fieldset.enabled_scm td {
   padding: 0 12px;
   border-bottom: 1px solid var(--gb-border);
   font-family: var(--gb-font-mono);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-text-2);
 }
 body.controller-settings #content fieldset.enabled_scm tr:last-child td { border-bottom: 0; }
@@ -508,7 +508,7 @@ body.controller-projects.action-settings #content .tab-content > p:has(> a.icon-
   border-radius: var(--gb-radius-sm);
   background: var(--gb-primary-strong);
   color: var(--gb-on-accent);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   text-decoration: none;
   white-space: nowrap;
@@ -541,7 +541,7 @@ body.controller-projects.action-settings #tab-content-info .tabular p > label:fi
   margin: 0 0 6px;
   padding: 0;
   text-align: left;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   line-height: var(--gb-lh-tight);
   color: var(--gb-text);
@@ -560,7 +560,7 @@ body.controller-projects.action-settings #tab-content-info #project_name {
 body.controller-projects.action-settings #tab-content-info #project_identifier {
   max-width: 320px;
   font-family: var(--gb-font-mono);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   background: var(--gb-surface-2);
   color: var(--gb-text-2);
 }
@@ -620,7 +620,7 @@ body.controller-projects.action-settings #tab-content-issues .box.tabular:not(fi
   width: auto;
   margin: 0 0 6px;
   text-align: left;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   line-height: var(--gb-lh-tight);
 }
@@ -639,14 +639,14 @@ body.controller-projects.action-settings #content #tab-content-versions > form f
   background: var(--gb-surface-2);
 }
 body.controller-projects.action-settings #content #tab-content-versions > form fieldset > label {
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-text-2);
   font-weight: var(--gb-fw-medium);
 }
 body.controller-projects.action-settings #content #tab-content-versions > form fieldset select,
 body.controller-projects.action-settings #content #tab-content-versions > form fieldset input[type=text] {
   height: var(--gb-control-h-sm);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
 }
 body.controller-projects.action-settings #content #tab-content-versions > form fieldset input[type=text] { width: 200px; }
 body.controller-projects.action-settings #content #tab-content-versions > form fieldset input[type=submit] {
@@ -655,7 +655,7 @@ body.controller-projects.action-settings #content #tab-content-versions > form f
   padding: 0 12px;
   font-size: var(--gb-fs-sm);
 }
-body.controller-projects.action-settings #content #tab-content-versions > form fieldset a.icon-reload { font-size: 13px; }
+body.controller-projects.action-settings #content #tab-content-versions > form fieldset a.icon-reload { font-size: var(--gb-fs-sm-plus); }
 
 /* --- 時間管理 tab (activities): table form, no Pattern T --- */
 body.controller-projects.action-settings #tab-content-activities form.tabular { margin: 0; }
@@ -700,7 +700,7 @@ body.controller-projects.action-settings #content .table-list-cell.buttons > a {
   margin: 0 0 0 2px;
   padding: 0 8px;
   border-radius: var(--gb-radius-sm);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-medium);
   color: var(--gb-text-2);
   text-decoration: none;
@@ -776,7 +776,7 @@ body.controller-projects.action-settings #content .table-list-cell.name a,
 body:has(#admin-menu) #content .table-list-cell.name a { font-weight: var(--gb-fw-medium); color: var(--gb-text); }
 body.controller-projects.action-settings #content .table-list-cell.name a:hover,
 body:has(#admin-menu) #content .table-list-cell.name a:hover { color: var(--gb-link); }
-body.controller-projects.action-settings #content .table-list-cell.description { color: var(--gb-text-2); font-size: 13px; }
+body.controller-projects.action-settings #content .table-list-cell.description { color: var(--gb-text-2); font-size: var(--gb-fs-sm-plus); }
 
 /* rows are flex lines (core relies on per-row anonymous tables; the global .buttons flex rule breaks that) */
 body.controller-projects.action-settings #content .table-list-header,
@@ -849,7 +849,7 @@ body:has(#admin-menu) #content .sort-level .sort-level .table-list-cell.name { p
   border-radius: var(--gb-radius-sm);
   background: var(--gb-surface-3);
   color: var(--gb-text-2);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-bold);
   white-space: nowrap;
   vertical-align: middle;
@@ -912,16 +912,16 @@ body:has(#admin-menu) #content table.list td.login a:hover { color: var(--gb-lin
 body:has(#admin-menu) #content table.list td.created_on,
 body:has(#admin-menu) #content table.list td.last_login_on,
 body:has(#admin-menu) #content table.list td.updated_on,
-body:has(#admin-menu) #content table.list td.id { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--gb-text-2); font-size: 13px; }
+body:has(#admin-menu) #content table.list td.id { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--gb-text-2); font-size: var(--gb-fs-sm-plus); }
 /* admin lists are wide (many columns next to the settings nav): slightly tighter cells */
 body:has(#admin-menu) #content table.list :is(th, td) { padding-left: 10px; padding-right: 10px; }
-body:has(#admin-menu) #content table.list td.mail { color: var(--gb-text-2); font-size: 13px; }
+body:has(#admin-menu) #content table.list td.mail { color: var(--gb-text-2); font-size: var(--gb-fs-sm-plus); }
 
 /* inline warnings in list cells (e.g. 「このステータスはどのトラッカーのワークフローでも使われていません (編集)」) */
 body:has(#admin-menu) #content table.list td > span.icon-warning {
   display: block;
   max-width: 420px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   line-height: 1.5;
   color: var(--gb-warning-text);
   white-space: normal;
@@ -973,13 +973,13 @@ body.controller-projects.action-settings #content #tab-content-versions > form f
 }
 body:has(#admin-menu) #content > form > fieldset:has(> legend):not(:has(table)):not(.box) > legend + * { clear: none; }
 body:has(#admin-menu) #content > form > fieldset:has(> legend):not(:has(table)):not(.box) > label {
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-medium);
   color: var(--gb-text-2);
 }
 body:has(#admin-menu) #content > form > fieldset:has(> legend):not(:has(table)):not(.box) :is(select, input[type=text]) {
   height: var(--gb-control-h-sm);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
 }
 body:has(#admin-menu) #content > form > fieldset:has(> legend):not(:has(table)):not(.box) input[type=submit] {
   height: var(--gb-control-h-sm);
@@ -1007,7 +1007,7 @@ body:has(#admin-menu) #content .tab-content > p > a.icon-add {
   border-radius: var(--gb-radius-sm);
   background: var(--gb-surface);
   color: var(--gb-text);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   text-decoration: none;
 }
@@ -1032,14 +1032,14 @@ body.controller-admin.action-plugins #content table.list.plugins span.name {
   font-weight: var(--gb-fw-bold);
   color: var(--gb-text);
 }
-body.controller-admin.action-plugins #content table.list.plugins span.description { display: block; font-size: 13px; color: var(--gb-text-2); }
+body.controller-admin.action-plugins #content table.list.plugins span.description { display: block; font-size: var(--gb-fs-sm-plus); color: var(--gb-text-2); }
 body.controller-admin.action-plugins #content table.list.plugins span.url { display: block; font-size: var(--gb-fs-sm); margin-top: 2px; }
-body.controller-admin.action-plugins #content table.list.plugins td.author { color: var(--gb-text-2); font-size: 13px; }
+body.controller-admin.action-plugins #content table.list.plugins td.author { color: var(--gb-text-2); font-size: var(--gb-fs-sm-plus); }
 body.controller-admin.action-plugins #content table.list.plugins td.version {
   text-align: right;
   white-space: nowrap;
   font-family: var(--gb-font-mono);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-variant-numeric: tabular-nums;
 }
 body.controller-admin.action-plugins #content table.list.plugins td.configure { text-align: right; white-space: nowrap; }
@@ -1053,7 +1053,7 @@ body.controller-admin.action-info #content table.list {
 }
 body.controller-admin.action-info #content table.list td {
   padding: 10px 16px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   vertical-align: middle;
 }
 body.controller-admin.action-info #content table.list td.name { width: 60%; color: var(--gb-text); }
@@ -1073,7 +1073,7 @@ body.controller-admin.action-info #content .gb-envinfo {
   border-radius: var(--gb-radius);
   background: var(--gb-surface-2);
   font-family: var(--gb-font-mono);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   line-height: 1.7;
   color: var(--gb-text);
   white-space: pre-wrap;
@@ -1129,7 +1129,7 @@ body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.f
   border: 0;
   border-bottom: 1px solid var(--gb-border);
   text-align: center;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   background: var(--gb-surface);
 }
 body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) tbody tr:last-child td { border-bottom: 0; }
@@ -1159,7 +1159,7 @@ body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.f
   padding: 6px 10px;
   background: var(--gb-surface-2);
   border-bottom: 1px solid var(--gb-border);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   color: var(--gb-text);
 }
@@ -1197,7 +1197,7 @@ body:has(#admin-menu) #content #workflow_form table select {
 body.controller-workflows #content > form > p,
 body.controller-workflows #content #workflow_filter p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 body.controller-workflows #content > form > p label,
-body.controller-workflows #content #workflow_filter label { font-size: 13px; font-weight: var(--gb-fw-bold); color: var(--gb-text-2); }
+body.controller-workflows #content #workflow_filter label { font-size: var(--gb-fs-sm-plus); font-weight: var(--gb-fw-bold); color: var(--gb-text-2); }
 body.controller-workflows #content > form > p label.inline,
 body.controller-workflows #content > form > p label:has(input[type=checkbox]) {
   display: inline-flex;
@@ -1219,9 +1219,9 @@ body.controller-roles:has(#admin-menu) #content #permissions fieldset {
   margin: 0 0 12px;
   padding: 16px 0 4px;
 }
-body.controller-roles:has(#admin-menu) #content #permissions fieldset > legend { font-size: 13px; }
+body.controller-roles:has(#admin-menu) #content #permissions fieldset > legend { font-size: var(--gb-fs-sm-plus); }
 body.controller-roles:has(#admin-menu) #content #permissions > br { display: none; }
-body.controller-roles:has(#admin-menu) #content #permissions > a { font-size: 13px; }
+body.controller-roles:has(#admin-menu) #content #permissions > a { font-size: var(--gb-fs-sm-plus); }
 body.controller-roles #role-permissions-trackers { margin-top: 24px; }
 
 /* role edit: 80+ permissions → light checkbox rows instead of bordered tiles */
@@ -1231,7 +1231,7 @@ body.controller-roles:has(#admin-menu) #content #permissions label.floating:has(
   padding: 4px 8px;
   border-color: transparent;
   background: transparent;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
 }
 body.controller-roles:has(#admin-menu) #content #permissions label.floating:hover { background: var(--gb-surface-2); border-color: transparent; }
 body.controller-roles:has(#admin-menu) #content #permissions > fieldset:first-child { border-top: 1px solid var(--gb-border); padding-top: 16px; }
@@ -1357,7 +1357,7 @@ body.controller-settings #content .tabs .tabs-buttons { display: none; }
 @media screen and (min-width: 900px) {
   body.controller-settings #content .tabs ul { column-gap: 0; }
   body.controller-settings #content .tabs ul > li > a,
-  body.controller-settings #content .tabs ul > li > a:is(:link, :visited) { padding-left: 6px; padding-right: 6px; font-size: 13px; }
+  body.controller-settings #content .tabs ul > li > a:is(:link, :visited) { padding-left: 6px; padding-right: 6px; font-size: var(--gb-fs-sm-plus); }
   body.controller-settings #content .tabs ul.gb-tabs-more-right {
     -webkit-mask-image: linear-gradient(to right, var(--gb-mask) calc(100% - 28px), transparent);
     mask-image: linear-gradient(to right, var(--gb-mask) calc(100% - 28px), transparent);
@@ -1399,7 +1399,7 @@ body:has(#admin-menu) #content #list-definition .query-columns label {
   display: block;
   height: 20px;
   margin: 0 0 6px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   line-height: 20px;
   color: var(--gb-text-2);
@@ -1431,7 +1431,7 @@ body:has(#admin-menu) #content #list-definition > div > .buttons button {
   height: 28px;
   margin: 0;
   padding: 0;
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
 }
 body:has(#admin-menu) #content #list-definition > div > .buttons button svg { width: 16px; height: 16px; margin: 0; }
 /* the row after the chooser (合計 / デフォルトのクエリ) gets air */
@@ -1639,7 +1639,7 @@ body.controller-workflows #content > form > p input[type=submit] { min-height: 0
 #ajax-modal #principals_for_new_member .pagination {
   display: block;
   margin: 6px 0 0;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   color: var(--gb-text-2);
 }
 #ajax-modal fieldset.box:has(#principals_for_new_member) + fieldset.box {
@@ -1791,8 +1791,8 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list:not(:has(td.
 /* /admin/projects: same cell styles as the /projects list view (dark name, mono identifier, muted summary) */
 body:has(#admin-menu) #content table.list.projects td.name a { color: var(--gb-text); font-weight: var(--gb-fw-medium); text-decoration: none; }
 body:has(#admin-menu) #content table.list.projects td.name a:hover { color: var(--gb-link); text-decoration: underline; }
-body:has(#admin-menu) #content table.list.projects td.identifier { font-family: var(--gb-font-mono); font-size: 13px; color: var(--gb-text-2); }
-body:has(#admin-menu) #content table.list.projects td.short_description { font-size: 13px; color: var(--gb-text-2); }
+body:has(#admin-menu) #content table.list.projects td.identifier { font-family: var(--gb-font-mono); font-size: var(--gb-fs-sm-plus); color: var(--gb-text-2); }
+body:has(#admin-menu) #content table.list.projects td.short_description { font-size: var(--gb-fs-sm-plus); color: var(--gb-text-2); }
 /* empty 説明: the same 「–」 in --gb-muted as on /projects?display_type=list */
 body:has(#admin-menu) #content table.list.projects td.short_description.gb-cell-empty::before { color: var(--gb-muted); }
 
@@ -1810,7 +1810,7 @@ body.controller-admin.action-index #admin-index .gb-admin-group__title {
   margin: 0 0 8px;
   padding: 0 0 8px;
   border-bottom: 1px solid var(--gb-border);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   line-height: var(--gb-lh-tight);
   color: var(--gb-text-2);
@@ -2161,7 +2161,7 @@ body:has(#admin-menu) #content table.fields_permissions a.repeat-value {
   height: 24px;
   margin-left: 2px;
   border-radius: var(--gb-radius-sm);
-  font-size: 16px;
+  font-size: var(--gb-fs-lg);
   line-height: 1;
   color: var(--gb-text-2);
   text-decoration: none;
@@ -2382,7 +2382,7 @@ body:has(#admin-menu) #content table.list.enumerations { table-layout: auto; }
   body.controller-admin.action-info #content pre,
   body.controller-admin.action-info #content .gb-envinfo {
     padding: 12px 14px;
-    font-size: 12px;
+    font-size: var(--gb-fs-sm);
     white-space: pre;
     overflow-x: auto;
   }
@@ -2531,7 +2531,7 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
   body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr.commit-keywords > td:nth-child(2) { grid-area: 1 / 1 / 2 / 3; }
   body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr > td[data-gb-label]::before {
     content: attr(data-gb-label);
-    font-size: 12px;
+    font-size: var(--gb-fs-sm);
     font-weight: var(--gb-fw-bold);
     line-height: 16px;
     color: var(--gb-text-2);
@@ -2710,7 +2710,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.descripti
   display: block;
   margin-top: 2px;
   max-width: none;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
 }
 /* no description anywhere: the warning column takes the free width right after 終了した課題 */
 body.controller-issue_statuses:has(#admin-menu) #content table.list:not(:has(td.description:not(.gb-col-empty))) > thead > tr > th:nth-child(4) { width: 100%; }
@@ -2771,7 +2771,7 @@ body.controller-custom_fields:has(#admin-menu) #content p > input:is(#custom_fie
   box-sizing: border-box;
 }
 #ajax-modal #principals_for_new_member #principals label > span.icon svg { width: 16px; height: 16px; margin: 0; }
-#ajax-modal #principals_for_new_member #principals label > .avatar { font-size: 12px; line-height: 20px; }
+#ajax-modal #principals_for_new_member #principals label > .avatar { font-size: var(--gb-fs-sm); line-height: 20px; }
 
 /* R6.8 リポジトリ 修正用キーワード on phones: one 12px rhythm, rows 2–3 span the whole card */
 @media screen and (max-width: 599.98px) {
@@ -2810,7 +2810,7 @@ body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) >
   border-radius: var(--gb-radius-sm);
   background: var(--gb-warning-soft);
   color: var(--gb-warning-text);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   line-height: 18px;
   max-width: none;
 }
@@ -2989,7 +2989,7 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
   body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .gb-status-warn {
     display: block;
     margin-top: 2px;
-    font-size: 12px;
+    font-size: var(--gb-fs-sm);
     font-weight: var(--gb-fw-normal);
     line-height: 16px;
     color: var(--gb-warning-text);

@@ -105,7 +105,7 @@ div.wiki h4 {
   border: 0;
 }
 div.wiki h5 { font-size: var(--gbw-fs); margin: 16px 0 4px; padding: 0; border: 0; }
-div.wiki h6 { font-size: 13px; margin: 16px 0 4px; padding: 0; border: 0; color: var(--gb-text-2); }
+div.wiki h6 { font-size: var(--gb-fs-sm-plus); margin: 16px 0 4px; padding: 0; border: 0; color: var(--gb-text-2); }
 /* the first heading of a block never gets top space (anchor <a name> precedes it) */
 div.wiki > :is(h1, h2, h3, h4, h5, h6):first-child,
 div.wiki > a[name]:first-child + :is(h1, h2, h3, h4, h5, h6),
@@ -269,7 +269,7 @@ div.wiki pre {
   border: 1px solid var(--gb-border);
   border-radius: var(--gb-radius);
   font-family: var(--gb-font-mono);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   line-height: 1.6;
   color: var(--gb-text);
   width: auto;
@@ -294,7 +294,7 @@ div.wiki div.pre-wrapper[data-gb-lang]::before {
   position: absolute;
   top: 6px;
   left: 16px;
-  font: var(--gb-fw-bold) 12px/16px var(--gb-font);
+  font: var(--gb-fw-bold) var(--gb-fs-sm)/16px var(--gb-font);
   color: var(--gb-muted);
   letter-spacing: .02em;
   pointer-events: none;
@@ -306,7 +306,7 @@ div.wiki pre[data-gb-lang]::before {
   position: absolute;
   top: 6px;
   left: 16px;
-  font: var(--gb-fw-bold) 12px/16px var(--gb-font);
+  font: var(--gb-fw-bold) var(--gb-fs-sm)/16px var(--gb-font);
   color: var(--gb-muted);
   letter-spacing: .02em;
   pointer-events: none;
@@ -389,7 +389,7 @@ div.wiki td:empty { min-width: 3em; }
 div.wiki th {
   min-width: 4em;
   background: var(--gb-surface-2);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   color: var(--gb-text);
   white-space: nowrap;
@@ -428,7 +428,7 @@ div.wiki ul.toc {
   background: var(--gb-surface-2);
   border: 1px solid var(--gb-border);
   border-radius: var(--gb-radius);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   line-height: 1.5;
   list-style: none;
 }
@@ -440,7 +440,7 @@ div.wiki ul.toc li li { margin-left: 0; }
 div.wiki ul.toc > li:first-child {
   margin-bottom: 6px;
   color: var(--gb-text-2);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
 }
 div.wiki ul.toc > li:first-child strong { font-weight: var(--gb-fw-bold); color: var(--gb-text-2); }
 div.wiki ul.toc > li + li > ul { border-left: 0; padding-left: 0; }
@@ -449,7 +449,7 @@ div.wiki ul.toc a, div.wiki ul.toc a:link, div.wiki ul.toc a:visited {
   padding: 3px 8px;
   margin-left: -8px;
   border-radius: var(--gb-radius-sm);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-text-2);
   text-decoration: none;
 }
@@ -500,7 +500,7 @@ div.wiki div.flash, div.wiki .warning { font-size: var(--gb-fs-md); }
 .controller-wiki #content > p.breadcrumb a:visited { color: var(--gb-text-2); text-decoration: none; }
 .controller-wiki #content > p.breadcrumb a:hover { color: var(--gb-link); text-decoration: underline; }
 .controller-wiki #content > p.breadcrumb :is(.gb-wiki-crumb-sep, .gbd-sep),
-.gb-wiki-crumb-sep { color: var(--gb-disabled); font-size: 13px; line-height: 1; margin: 0; }
+.gb-wiki-crumb-sep { color: var(--gb-disabled); font-size: var(--gb-fs-sm-plus); line-height: 1; margin: 0; }
 .controller-wiki #content > p.breadcrumb :is(.gb-wiki-crumb-sep, .gbd-sep):last-child { display: none; }
 .gb-wiki-crumb-home { display: inline-flex; align-items: center; gap: 4px; }
 .gb-wiki-crumb-home .icon-svg { width: 14px; height: 14px; stroke: currentColor; }
@@ -528,7 +528,7 @@ div.wiki div.flash, div.wiki .warning { font-size: var(--gb-fs-md); }
   border-radius: var(--gb-radius-sm);
   background: var(--gb-primary-strong);
   color: var(--gb-on-accent);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   text-decoration: none;
   order: -1;
@@ -651,7 +651,7 @@ div.wiki-page .contextual[id^="section-"] a:hover .icon-svg { stroke: var(--gb-l
   padding: 12px 16px;
   background: var(--gb-surface-2);
   border-radius: var(--gb-radius);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-text-2);
   line-height: 1.7;
 }
@@ -671,7 +671,7 @@ div.wiki-page .contextual[id^="section-"] a:hover .icon-svg { stroke: var(--gb-l
 .controller-wiki #content > h2 a:hover { color: var(--gb-link); text-decoration: underline; }
 /* every 「ページ › 操作」 title reads the same (page = quiet link, current step = strong) */
 .controller-wiki #content > h2 .gb-wiki-title-action { color: var(--gb-text); font-weight: var(--gb-fw-bold); }
-.controller-wiki #content > h2 .gb-wiki-crumb-sep { margin: 0 8px; font-size: 18px; color: var(--gb-disabled); font-weight: var(--gb-fw-normal); }
+.controller-wiki #content > h2 .gb-wiki-crumb-sep { margin: 0 8px; font-size: var(--gb-fs-lg-plus); color: var(--gb-disabled); font-weight: var(--gb-fw-normal); }
 
 /* =====================================================================
    4. Right sidebar on wiki pages
@@ -690,7 +690,7 @@ div.wiki-page .contextual[id^="section-"] a:hover .icon-svg { stroke: var(--gb-l
   min-height: 30px;
   padding: 0 8px;
   border-radius: var(--gb-radius-sm);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-text);
   text-decoration: none;
 }
@@ -774,7 +774,7 @@ li.gb-collapsed > .gb-wiki-tree-row .gb-wiki-tree-toggle .icon-svg { transform: 
   align-items: center;
   gap: 6px;
   padding: 4px 6px 4px 2px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   line-height: 1.4;
   color: var(--gb-text);
   text-decoration: none;
@@ -785,7 +785,7 @@ li.gb-collapsed > .gb-wiki-tree-row .gb-wiki-tree-toggle .icon-svg { transform: 
 .gb-wiki-tree-row.gb-current { background: var(--gb-primary-soft); }
 .gb-wiki-tree-row.gb-current > a { color: var(--gb-link); font-weight: var(--gb-fw-bold); }
 .gb-wiki-tree-row.gb-current > a .icon-svg { stroke: var(--gb-link); }
-.gb-wiki-tree-more { margin: 4px 0 0; font-size: 12px; }
+.gb-wiki-tree-more { margin: 4px 0 0; font-size: var(--gb-fs-sm); }
 /* first visit of the session only: reserve the tree's space until the index arrives */
 .gb-wiki-tree-skel { display: flex; flex-direction: column; gap: 0; min-height: 168px; }
 .gb-wiki-tree-skel > span {
@@ -885,7 +885,7 @@ li.gb-collapsed > .gb-wiki-tree-row .gb-wiki-tree-toggle .icon-svg { transform: 
   margin: 0 0 6px;
   padding: 0;
   text-align: left;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   color: var(--gb-text);
   line-height: 1.5;
@@ -920,7 +920,7 @@ button.gb-wiki-split-toggle {
   background: none;
   box-shadow: none;
   color: var(--gb-text-2);
-  font: var(--gb-fw-bold) 12px/1 var(--gb-font);
+  font: var(--gb-fw-bold) var(--gb-fs-sm)/1 var(--gb-font);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -961,7 +961,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
   grid-row: 1;
 }
 .jstBlock.gb-wiki-split .jstEditor > :not(textarea):not(.wiki-preview) { grid-column: 1 / -1; }
-.gb-wiki-preview-empty { color: var(--gb-muted); font-size: 14px; margin: 0; }
+.gb-wiki-preview-empty { color: var(--gb-muted); font-size: var(--gb-fs-md); margin: 0; }
 .gb-wiki-preview-status {
   position: sticky;
   top: 0;
@@ -971,7 +971,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
   border-radius: var(--gb-radius-pill);
   background: var(--gb-surface-3);
   color: var(--gb-text-2);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   line-height: 18px;
   opacity: 0;
   transition: opacity var(--gb-dur-2);
@@ -998,7 +998,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
   width: 100%;
   margin: 0 0 6px;
   padding: 0;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   color: var(--gb-text);
 }
@@ -1054,7 +1054,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
   align-items: center;
   height: var(--gb-control-h-sm);
   padding: 0 12px;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-bold);
   color: var(--gb-text);
   background: var(--gb-surface);
@@ -1064,7 +1064,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
 }
 .controller-wiki .gb-drop__btn:hover { color: var(--gb-link); border-color: var(--gb-primary); }
 .controller-wiki .gb-drop:has(> input.file_selector:focus-visible) .gb-drop__btn { border-color: var(--gb-focus-color); box-shadow: var(--gb-focus-ring); }
-.controller-wiki .gb-drop__limit { flex: 0 0 100%; font-size: 12px; color: var(--gb-text-2); text-align: center; }
+.controller-wiki .gb-drop__limit { flex: 0 0 100%; font-size: var(--gb-fs-sm); color: var(--gb-text-2); text-align: center; }
 .controller-wiki .attachments_fields:has(> span) {
   display: block;
   margin: 0 0 8px;
@@ -1087,7 +1087,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
 .controller-wiki .attachments_fields input.filename {
   flex: 0 1 auto; width: auto; min-width: 80px;
   height: 28px; padding: 0; border: 0; background: transparent; box-shadow: none;
-  font-size: 14px; font-weight: var(--gb-fw-medium);
+  font-size: var(--gb-fs-md); font-weight: var(--gb-fw-medium);
 }
 .controller-wiki .attachments_fields input.description { flex: 1 1 auto; min-width: 0; height: 28px; }
 /* position: static undoes core's responsive.css (≤899px), which pins × over the description */
@@ -1142,7 +1142,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
   border-bottom-width: 2px;
   border-radius: var(--gb-radius-sm);
   background: var(--gb-surface);
-  font: var(--gb-fw-medium) 12px/18px var(--gb-font);
+  font: var(--gb-fw-medium) var(--gb-fs-sm)/18px var(--gb-font);
   color: var(--gb-text-2);
   text-align: center;
 }
@@ -1161,9 +1161,9 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
 #ajax-modal form#new_page .tabular p { padding: 0; margin: 0; }
 #ajax-modal form#new_page .tabular p > label {
   float: none; display: block; width: auto; margin: 0 0 6px; text-align: left;
-  font-size: 13px; font-weight: var(--gb-fw-bold); color: var(--gb-text);
+  font-size: var(--gb-fs-sm-plus); font-weight: var(--gb-fw-bold); color: var(--gb-text);
 }
-#ajax-modal form#new_page .tabular p em.info { display: block; margin-top: 6px; font-size: 12px; font-style: normal; color: var(--gb-text-2); }
+#ajax-modal form#new_page .tabular p em.info { display: block; margin-top: 6px; font-size: var(--gb-fs-sm); font-style: normal; color: var(--gb-text-2); }
 
 /* rename: title + boolean rows + selects */
 .controller-wiki form#edit_wiki_page { max-width: 640px; }
@@ -1231,7 +1231,7 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
   min-width: 0;
   height: var(--gb-control-h-sm);
   padding: 0 12px;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   line-height: 1;
 }
 table.list.wiki-page-versions { width: 100%; }
@@ -1249,7 +1249,7 @@ table.list.wiki-page-versions td.id a {
   border-radius: var(--gb-radius-pill);
   background: var(--gb-surface-3);
   color: var(--gb-link);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-bold);
   font-variant-numeric: tabular-nums;
   text-decoration: none;
@@ -1274,7 +1274,7 @@ table.list.wiki-page-versions td.buttons a:visited {
   padding: 0 8px;
   border-radius: var(--gb-radius-sm);
   color: var(--gb-link);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-medium);
   text-decoration: none;
 }
@@ -1298,7 +1298,7 @@ table.list.wiki-page-versions td.buttons a.icon-del .icon-svg { stroke: var(--gb
   background: var(--gb-surface-2);
   border: 1px solid var(--gb-border);
   border-radius: var(--gb-radius);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-text-2);
   line-height: 1.7;
 }
@@ -1323,15 +1323,15 @@ table.list.wiki-page-versions td.buttons a.icon-del .icon-svg { stroke: var(--gb
   line-height: 20px;
   white-space: nowrap;
   border-radius: var(--gb-radius-pill);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-bold);
   color: var(--gb-on-accent);
 }
 .gb-wiki-rev--from .gb-wiki-rev-key { background: var(--gb-danger); }
 .gb-wiki-rev--to .gb-wiki-rev-key { background: var(--gb-primary-strong); }
 .gb-wiki-rev-key a, .gb-wiki-rev-key a:link, .gb-wiki-rev-key a:visited { color: var(--gb-on-accent); text-decoration: none; }
-.gb-wiki-rev-arrow { color: var(--gb-muted); font-size: 16px; }
-.gb-wiki-rev em { font-style: normal; font-size: 12px; }
+.gb-wiki-rev-arrow { color: var(--gb-muted); font-size: var(--gb-fs-lg); }
+.gb-wiki-rev em { font-style: normal; font-size: var(--gb-fs-sm); }
 
 pre.text-diff,
 .controller-wiki pre.text-diff {
@@ -1342,7 +1342,7 @@ pre.text-diff,
   border-radius: var(--gb-radius);
   color: var(--gb-text);
   font-family: var(--gb-font-mono);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   line-height: 1.6;
   white-space: pre-wrap;
   max-width: var(--gb-prose-max);
@@ -1383,7 +1383,7 @@ pre.text-diff,
   border-spacing: 0;
   overflow: hidden;
   font-family: var(--gb-font-mono);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   line-height: 1.6;
   background: var(--gb-surface);
 }
@@ -1403,13 +1403,13 @@ pre.text-diff,
   user-select: none;
   font-variant-numeric: tabular-nums;
 }
-.controller-wiki table.annotate td.revision { width: 1%; white-space: nowrap; text-align: right; font-family: var(--gb-font); font-size: 12px; }
+.controller-wiki table.annotate td.revision { width: 1%; white-space: nowrap; text-align: right; font-family: var(--gb-font); font-size: var(--gb-fs-sm); }
 .controller-wiki table.annotate td.revision a { font-weight: var(--gb-fw-bold); }
 .controller-wiki table.annotate td.author {
   width: 1%;
   white-space: nowrap;
   font-family: var(--gb-font);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   color: var(--gb-text-2);
   border-right: 1px solid var(--gb-border);
 }
@@ -1428,7 +1428,7 @@ pre.text-diff,
   background: none;
   padding: 2px 12px;
 }
-.controller-wiki table.filecontent.annotate th.line-num { padding: 2px 10px 2px 14px; min-width: 24px; font-size: 12px; }
+.controller-wiki table.filecontent.annotate th.line-num { padding: 2px 10px 2px 14px; min-width: 24px; font-size: var(--gb-fs-sm); }
 .controller-wiki table.filecontent.annotate td.revision,
 .controller-wiki table.filecontent.annotate td.author { padding: 2px 12px; }
 .controller-wiki table.filecontent.annotate tr:target td.line-code { background: var(--gb-warning-soft); }
@@ -1484,7 +1484,7 @@ pre.text-diff,
   margin: 24px 0 4px;
   padding: 0 0 6px;
   max-width: 720px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
   color: var(--gb-text-2);
   border-bottom: 1px solid var(--gb-border);
@@ -1617,7 +1617,7 @@ html body.controller-wiki #content > p.breadcrumb {
   border-radius: var(--gb-radius-sm);
   background: var(--gb-surface);
   color: var(--gb-text);
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: var(--gb-fw-medium);
   text-decoration: none;
 }
@@ -1759,7 +1759,7 @@ div.wiki .gb-wiki-table-scroll > table {
   align-items: center;
   gap: 4px 6px;
   min-width: 0;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   line-height: 20px;
   color: var(--gb-text-2);
 }
@@ -1768,13 +1768,13 @@ div.wiki .gb-wiki-table-scroll > table {
 .gb-wiki-by a.gb-wiki-by-name:link,
 .gb-wiki-by a.gb-wiki-by-name:visited { color: var(--gb-text); font-weight: var(--gb-fw-bold); }
 .gb-wiki-by-date { color: var(--gb-text-2); font-variant-numeric: tabular-nums; }
-.gb-wiki-rev .gb-wiki-by { font-size: 12px; }
+.gb-wiki-rev .gb-wiki-by { font-size: var(--gb-fs-sm); }
 .controller-wiki.action-annotate #content > h2 + p.gb-wiki-revinfo {
   display: grid;
   justify-items: start;
   gap: 6px;
   padding: 12px 16px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   line-height: 1.6;
 }
 .controller-wiki.action-annotate #content > h2 + p.gb-wiki-revinfo .gb-wiki-oldrev-note { color: var(--gb-text); }
@@ -1785,7 +1785,7 @@ div.wiki .gb-wiki-table-scroll > table {
 .controller-wiki.action-diff pre.text-diff { max-width: none; }
 
 /* annotate: DESIGN §3.5 mono 13px/1.6; number / revision / author cells share the same line box */
-html body.controller-wiki table.filecontent.annotate td.line-code pre { font: 13px/1.6 var(--gb-font-mono); }
+html body.controller-wiki table.filecontent.annotate td.line-code pre { font: var(--gb-fs-sm-plus)/1.6 var(--gb-font-mono); }
 html body.controller-wiki table.filecontent.annotate tr > * { line-height: 20.8px; }
 
 /* 「…」 menu divider before 削除 */
