@@ -20,10 +20,16 @@ module RedmineGreenboard
 
       def find_issue
         key = params[:id].to_s
-        if action_name == 'show' && request.get? && params[:format].blank? && !key.match?(/\A\d+\z/)
+        if action_name == 'show' && (request.get? || request.head?) && params[:format].blank? &&
+           !key.match?(/\A\d+\z/)
           id = IssueKeys.issue_id_for(key)
-          # Redmine itself checks whether the user may see it there
-          return redirect_to(issue_path(id)) if id
+          if id
+            # a key of an issue the user cannot see does not give away its id: log in (back to
+            # this URL) or 403, as Redmine answers for /issues/<id>
+            return deny_access unless Issue.where(id: id).visible.exists?
+
+            return redirect_to(issue_path(id, request.query_parameters.except('id')))
+          end
         end
         super
       end

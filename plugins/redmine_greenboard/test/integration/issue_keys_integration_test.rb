@@ -67,4 +67,20 @@ class GreenboardIssueKeysIntegrationTest < Redmine::IntegrationTest
     get '/issues/ECOOKBOOK-99'
     assert_response :not_found
   end
+
+  def test_a_key_url_keeps_the_query_string
+    get '/issues/ECOOKBOOK-2', params: { tab: 'history' }
+    assert_redirected_to '/issues/2?tab=history'
+  end
+
+  def test_a_key_url_does_not_reveal_an_issue_the_user_cannot_see
+    get '/issues/ONLINESTORE-1'
+    assert_response :redirect
+    assert_match %r{/login\?back_url=}, response.location
+    assert_no_match %r{/issues/4}, response.location
+
+    log_user('jsmith', 'jsmith')
+    get '/issues/ONLINESTORE-1'
+    assert_redirected_to '/issues/4'
+  end
 end
