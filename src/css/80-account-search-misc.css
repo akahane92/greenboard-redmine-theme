@@ -843,6 +843,8 @@ body.controller-search #content > p.buttons { margin: 4px 0 12px; }
     gap: 4px;
     margin-left: 8px;
   }
+  /* stacked under the title (95-responsive: width 100%) the left margin would push the right edge into the gutter */
+  html body.controller-my.action-account #wrapper #content.gb-m-title-stack > .contextual:first-of-type { margin-left: 0; }
   html body.controller-my.action-account #wrapper #content > .contextual:first-of-type > a { padding: 0 4px; }
 
   /* /projects: the create action is a 32px icon button on the title row (accessible name = its hidden label) */
