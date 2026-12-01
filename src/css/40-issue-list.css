@@ -380,6 +380,9 @@ body.controller-reports .gb-report-card {
   flex-direction: column;
   min-width: 0;
 }
+/* a report with no rows: the empty state fills the card under the same divider line a table header would draw */
+body.controller-reports .gb-report-card > p.nodata { flex: 1 1 auto; padding: 28px 16px; border-top: 1px solid var(--gb-border); border-radius: 0; font-size: 13px; }
+body.controller-reports .gb-report-card > p.nodata::before { width: 28px; height: 28px; -webkit-mask-size: 28px 28px; mask-size: 28px 28px; }
 body.controller-reports .gb-report-card > table.list { flex: 1 1 auto; max-width: 100%; box-sizing: border-box; }
 body.controller-reports .gb-report-card > table.list > tbody > tr.gb-report-fill,
 body.controller-reports .gb-report-card > table.list > tbody > tr.gb-report-fill:hover { height: 100%; background: transparent; }

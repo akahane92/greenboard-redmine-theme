@@ -296,18 +296,9 @@
     document.querySelectorAll('#content table.issue-report').forEach(function (table) {
       if (table.dataset.gbReport) return;
       table.dataset.gbReport = '1';
-      var card = document.createElement('section');
-      card.className = 'gb-report-card';
       var h3 = table.previousElementSibling;
-      table.parentNode.insertBefore(card, h3 && h3.tagName === 'H3' ? h3 : table);
-      if (h3 && h3.tagName === 'H3') card.appendChild(h3);
-      card.appendChild(table);
-      var br = card.nextElementSibling;
-      if (br && br.tagName === 'BR') br.remove();
-      // one term on every issue page: the version report is 「マイルストーン」 like the attributes / columns
-      if (h3 && h3.tagName === 'H3' && h3.firstChild && h3.firstChild.nodeType === 3) {
-        h3.firstChild.textContent = milestoneWording(h3.firstChild.textContent);
-      }
+      if (!h3 || h3.tagName !== 'H3') h3 = null;
+      wrapReportCard(h3, table, 'gb-report-card');
       // 「[なし]」 rows read like the list's blank group headers (担当者なし / 作成者なし / 未設定)
       var kind = (h3 && h3.querySelector('a[href*="/issues/report/"]') || { getAttribute: function () { return ''; } })
         .getAttribute('href').split('/').pop();
@@ -331,6 +322,33 @@
         body.appendChild(fill);
       }
     });
+    // a report with no rows renders 「<h3> + <p><i>表示するデータがありません</i></p>」 instead of a table: give it the
+    // same card, with the usual empty state, so it pairs up in the grid like the others
+    document.querySelectorAll('#content .splitcontent > div > h3').forEach(function (h3) {
+      var p = h3.nextElementSibling;
+      // only core's no-data paragraph (<p><i>…</i></p>, or an already classed p.nodata), not any <p> after a heading
+      var isNoData = p && p.tagName === 'P' && (p.classList.contains('nodata') ||
+        (p.children.length === 1 && p.firstElementChild.tagName === 'I' && p.textContent.trim() === p.firstElementChild.textContent.trim()));
+      if (!isNoData) return;
+      p.className = 'nodata';
+      p.textContent = p.textContent.trim();
+      wrapReportCard(h3, p, 'gb-report-card gb-report-card-empty');
+    });
+  }
+  // put a report's heading and its table (or empty state) into one card, drop the <br> core puts after it
+  function wrapReportCard(h3, content, className) {
+    var card = document.createElement('section');
+    card.className = className;
+    content.parentNode.insertBefore(card, h3 || content);
+    if (h3) card.appendChild(h3);
+    card.appendChild(content);
+    var br = card.nextElementSibling;
+    if (br && br.tagName === 'BR') br.remove();
+    // one term on every issue page: the version report is 「マイルストーン」 like the attributes / columns
+    if (h3 && h3.firstChild && h3.firstChild.nodeType === 3) {
+      h3.firstChild.textContent = milestoneWording(h3.firstChild.textContent);
+    }
+    return card;
   }
 
   function blankLabel(kind) {

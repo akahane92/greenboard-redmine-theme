@@ -584,7 +584,9 @@ body.controller-issues #content > h2 {
 #issue-form .attachments_fields input.description::placeholder { color: var(--f-muted); }
 #issue-form .attachments_fields input.description:hover { border-color: var(--f-bs); }
 #issue-form .attachments_fields input.description:focus { outline: none; background: var(--gb-surface); border-color: var(--gb-focus-color); box-shadow: var(--f-focus); }
+/* core's responsive.css (≤899px) pins × to the span's top-right corner with position: absolute, over the description */
 #issue-form .attachments_fields a.remove-upload {
+  position: static;
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -607,6 +609,19 @@ body.controller-issues #content > h2 {
   overflow: hidden;
 }
 #issue-form .attachments_fields div.ui-progressbar .ui-progressbar-value { margin: 0; background: var(--gb-primary); border: 0; }
+/* phones: the file name keeps the first row (icon, name, ×) and the description / progress bar take a row of
+   their own, so a long name is not cut to ~15 characters by the description field beside it.
+   The edit form's compact chips (#update.gb-compact) hide the description and stay one line. */
+@media screen and (max-width: 599.98px) {
+  #issue-form:not(#update.gb-compact *) .attachments_fields > span {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    padding-top: 6px;
+    padding-bottom: 8px;
+  }
+  #issue-form:not(#update.gb-compact *) .attachments_fields input.filename { flex: 1 1 0; min-width: 0; }
+  #issue-form:not(#update.gb-compact *) .attachments_fields :is(input.description, div.ui-progressbar) { order: 1; flex: 1 1 100%; }
+}
 
 /* existing attachments on edit (添付ファイルの編集) */
 #issue-form #existing-attachments {
