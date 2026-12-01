@@ -392,13 +392,6 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > span label {
 }
 /* checkbox lists (modules, trackers, notification events …): grid inside the control column,
    the row label is taken out of the grid flow and kept in the label column */
-body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.block) {
-  display: grid;
-  grid-template-columns: var(--gb-t-col) repeat(auto-fill, minmax(160px, 1fr));
-  gap: 0;
-  align-items: center;
-  padding-left: 0;
-}
 body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.block)::after { display: none; }
 body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.block) > label:first-child:not(.block) {
   grid-column: 1;
@@ -590,7 +583,6 @@ body.controller-projects.action-settings #tab-content-info .tabular p:has(> inpu
   font-weight: var(--gb-fw-medium);
   cursor: pointer;
 }
-body.controller-projects.action-settings #tab-content-info .tabular p:has(> input[type=checkbox]) > em.info { flex-basis: 100%; margin: 2px 0 0 24px; }
 /* custom fields in the info form */
 body.controller-projects.action-settings #tab-content-info .tabular p select:not([multiple]) { min-width: 200px; max-width: 100%; }
 /* modules: 3-column tile grid */
@@ -772,14 +764,6 @@ body:has(#admin-menu) #content .table-list {
   overflow: hidden;
   margin: 0 0 16px;
 }
-body.controller-projects.action-settings #content .table-list-header,
-body:has(#admin-menu) #content .table-list-header {
-  background: var(--gb-surface-2);
-  border-bottom: 1px solid var(--gb-border);
-  font-size: var(--gb-fs-sm);
-  font-weight: var(--gb-fw-bold);
-  color: var(--gb-text-2);
-}
 body.controller-projects.action-settings #content .table-list-row,
 body:has(#admin-menu) #content .table-list-row {
   border-bottom: 1px solid var(--gb-border);
@@ -805,7 +789,14 @@ body:has(#admin-menu) #content .table-list-row {
   padding: 0;
 }
 body.controller-projects.action-settings #content .table-list-header,
-body:has(#admin-menu) #content .table-list-header { min-height: 36px; }
+body:has(#admin-menu) #content .table-list-header {
+  min-height: 36px;
+  background: var(--gb-surface-2);
+  border-bottom: 1px solid var(--gb-border);
+  font-size: var(--gb-fs-sm);
+  font-weight: var(--gb-fw-bold);
+  color: var(--gb-text-2);
+}
 body.controller-projects.action-settings #content .table-list .table-list-cell,
 body:has(#admin-menu) #content .table-list .table-list-cell {
   display: block;
@@ -827,7 +818,7 @@ body:has(#admin-menu) #content .table-list .table-list-cell.buttons {
   align-items: center;
   gap: 2px;
   width: auto;
-  margin-left: auto;
+  margin: 0 0 0 auto; /* the global .buttons block margins (≈13px / 18px) made each forum row 59–71px tall */
   padding-top: 0;
   padding-bottom: 0;
 }
@@ -1095,13 +1086,14 @@ body.controller-admin.action-info #content .gb-envinfo {
 body:has(#admin-menu) #content .autoscroll:has(> table.permissions),
 body:has(#admin-menu) #content .autoscroll:has(> table.transitions),
 body:has(#admin-menu) #content .autoscroll:has(> table.fields_permissions) {
-  max-height: calc(100vh - var(--gb-topbar-h) - 120px);
   overflow: auto;
   margin: 0 0 16px;
   padding: 0;
   border: 1px solid var(--gb-border);
   border-radius: var(--gb-radius);
   background: var(--gb-surface);
+  max-height: calc(100vh - 260px); /* 11.7: never exceeds the viewport, so 保存 stays on screen */
+  min-height: 240px;
 }
 body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) {
   width: auto;
@@ -1233,10 +1225,6 @@ body.controller-roles:has(#admin-menu) #content #permissions > a { font-size: 13
 body.controller-roles #role-permissions-trackers { margin-top: 24px; }
 
 /* role edit: 80+ permissions → light checkbox rows instead of bordered tiles */
-body.controller-roles:has(#admin-menu) #content #permissions fieldset:has(> label.floating) {
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 0;
-}
 body.controller-roles:has(#admin-menu) #content #permissions label.floating,
 body.controller-roles:has(#admin-menu) #content #permissions label.floating:has(input:checked) {
   min-height: 32px;
@@ -1356,9 +1344,9 @@ body.controller-settings #content .tabs ul {
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
+  column-gap: 2px;
 }
 body.controller-settings #content .tabs ul::-webkit-scrollbar { display: none; }
-body.controller-settings #content .tabs ul { column-gap: 2px; }
 body.controller-settings #content .tabs ul > li { flex: 0 0 auto; }
 body.controller-settings #content .tabs ul > li > a { padding-left: 8px; padding-right: 8px; }
 body.controller-settings #content .tabs .tabs-buttons { display: none; }
@@ -1397,13 +1385,14 @@ body.controller-settings #content .tabs .tabs-buttons { display: none; }
 body:has(#admin-menu) #content #list-definition { margin: 0 0 12px; width: auto; }
 body:has(#admin-menu) #content #list-definition > div:has(> .query-columns) {
   display: grid;
-  grid-template-columns: minmax(180px, 220px) 36px minmax(180px, 220px) 36px;
   column-gap: 8px;
   row-gap: 0;
   align-items: stretch;
   justify-content: start;
   margin: 0;
   padding: 0; /* the label-column indent lives on #list-definition only */
+  grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr) 32px; /* list | ⇄ | list | ↑↓ = 480px */
+  max-width: 480px;
 }
 body:has(#admin-menu) #content #list-definition .query-columns { min-width: 0; }
 body:has(#admin-menu) #content #list-definition .query-columns label {
@@ -1420,8 +1409,8 @@ body:has(#admin-menu) #content #list-definition .query-columns select {
   width: 100%;
   min-width: 0;
   max-width: none;
-  height: 200px;
   box-sizing: border-box;
+  height: 213px; /* R3.17: whole rows (7 × 29px options + padding / border), no option cut in half */
 }
 body:has(#admin-menu) #content #list-definition > div > .buttons {
   display: flex;
@@ -1502,7 +1491,14 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > label.block:not(:
   padding: 0;
   gap: 8px;
 }
-body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.block) { column-gap: 12px; grid-template-columns: calc(var(--gb-t-col) - 12px) repeat(auto-fill, minmax(160px, 200px)); }
+body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.block) {
+  display: grid;
+  gap: 0;
+  align-items: center;
+  padding-left: 0;
+  column-gap: 12px;
+  grid-template-columns: calc(var(--gb-t-col) - 12px) repeat(auto-fill, minmax(160px, 200px));
+}
 /* nested project lists (tracker → プロジェクト, custom field → プロジェクト) */
 body:has(#admin-menu) #content fieldset.box ul.projects { margin: 0; padding: 0; list-style: none; }
 body:has(#admin-menu) #content fieldset.box ul.projects ul.projects { padding-left: 24px; }
@@ -1622,14 +1618,6 @@ body.controller-workflows #content > form > p input[type=submit] {
 }
 body.controller-workflows #content > form > p input[type=submit] { min-height: 0; padding-top: 0; padding-bottom: 0; line-height: 1; }
 
-/* --- 11.7 Matrices: the scroll box never exceeds the viewport, so 保存 stays on screen --- */
-body:has(#admin-menu) #content .autoscroll:has(> table.permissions),
-body:has(#admin-menu) #content .autoscroll:has(> table.transitions),
-body:has(#admin-menu) #content .autoscroll:has(> table.fields_permissions) {
-  max-height: calc(100vh - 260px);
-  min-height: 240px;
-}
-
 /* --- 11.8 New member modal: list hugs its content, pager right below, roles section separated --- */
 #ajax-modal #principals_for_new_member .objects-selection {
   height: auto;
@@ -1659,8 +1647,7 @@ body:has(#admin-menu) #content .autoscroll:has(> table.fields_permissions) {
   padding-top: 16px;
   border-top: 1px solid var(--gb-border);
 }
-#ajax-modal .roles-selection { display: flex; flex-wrap: wrap; gap: 0 16px; }
-#ajax-modal .roles-selection label { display: inline-flex; align-items: center; gap: 8px; width: auto; min-width: 180px; min-height: 28px; font-weight: var(--gb-fw-normal); }
+#ajax-modal .roles-selection label { display: inline-flex; align-items: center; gap: 8px; width: auto; min-height: 28px; font-weight: var(--gb-fw-normal); min-width: 0; margin: 0; }
 
 /* --- 11.9 Empty admin lists (e.g. /auth_sources): empty state instead of a header-only table --- */
 body:has(#admin-menu) #content table.list:not(:has(tbody tr)),
@@ -1673,7 +1660,6 @@ body.controller-projects.action-settings #content table.list > thead > tr > th {
   border: 0;
   border-bottom: 1px solid var(--gb-border);
 }
-body:has(#admin-menu) #content table.list > thead > tr > th:empty { min-width: 40px; }
 /* settings > リポジトリ: keyword table fits its card instead of poking out on the right */
 body.controller-settings #content table#commit-keywords { width: 100%; max-width: 100%; table-layout: auto; }
 body.controller-settings #content table#commit-keywords td { padding: 6px 8px; }
@@ -1691,7 +1677,6 @@ body.controller-settings #content fieldset.enabled_scm :is(th, td) { text-align:
   body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.inline > input[type=checkbox]),
   body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> input[type=hidden][name="settings[non_working_week_days][]"]) { grid-template-columns: repeat(auto-fill, minmax(110px, max-content)); }
   body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.inline > input[type=checkbox]) > label:first-child:not(.inline) { grid-column: 1 / -1; grid-row: auto; margin-bottom: 4px; }
-  body:has(#admin-menu) #content #list-definition > div:has(> .query-columns) { grid-template-columns: minmax(120px, 1fr) 36px minmax(120px, 1fr) 36px; }
 }
 /* the Pattern T clearfix ::after would be a flex item (and add a gap) in the 全プロジェクト向け row */
 body:has(#admin-menu) #content fieldset.box:not(.tabular) > p:has(> #custom_field_is_for_all)::after { display: none; }
@@ -1775,7 +1760,7 @@ body.controller-settings:has(#admin-menu) #content .tabular p:has(> #settings_at
 body.controller-settings:has(#admin-menu) #content .tabular p:has(> #settings_attachment_max_size, > #settings_bulk_download_max_size, > #settings_activity_days_default) > :is(label, em) { line-height: 1.5; }
 
 /* 公開 / メンバーを継承: help text starts under the label, not further in */
-body.controller-projects.action-settings #tab-content-info .tabular p:has(> input[type=checkbox]) > em.info { padding-left: 0; background: none; }
+body.controller-projects.action-settings #tab-content-info .tabular p:has(> input[type=checkbox]) > em.info { flex-basis: 100%; margin: 2px 0 0 24px; padding-left: 0; background: none; }
 
 /* admin lists: the row name is the way into the edit form — show it as a link */
 body:has(#admin-menu) #content table.list:not(.projects) td.name a {
@@ -1838,12 +1823,13 @@ body.controller-admin.action-index #admin-index #admin-menu .gb-admin-group li a
   min-height: 64px;
   padding: 10px 12px;
   border-color: transparent;
+  grid-template-columns: 40px 1fr;
+  column-gap: 12px;
 }
 body.controller-admin.action-index #admin-index #admin-menu .gb-admin-group li a svg.icon-svg {
   width: 20px;
   height: 20px;
 }
-body.controller-admin.action-index #admin-index #admin-menu .gb-admin-group li a { grid-template-columns: 40px 1fr; column-gap: 12px; }
 body.controller-admin.action-index #admin-index #admin-menu .gb-admin-group li a:hover { box-shadow: none; }
 
 /* --- R3.3 Pattern T rows that show a plain value (user edit: 二要素認証 無効) sit on the label's line --- */
@@ -1858,7 +1844,11 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label:first-c
 }
 
 /* --- R3.4 Help text starts exactly at the control column (the global stacked rule indents it 24px) --- */
-body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > em.info { padding-left: 0; background: none; }
+body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > em.info {
+  padding-left: 0;
+  background: none;
+  max-width: none; /* R4.1: wraps at phrase boundaries inside the control column width */
+}
 /* a section note on its own (認証 > セッション有効期間: 「警告: …」) also belongs to the control column */
 body:has(#admin-menu) #content fieldset.box:not(.tabular):not(:has(> p > label:first-child:not(.hidden-for-sighted))) > p:has(> em.info:only-child) {
   margin: 4px 0 0;
@@ -1992,9 +1982,6 @@ body.controller-projects.action-settings #content #project_trackers > .contextua
 /* --- R3.13 Project settings > フォーラム: same row height and name style as the sibling tabs --- */
 body.controller-projects.action-settings #content #tab-content-boards .table-list-row { min-height: 48px; }
 body.controller-projects.action-settings #content #tab-content-boards .table-list .table-list-cell { padding-top: 6px; padding-bottom: 6px; line-height: var(--gb-lh); }
-/* the global .buttons block margins (≈13px / 18px) made each forum row 59–71px tall */
-body.controller-projects.action-settings #content .table-list .table-list-cell.buttons,
-body:has(#admin-menu) #content .table-list .table-list-cell.buttons { margin: 0 0 0 auto; padding-top: 0; padding-bottom: 0; }
 body.controller-projects.action-settings #content #tab-content-boards .table-list-cell.name a {
   color: var(--gb-link);
   font-weight: var(--gb-fw-medium);
@@ -2102,8 +2089,6 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> input[type=ra
   body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> input[type=radio]):not(:has(> label.block))::before { display: none; }
 }
 
-/* --- R3.17 Column chooser lists show whole rows (7 × 29px options + padding/border), no option cut in half --- */
-body:has(#admin-menu) #content #list-definition .query-columns select { height: 213px; }
 /* boolean columns without a ✓ show the same quiet en dash as the td.tick columns (/issue_statuses 終了した課題) */
 body:has(#admin-menu) #content table.list td.gb-col-bool:not(.tick):not(:has(svg, input))::after {
   content: "–";
@@ -2114,11 +2099,6 @@ body:has(#admin-menu) #content table.list td.gb-col-bool svg use { stroke: var(-
 /* =====================================================================
    Review round 4 fixes (owner re-audit at 1280px and 375px — "commercial SaaS" polish)
    ===================================================================== */
-
-/* --- R4.1 Pattern T help text: wraps at phrase boundaries inside the control column width --- */
-body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > em.info {
-  max-width: none;
-}
 
 /* --- R4.2 Matrices (workflow transitions / field permissions / permission report): one page scroll,
        no inner scroll box; the header rows stick under the top bar instead --- */
@@ -2191,6 +2171,7 @@ body:has(#admin-menu) #content table.fields_permissions a.repeat-value:hover { b
 
 /* --- R4.4 Role edit: permission lists in 3 columns so labels stay on one line (even rows) --- */
 body.controller-roles:has(#admin-menu) #content #permissions fieldset:has(> label.floating) {
+  gap: 0;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 }
 body.controller-roles:has(#admin-menu) #content #permissions label.floating { white-space: nowrap; }
@@ -2331,10 +2312,10 @@ body:has(#admin-menu) #content table.list.enumerations { table-layout: auto; }
   /* R4.14 simple filter rows (/groups, project settings > マイルストーン): label | control, then 適用 + クリア */
   body:has(#admin-menu) #content > form > fieldset:has(> legend):not(:has(table)):not(.box),
   body.controller-projects.action-settings #content #tab-content-versions > form fieldset {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px 10px;
+    gap: 8px;
   }
   body:has(#admin-menu) #content > form > fieldset:has(> legend):not(:has(table)):not(.box) :is(select, input[type=text]),
   body.controller-projects.action-settings #content #tab-content-versions > form fieldset :is(select, input[type=text]) { width: 100%; min-width: 0; }
@@ -2355,7 +2336,13 @@ body:has(#admin-menu) #content table.list.enumerations { table-layout: auto; }
   }
   body.controller-projects.action-settings #content .tab-content:has(> .contextual):has(> p > a.icon-add) > * { order: 2; flex: 1 1 100%; min-width: 0; }
   body.controller-projects.action-settings #content .tab-content:has(> .contextual):has(> p > a.icon-add) > p:has(> a.icon-add) { order: 0; flex: 0 0 auto; float: none; margin: 0 0 12px auto; }
-  body.controller-projects.action-settings #content .tab-content:has(> .contextual):has(> p > a.icon-add) > .contextual { order: 1; flex: 0 1 auto; float: none; margin: 0 0 12px auto; white-space: nowrap; }
+  body.controller-projects.action-settings #content .tab-content:has(> .contextual):has(> p > a.icon-add) > .contextual {
+    order: 1;
+    flex: 0 1 auto;
+    float: none;
+    white-space: nowrap;
+    margin: 0 0 12px 0;
+  }
   body.controller-projects.action-settings #content .tab-content:has(> .contextual):has(> p > a.icon-add) > :is(script, input[type=hidden]) { display: none; }
 
   /* R4.16 column chooser: each list takes the free width, its buttons sit beside it */
@@ -2525,6 +2512,8 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
     border: 1px solid var(--gb-border);
     border-radius: var(--gb-radius);
     background: var(--gb-surface);
+    row-gap: 12px;
+    align-items: end;
   }
   body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr > td {
     display: flex;
@@ -2540,9 +2529,6 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
   }
   /* キーワード (full width) / トラッカー + 進捗率 / 適用されるステータス (full width); 削除 top right */
   body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr.commit-keywords > td:nth-child(2) { grid-area: 1 / 1 / 2 / 3; }
-  body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr.commit-keywords > td:nth-child(1) { grid-area: 2 / 1 / 3 / 2; }
-  body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr.commit-keywords > td:nth-child(4) { grid-area: 2 / 2 / 3 / 3; }
-  body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr.commit-keywords > td:nth-child(3) { grid-area: 3 / 1 / 4 / 3; }
   body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr > td[data-gb-label]::before {
     content: attr(data-gb-label);
     font-size: 12px;
@@ -2565,7 +2551,6 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
     width: 32px;
     padding: 0;
   }
-  body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr.commit-keywords > td.buttons { padding-top: 20px; } /* level with the keyword input under its label */
   /* last row: help text under the cards, 「＋」 on its right */
   body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr:not(.commit-keywords) { grid-template-columns: minmax(0, 1fr) 32px; align-items: center; padding: 0 12px; }
   body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr:not(.commit-keywords) > td:not(.buttons):not(:empty) { display: block; grid-column: 1; }
@@ -2574,13 +2559,6 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
 /* R5.6 simple filter rows on phones (/groups, project settings > マイルストーン): label | control rows with
    one shared label width, then 適用 + クリア side by side with the same 8px gap on every page */
 @media screen and (max-width: 599.98px) {
-  body:has(#admin-menu) #content > form > fieldset:has(> legend):not(:has(table)):not(.box),
-  body.controller-projects.action-settings #content #tab-content-versions > form fieldset {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
   body:has(#admin-menu) #content > form > fieldset:has(> legend):not(:has(table)):not(.box) > label,
   body.controller-projects.action-settings #content #tab-content-versions > form fieldset > label { flex: 0 0 104px; margin: 0; }
   body:has(#admin-menu) #content > form > fieldset:has(> legend):not(:has(table)):not(.box) > :is(select, input[type=text]),
@@ -2593,8 +2571,6 @@ body.controller-admin.action-info:has(#admin-menu) #content > table.list + br { 
 /* R5.7 action bars on phones follow one rule everywhere: right-aligned, one row, 8px apart,
    the primary button second from the right and the secondary link / 「…」 at the right edge */
 @media screen and (max-width: 599.98px) {
-  body.controller-projects.action-settings #content .tab-content:has(> .contextual):has(> p > a.icon-add) > p:has(> a.icon-add) { margin: 0 0 12px auto; }
-  body.controller-projects.action-settings #content .tab-content:has(> .contextual):has(> p > a.icon-add) > .contextual { margin: 0 0 12px 0; }
   /* マイルストーン: the long 「完了したマイルストーンを終了にする」 link becomes a 32px icon button (label kept for
      screen readers, shown as the tooltip) so it shares the row with 「新しいマイルストーン」 */
   body.controller-projects.action-settings #content #tab-content-versions > .contextual > a.icon {
@@ -2655,7 +2631,7 @@ body.controller-workflows:has(#admin-menu) #content fieldset.collapsible:not(.co
    720px measure (right edges line up; the note stays on one line) */
 body.controller-settings:has(#admin-menu) #content fieldset.enabled_scm > p:has(> em.info:only-child) > em.info { max-width: 720px; }
 @media screen and (min-width: 600px) {
-  body.controller-settings:has(#admin-menu) #content table#commit-keywords { width: 100%; max-width: 720px; }
+  body.controller-settings:has(#admin-menu) #content table#commit-keywords { width: 100%; max-width: var(--gb-s-edge); }
   body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr:not(.commit-keywords) em.info { white-space: nowrap; }
 }
 /* R5.11 boolean ✓ cells look the same in admin lists and project settings (時間管理 システム作業分類):
@@ -2712,32 +2688,11 @@ body.controller-settings:has(#admin-menu) #content p > textarea:is(#settings_mai
     grid-template-columns: calc(var(--gb-t-col) - 12px) minmax(0, 1fr);
   }
 }
-/* API key + 「キーの生成」 together end on the 480px edge (no inline whitespace between them) */
-@media screen and (min-width: 900px) {
-  body.controller-settings:has(#admin-menu) #content p:has(> input:is(#settings_sys_api_key, #settings_mail_handler_api_key)) > input:is(#settings_sys_api_key, #settings_mail_handler_api_key) {
-    width: calc(100% - 96px);
-    max-width: 384px;
-  }
-  body.controller-settings:has(#admin-menu) #content p > input:is(#settings_sys_api_key, #settings_mail_handler_api_key) + a {
-    position: absolute;
-    top: 8px;
-    right: max(0px, calc(100% - var(--gb-t-col) - 480px));
-    width: 88px;
-    justify-content: center;
-    margin: 0;
-    padding: 0;
-  }
-}
 
 /* R6.4 inline checkbox groups (休業日, パスワードの必須文字種別, 合計): four 108px tracks = the 480px control width */
 body:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> label.inline > input[type=checkbox]),
 body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p:has(> input[type=hidden][name="settings[non_working_week_days][]"]) {
   grid-template-columns: var(--gb-t-label) repeat(4, 108px);
-}
-/* column chooser: list | ⇄ | list | ↑↓ = 480px */
-body:has(#admin-menu) #content #list-definition > div:has(> .query-columns) {
-  grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr) 32px;
-  max-width: 480px;
 }
 
 /* R6.5 admin lists: a column that is empty in every row is dropped (not only on phones);
@@ -2820,10 +2775,6 @@ body.controller-custom_fields:has(#admin-menu) #content p > input:is(#custom_fie
 
 /* R6.8 リポジトリ 修正用キーワード on phones: one 12px rhythm, rows 2–3 span the whole card */
 @media screen and (max-width: 599.98px) {
-  body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr.commit-keywords {
-    row-gap: 12px;
-    align-items: end;
-  }
   body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr.commit-keywords > td:nth-child(1) { grid-area: 2 / 1 / 3 / 2; }
   body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr.commit-keywords > td:nth-child(4) { grid-area: 2 / 2 / 3 / 4; }
   body.controller-settings:has(#admin-menu) #content table#commit-keywords tbody > tr.commit-keywords > td:nth-child(3) { grid-area: 3 / 1 / 4 / 4; }
@@ -2852,7 +2803,6 @@ body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) >
 }
 body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) > p > em.info:only-child {
   display: block;
-  max-width: 480px;
   box-sizing: border-box;
   margin: 0;
   padding: 8px 12px;
@@ -2862,6 +2812,7 @@ body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) >
   color: var(--gb-warning-text);
   font-size: 12px;
   line-height: 18px;
+  max-width: none;
 }
 @media screen and (max-width: 899.98px) {
   body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) > p:has(> em.info:only-child) { padding-left: 0; }
@@ -2887,13 +2838,21 @@ body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p
 body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) p > textarea,
 body.controller-settings:has(#admin-menu) #content p > textarea:is(#settings_mail_handler_body_delimiters, #settings_mail_handler_excluded_filenames) { width: 100%; max-width: 100%; }
 body.controller-settings:has(#admin-menu) #content fieldset.box p:has(> select[id$="default_query"], > select[id*="query"]) > select { max-width: 100%; }
-body.controller-settings:has(#admin-menu) #content :is(.tabular, fieldset.box) > p > em.info:only-child { max-width: none; }
+/* API key + 「キーの生成」 together end on the control column's edge (no inline whitespace between them) */
 @media screen and (min-width: 900px) {
   body.controller-settings:has(#admin-menu) #content p:has(> input:is(#settings_sys_api_key, #settings_mail_handler_api_key)) > input:is(#settings_sys_api_key, #settings_mail_handler_api_key) {
     width: calc(100% - 96px);
     max-width: none;
   }
-  body.controller-settings:has(#admin-menu) #content p > input:is(#settings_sys_api_key, #settings_mail_handler_api_key) + a { right: 0; }
+  body.controller-settings:has(#admin-menu) #content p > input:is(#settings_sys_api_key, #settings_mail_handler_api_key) + a {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    width: 88px;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+  }
 }
 /* the column chooser: list | ⇄ | list | ↑↓ across the whole control column */
 body.controller-settings:has(#admin-menu) #content #list-definition {
@@ -2910,7 +2869,6 @@ body.controller-settings:has(#admin-menu) #content table#commit-keywords {
   box-sizing: border-box;
 }
 @media screen and (min-width: 600px) {
-  body.controller-settings:has(#admin-menu) #content table#commit-keywords { max-width: var(--gb-s-edge); }
   body.controller-settings:has(#admin-menu) #content table#commit-keywords td :is(select, input[type=text]) { max-width: none; }
 }
 
@@ -3018,7 +2976,6 @@ body.controller-projects.action-settings #content table.list td:is(.name, .proje
   text-decoration: underline;
 }
 
-
 /* R7.7 simple filter rows (/groups, project settings > マイルストーン): input, 適用 and クリア 8px apart */
 body:has(#admin-menu) #content > form > fieldset:has(> legend):not(:has(table)):not(.box),
 body.controller-projects.action-settings #content #tab-content-versions > form fieldset { gap: 8px; }
@@ -3051,7 +3008,6 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 0 16px;
 }
-#ajax-modal .roles-selection label { min-width: 0; margin: 0; }
 
 /* R8.1 ≤900px (Pattern T → S fallback): every admin form stacks its controls at the full card width,
    like /settings — no 480px cap leaving the right of the card empty on user / role / tracker / custom field forms.
