@@ -219,9 +219,12 @@
   // ---------- title row: when the page title would wrap beside the actions, the title gets its own
   // row and the actions move under it, right-aligned (CSS: #content.gb-m-title-stack) ----------
   var STACK = 'gb-m-title-stack';
-  function titleLines(h2) {
+  function titleRange(h2) {
     var range = document.createRange();
     range.selectNodeContents(h2);
+    return range;
+  }
+  function titleLines(range) {
     var rects = range.getClientRects();
     // a line = a band of vertically overlapping boxes, so inline-blocks on the same line (e.g. the
     // avatar chip in 「ユーザー » 太 tanaka」, whose glyph box sits lower than the text) are not counted as a 2nd line
@@ -250,7 +253,20 @@
     var bar = content.querySelector(':scope > .contextual:first-of-type');
     var h2 = bar && bar.nextElementSibling;
     if (!h2 || h2.tagName !== 'H2' || !bar.offsetWidth) return;
-    if (titleLines(h2) > 1) content.classList.add(STACK);
+    var range = titleRange(h2);
+    if (titleLines(range) > 1 || barHitsTitle(bar, range)) content.classList.add(STACK);
+  }
+  // a bar that may not wrap (admin pages keep the actions as one unit) and is capped at max-width
+  // pushes its right-aligned buttons out of its left edge, over the title, while the title itself
+  // still fits on one line (管理 » トラッカー: 「新しいトラッカー」 + 「サマリー」 at 375px)
+  var TITLE_GAP = 8;
+  function barHitsTitle(bar, range) {
+    var title = range.getBoundingClientRect();
+    if (!title.width) return false;
+    return Array.prototype.some.call(bar.children, function (el) {
+      var r = el.getBoundingClientRect();
+      return r.width > 0 && r.top < title.bottom && r.bottom > title.top && r.left < title.right + TITLE_GAP;
+    });
   }
   // ---------- board swimlanes: the lane title (expander, name, count) in one wrapper, so on phones it can
   // stay pinned at the left while the board scrolls column by column (the title cell spans every column,
