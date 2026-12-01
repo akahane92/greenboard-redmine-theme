@@ -1015,6 +1015,7 @@
   }
   html body.controller-calendars #content ul.cal div.issue:hover { background: var(--gb-primary-softer); }
   html body.controller-calendars #content ul.cal li.calbody div.issue.gb-cal-chip--extra { display: grid; }
+  html body.controller-calendars #content ul.cal > li.calbody > span.icon-package.gb-cal-chip--extra { display: flex; }
   html body.controller-calendars #content ul.cal li > .gb-cal-more { display: none; }
 }
 
