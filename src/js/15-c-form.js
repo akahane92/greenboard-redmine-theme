@@ -106,7 +106,24 @@
     get UNSET_LABEL() { return GB.t('form.unset'); }
   };
 
+  // jQuery UI autocomplete (親課題, 関連する課題 …): core sizes the list to its widest item, so a long subject
+  // makes it wider than the form column and, on a phone, than the screen. Size it to its input instead: at least
+  // 280px so a narrow input (関連する課題's issue number) still shows readable subjects, never wider than the
+  // viewport minus 8px a side. core positions it with collision "flipfit", which then keeps it on screen.
+  // Long words wrap inside the list (15-c-wrap.css, subjects group).
+  var MENU_MIN = 280, MENU_GUTTER = 16;
+  function sizeAutocompleteMenu() {
+    var ac = window.jQuery && jQuery.ui && jQuery.ui.autocomplete;
+    if (!ac || ac.prototype._gbSized) return;
+    ac.prototype._gbSized = true;
+    ac.prototype._resizeMenu = function () {
+      var room = document.documentElement.clientWidth - MENU_GUTTER;
+      this.menu.element.outerWidth(Math.min(Math.max(this.element.outerWidth(), MENU_MIN), room));
+    };
+  }
+
   GB.ready(function () {
+    sizeAutocompleteMenu();
     document.addEventListener('change', function (e) {
       var t = e.target;
       if (t && t.tagName === 'SELECT' && !t.multiple) syncUnset(t);
