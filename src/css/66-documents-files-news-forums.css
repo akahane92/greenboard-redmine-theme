@@ -903,7 +903,7 @@ a.gbd-tag:hover { background: var(--gb-primary-soft); color: var(--gb-link); tex
   .controller-boards.action-show table.list.messages thead { display: none; }
   /* meta line never wraps the chip onto a line of its own: the author name gives way (ellipsis) instead */
   .controller-boards.action-show #content table.list.messages tbody tr.message {
-    display: grid; grid-template-columns: minmax(0, max-content) max-content 1fr; align-items: center; gap: 6px 10px;
+    display: grid; flex-wrap: wrap; grid-template-columns: minmax(0, max-content) max-content 1fr; align-items: center; gap: 6px 10px;
     height: auto; min-height: 0; max-height: none;
     padding: 10px 12px; border-bottom: 1px solid var(--gb-border);
   }
