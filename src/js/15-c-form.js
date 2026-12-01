@@ -109,7 +109,8 @@
   // jQuery UI autocomplete (親課題, 関連する課題 …): core sizes the list to its widest item, so a long subject
   // makes it wider than the form column and, on a phone, than the screen. Size it to its input instead: at least
   // 280px so a narrow input (関連する課題's issue number) still shows readable subjects, never wider than the
-  // viewport minus 8px a side. core positions it with collision "flipfit", which then keeps it on screen.
+  // viewport minus 8px a side. core positions it with collision "flipfit", which then keeps it on screen; the
+  // list's inline margin (10-global.css) makes "fit" leave that 8px gutter instead of touching the edge.
   // Long words wrap inside the list (15-c-wrap.css, subjects group).
   var MENU_MIN = 280, MENU_GUTTER = 16;
   function sizeAutocompleteMenu() {
