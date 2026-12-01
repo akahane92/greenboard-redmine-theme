@@ -8,13 +8,8 @@
   var IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
   var fileSeq = 0;
 
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  }
-  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  var el = GB.el;
+  var each = GB.each;
   function bodyIs(cls) { return document.body.classList.contains(cls); }
   // the board's quick-create dialog (#new-issue-card-modal) reuses form#issue-form; board owns it
   function forms() {
@@ -297,24 +292,11 @@
   }
 
   // ------------------------------------------------------------- watchers
-  function avatarFor(name, size) {
-    if (typeof GB.avatar === 'function') {
-      var av = GB.avatar(name, size);
-      if (av && av.nodeType === 1) return av;
-    }
-    var sum = 0;
-    for (var i = 0; i < name.length; i++) sum += name.charCodeAt(i);
-    var s = el('span', 'gb-f-avatar gb-f-avatar--' + size, GB.initial(name));
-    s.setAttribute('data-av', String(sum % 8));
-    s.setAttribute('aria-hidden', 'true');
-    return s;
-  }
-
   function decorateWatchers(form) {
     each(form.querySelectorAll('#watchers_inputs label.floating'), function (label) {
       var input = label.querySelector('input');
-      if (!input || label.querySelector('.gb-avatar, .gb-f-avatar')) return;
-      var av = avatarFor(label.textContent.trim(), 20);
+      if (!input || label.querySelector('.gb-avatar')) return;
+      var av = GB.avatar(label.textContent.trim(), 20);
       label.insertBefore(av, input.nextSibling);
     });
     var grid = form.querySelector('#watchers_inputs');
@@ -366,7 +348,7 @@
     var search = document.getElementById('user_search');
     if (search && !search.hasAttribute('placeholder')) search.setAttribute('placeholder', GB.t('issueForm.filterByName'));
     each(list.querySelectorAll('label'), function (label) {
-      if (label.querySelector('.gb-avatar, .gb-f-avatar')) return;
+      if (label.querySelector('.gb-avatar')) return;
       var input = label.querySelector('input');
       if (!input) return;
       var name = '';
@@ -377,7 +359,7 @@
       if (!name) return;
       var nameEl = el('span', 'gb-w-name', name);
       label.title = name;
-      label.appendChild(avatarFor(name, 20));
+      label.appendChild(GB.avatar(name, 20));
       label.appendChild(nameEl);
     });
     var modal = list.closest('#ajax-modal');

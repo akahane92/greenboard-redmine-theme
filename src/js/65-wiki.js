@@ -14,26 +14,9 @@
     markdown: 'Markdown', kotlin: 'Kotlin', swift: 'Swift', rust: 'Rust', erb: 'ERB', text: 'Text', plaintext: 'Text'
   };
 
-  function once(el, key) {
-    var attr = 'data-gbw-' + key;
-    if (!el || el.hasAttribute(attr)) return false;
-    el.setAttribute(attr, '1');
-    return true;
-  }
-  function icon(id, cls) {
-    return GB.icon ? GB.icon(id, cls || 'icon-svg') : null;
-  }
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  }
-  function avatar(name, size) {
-    if (!GB.avatar || !name) return null;
-    var a = GB.avatar(name, size);
-    return a && a.nodeType === 1 ? a : null;
-  }
+  function once(node, key) { return GB.once(node, 'data-gbw-' + key); }
+  var el = GB.el;
+  function avatar(name, size) { return name ? GB.avatar(name, size) : null; }
   function decode(path) {
     try { return decodeURIComponent(path || ''); } catch (e) { return path || ''; }
   }
@@ -142,7 +125,7 @@
     var hist = p.querySelector('a[href$="/history"]');
     if (hist) {
       hist.classList.add('gb-wiki-history-link');
-      var ic = icon('history', 'icon-svg');
+      var ic = GB.icon('history', 'icon-svg');
       if (ic) hist.insertBefore(ic, hist.firstChild);
       // drop the "·" text node in front of the history link
       var prev = hist.previousSibling;
@@ -192,7 +175,7 @@
       ul.querySelectorAll('li > a').forEach(function (a) {
         var p = decode(a.pathname);
         var id = /\/wiki\/index$/.test(p) ? 'list' : /\/wiki\/date_index$/.test(p) ? 'history' : 'wiki-page';
-        var ic = icon(id, 'icon-svg');
+        var ic = GB.icon(id, 'icon-svg');
         if (ic) a.insertBefore(ic, a.firstChild);
         if (p === here) { a.classList.add('gb-current'); a.setAttribute('aria-current', 'page'); }
       });
@@ -235,7 +218,7 @@
       if (hasKids) {
         btn = el('button', 'gb-wiki-tree-toggle');
         btn.type = 'button';
-        var chev = icon('angle-right', 'icon-svg');
+        var chev = GB.icon('angle-right', 'icon-svg');
         if (chev) btn.appendChild(chev);
         row.appendChild(btn);
       } else {
@@ -244,7 +227,7 @@
       var a = el('a');
       a.href = n.h;
       if (n.m) a.title = n.m;
-      var ic = icon(hasKids ? 'folder' : 'wiki-page', 'icon-svg');
+      var ic = GB.icon(hasKids ? 'folder' : 'wiki-page', 'icon-svg');
       if (ic) a.appendChild(ic);
       a.appendChild(el('span', null, n.t));
       var isCurrent = decode(a.pathname) === current;
@@ -396,7 +379,7 @@
       var label = el('span', null, a.textContent.trim());
       a.setAttribute('data-gbw-label', label.textContent);
       a.textContent = '';
-      var ic = icon(hasKids ? 'folder' : 'wiki-page', 'icon-svg');
+      var ic = GB.icon(hasKids ? 'folder' : 'wiki-page', 'icon-svg');
       if (ic) a.appendChild(ic);
       a.appendChild(label);
       if (a.title) a.appendChild(el('span', 'gb-wiki-row-meta', a.title));
@@ -404,7 +387,7 @@
     if (action('date_index')) {
       document.querySelectorAll('#content > ul > li > a').forEach(function (a) {
         if (!once(a, 'didx')) return;
-        var ic = icon('wiki-page', 'icon-svg');
+        var ic = GB.icon('wiki-page', 'icon-svg');
         if (ic) a.insertBefore(ic, a.firstChild);
       });
       dateIndexMeta();
@@ -427,7 +410,7 @@
     var trig = el('span', 'drdn-trigger');
     var ico = el('span', 'icon-only icon-actions');
     ico.title = T.actions;
-    var svg = icon('3-bullets', 's18 icon-svg');
+    var svg = GB.icon('3-bullets', 's18 icon-svg');
     if (svg) ico.appendChild(svg);
     ico.appendChild(el('span', 'icon-label', T.actions));
     trig.appendChild(ico);
@@ -921,7 +904,7 @@
         var prev = txt.indexOf('«') >= 0;
         var next = txt.indexOf('»') >= 0;
         n.textContent = txt.replace(/[«»]/g, '').trim();
-        var ic = prev ? icon('angle-left', 'icon-svg') : next ? icon('angle-right', 'icon-svg') : null;
+        var ic = prev ? GB.icon('angle-left', 'icon-svg') : next ? GB.icon('angle-right', 'icon-svg') : null;
         if (ic) { if (prev) n.insertBefore(ic, n.firstChild); else n.appendChild(ic); }
         nav.appendChild(n);
       }
@@ -953,7 +936,7 @@
   function historyButtons() {
     document.querySelectorAll('table.wiki-page-versions td.buttons a[href$="/annotate"]').forEach(function (a) {
       if (!once(a, 'ann')) return;
-      var ic = icon('list', 'icon-svg');
+      var ic = GB.icon('list', 'icon-svg');
       if (ic) a.insertBefore(ic, a.firstChild);
     });
   }
@@ -988,6 +971,6 @@
     otherForms(document);
   }
 
-  if (GB.ready) GB.ready(function () { run(document); });
-  if (GB.onAjax) GB.onAjax(function () { run(document); });
+  GB.ready(function () { run(document); });
+  GB.onAjax(function () { run(document); });
 })();

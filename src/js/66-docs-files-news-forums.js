@@ -8,36 +8,10 @@
   var T = GB.tScope('docs');
 
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
-  function once(el, key) {
-    if (!el || el.hasAttribute('data-gbd-' + key)) return false;
-    el.setAttribute('data-gbd-' + key, '1');
-    return true;
-  }
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  }
-  function icon(id, cls) {
-    var s = GB.spriteHref();
-    return s ? GB.svgIcon(s, id, 'icon-svg ' + (cls || '')) : el('span');
-  }
-  function avatar(name, size) {
-    if (typeof GB.avatar === 'function') {
-      var made = GB.avatar(name, size);
-      if (made && made.nodeType) return made;
-      var w = document.createElement('span');
-      w.innerHTML = String(made || '');
-      if (w.firstElementChild) return w.firstElementChild;
-    }
-    var sum = 0, n = String(name || '');
-    for (var i = 0; i < n.length; i++) sum += n.charCodeAt(i);
-    var a = el('span', 'gb-avatar gb-avatar--' + size, GB.initial(n));
-    a.setAttribute('data-av', String(sum % 8));
-    a.setAttribute('aria-hidden', 'true');
-    return a;
-  }
+  function once(node, key) { return GB.once(node, 'data-gbd-' + key); }
+  var el = GB.el;
+  // sprite icon (always "icon-svg" plus cls); an empty span when the sprite is unknown
+  function icon(id, cls) { return GB.icon(id, 'icon-svg ' + (cls || '')) || el('span'); }
   function countBadge(n) { return el('span', 'gbd-count', String(n)); }
   // "(1コメント)" / "(1)" -> number
   function takeCount(node) {
@@ -179,7 +153,7 @@
     mp4: 'movie', mov: 'movie', webm: 'movie', avi: 'movie'
   };
   function extIcon(ext) {
-    if (GB.isRedmine7 && GB.isRedmine7() && EXT_ICON_7[ext]) return EXT_ICON_7[ext];
+    if (GB.isRedmine7() && EXT_ICON_7[ext]) return EXT_ICON_7[ext];
     return EXT_ICON[ext] || 'file';
   }
   function filesIndex() {
@@ -232,7 +206,7 @@
   function newsMetaFrom(authorEl, extra) {
     var name = authorLine(authorEl);
     var row = el('div', 'gbd-meta');
-    if (name) row.appendChild(avatar(name, 20));
+    if (name) row.appendChild(GB.avatar(name, 20));
     authorEl.classList.add('gbd-author');
     splitWhen(authorEl);
     row.appendChild(authorEl);
@@ -370,7 +344,7 @@
       subject.classList.add('gbd-tl-subject');
       text.appendChild(subject);
     }
-    info.appendChild(avatar(name, opts && opts.size || 28));
+    info.appendChild(GB.avatar(name, opts && opts.size || 28));
     info.appendChild(text);
     h4.closest('.journal') && h4.closest('.journal').classList.add('gbd-tl-item');
   }
@@ -544,7 +518,7 @@
     var user = td.querySelector('a.user');
     if (!user) return;
     var line = el('span', 'gbd-last-line');
-    line.appendChild(avatar(user.textContent.trim(), 20));
+    line.appendChild(GB.avatar(user.textContent.trim(), 20));
     var n = user;
     var nodes = [];
     while (n && n.nodeName !== 'BR') { nodes.push(n); n = n.nextSibling; }
@@ -591,7 +565,7 @@
       if (au) {
         var who = el('span', 'gbd-who');
         au.parentNode.insertBefore(who, au);
-        who.appendChild(avatar(au.textContent.trim(), 20));
+        who.appendChild(GB.avatar(au.textContent.trim(), 20));
         who.appendChild(au);
       }
       var rc = tr.querySelector('td.reply-count');
@@ -637,7 +611,7 @@
       if (author) {
         var head = el('div', 'gbd-post-head');
         var name = authorLine(author);
-        head.appendChild(avatar(name, 36));
+        head.appendChild(GB.avatar(name, 36));
         var txt = el('div', 'gbd-post-who');
         author.classList.add('gbd-author');
         splitWhen(author);
@@ -1092,7 +1066,7 @@
       var user = li.querySelector('a.user');
       var core = li.querySelector('.avatar:not(.gb-avatar)');
       if (core) core.classList.add('gbd-core-avatar');
-      li.insertBefore(avatar(user ? user.textContent.trim() : '', 20), li.firstChild);
+      li.insertBefore(GB.avatar(user ? user.textContent.trim() : '', 20), li.firstChild);
     });
   }
   // watch / unwatch and add / remove watcher replace #watchers through rails-ujs (no jQuery ajax event)

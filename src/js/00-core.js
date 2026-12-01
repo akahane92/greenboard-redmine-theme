@@ -1,5 +1,6 @@
 // 00-core: shared helpers for all Greenboard modules.
 // Public API (add only, never change signatures):
+//   GB.el(tag, cls, text) -> new element, GB.each(list, fn) -> forEach over a NodeList, GB.once(node, attr) -> bool
 //   GB.ready(fn), GB.onAjax(fn), GB.spriteHref(), GB.svgIcon(sprite, id, cls), GB.statusIdOf(el), GB.initial(name)
 //   GB.avatarIndex(name), GB.avatar(name, size) -> <span class="gb-avatar ...">, GB.avatarHTML(name, size) -> string
 //   GB.avatarFor(user|name, size) -> same avatar rule from a { name } object, GB.stripFieldLabel(text)
@@ -54,6 +55,21 @@
     wide: 'screen and (min-width: 1280px)'
   };
   GB.media = function (name) { return window.matchMedia ? window.matchMedia(GB.mq[name]) : null; };
+
+  // DOM building blocks shared by every module.
+  GB.el = function (tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  GB.each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  // Idempotency guard: true the first time for a node (and marks it with attr="1"), false afterwards or without a node.
+  GB.once = function (node, attr) {
+    if (!node || node.hasAttribute(attr)) return false;
+    node.setAttribute(attr, '1');
+    return true;
+  };
 
   GB.spriteHref = function () {
     var use = document.querySelector('#icon-copy-source use') || document.querySelector('svg.icon-svg use');
