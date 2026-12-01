@@ -6,7 +6,8 @@
 //   GB.avatarFor(user|name, size) -> same avatar rule from a { name } object, GB.stripFieldLabel(text)
 //   GB.projectAvatar(name, size) -> <span class="gb-proj-avatar ...">
 //   GB.trackerIdOf(el), GB.statusPill(text, id), GB.trackerBadge(text, id), GB.icon(id, cls)
-//   GB.currentUser() -> {id, login, name, known}, GB.onCurrentUser(fn), GB.issueKey(projectIdentifier, id)
+//   GB.currentUser() -> {id, login, name, known}, GB.onCurrentUser(fn), GB.issueKey(projectIdentifier, id),
+//   GB.loadIssueKeys(ids), GB.readIssueKeys(root)
 //   (known === true when the display name came from the cache; otherwise name is the login until fetched)
 //   GB.isRedmine7() -> true on Redmine 7+ (new top menu markup)
 //   GB.observe(target, options, fn) -> { target, disconnect(), quiet(work) }: the one shared MutationObserver
@@ -181,10 +182,55 @@
     return span;
   };
 
-  // Issue key shared by every page: GB.issueKey('demo', 21) -> "DEMO-21"; no project -> "#21".
+  // ---- issue keys with per-project numbers (refs #75) ----
+  // The redmine_greenboard plugin numbers issues per project (DEMO-1, DEMO-2 …) and sends the keys of
+  // the issues a page links to with the page: <script type="application/json" class="gb-issue-keys">
+  // in HTML, GB.addIssueKeys({...}) at the end of JavaScript responses. GB.loadIssueKeys asks for the rest.
+  //   GB.issueKey(projectIdentifier, 21) -> "DEMO-5" when known, else "#21" (Redmine's own id). The
+  //   identifier argument is no longer needed: the number comes from the plugin, not from the id.
+  var issueKeys = {};
+  GB.addIssueKeys = function (map) {
+    if (!map || typeof map !== 'object') return;
+    Object.keys(map).forEach(function (id) { if (typeof map[id] === 'string') issueKeys[id] = map[id]; });
+  };
+  // reads (once) the key payloads inside root: the page itself, an AJAX fragment, a fetched document
+  GB.readIssueKeys = function (root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('script.gb-issue-keys').forEach(function (s) {
+      if (s.dataset && s.dataset.gbRead) return;
+      if (s.dataset) s.dataset.gbRead = '1';
+      try { GB.addIssueKeys(JSON.parse(s.textContent || '{}')); } catch (e) { /* ignore a broken payload */ }
+    });
+  };
+  GB.knownIssueKey = function (id) { return issueKeys[id] || null; };
   GB.issueKey = function (projectIdentifier, id) {
-    var ident = String(projectIdentifier || '').trim();
-    return ident ? ident.toUpperCase() + '-' + id : '#' + id;
+    return issueKeys[id] || '#' + id;
+  };
+  // ids -> Promise of {id: key} for every id the server knows (and the user may see); never rejects
+  var keyRequests = {};
+  GB.loadIssueKeys = function (ids) {
+    var missing = [];
+    (ids || []).forEach(function (id) {
+      id = String(id);
+      if (/^\d+$/.test(id) && !issueKeys[id] && !keyRequests[id] && missing.indexOf(id) < 0) missing.push(id);
+    });
+    var waits = [];
+    (ids || []).forEach(function (id) { if (keyRequests[id]) waits.push(keyRequests[id]); });
+    for (var i = 0; i < missing.length; i += 200) {
+      var batch = missing.slice(i, i + 200);
+      var req = fetch('/greenboard/issue_keys?ids=' + batch.join(','),
+        { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (map) { GB.addIssueKeys(map); })
+        .catch(function () { /* no plugin or offline: keep "#id" */ });
+      batch.forEach(function (id) { keyRequests[id] = req; });
+      waits.push(req);
+    }
+    return Promise.all(waits).then(function () {
+      var out = {};
+      (ids || []).forEach(function (id) { if (issueKeys[id]) out[id] = issueKeys[id]; });
+      return out;
+    });
   };
 
   GB.trackerBadge = function (text, id) {
@@ -413,15 +459,18 @@
     if (isReady) return;
     isReady = true;
     try { shimLoggedAs(); } catch (e) { console.error('[greenboard]', e); }
+    GB.readIssueKeys(document);
     readyFns.forEach(function (fn) { try { fn(); } catch (e) { console.error('[greenboard]', e); } });
     if (window.jQuery) {
       jQuery(document).ajaxComplete(function () {
+        GB.readIssueKeys(document);
         ajaxFns.forEach(function (fn) { try { fn(document); } catch (e) { console.error('[greenboard]', e); } });
       });
     }
     // rails-ujs remote forms/links (data-remote) do not go through jQuery.ajax
     document.addEventListener('ajax:complete', function () {
       setTimeout(function () {
+        GB.readIssueKeys(document);
         ajaxFns.forEach(function (fn) { try { fn(document); } catch (e) { console.error('[greenboard]', e); } });
       }, 0);
     });

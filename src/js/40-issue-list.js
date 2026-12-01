@@ -117,65 +117,21 @@
     return GB.issueKey(identifier, id);
   }
 
-  // Resolve issue id -> project identifier for issues outside the current project context.
-  // Uses the JSON API with the session; failures simply keep the "#id" fallback.
-  var projectMap = null, projectMapPromise = null;
-  function loadProjects() {
-    if (projectMap) return Promise.resolve(projectMap);
-    if (projectMapPromise) return projectMapPromise;
-    try {
-      var cached = JSON.parse(sessionStorage.getItem('gb-project-ids') || 'null');
-      if (cached && cached.t > Date.now() - 600000) { projectMap = cached.m; return Promise.resolve(projectMap); }
-    } catch (e) { projectMap = null; }
-    var map = {};
-    function page(offset) {
-      return fetch('/projects.json?limit=100&offset=' + offset, { credentials: 'same-origin' })
-        .then(function (r) { if (!r.ok) throw new Error('projects ' + r.status); return r.json(); })
-        .then(function (j) {
-          (j.projects || []).forEach(function (p) { map[p.id] = p.identifier; });
-          var next = offset + (j.limit || 100);
-          if (next < (j.total_count || 0) && offset < 400) return page(next);
-          return map;
-        });
-    }
-    projectMapPromise = page(0).then(function (m) {
-      projectMap = m;
-      try { sessionStorage.setItem('gb-project-ids', JSON.stringify({ t: Date.now(), m: m })); } catch (e) { projectMap = m; }
-      return m;
-    });
-    return projectMapPromise;
-  }
-  var issueProject = {};
-  function resolveIssueProjects(ids) {
-    var missing = ids.filter(function (id) { return !(id in issueProject); });
-    if (!missing.length) return Promise.resolve(issueProject);
-    return Promise.all([
-      loadProjects(),
-      fetch('/issues.json?status_id=*&limit=100&issue_id=' + missing.slice(0, 100).join(','), { credentials: 'same-origin' })
-        .then(function (r) { if (!r.ok) throw new Error('issues ' + r.status); return r.json(); })
-    ]).then(function (res) {
-      var pm = res[0];
-      (res[1].issues || []).forEach(function (i) {
-        if (i.project && pm[i.project.id]) issueProject[i.id] = pm[i.project.id];
-      });
-      return issueProject;
-    });
-  }
-  // links: [{el, id}] ; set text now (best guess) and correct after lookup
-  function applyKeys(items, guess) {
+  // links: [{el, id}] ; set the key now when the page brought it, else "#id", and fill in the rest
+  // from the plugin (refs #75)
+  function applyKeys(items) {
     if (!items.length) return;
-    items.forEach(function (it) { it.el.textContent = keyOf(guess, it.id); });
-    resolveIssueProjects(items.map(function (it) { return it.id; })).then(function (map) {
-      items.forEach(function (it) {
-        if (map[it.id]) it.el.textContent = keyOf(map[it.id], it.id);
-      });
-    }).catch(function () { /* keep best guess */ });
+    items.forEach(function (it) { it.el.textContent = GB.issueKey(null, it.id); });
+    var missing = items.filter(function (it) { return !GB.knownIssueKey(it.id); });
+    if (!missing.length) return;
+    GB.loadIssueKeys(missing.map(function (it) { return it.id; })).then(function (map) {
+      missing.forEach(function (it) { if (map[it.id]) it.el.textContent = map[it.id]; });
+    });
   }
 
   // Shared key formatter for every page that labels an issue (board cards, dashboard, timelines):
-  //   GB.il.issueKey(3)            -> "DEMO-3" inside project demo, "#3" outside any project
-  //   GB.il.issueKey(3, 'website') -> "WEBSITE-3"
-  // Cross-project lists: GB.il.applyKeys([{el, id}], guess) resolves each issue's project asynchronously.
+  //   GB.il.issueKey(3) -> "DEMO-1" (the issue's number in its project, from the plugin), else "#3"
+  // GB.il.applyKeys([{el, id}]) also asks the plugin for keys the page did not bring.
   function issueKey(id, identifier) {
     return keyOf(identifier === undefined ? bodyProject() : identifier, id);
   }
@@ -201,7 +157,6 @@
   function decorateListRows(root) {
     var isList = document.body.classList.contains('controller-issues') &&
       document.body.classList.contains('action-index');
-    var proj = bodyProject();
     var keyItems = [];
     root.querySelectorAll('table.list.issues tr.issue').forEach(function (tr) {
       badge(tr.querySelector('td.status'), GB.statusIdOf(tr));
@@ -212,10 +167,7 @@
       if (idLink && id) {
         idLink.classList.add('gb-issue-key');
         idLink.setAttribute('title', '#' + id);
-        var projLink = tr.querySelector('td.project a[href^="/projects/"]');
-        var rowProj = projLink ? decodeURIComponent(projLink.getAttribute('href').split('/')[2] || '') : null;
-        if (rowProj) idLink.textContent = keyOf(rowProj, id);
-        else keyItems.push({ el: idLink, id: id });
+        keyItems.push({ el: idLink, id: id });
       }
       var tracker = tr.querySelector('td.tracker');
       if (tracker && !tracker.querySelector('.gb-tracker')) {
@@ -247,13 +199,7 @@
         if (!u.title) u.title = u.textContent.trim();
       });
     });
-    if (keyItems.length) {
-      // Inside a project without subprojects every row belongs to that project: no lookup needed.
-      // (Redmine offers the subproject_id filter only when the project has subprojects.)
-      var hasSub = !!document.querySelector('#add_filter_select option[value="subproject_id"]');
-      if (proj && !hasSub) keyItems.forEach(function (it) { it.el.textContent = keyOf(proj, it.id); });
-      else applyKeys(keyItems, proj);
-    }
+    applyKeys(keyItems);
 
     // 進捗率: core leaves p.percent empty in list cells -> 「40%」 next to the bar
     root.querySelectorAll('table.list.issues td.done_ratio').forEach(fillPercent);

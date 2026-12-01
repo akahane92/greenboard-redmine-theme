@@ -96,10 +96,17 @@ module RedmineGreenboard
       nil
     end
 
-    # Backlog-style issue key "DEMO-21" (same format as GB.il.issueKey in the theme JS).
-    def gb_issue_key(issue)
-      ident = issue.project&.identifier.to_s
-      ident.empty? ? "##{issue.id}" : "#{ident.upcase}-#{issue.id}"
+    # Backlog-style issue key "DEMO-21" with the issue's number in its project (refs #75). +keys+ is
+    # an { issue id => key } map from gb_issue_keys_for, so a list asks for its keys in one query.
+    def gb_issue_key(issue, keys = nil)
+      return RedmineGreenboard::IssueKeys.key(issue) unless keys
+
+      keys[issue.id] || "##{issue.id}"
+    end
+
+    # { issue id => "DEMO-5" } for the issues of activity +events+, in one query
+    def gb_issue_keys_for(events)
+      RedmineGreenboard::IssueKeys.keys_for(events.filter_map { |e| gb_event_issue(e)&.id })
     end
 
     def gb_tracker_badge(tracker)
