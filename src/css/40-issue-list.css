@@ -15,7 +15,7 @@
 
 /* issue key (DEMO-3) */
 .gb-issue-key {
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-medium);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -32,7 +32,7 @@ a.gb-issue-key:hover { color: var(--gb-link-hover); text-decoration: underline; 
   flex: none;
   width: 14px;
   height: 14px;
-  font-size: 12px;
+  font-size: var(--gb-fs-sm);
   font-weight: 600;
   line-height: 1;
 }
@@ -120,7 +120,7 @@ table.list.issues > tbody > tr > td .gb-prio { height: 20px; line-height: 20px; 
 table.list.issues > tbody > tr > td:is(.assigned_to, .author, .last_updated_by) .gb-user-chip { height: 20px; vertical-align: top; }
 table.list.issues > tbody > tr > td .gb-user-chip > a.user { line-height: 20px; }
 /* the key is 13px: give its cell the same font size so no 14px strut shifts the line box */
-table.list.issues > tbody > tr > td.id { font-size: 13px; }
+table.list.issues > tbody > tr > td.id { font-size: var(--gb-fs-sm-plus); }
 /* 13px text in a 20px line box sits 1px higher than the 14px text next to it: the 13px cells (key, dates) are
    centred 1px lower so every text baseline of the row is on the same pixel row */
 table.list.issues > tbody > tr > td:is(.id, .updated_on, .created_on, .closed_on, .start_date, .due_date) { padding-top: 11px; padding-bottom: 9px; }
@@ -187,7 +187,7 @@ table.list.issues td.due_date {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   color: var(--gb-text-2);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
 }
 table.list.issues td.estimated_hours,
 table.list.issues td.spent_hours,
@@ -262,9 +262,9 @@ table.list.issues td.buttons a.icon-only:hover { background: var(--gb-surface-3)
 table.list.issues td.buttons a.icon-only svg { width: 16px; height: 16px; }
 
 /* description / last notes rows (オプション → 表示) */
-table.list.issues tr.issue + tr:not(.issue):not(.group) > td { padding: 0 12px 12px 60px; text-align: left; color: var(--gb-text-2); font-size: 13px; }
+table.list.issues tr.issue + tr:not(.issue):not(.group) > td { padding: 0 12px 12px 60px; text-align: left; color: var(--gb-text-2); font-size: var(--gb-fs-sm-plus); }
 table.list.issues td.description .wiki,
-table.list.issues td.last_notes .wiki { font-size: 13px; }
+table.list.issues td.last_notes .wiki { font-size: var(--gb-fs-sm-plus); }
 
 /* group rows */
 table.list.issues > tbody > tr.group > td {
@@ -273,7 +273,7 @@ table.list.issues > tbody > tr.group > td {
   background: var(--gb-surface-2);
   border-bottom: 1px solid var(--gb-border);
   text-align: left;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-bold);
 }
 table.list.issues > tbody > tr.group:hover { background: inherit; }
@@ -380,7 +380,7 @@ body.controller-reports .gb-report-card {
   min-width: 0;
 }
 /* a report with no rows: the empty state fills the card under the same divider line a table header would draw */
-body.controller-reports .gb-report-card > p.nodata { flex: 1 1 auto; padding: 28px 16px; border-top: 1px solid var(--gb-border); border-radius: 0; font-size: 13px; }
+body.controller-reports .gb-report-card > p.nodata { flex: 1 1 auto; padding: 28px 16px; border-top: 1px solid var(--gb-border); border-radius: 0; font-size: var(--gb-fs-sm-plus); }
 body.controller-reports .gb-report-card > p.nodata::before { width: 28px; height: 28px; -webkit-mask-size: 28px 28px; mask-size: 28px 28px; }
 body.controller-reports .gb-report-card > table.list { flex: 1 1 auto; max-width: 100%; box-sizing: border-box; }
 body.controller-reports .gb-report-card > table.list > tbody > tr.gb-report-fill,
@@ -445,7 +445,7 @@ body.controller-reports table.list td {
 body.controller-reports table.list td.name { width: 100%; padding-left: 16px; text-align: left; white-space: normal; font-weight: var(--gb-fw-medium); }
 body.controller-reports table.list tbody tr:hover { background: var(--gb-primary-softer); }
 body.controller-reports table.list tfoot td { border-bottom: 0; background: var(--gb-surface-2); font-weight: var(--gb-fw-bold); height: 40px; }
-body.controller-reports table.list tfoot td:first-child { text-align: left; color: var(--gb-text-2); font-size: 13px; padding-left: 16px; }
+body.controller-reports table.list tfoot td:first-child { text-align: left; color: var(--gb-text-2); font-size: var(--gb-fs-sm-plus); padding-left: 16px; }
 body.controller-reports table.list td a { color: var(--gb-link); text-decoration: none; }
 body.controller-reports table.list td a:hover { text-decoration: underline; }
 body.controller-reports table.list td.name a { color: var(--gb-text); }

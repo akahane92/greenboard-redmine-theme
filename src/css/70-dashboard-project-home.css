@@ -89,7 +89,7 @@ a.gb-box-link {
   height: 28px;
   padding: 0 8px;
   border-radius: var(--gb-radius-sm);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-medium);
   color: var(--gb-link);
   white-space: nowrap;
@@ -122,7 +122,7 @@ a.gb-box-link {
   border-radius: 50%;
   user-select: none;
 }
-.gb-members .gb-avatar--20 { width: 20px; height: 20px; font-size: 12px; }
+.gb-members .gb-avatar--20 { width: 20px; height: 20px; font-size: var(--gb-fs-sm); }
 .gb-members .gb-avatar--anon { background: var(--gb-surface-3); color: var(--gb-text-2); }
 .gb-members .gb-avatar[data-av="1"] { background: var(--gb-av-1); }
 .gb-members .gb-avatar[data-av="2"] { background: var(--gb-av-2); }
@@ -143,7 +143,7 @@ a.gb-box-link {
   margin: 0;
 }
 .controller-my.action-page #block-form > label {
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-medium);
   color: var(--gb-text-2);
 }
@@ -158,7 +158,7 @@ a.gb-box-link {
 .controller-my.action-page #block-select {
   height: var(--gb-control-h-sm);
   min-width: 200px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
 }
 
 #my-page.splitcontent {
@@ -295,7 +295,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 #my-page .mypage-box table.list tbody td {
   height: 40px;
   padding: 6px 8px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   text-align: left;
   vertical-align: middle;
   border-bottom: 1px solid var(--gb-border);
@@ -380,7 +380,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 .gb-project-card__head:hover .gb-project-card__title { color: var(--gb-link); text-decoration: underline; }
 .gb-project-card__name { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
 .gb-project-card__title {
-  font-size: 15px;
+  font-size: var(--gb-fs-md-plus);
   font-weight: var(--gb-fw-bold);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -442,7 +442,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   height: 28px;
   padding: 0 8px;
   border-radius: var(--gb-radius-sm);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-medium);
   color: var(--gb-link);
   text-decoration: none;
@@ -450,7 +450,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 .gb-project-card__links a:hover { background: var(--gb-primary-soft); color: var(--gb-link-hover); }
 
 /* other core blocks on the dashboard (news, documents, calendar, timelog, activity) */
-.mypage-box h4 { font-size: 13px; color: var(--gb-text-2); }
+.mypage-box h4 { font-size: var(--gb-fs-sm-plus); color: var(--gb-text-2); }
 .mypage-box table.cal { width: 100%; }
 
 /* ==========================================================================
@@ -493,7 +493,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   border: 1px solid var(--gb-border);
   border-radius: var(--gb-radius);
   box-shadow: var(--gb-shadow);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-text-2);
 }
 .controller-projects.action-show .splitcontentleft > ul:not(.gb-timeline__list) li { padding: 2px 0; }
@@ -638,7 +638,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
 .controller-projects.action-show .issues.box table.issue-report td {
   height: 32px;
   padding: 0 4px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   text-align: right;
   font-variant-numeric: tabular-nums;
   border-bottom: 1px solid var(--gb-border);
@@ -674,7 +674,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   height: 28px;
   padding: 0 8px;
   border-radius: var(--gb-radius-sm);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-medium);
   color: var(--gb-link);
 }
@@ -710,7 +710,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   margin: 0;
   padding: 10px 0;
   border-bottom: 1px solid var(--gb-border);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   line-height: 1.6;
   color: var(--gb-text-2);
 }
@@ -757,7 +757,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   border-radius: var(--gb-radius-pill);
   background: var(--gb-surface-2);
   border: 1px solid var(--gb-border);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-text);
   text-decoration: none;
   max-width: 100%;
@@ -860,7 +860,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   background: transparent;
   color: var(--gb-link);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-medium);
   cursor: pointer;
 }
@@ -906,7 +906,7 @@ body.controller-my.action-page #my-page .block-receiver.ui-sortable:empty,
   padding: 10px 0 0;
   border-top: 1px solid var(--gb-border);
   text-align: center;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-medium);
 }
 .gb-box-foot > a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: var(--gb-radius-sm); color: var(--gb-link); text-decoration: none; }

@@ -32,11 +32,11 @@ body.controller-issues.action-show .gb-issue-head > .contextual { flex: 0 1 auto
   gap: 8px;
   margin: 0;
   padding: 0;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-medium);
   line-height: 1;
 }
-.gb-issue-titlebar h2.gb-issue-title .gb-issue-key { color: var(--gb-text-2); font-size: 13px; }
+.gb-issue-titlebar h2.gb-issue-title .gb-issue-key { color: var(--gb-text-2); font-size: var(--gb-fs-sm-plus); }
 /* header tracker badge: same 22px pill as the list / subtask rows */
 .gb-issue-titlebar h2.gb-issue-title > .gb-tracker { height: 22px; padding: 0 10px; }
 .gb-issue-titlebar .badge {
@@ -80,7 +80,7 @@ body.controller-issues.action-show :is(#content > .contextual:first-child, .gb-i
   padding: 0 8px;
   border-radius: var(--gb-radius-sm);
   color: var(--gb-link);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-medium);
   text-decoration: none;
   white-space: nowrap;
@@ -149,7 +149,7 @@ body.controller-issues.action-show div.issue > .next-prev-links .gb-np-btn.is-di
 body.controller-issues.action-show div.issue > .next-prev-links .gb-np-label {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
-body.controller-issues.action-show div.issue > .next-prev-links .position { display: inline-flex; align-items: center; padding: 0 4px; font-size: 12px; font-variant-numeric: tabular-nums; }
+body.controller-issues.action-show div.issue > .next-prev-links .position { display: inline-flex; align-items: center; padding: 0 4px; font-size: var(--gb-fs-sm); font-variant-numeric: tabular-nums; }
 body.controller-issues.action-show div.issue > .next-prev-links .position,
 body.controller-issues.action-show div.issue > .next-prev-links .position a { color: var(--gb-text-2); text-decoration: none; }
 body.controller-issues.action-show div.issue > .next-prev-links .position a:hover { color: var(--gb-link); text-decoration: underline; }
@@ -172,7 +172,7 @@ body.controller-issues.action-show div.issue > p.author {
   align-items: center;
   gap: 0;
   margin: 12px 0 0;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-text-2);
 }
 body.controller-issues.action-show div.issue > p.author > .gb-avatar { margin-right: 8px; }
@@ -236,7 +236,7 @@ body.controller-issues.action-show div.issue .attributes .attribute .label {
   float: none;
   width: auto;
   margin: 0;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-normal);
   color: var(--gb-text-2);
   line-height: 22px;
@@ -374,7 +374,7 @@ body.controller-issues.action-show div.issue .gb-sec .contextual a {
   padding: 0 8px;
   border-radius: var(--gb-radius-sm);
   color: var(--gb-link);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-medium);
   text-decoration: none;
 }
@@ -383,7 +383,7 @@ body.controller-issues.action-show div.issue .gb-sec .contextual a svg { width: 
 body.controller-issues.action-show div.issue .gb-sec .contextual a.icon-only { padding: 0; width: 28px; color: var(--gb-text-2); }
 
 /* description prose (typography of .wiki itself is owned by wiki) */
-body.controller-issues.action-show div.issue > div.description .wiki { font-size: 15px; }
+body.controller-issues.action-show div.issue > div.description .wiki { font-size: var(--gb-fs-md-plus); }
 body.controller-issues.action-show div.issue > div.description .wiki > :first-child { margin-top: 0; }
 body.controller-issues.action-show div.issue > div.description .wiki > :last-child { margin-bottom: 0; }
 
@@ -395,7 +395,7 @@ body.controller-issues.action-show div.issue .gb-sec--files .attachments > table
   padding: 4px 8px;
   border-bottom: 1px solid var(--gb-border);
   vertical-align: middle;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   color: var(--gb-text-2);
 }
 body.controller-issues.action-show div.issue .gb-sec--files .attachments > table td:first-child { width: 100%; padding-left: 0; color: var(--gb-text); }
@@ -441,7 +441,7 @@ body.controller-issues.action-show #relations table.list.issues > tbody > tr > t
   padding: 6px 8px;
   border: 0;
   border-bottom: 1px solid var(--gb-border);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -486,7 +486,7 @@ body.controller-issues.action-show #issue_tree td.subject a.gb-issue-key,
 body.controller-issues.action-show #relations td.subject a.gb-issue-key {
   display: inline;
   margin-right: 8px;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-medium);
   color: var(--gb-link);
   line-height: inherit;
@@ -517,7 +517,7 @@ body.controller-issues.action-show #relations td.status .gb-status { max-width: 
 body.controller-issues.action-show #issue_tree td.assigned_to .gb-user-chip,
 body.controller-issues.action-show #relations td.assigned_to .gb-user-chip { max-width: 100%; }
 body.controller-issues.action-show #issue_tree table.list.issues td.due_date,
-body.controller-issues.action-show #relations table.list.issues td.due_date { color: var(--gb-text-2); font-size: 13px; line-height: 20px; font-weight: var(--gb-fw-normal); font-variant-numeric: tabular-nums; }
+body.controller-issues.action-show #relations table.list.issues td.due_date { color: var(--gb-text-2); font-size: var(--gb-fs-sm-plus); line-height: 20px; font-weight: var(--gb-fw-normal); font-variant-numeric: tabular-nums; }
 body.controller-issues.action-show #relations table.list.issues tr.overdue td.due_date,
 body.controller-issues.action-show #issue_tree table.list.issues tr.overdue td.due_date { color: var(--gb-danger-fg); font-weight: var(--gb-fw-medium); }
 body.controller-issues.action-show #issue_tree td.done_ratio table.progress,
@@ -653,7 +653,7 @@ body.controller-issues.action-show #relations { container-type: inline-size; }
     overflow: hidden;
     border-radius: 0;
     color: var(--gb-text);
-    font-size: 13px;
+    font-size: var(--gb-fs-sm-plus);
     line-height: 20px;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -688,7 +688,7 @@ body.controller-issues.action-show #new-relation-form p {
   margin: 0;
   padding: 0;
   background: transparent;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
 }
 body.controller-issues.action-show #new-relation-form em.info { flex-basis: 100%; order: 10; margin: 0; padding: 0; font-style: normal; font-size: var(--gb-fs-sm); color: var(--gb-text-2); }
 body.controller-issues.action-show #new-relation-form #relation_issue_to_id { width: 160px; }
@@ -720,7 +720,7 @@ body.controller-issues.action-show #history .journal h4.journal-header {
   padding: 0;
   background: transparent;
   border: 0;
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   font-weight: var(--gb-fw-normal);
   color: var(--gb-text-2);
 }
@@ -788,7 +788,7 @@ body.controller-issues.action-show #history .journal ul.journal-details {
   padding: 0;
   list-style: none;
   color: var(--gb-text-2);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
 }
 body.controller-issues.action-show #history .journal ul.journal-details li {
   display: block; /* inline flow: spacing comes from the text itself (no gaps inside 「（差分）」) */
@@ -857,7 +857,7 @@ body.controller-issues.action-show div#sticky-issue-header {
   box-shadow: var(--gb-shadow-sm);
   font-size: var(--gb-fs-md);
 }
-body.controller-issues.action-show div#sticky-issue-header .issue-heading { display: inline-flex; align-items: center; gap: 8px; margin-right: 4px; color: var(--gb-text-2); font-size: 13px; font-weight: var(--gb-fw-medium); }
+body.controller-issues.action-show div#sticky-issue-header .issue-heading { display: inline-flex; align-items: center; gap: 8px; margin-right: 4px; color: var(--gb-text-2); font-size: var(--gb-fs-sm-plus); font-weight: var(--gb-fw-medium); }
 body.controller-issues.action-show div#sticky-issue-header .subject { font-weight: var(--gb-fw-bold); color: var(--gb-text); }
 
 /* phones: the strip spans the whole width right under the top bar, opaque, one line */
@@ -929,7 +929,7 @@ body.controller-issues.action-show #watchers ul.watchers li {
   margin: 0 -4px;
   padding: 0 4px;
   border-radius: var(--gb-radius-sm);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
 }
 body.controller-issues.action-show #watchers ul.watchers li:hover { background: var(--gb-surface-2); }
 body.controller-issues.action-show #watchers ul.watchers li a.user { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--gb-text); }
@@ -953,7 +953,7 @@ body.controller-issues.action-index p.other-formats span + span::before { conten
 /* 予定工数: own value (or – when only the subtask total exists) + total in small secondary text,
    in parentheses like 「(期日まで 1日)」 */
 body.controller-issues.action-show div.issue .estimated-hours .gb-est-own--empty { color: var(--gb-muted); }
-body.controller-issues.action-show div.issue .estimated-hours .gb-est-total { font-size: 12px; color: var(--gb-text-2); font-variant-numeric: tabular-nums; }
+body.controller-issues.action-show div.issue .estimated-hours .gb-est-total { font-size: var(--gb-fs-sm); color: var(--gb-text-2); font-variant-numeric: tabular-nums; }
 
 /* author / journal header phrases never break inside 「1日 / 前に更新」 (spans built by 50-issue-detail.js) */
 body.controller-issues.action-show .gb-when-group { display: inline; min-width: 0; }
@@ -994,7 +994,7 @@ body.controller-issues.action-show .gb-when { white-space: nowrap; }
   /* history tabs: all four fit the phone width (no tab cut by the scroll fade) */
   html body #wrapper #content #history > div.tabs > ul { -webkit-mask-image: none; mask-image: none; gap: 0; }
   html body #wrapper #content #history > div.tabs > ul > li:last-child { padding-right: 0; }
-  body.controller-issues.action-show #content #history > .tabs ul li a { padding: 0 9px; font-size: 13px; }
+  body.controller-issues.action-show #content #history > .tabs ul li a { padding: 0 9px; font-size: var(--gb-fs-sm-plus); }
 }
 
 /* ---------- subtask / relation subject cell: [chip][tracker][key] + subject hanging under itself ---------- */
@@ -1034,7 +1034,7 @@ body.controller-issues.action-show #relations td.subject .gb-rel-type { height: 
 /* ---------- title on phones: no single orphan character on the last line ---------- */
 @media screen and (max-width: 599.98px) {
   body.controller-issues.action-show div.issue div.subject h3 {
-    font-size: 20px;
+    font-size: var(--gb-fs-xl);
     line-height: 1.4;
   }
 }

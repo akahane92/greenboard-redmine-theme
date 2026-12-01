@@ -136,7 +136,7 @@
     font-size: var(--gb-fs-md);
   }
   /* `html body`: the project search field is also an input inside #quick-search (20-header, 32px / 14px) */
-  html body #project-jump .drdn-content .autocomplete { height: 36px; font-size: 16px; }
+  html body #project-jump .drdn-content .autocomplete { height: 36px; font-size: var(--gb-fs-lg); }
   #project-jump .drdn-content svg { width: 16px; height: 16px; }
   #project-jump .drdn-content a { padding: 10px 12px; }
 
@@ -230,7 +230,7 @@
     border-radius: var(--gb-radius-pill);
     background: var(--gb-surface);
     color: var(--gb-text);
-    font-size: 16px;
+    font-size: var(--gb-fs-lg);
     line-height: normal;
   }
   /* the white pill has no border: show the nav ring on focus */
@@ -403,7 +403,7 @@
     height: 44px;
     min-height: 44px;
     color: var(--gb-text);
-    font-size: 16px;
+    font-size: var(--gb-fs-lg);
   }
   .flyout-menu #sidebar-wrapper :is(input[type=submit], button) { min-height: 44px; font-size: var(--gb-fs-md); }
   .flyout-menu #sidebar-wrapper p.buttons,
@@ -776,7 +776,7 @@
     flex: 1 0 100%;
     padding: 0;
     white-space: normal;
-    font-size: 15px;
+    font-size: var(--gb-fs-md-plus);
     font-weight: var(--gb-fw-medium);
     line-height: 1.5;
   }
@@ -844,7 +844,7 @@
   }
   body.controller-issues.action-show #content > div.issue:has(> #relations:last-child) + #history > div.tabs:first-child { margin-top: 11px; }
 
-  body.controller-issues.action-show #content > div.issue div.subject h3 { font-size: 20px; line-height: 1.4; }
+  body.controller-issues.action-show #content > div.issue div.subject h3 { font-size: var(--gb-fs-xl); line-height: 1.4; }
 
   /* issue detail: secondary actions live in the … menu (mirrored there by 95-responsive.js) */
   /* `body`: beats 50-issue-detail's `body.controller-issues.action-show :is(…) > a { display: inline-flex }` */
@@ -1059,7 +1059,7 @@
     padding: 0 0 0 36px;
     background-position: 10px 50%;
     cursor: pointer;
-    font-size: 16px;
+    font-size: var(--gb-fs-lg);
   }
   html.gb-header-ready body #quick-search input#q::placeholder { color: transparent; }
   html.gb-header-ready body #quick-search input#q:focus {
@@ -1130,7 +1130,7 @@
   .ui-dialog #ajax-modal :is(input:is([type=text], [type=password], [type=email], [type=url], [type=number], [type=date], [type=search], [type=tel], :not([type])), select, textarea),
   .ui-dialog .ui-dialog-content :is(input:is([type=text], [type=password], [type=email], [type=url], [type=number], [type=date], [type=search], [type=tel], :not([type])), select, textarea),
   #wrapper #top-menu #quick-search input#q,
-  #wrapper .flyout-menu input#flyout-search { font-size: 16px; }
+  #wrapper .flyout-menu input#flyout-search { font-size: var(--gb-fs-lg); }
   #content input[type=text], #content input[type=password], #content input[type=email],
   #content input[type=url], #content input[type=number], #content input[type=date],
   #content select:not([multiple]) { min-height: 44px; }
@@ -1232,7 +1232,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 12px;
+    font-size: var(--gb-fs-sm);
     color: var(--gb-text-2);
   }
   #wrapper #content #search-results > dt > .author {
@@ -1240,7 +1240,7 @@
     flex: none;
     width: auto;
     margin-left: auto;
-    font-size: 12px;
+    font-size: var(--gb-fs-sm);
     color: var(--gb-muted);
     white-space: nowrap;
   }
@@ -1249,7 +1249,7 @@
     flex: 1 0 100%;
     width: 100%;
     min-width: 0;
-    font-size: 15px;
+    font-size: var(--gb-fs-md-plus);
     font-weight: var(--gb-fw-medium);
     line-height: 1.5;
     white-space: normal;
@@ -1362,7 +1362,7 @@
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    font-size: 15px;
+    font-size: var(--gb-fs-md-plus);
   }
   body.controller-my.action-page .mypage-box > h3 > .gb-count { flex: none; }
   /* issue blocks are stacked two-line rows here: the lone 「題名」 column header has nothing to label */
@@ -1421,7 +1421,7 @@
     display: block;
     order: 3;
     margin-left: auto;
-    font-size: 15px;
+    font-size: var(--gb-fs-md-plus);
     line-height: 20px;
   }
   body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.buttons {
@@ -1442,7 +1442,7 @@
     width: auto;
     min-width: 0;
     margin: 0;
-    font-size: 15px;
+    font-size: var(--gb-fs-md-plus);
     font-weight: var(--gb-fw-medium);
     line-height: 1.5;
     color: var(--gb-text);
@@ -1486,7 +1486,7 @@
     line-height: 20px;
   }
   body.controller-calendars #content ul.cal > li.calbody > p.day-num .gb-cal-date {
-    font-size: 13px;
+    font-size: var(--gb-fs-sm-plus);
     font-weight: 600;
   }
   body.controller-calendars #content ul.cal > li.calbody.gb-cal-empty { padding-top: 10px; padding-bottom: 10px; min-height: 0; }
@@ -1495,7 +1495,7 @@
   body.controller-calendars #content ul.cal > li.calbody div.issue:has(> svg) {
     display: block;
     padding: 7px 10px 7px 8px;
-    font-size: 13px;
+    font-size: var(--gb-fs-sm-plus);
     line-height: 20px;
     white-space: normal;
   }
@@ -1511,7 +1511,7 @@
     display: inline;
     overflow: visible;
     white-space: nowrap;
-    font-size: 13px;
+    font-size: var(--gb-fs-sm-plus);
     line-height: 20px;
   }
   body.controller-calendars #content ul.cal > li.calbody div.issue .gb-cal-chip__subject { margin-top: 2px; }
@@ -1521,7 +1521,7 @@
   body.controller-calendars #content ul.cal > li.calbody > span.icon-package {
     padding: 7px 10px 7px 8px;
     border-radius: 6px;
-    font-size: 13px;
+    font-size: var(--gb-fs-sm-plus);
     line-height: 20px;
   }
   body.controller-calendars #content ul.cal > li.calbody > span.icon-package > svg { width: 14px; height: 14px; }
@@ -1629,7 +1629,7 @@
     right: 0;
     width: auto !important; /* beats the inline row width */
   }
-  body.controller-gantts #content .gantt_subjects .issue-subject > span { font-size: 13px; }
+  body.controller-gantts #content .gantt_subjects .issue-subject > span { font-size: var(--gb-fs-sm-plus); }
   /* a long project part of the key shows as its short copy (REDMINE-BACKLOG-37 -> REDM…-37, 75-project-pages.js)
      so the number and the subject stay in view (refs #43); the full key is in the link title */
   body.controller-gantts #content .gantt_subjects a.issue.gb-issue-key--long > .gb-issue-key__prefix { display: none; }
@@ -1759,7 +1759,7 @@
     flex: 1 0 100%;
     width: 100%;
     margin-top: 2px;
-    font-size: 15px;
+    font-size: var(--gb-fs-md-plus);
   }
 }
 

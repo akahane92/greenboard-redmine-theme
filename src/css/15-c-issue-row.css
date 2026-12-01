@@ -128,7 +128,7 @@ table.time-entries .gb-te-issue > .gb-te-subj {
 .issue-card .card-content > .subject .value,
 .issue-card .card-content > .subject .value a {
   color: var(--gb-text);
-  font-size: 14px;
+  font-size: var(--gb-fs-md);
   font-weight: var(--gb-fw-medium);
   line-height: 1.5;
   text-decoration: none;

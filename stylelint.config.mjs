@@ -14,6 +14,9 @@ export default {
     'property-no-deprecated': [true, { ignoreProperties: ['clip'] }],
     // No raw colours in feature CSS: every colour is a token from 00-tokens.css (DESIGN.md §1, §7).
     // transparent and currentColor stay allowed.
+    // No px font sizes in feature CSS: every size is a --gb-fs-* token from 00-tokens.css (#55).
+    // The print stylesheet keeps its pt sizes.
+    'declaration-property-unit-disallowed-list': { 'font-size': ['px'] },
     'color-no-hex': true,
     'color-named': 'never',
     'function-disallowed-list': ['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color'],

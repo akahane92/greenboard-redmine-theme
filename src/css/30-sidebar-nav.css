@@ -59,7 +59,7 @@
   }
   #main-menu a.gb-nav-project:hover { background: var(--gb-nav-hover-subtle); color: var(--gb-nav-text-active); text-decoration: none; }
   #main-menu a.gb-nav-project:focus-visible { box-shadow: var(--gb-focus-ring-inset); border-radius: 0; }
-  #main-menu .gb-proj-avatar { width: 28px; height: 28px; border-radius: 6px; font-size: 14px; }
+  #main-menu .gb-proj-avatar { width: 28px; height: 28px; border-radius: 6px; font-size: var(--gb-fs-md); }
   #main-menu .gb-nav-project .gb-label { overflow: hidden; text-overflow: ellipsis; }
 
   #main-menu > ul {
@@ -293,7 +293,7 @@
     border-radius: var(--gb-radius);
     box-shadow: var(--gb-shadow);
     box-sizing: border-box;
-    font-size: 13px;
+    font-size: var(--gb-fs-sm-plus);
     line-height: var(--gb-lh);
     color: var(--gb-text);
   }
@@ -406,7 +406,7 @@
   padding: 2px 8px;
   border-radius: var(--gb-radius-sm);
   color: var(--gb-text);
-  font-size: 13px;
+  font-size: var(--gb-fs-sm-plus);
   line-height: 1.5;
   box-sizing: border-box;
   text-decoration: none;
@@ -436,7 +436,7 @@
 #sidebar a.icon-only:hover svg { opacity: 1; }
 #sidebar .contextual { margin: 0; padding: 0; }
 #sidebar .contextual a { height: 24px; padding: 0 6px; font-size: var(--gb-fs-sm); }
-#sidebar input[type=text], #sidebar select { height: var(--gb-control-h-sm); font-size: 13px; }
+#sidebar input[type=text], #sidebar select { height: var(--gb-control-h-sm); font-size: var(--gb-fs-sm-plus); }
 #sidebar select { padding-right: 28px; background-position: right 6px center; }
 #sidebar input[type=submit], #sidebar button[type=submit] {
   height: var(--gb-control-h-sm);
@@ -446,9 +446,9 @@
   line-height: calc(var(--gb-control-h-sm) - 2px);
   margin-top: 8px;
 }
-#sidebar label { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; font-size: 13px; }
+#sidebar label { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; font-size: var(--gb-fs-sm-plus); }
 #sidebar li input[type=checkbox] { margin: 0; }
-#sidebar div.wiki { font-size: 13px; }
+#sidebar div.wiki { font-size: var(--gb-fs-sm-plus); }
 #sidebar div.wiki ul { padding-left: 1.4em; }
 #sidebar div.wiki ul li { list-style: disc; }
 #sidebar ul.watchers li, #sidebar #watchers li { display: flex; align-items: center; gap: 6px; min-height: 28px; }
