@@ -147,6 +147,8 @@
   --gb-fs-dot: 10px;      /* "!" glyph inside the 14px error dot (not text) */
   --gb-fs-avatar-sm: 11px; /* initials in a 20px avatar (DESIGN §1.2: the one text below 12px) */
   --gb-fs-avatar-lg: 26px; /* initials in a 64px avatar */
+  /* other avatar initials use the text scale above (sm … xl) */
+  --gb-fs-input-touch: 16px; /* inputs at phone widths: iOS Safari zooms in on focus below 16px */
   --gb-lh-tight: 1.35;
   --gb-lh: 1.6;
   --gb-lh-prose: 1.8;

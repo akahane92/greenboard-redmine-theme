@@ -413,7 +413,7 @@ input[type=file]::file-selector-button {
   height: var(--gb-control-h-sm);
   margin-right: 10px;
   padding: 0 12px;
-  font: 600 12px var(--gb-font);
+  font: 600 var(--gb-fs-sm) var(--gb-font);
   color: var(--gb-text);
   background: var(--gb-surface);
   border: 1px solid var(--gb-border-strong);
