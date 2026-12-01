@@ -2136,6 +2136,23 @@ body:has(#admin-menu) #content :is(.tabular, fieldset.box) p > em.info {
   body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) thead tr:first-child > :last-child { border-top-right-radius: calc(var(--gb-radius) - 1px); }
   body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) tbody tr:last-child > td:first-child { border-bottom-left-radius: calc(var(--gb-radius) - 1px); }
   body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions) tbody tr:last-child > td:last-child { border-bottom-right-radius: calc(var(--gb-radius) - 1px); }
+  /* a matrix wider than its card (900–1100px with the sidebar, or many roles / statuses): 95-responsive.js marks
+     the box .gb-scroll-x and it scrolls sideways on its own instead of pushing the whole page wide. The header
+     then sticks to the box (top 0), not under the top bar; the sticky first column needs no left fade. */
+  body:has(#admin-menu) #content .autoscroll.gb-scroll-x:has(> :is(table.permissions, table.transitions, table.fields_permissions)),
+  body.controller-roles.action-permissions:has(#admin-menu) #content .autoscroll.gb-scroll-x:has(> table.permissions) {
+    overflow-x: auto;
+    --gb-fade-l: 0px;
+  }
+  body:has(#admin-menu) #content .autoscroll.gb-scroll-x > :is(table.permissions, table.transitions, table.fields_permissions) thead tr:first-child :is(th, td) { top: 0; }
+  body:has(#admin-menu) #content .autoscroll.gb-scroll-x > :is(table.permissions, table.transitions, table.fields_permissions) thead tr:nth-child(2) :is(th, td) { top: 37px; }
+  /* the box is the scroller: the matrix stays a table even if 95-responsive.js measured it as wide first */
+  body:has(#admin-menu) #content :is(table.permissions, table.transitions, table.fields_permissions).gb-m-wide {
+    display: table;
+    max-width: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 @media screen and (max-width: 899.98px) {
   /* phones: the matrix still scrolls sideways, but never vertically inside the page */
