@@ -355,7 +355,7 @@ body.has-main-menu #header { padding-block-end: 0; }
   line-height: 1.4;
 }
 #header h1 .breadcrumbs a:hover { color: var(--gb-link); }
-#header h1 .breadcrumbs span.separator, #header h1 .breadcrumbs .gb-crumb-sep { color: var(--gb-muted); margin: 0 4px; }
+#header h1 .breadcrumbs span.separator { color: var(--gb-muted); margin: 0 4px; }
 #header .mobile-toggle-button { display: none; }
 #quick-search { color: var(--gb-text-2); }
 
