@@ -51,6 +51,10 @@
   :is(a, button).icon-only, span.icon-actions, .sort-handle, .tabs-buttons,
   table.list :is(td, th).checkbox, table.list :is(td, th).buttons, form p.buttons { display: none; }
 
+  /* calendar: paper has no 「+n件」 toggle, so a busy day prints every chip (issues and milestones, 75-project-pages.js) */
+  .controller-calendars #content ul.cal .gb-cal-chip--extra { display: flex; }
+  .controller-calendars #content ul.cal .gb-cal-more { display: none; }
+
   /* avatars are decoration; on paper the name is enough */
   .gb-avatar { display: none; }
 
