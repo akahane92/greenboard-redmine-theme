@@ -726,6 +726,8 @@
 .controller-gantts #content .gantt_subjects .project-name a,
 .controller-gantts #content .gantt_subjects .version-name a { color: var(--gb-text); font-weight: var(--gb-fw-bold); }
 .controller-gantts #content .gantt_subjects .issue-subject a.issue { color: var(--gb-link); font-weight: var(--gb-fw-medium); }
+/* the short copy of a long project part of the key is for phones only (95-responsive.css, refs #43) */
+.controller-gantts #content .gantt_subjects a.issue > .gb-issue-key__prefix-short { display: none; }
 .controller-gantts #content .gantt_subjects .issue-closed a.issue { color: var(--gb-muted); text-decoration: line-through; }
 .controller-gantts #content .gantt_subjects .issue-overdue a.issue { color: var(--gb-danger-fg); }
 .controller-gantts #content .gantt_subjects div.issue-subject:hover,

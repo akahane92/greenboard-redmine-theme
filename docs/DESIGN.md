@@ -391,7 +391,9 @@ Tooltips (`.ui-tooltip`): bg `#2f3a37`, text #fff 12px, radius 4px, padding `4px
 - Drag-over (`.fileover`): border `--gb-primary` solid, bg `--gb-primary-soft`.
 - Uploaded list (`.attachments_fields > span`): one row per file, 36px high, bottom divider; file icon, filename input
   (borderless until focus), optional description input (placeholder 説明), size, progress bar 4px while uploading,
-  remove icon button at the far right.
+  remove icon button at the far right. Below 600px the row wraps: icon, filename and remove button stay on the first
+  line and the description (or the progress bar while uploading) takes a full-width line below it (except the compact
+  comment panel, which hides the description).
 - Existing attachments (read views, `.attachments`): rows 36px with file-type icon, name link, size in `--gb-text-2`,
   author + date 12px, download/delete icon buttons on the right; image thumbnails 120px wide, radius 4px, 1px border.
 
@@ -1202,7 +1204,7 @@ Subjects wrap by §6.1 and are cut only by a line clamp; the full subject is alw
 | Cards (board card, phone issue-list card, bulk-edit selection list) | **3-line clamp** |
 | Timelines (§6.5) | **2-line clamp** |
 | Calendar chips | **2-line clamp** at every width |
-| Gantt subject column | **single line with ellipsis** (the chart rows are fixed-height). Column width `clamp(280px, 34%, 420px)` of the gantt table: at 1273px with the sidebar open it shows key + at least 12 full-width characters of every subject |
+| Gantt subject column | **single line with ellipsis** (the chart rows are fixed-height). Column width `clamp(280px, 34%, 420px)` of the gantt table: at 1273px with the sidebar open it shows key + at least 12 full-width characters of every subject. Phones (< 600px): a project part of the key longer than 5 characters shows as its first 4 + 「…」 (「REDM…-37」), the number never shrinks, the full key is in the link `title` (#43) |
 | Page / detail titles (issue subject `h3`, wiki / news / document title) | never clamped |
 | Project name in cards / jump menu, user names in table cells, sidebar links | single line with ellipsis |
 | Board card line 1 (tracker badge + issue key, §3.4) | the key gives way first: its **project part** ends in 「…」 while the **number never shrinks**; the full key is in the link's `title`. The tracker badge keeps its whole text (≤ 45% of the line, ellipsis only beyond that) and shrinks only when a card is too narrow even for the number; the hover buttons never shrink (#35) |
