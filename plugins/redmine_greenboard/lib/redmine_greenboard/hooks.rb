@@ -14,6 +14,44 @@ module RedmineGreenboard
       (gb_data_script + gb_theme_script(context)).html_safe
     end
 
+    # gb-data's text block (GB.data.text in the theme JS) -> locale key. The order is the JSON's order (refs #56).
+    GB_TEXT_KEYS = {
+      other: :gb_act_other,
+      today: :label_today,
+      yesterday: :label_yesterday,
+      total: :gb_total_time,
+      show_all: :gb_show_all,
+      show_less: :gb_show_less,
+      see_all: :gb_see_all,
+      see_all_count: :gb_see_all_count,
+      add_block: :gb_add_block,
+      anonymous: :label_user_anonymous,
+      days_left: :gb_days_left,
+      hours_total: :gb_hours_total,
+      log_time_title: :gb_log_time_title,
+      edit_time_title: :gb_edit_time_title,
+      issue_search_placeholder: :gb_issue_search_placeholder,
+      hours_unit: :gb_hours_unit,
+      roadmap_filtered: :gb_roadmap_filtered,
+      roadmap_all_trackers: :gb_roadmap_all_trackers,
+      roadmap_tracker_heading: :gb_roadmap_tracker_heading,
+      activity_period: :gb_activity_period,
+      show_more: :gb_show_more,
+      heading_anchor: :gb_heading_anchor,
+      actions: :button_actions,
+      edit_document: :gb_edit_document,
+      empty_body: :gb_empty_body,
+      cal_more: :gb_cal_more,
+      cancel: :button_cancel,
+      report_add: :gb_report_add,
+      all_users: :gb_all_users,
+      year_option: :gb_year_option,
+      period_from: :gb_period_from,
+      # label_version is overridden to マイルストーン; software / page versions still say バージョン
+      version_label: :field_version,
+      milestone_label: :label_version
+    }.freeze
+
     THEME_ID = 'greenboard'
 
     # The theme the page is actually rendered with (ApplicationHelper#current_theme, which other plugins may
@@ -34,24 +72,7 @@ module RedmineGreenboard
         projects: gb_visible_projects,
         actions: ViewHelper::GB_ACTION_KEYS.transform_values { |k| ::I18n.t(k) },
         noauthor: ViewHelper::GB_TYPE_LABELS.transform_values { |k| ::I18n.t(:gb_act_noauthor, type: ::I18n.t(k)) },
-        text: {
-          other: ::I18n.t(:gb_act_other), today: ::I18n.t(:label_today), yesterday: ::I18n.t(:label_yesterday),
-          total: ::I18n.t(:gb_total_time), show_all: ::I18n.t(:gb_show_all), show_less: ::I18n.t(:gb_show_less),
-          see_all: ::I18n.t(:gb_see_all), see_all_count: ::I18n.t(:gb_see_all_count), add_block: ::I18n.t(:gb_add_block), anonymous: ::I18n.t(:label_user_anonymous),
-          days_left: ::I18n.t(:gb_days_left), hours_total: ::I18n.t(:gb_hours_total),
-          log_time_title: ::I18n.t(:gb_log_time_title), edit_time_title: ::I18n.t(:gb_edit_time_title),
-          issue_search_placeholder: ::I18n.t(:gb_issue_search_placeholder), hours_unit: ::I18n.t(:gb_hours_unit),
-          roadmap_filtered: ::I18n.t(:gb_roadmap_filtered), roadmap_all_trackers: ::I18n.t(:gb_roadmap_all_trackers),
-          roadmap_tracker_heading: ::I18n.t(:gb_roadmap_tracker_heading),
-          activity_period: ::I18n.t(:gb_activity_period), show_more: ::I18n.t(:gb_show_more),
-          heading_anchor: ::I18n.t(:gb_heading_anchor), actions: ::I18n.t(:button_actions),
-          edit_document: ::I18n.t(:gb_edit_document), empty_body: ::I18n.t(:gb_empty_body),
-          cal_more: ::I18n.t(:gb_cal_more), cancel: ::I18n.t(:button_cancel),
-          report_add: ::I18n.t(:gb_report_add), all_users: ::I18n.t(:gb_all_users),
-          year_option: ::I18n.t(:gb_year_option), period_from: ::I18n.t(:gb_period_from),
-          # label_version is overridden to マイルストーン; software / page versions still say バージョン
-          version_label: ::I18n.t(:field_version), milestone_label: ::I18n.t(:label_version)
-        },
+        text: GB_TEXT_KEYS.transform_values { |k| ::I18n.t(k) },
         # theme wording overrides for GB.t (js/01-i18n.js): gb_js.<module>.<key> in any locale file
         i18n: gb_js_strings
       }
