@@ -3036,3 +3036,14 @@ body.controller-issue_statuses:has(#admin-menu) #content table.list td.name > .g
   html body.controller-enumerations.action-index:has(#admin-menu) #content table.list.enumerations > thead > tr > th.gb-col-bool:nth-child(3),
   html body.controller-enumerations.action-index:has(#admin-menu) #content table.list.enumerations > tbody > tr > td.gb-col-bool:nth-child(3) { box-sizing: border-box; width: 48px; min-width: 48px; }
 }
+
+/* R9.2 ≤600px: R4.20 lets names shrink, which left nothing to stop the table squeezing other columns down to
+   one character per line. Plain value cells in record lists (カスタムフィールドの「形式」, トラッカーの
+   デフォルトのステータス, ワークフローの件数) stay on one line; the table scrolls sideways when they no longer fit.
+   Cells holding form controls (設定, 権限レポート) are left alone. /admin/projects keeps readable name and
+   description columns and scrolls sideways in its .autoscroll box instead of breaking every word. */
+@media screen and (max-width: 599.98px) {
+  html body:has(#admin-menu):not(.controller-settings) #content table.list:not(.permissions) > tbody > tr > td:not([class]):not(:has(input, select, textarea)) { white-space: nowrap; }
+  html body.controller-admin.action-projects:has(#admin-menu) #content table.list.projects td.name { min-width: 200px; }
+  html body.controller-admin.action-projects:has(#admin-menu) #content table.list.projects td.short_description { min-width: 200px; }
+}
