@@ -10,28 +10,7 @@
     for (var i = 0; i < list.length; i++) if (String(list[i].id) === String(id)) return list[i];
     return null;
   }
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  }
-  function avatarIndex(name) {
-    if (typeof GB.avatarIndex === 'function') return GB.avatarIndex(name);
-    var s = 0, str = String(name || '');
-    for (var i = 0; i < str.length; i++) s += str.charCodeAt(i);
-    return s % 8;
-  }
-  function makeAvatar(name, size) {
-    if (typeof GB.avatar === 'function') {
-      var made = GB.avatar(name, size);
-      if (made && made.nodeType === 1) return made;
-    }
-    var span = el('span', 'gb-avatar gb-avatar--' + size, GB.initial(name));
-    span.setAttribute('aria-hidden', 'true');
-    span.setAttribute('data-av', String(avatarIndex(name)));
-    return span;
-  }
+  var el = GB.el;
   function trackerBadge(name, id) {
     return el('span', 'gb-tracker gb-tracker-' + (id || 'x'), name);
   }
@@ -361,7 +340,7 @@
         });
         var user = tr.querySelector('td.user');
         var a = user && user.querySelector('a');
-        if (a && !user.querySelector('.avatar, .gb-avatar')) user.insertBefore(makeAvatar(a.textContent.trim(), 20), user.firstChild);
+        if (a && !user.querySelector('.avatar, .gb-avatar')) user.insertBefore(GB.avatar(a.textContent.trim(), 20), user.firstChild);
         // narrow lists show the avatar only: the name stays in the link (visually hidden) and its title
         if (a && !a.querySelector('.gb-te-user__name')) {
           var name = a.textContent.trim();
@@ -657,8 +636,8 @@
     btn.setAttribute('role', 'button');
     btn.setAttribute('tabindex', '0');
     btn.setAttribute('aria-label', label);
-    var dots = typeof GB.svgIcon === 'function' ? GB.svgIcon(GB.spriteHref(), '3-bullets', 's18 icon-svg') : null;
-    if (dots && dots.nodeType === 1) btn.appendChild(dots);
+    var dots = GB.icon('3-bullets', 's18 icon-svg');
+    if (dots) btn.appendChild(dots);
     btn.appendChild(el('span', 'icon-label', label));
     btn.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }

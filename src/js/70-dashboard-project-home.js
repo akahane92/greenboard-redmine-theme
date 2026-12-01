@@ -27,26 +27,6 @@
     return GB.issueKey(ident, id);
   };
 
-  function avatarIndex(name) {
-    if (typeof GB.avatarIndex === 'function') return GB.avatarIndex(name);
-    var s = 0, str = String(name || '');
-    for (var i = 0; i < str.length; i++) s += str.charCodeAt(i);
-    return s % 8;
-  }
-
-  function makeAvatar(name, size) {
-    if (typeof GB.avatar === 'function') {
-      var made = GB.avatar(name, size);
-      if (made && made.nodeType === 1) return made;
-    }
-    var span = document.createElement('span');
-    span.className = 'gb-avatar gb-avatar--' + size;
-    span.setAttribute('aria-hidden', 'true');
-    span.setAttribute('data-av', String(avatarIndex(name)));
-    span.textContent = GB.initial(name);
-    return span;
-  }
-
   // ---------- dashboard ----------
   // "(2)" after a block title -> count badge; issue blocks get a "すべて見る" link.
   function decorateBlocks(root) {
@@ -467,7 +447,7 @@
           chip.className = 'gb-members__chip';
           chip.href = a.getAttribute('href');
           var name = a.textContent.trim();
-          chip.appendChild(makeAvatar(name, 20));
+          chip.appendChild(GB.avatar(name, 20));
           var n = document.createElement('span');
           n.className = 'gb-members__name';
           n.textContent = name;
