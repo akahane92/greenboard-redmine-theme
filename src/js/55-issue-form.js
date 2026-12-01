@@ -485,6 +485,11 @@
     var m = document.body.className.match(/(?:^|\s)project-([^\s]+)/);
     return GB.issueKey(m ? m[1] : null, id);
   }
+  // the page did not bring the key (refs #75): ask the plugin once and hand it to fn
+  function whenKeyLoads(id, fn) {
+    if (GB.knownIssueKey(id) || typeof GB.loadIssueKeys !== 'function') return;
+    GB.loadIssueKeys([id]).then(function (map) { if (map[id]) fn(map[id]); });
+  }
 
   // ------------------------------------------------------------- page title (edit)
   function decorateTitle() {
@@ -506,6 +511,7 @@
     var key = el('span', 'gb-form-key', issueKey(m[2]));
     key.title = '#' + m[2];
     h2.appendChild(key);
+    whenKeyLoads(m[2], function (k) { key.textContent = k; });
   }
 
   // ------------------------------------------------------------- copy (/issues/3/copy)
@@ -520,7 +526,9 @@
     var title = h2.textContent.trim();
     h2.textContent = '';
     h2.classList.add('gb-form-title');
-    h2.appendChild(el('span', 'gb-form-eyebrow', GB.t('issueForm.copyOf', { key: issueKey(from.value) })));
+    var eyebrow = el('span', 'gb-form-eyebrow', GB.t('issueForm.copyOf', { key: issueKey(from.value) }));
+    h2.appendChild(eyebrow);
+    whenKeyLoads(from.value, function (k) { eyebrow.textContent = GB.t('issueForm.copyOf', { key: k }); });
     h2.appendChild(el('span', 'gb-form-main', title));
     var first = form.querySelector(':scope > .box > p:has(> input[type=checkbox])');
     var prev = first && first.previousElementSibling;

@@ -16,15 +16,20 @@ module RedmineGreenboard
     private
 
     def gb_inject_issue_keys
-      return unless response.status == 200 && response.body.is_a?(String)
+      return unless response.status == 200
 
       kind = gb_issue_keys_kind
       return unless kind
+      # send_file / send_data (attachment and repository downloads) are files, not pages: never read
+      # them into memory or change them
+      return if response.headers['Content-Disposition'].present?
+      return unless Hooks.theme_active?(helpers)
 
       body = response.body
+      return unless body.is_a?(String)
+
       ids = body.scan(LINK_RE).flatten.uniq.first(MAX_IDS)
       return if ids.empty?
-      return unless Hooks.theme_active?(helpers)
 
       keys = IssueKeys.visible_keys_for(ids)
       return if keys.empty?
