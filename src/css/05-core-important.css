@@ -39,6 +39,12 @@ html.gb-header-ready #quick-search #project-jump input#projects-quick-search,
 #issue-form .attachments_fields input.filename,
 .controller-wiki .attachments_fields input.filename { max-width: 45% !important; }
 #update.gb-compact .attachments_fields input.filename { max-width: 200px !important; }
+/* phones: the name has a row of its own (55-issue-form.css / 65-wiki.css / 66-documents-files-news-forums.css), so let it use it */
+@media screen and (max-width: 599.98px) {
+  #issue-form:not(#update.gb-compact *) .attachments_fields input.filename,
+  .controller-wiki .attachments_fields input.filename,
+  :is(.controller-documents, .controller-files, .controller-news, .controller-boards, .controller-messages) #content .attachments_fields input.filename { max-width: none !important; }
+}
 
 /* core: `a.wiki-anchor:hover { color: #aaa !important }` */
 a.wiki-anchor:hover { color: var(--gb-text) !important; }

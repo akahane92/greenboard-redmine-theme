@@ -1082,6 +1082,14 @@ button.gb-wiki-split-toggle .gb-wiki-split-icon {
   font-size: 14px; font-weight: var(--gb-fw-medium);
 }
 .controller-wiki .attachments_fields input.description { flex: 1 1 auto; min-width: 0; height: 28px; }
+/* position: static undoes core's responsive.css (≤899px), which pins × over the description */
+.controller-wiki .attachments_fields a.remove-upload { position: static; flex: none; margin-left: auto; }
+/* phones: name on the first row, description / progress bar below it (same as the issue form) */
+@media screen and (max-width: 599.98px) {
+  .controller-wiki .attachments_fields > span { flex-wrap: wrap; row-gap: 6px; padding-top: 6px; padding-bottom: 8px; }
+  .controller-wiki .attachments_fields input.filename { flex: 1 1 0; min-width: 0; text-overflow: ellipsis; }
+  .controller-wiki .attachments_fields :is(input.description, div.ui-progressbar) { order: 1; flex: 1 1 100%; }
+}
 .controller-wiki #wiki_add_attachment .box.filedroplistner { background: none; border: 0; padding: 0; margin: 0 0 12px; }
 .controller-wiki #wiki_add_attachment .box.filedroplistner > p { margin: 0; padding: 0; }
 
