@@ -636,7 +636,8 @@
     btn.setAttribute('role', 'button');
     btn.setAttribute('tabindex', '0');
     btn.setAttribute('aria-label', label);
-    btn.appendChild(GB.svgIcon(GB.spriteHref(), '3-bullets', 's18 icon-svg'));
+    var dots = GB.icon('3-bullets', 's18 icon-svg');
+    if (dots) btn.appendChild(dots);
     btn.appendChild(el('span', 'icon-label', label));
     btn.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
