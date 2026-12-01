@@ -3,9 +3,11 @@
    Layout overrides only, no new visual language. Everything sits inside
    max-width media queries, so desktop (>= 900px) rendering is unchanged.
 
-   Note: core responsive.css is loaded AFTER the theme, so wherever core sets
-   the same property inside its (max-width: 899px) block, selectors here are
-   prefixed with `html body` to win on specificity.
+   Cascade: core responsive.css sits in the `redmine` cascade layer (see
+   src/build.sh), so every rule here beats it whatever its specificity, and
+   selectors need no `html body` prefix for that. A rule that still starts
+   with `body` or `html body` has to beat another theme rule on the same
+   element; the comment next to it names that rule.
 
    Below 900px Redmine moves the project menu, global links, #sidebar and the
    account links into its flyout menu (responsive.js). We keep that mechanism
@@ -24,21 +26,22 @@
 
   /* ---------- frame ---------- */
   /* clip (not hidden): keeps #wrapper from becoming a scroll container, so the sticky top bar still sticks */
-  html body #wrapper { overflow-x: clip; }
-  html body #main {
+  #wrapper { overflow-x: clip; }
+  #main {
     padding: 12px var(--gb-m-gutter) 8px;
     gap: 12px;
   }
-  html body #main.nosidebar #content,
-  html body div#content {
+  /* `body`: also beats the login page's and the error page's own #content padding (80-account-search-misc) */
+  body #main.nosidebar #content,
+  div#content {
     width: 100%;
     max-width: none;
     padding: 16px;
   }
-  html body #footer { padding-left: var(--gb-m-gutter); padding-right: var(--gb-m-gutter); }
+  #footer { padding-left: var(--gb-m-gutter); padding-right: var(--gb-m-gutter); }
 
   /* ---------- core mobile header -> just the hamburger, over the left end of the top bar ---------- */
-  html body #header {
+  #header {
     position: fixed;
     top: 0;
     left: 0;
@@ -51,7 +54,7 @@
     border: 0;
     z-index: calc(var(--gb-z-topbar) + 3);
   }
-  html body #header a.mobile-toggle-button {
+  #header a.mobile-toggle-button {
     display: block;
     float: none;
     width: var(--gb-m-burger);
@@ -65,9 +68,9 @@
     color: var(--gb-text);
     transition: background-color var(--gb-dur-1) var(--gb-ease);
   }
-  html body #header a.mobile-toggle-button::after { content: none; }
-  html body #header a.mobile-toggle-button:hover { background-color: var(--gb-surface-3); }
-  html body #header a.mobile-toggle-button:focus-visible { outline: none; box-shadow: var(--gb-focus-ring-inset); }
+  #header a.mobile-toggle-button::after { content: none; }
+  #header a.mobile-toggle-button:hover { background-color: var(--gb-surface-3); }
+  #header a.mobile-toggle-button:focus-visible { outline: none; box-shadow: var(--gb-focus-ring-inset); }
   html.flyout-is-active body #header a.mobile-toggle-button { background-image: var(--gb-m-icon-close); background-color: var(--gb-surface-3); }
   /* core slides the whole page sideways when the flyout opens; our drawer overlays instead */
   html.flyout-is-active body #wrapper,
@@ -89,9 +92,10 @@
     gap: 4px;
     padding: 0 8px 0 var(--gb-m-burger);
   }
-  html body #wrapper #top-menu a.gb-brand,
-  html body #wrapper #top-menu a.gb-brand:link,
-  html body #wrapper #top-menu a.gb-brand:visited {
+  /* `body` (here and on :hover): beats 20-header's brand on pages without a project menu (body:not(:has(#main-menu))) */
+  body #wrapper #top-menu a.gb-brand,
+  body #wrapper #top-menu a.gb-brand:link,
+  body #wrapper #top-menu a.gb-brand:visited {
     width: auto;
     min-width: 0;
     padding: 0 8px 0 12px;
@@ -100,12 +104,12 @@
     color: var(--gb-text);
     font-size: var(--gb-fs-md);
   }
-  html body #wrapper #top-menu a.gb-brand:hover { background: var(--gb-surface-3); color: var(--gb-text); }
+  body #wrapper #top-menu a.gb-brand:hover { background: var(--gb-surface-3); color: var(--gb-text); }
   html.gb-header-ready body .gb-topbar-tools { gap: 6px; padding-left: 4px; min-width: 0; }
   html.gb-header-ready body #top-menu #quick-search { gap: 6px; min-width: 0; }
 
   /* project jump: plain button in the bar (core turns it into a 64px full-width title) */
-  html body #project-jump.drdn,
+  #project-jump.drdn,
   html.gb-header-ready body #project-jump.drdn {
     position: relative;
     top: auto;
@@ -115,10 +119,11 @@
     max-width: 220px;
     height: auto;
     padding: 0;
+    flex: 0 1 auto;
   }
-  html body #project-jump.drdn .drdn-trigger { max-width: 100%; }
-  html body #project-jump.drdn .drdn-trigger::before { content: none; }
-  html body #project-jump .drdn-content {
+  #project-jump.drdn .drdn-trigger { max-width: 100%; }
+  #project-jump.drdn .drdn-trigger::before { content: none; }
+  #project-jump .drdn-content {
     position: fixed;
     top: calc(var(--gb-topbar-h) + 4px);
     left: 8px;
@@ -128,24 +133,23 @@
     overflow-y: auto;
     font-size: var(--gb-fs-md);
   }
+  /* `html body`: the project search field is also an input inside #quick-search (20-header, 32px / 14px) */
   html body #project-jump .drdn-content .autocomplete { height: 36px; font-size: 16px; }
-  html body #project-jump .drdn-content svg { width: 16px; height: 16px; }
-  html body #project-jump .drdn-content a { padding: 10px 12px; }
+  #project-jump .drdn-content svg { width: 16px; height: 16px; }
+  #project-jump .drdn-content a { padding: 10px 12px; }
 
   /* top bar: the avatar button never shrinks; the project jump is the only flexible item */
-  html body #top-menu .gb-user,
-  html body #top-menu button.gb-user__btn { flex: 0 0 auto; min-width: 0; }
-  html body #top-menu button.gb-user__btn .gb-avatar {
+  #top-menu .gb-user,
+  #top-menu button.gb-user__btn { flex: 0 0 auto; min-width: 0; }
+  #top-menu button.gb-user__btn .gb-avatar {
     flex: 0 0 28px;
     width: 28px;
     height: 28px;
     min-width: 28px;
   }
-  html body #project-jump.drdn,
-  html.gb-header-ready body #project-jump.drdn { flex: 0 1 auto; min-width: 0; }
 
   /* ---------- flyout -> left drawer under the top bar ---------- */
-  html body .flyout-menu {
+  .flyout-menu {
     position: fixed;
     top: var(--gb-topbar-h);
     bottom: 0;
@@ -184,7 +188,7 @@
     cursor: pointer;
   }
 
-  html body .flyout-menu h3 {
+  .flyout-menu h3 {
     height: auto;
     margin: 0;
     padding: 16px 16px 6px;
@@ -196,27 +200,27 @@
     line-height: 1.4;
     letter-spacing: .08em;
   }
-  html body .flyout-menu h4 { color: var(--gb-nav-text-active); }
-  html body .flyout-menu a,
-  html body .flyout-menu a:link,
-  html body .flyout-menu a:visited { color: var(--gb-nav-text); }
+  .flyout-menu h4 { color: var(--gb-nav-text-active); }
+  .flyout-menu a,
+  .flyout-menu a:link,
+  .flyout-menu a:visited { color: var(--gb-nav-text); }
 
-  html body .flyout-menu .flyout-menu__search {
+  .flyout-menu .flyout-menu__search {
     height: auto;
     padding: 12px 12px 4px;
     line-height: normal;
     position: relative;
   }
-  html body .flyout-menu .flyout-menu__search form { position: relative; margin: 0; }
-  html body .flyout-menu .search-magnifier--flyout {
+  .flyout-menu .flyout-menu__search form { position: relative; margin: 0; }
+  .flyout-menu .search-magnifier--flyout {
     left: 10px;
     top: 50%;
     transform: translateY(-50%);
     display: flex;
     line-height: 0;
   }
-  html body .flyout-menu .search-magnifier--flyout svg { stroke: var(--gb-muted); }
-  html body .flyout-menu .flyout-menu__search input[type=text] {
+  .flyout-menu .search-magnifier--flyout svg { stroke: var(--gb-muted); }
+  .flyout-menu .flyout-menu__search input[type=text] {
     width: 100%;
     height: 40px;
     padding: 0 12px 0 36px;
@@ -228,22 +232,22 @@
     line-height: normal;
   }
   /* the white pill has no border: show the nav ring on focus */
-  html body .flyout-menu .flyout-menu__search input[type=text]:focus { box-shadow: var(--gb-focus-ring); }
-  html body .flyout-menu .flyout-menu__avatar {
+  .flyout-menu .flyout-menu__search input[type=text]:focus { box-shadow: var(--gb-focus-ring); }
+  .flyout-menu .flyout-menu__avatar {
     align-items: center;
     gap: 10px;
     margin-top: 8px;
     padding: 8px 16px;
     border-top: 1px solid var(--gb-nav-divider);
   }
-  html body .flyout-menu .flyout-menu__avatar a { height: auto; line-height: 1.4; }
-  html body .flyout-menu .flyout-menu__avatar a:first-child { width: auto; line-height: 0; }
-  html body .flyout-menu .flyout-menu__avatar .avatar { width: 32px; height: 32px; }
-  html body .flyout-menu .flyout-menu__avatar .user { padding: 0; color: var(--gb-nav-text-active); font-weight: var(--gb-fw-medium); }
+  .flyout-menu .flyout-menu__avatar a { height: auto; line-height: 1.4; }
+  .flyout-menu .flyout-menu__avatar a:first-child { width: auto; line-height: 0; }
+  .flyout-menu .flyout-menu__avatar .avatar { width: 32px; height: 32px; }
+  .flyout-menu .flyout-menu__avatar .user { padding: 0; color: var(--gb-nav-text-active); font-weight: var(--gb-fw-medium); }
 
   /* menu rows: 44px touch targets (project / global / profile menus only) */
-  html body .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a,
-  html body .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li:first-child a {
+  .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a,
+  .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li:first-child a {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -260,33 +264,33 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  html body .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a:hover,
-  html body .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a:focus-visible {
+  .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a:hover,
+  .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a:focus-visible {
     background: var(--gb-nav-active);
     color: var(--gb-nav-text-active);
     text-decoration: none;
   }
-  html body .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a:focus-visible { box-shadow: var(--gb-focus-ring-inset); outline: none; }
-  html body .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a.selected {
+  .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a:focus-visible { box-shadow: var(--gb-focus-ring-inset); outline: none; }
+  .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a.selected {
     background: var(--gb-nav-active);
     color: var(--gb-nav-text-active);
     box-shadow: inset 3px 0 0 var(--gb-primary);
   }
-  html body .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a svg { flex: none; width: 18px; height: 18px; stroke: currentColor; }
-  html body .flyout-menu .js-project-menu ul li a .gb-label { overflow: hidden; text-overflow: ellipsis; }
+  .flyout-menu :is(.js-project-menu, .js-general-menu, .js-profile-menu) ul li a svg { flex: none; width: 18px; height: 18px; stroke: currentColor; }
+  .flyout-menu .js-project-menu ul li a .gb-label { overflow: hidden; text-overflow: ellipsis; }
   /* the new-object "+" dropdown has no place in the drawer (core hides it too) */
-  html body .flyout-menu .js-project-menu ul li:has(> a.new-object),
-  html body .flyout-menu .new-object ~ .menu-children { display: none; }
+  .flyout-menu .js-project-menu ul li:has(> a.new-object),
+  .flyout-menu .new-object ~ .menu-children { display: none; }
   /* the drawer itself takes focus on open (no on-screen keyboard); no ring around the whole panel */
-  html body .flyout-menu.js-flyout-menu:is(:focus, :focus-visible) { outline: none; box-shadow: var(--gb-shadow-lg); }
-  html body .flyout-menu .js-general-menu ul li a.help { display: none; }
+  .flyout-menu.js-flyout-menu:is(:focus, :focus-visible) { outline: none; box-shadow: var(--gb-shadow-lg); }
+  .flyout-menu .js-general-menu ul li a.help { display: none; }
 
   /* #sidebar contents (queries, watchers, wiki / version links, activity filters …) become one more
      drawer section in the drawer's own dark style: muted section heading, 40px full-bleed link rows,
      light text; form controls keep their white fields like the drawer search */
-  html body .flyout-menu .flyout-menu__sidebar { display: block; padding: 0; }
-  html body .flyout-menu .flyout-menu__sidebar > #sidebar-switch-panel { display: none; }
-  html body .flyout-menu .flyout-menu__sidebar #sidebar-wrapper {
+  .flyout-menu .flyout-menu__sidebar { display: block; padding: 0; }
+  .flyout-menu .flyout-menu__sidebar > #sidebar-switch-panel { display: none; }
+  .flyout-menu .flyout-menu__sidebar #sidebar-wrapper {
     margin: 8px 0 0;
     padding: 0 16px 8px;
     border-top: 1px solid var(--gb-nav-divider);
@@ -296,11 +300,11 @@
     font-size: var(--gb-fs-md);
     line-height: var(--gb-lh);
   }
-  html body .flyout-menu .flyout-menu__sidebar #sidebar-wrapper:empty,
-  html body .flyout-menu .flyout-menu__sidebar #sidebar-wrapper:not(:has(> *)) { display: none; }
-  html body .flyout-menu #sidebar-wrapper h3,
-  html body .flyout-menu #sidebar-wrapper form h3,
-  html body .flyout-menu #sidebar-wrapper form label.gb-act-filter__label {
+  .flyout-menu .flyout-menu__sidebar #sidebar-wrapper:empty,
+  .flyout-menu .flyout-menu__sidebar #sidebar-wrapper:not(:has(> *)) { display: none; }
+  .flyout-menu #sidebar-wrapper h3,
+  .flyout-menu #sidebar-wrapper form h3,
+  .flyout-menu #sidebar-wrapper form label.gb-act-filter__label {
     display: block;
     height: auto;
     margin: 0;
@@ -313,20 +317,22 @@
     line-height: 1.4;
     letter-spacing: .08em;
   }
-  html body .flyout-menu #sidebar-wrapper > *,
-  html body .flyout-menu #sidebar-wrapper > form,
-  html body .flyout-menu #sidebar-wrapper > div { padding-left: 0; padding-right: 0; }
-  html body .flyout-menu #sidebar-wrapper p { margin: 0 0 8px; color: var(--gb-nav-text); }
-  html body .flyout-menu #sidebar-wrapper ul,
-  html body .flyout-menu #sidebar-wrapper form > ul { margin: 0; padding: 0; list-style: none; }
-  html body .flyout-menu #sidebar-wrapper ul li,
-  html body .flyout-menu #sidebar-wrapper ul.queries li,
-  html body .flyout-menu #sidebar-wrapper #watchers ul li,
-  html body .flyout-menu #sidebar-wrapper form > ul li { margin: 0; padding: 0; border: 0; line-height: var(--gb-lh); background: transparent; }
+  .flyout-menu #sidebar-wrapper > *,
+  .flyout-menu #sidebar-wrapper > form,
+  .flyout-menu #sidebar-wrapper > div { padding-left: 0; padding-right: 0; }
+  .flyout-menu #sidebar-wrapper p { margin: 0 0 8px; color: var(--gb-nav-text); }
+  .flyout-menu #sidebar-wrapper ul,
+  .flyout-menu #sidebar-wrapper form > ul { margin: 0; padding: 0; list-style: none; }
+  .flyout-menu #sidebar-wrapper ul li,
+  .flyout-menu #sidebar-wrapper ul.queries li,
+  .flyout-menu #sidebar-wrapper #watchers ul li,
+  .flyout-menu #sidebar-wrapper form > ul li { margin: 0; padding: 0; border: 0; line-height: var(--gb-lh); background: transparent; }
   /* link rows: same 40px band, hover and selected state as the project menu above */
-  html body .flyout-menu #sidebar-wrapper ul li > a,
-  html body .flyout-menu #sidebar-wrapper ul li > a:link,
-  html body .flyout-menu #sidebar-wrapper ul li > a:visited {
+  /* `body` (here, on :hover / .selected and on the 44px indent below): beats 30-sidebar-nav's
+     `#sidebar-wrapper > div > ul > li > a:first-child` (desktop sidebar links, + :hover) */
+  body .flyout-menu #sidebar-wrapper ul li > a,
+  body .flyout-menu #sidebar-wrapper ul li > a:link,
+  body .flyout-menu #sidebar-wrapper ul li > a:visited {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -344,23 +350,23 @@
     overflow: visible;
     text-decoration: none;
   }
-  html body .flyout-menu #sidebar-wrapper ul li > a:not(:has(svg, .gb-avatar, .avatar)) { padding-left: 44px; }
-  html body .flyout-menu #sidebar-wrapper :is(h3, form h3) { padding-left: 0; }
-  html body .flyout-menu #sidebar-wrapper ul li > a:hover,
-  html body .flyout-menu #sidebar-wrapper ul li > a:focus-visible { background: var(--gb-nav-active); color: var(--gb-nav-text-active); text-decoration: none; }
-  html body .flyout-menu #sidebar-wrapper ul li > a:focus-visible { outline: none; box-shadow: var(--gb-focus-ring-inset); }
-  html body .flyout-menu #sidebar-wrapper ul li > a.selected {
+  body .flyout-menu #sidebar-wrapper ul li > a:not(:has(svg, .gb-avatar, .avatar)) { padding-left: 44px; }
+  .flyout-menu #sidebar-wrapper :is(h3, form h3) { padding-left: 0; }
+  body .flyout-menu #sidebar-wrapper ul li > a:hover,
+  body .flyout-menu #sidebar-wrapper ul li > a:focus-visible { background: var(--gb-nav-active); color: var(--gb-nav-text-active); text-decoration: none; }
+  .flyout-menu #sidebar-wrapper ul li > a:focus-visible { outline: none; box-shadow: var(--gb-focus-ring-inset); }
+  body .flyout-menu #sidebar-wrapper ul li > a.selected {
     background: var(--gb-nav-active);
     color: var(--gb-nav-text-active);
     box-shadow: inset 3px 0 0 var(--gb-primary);
   }
   /* other links (追加 / 編集 / すべて表示 …) and icons */
-  html body .flyout-menu #sidebar-wrapper a:not(ul li > a),
-  html body .flyout-menu #sidebar-wrapper a:not(ul li > a):link,
-  html body .flyout-menu #sidebar-wrapper a:not(ul li > a):visited { color: var(--gb-primary-border); }
-  html body .flyout-menu #sidebar-wrapper :is(.icon, .icon-only) svg { stroke: currentColor; }
-  html body .flyout-menu #sidebar-wrapper label { color: var(--gb-nav-text); }
-  html body .flyout-menu #sidebar-wrapper ul li > label {
+  .flyout-menu #sidebar-wrapper a:not(ul li > a),
+  .flyout-menu #sidebar-wrapper a:not(ul li > a):link,
+  .flyout-menu #sidebar-wrapper a:not(ul li > a):visited { color: var(--gb-primary-border); }
+  .flyout-menu #sidebar-wrapper :is(.icon, .icon-only) svg { stroke: currentColor; }
+  .flyout-menu #sidebar-wrapper label { color: var(--gb-nav-text); }
+  .flyout-menu #sidebar-wrapper ul li > label {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -369,15 +375,15 @@
     cursor: pointer;
   }
   /* checkbox rows (activity filters: the checkbox sits outside its label) */
-  html body .flyout-menu #sidebar-wrapper ul li:has(> input[type=checkbox]) {
+  .flyout-menu #sidebar-wrapper ul li:has(> input[type=checkbox]) {
     display: flex;
     align-items: center;
     gap: 10px;
     min-height: 40px;
   }
-  html body .flyout-menu #sidebar-wrapper ul li > label > a,
-  html body .flyout-menu #sidebar-wrapper ul li > label > a:link,
-  html body .flyout-menu #sidebar-wrapper ul li > label > a:visited {
+  .flyout-menu #sidebar-wrapper ul li > label > a,
+  .flyout-menu #sidebar-wrapper ul li > label > a:link,
+  .flyout-menu #sidebar-wrapper ul li > label > a:visited {
     display: inline;
     height: auto;
     min-height: 0;
@@ -389,23 +395,23 @@
     line-height: 1.4;
     text-decoration: none;
   }
-  html body .flyout-menu #sidebar-wrapper input[type=checkbox] { margin: 0; }
-  html body .flyout-menu #sidebar-wrapper :is(input[type=date], input[type=text], select) {
+  .flyout-menu #sidebar-wrapper input[type=checkbox] { margin: 0; }
+  .flyout-menu #sidebar-wrapper :is(input[type=date], input[type=text], select) {
     max-width: 100%;
     height: 44px;
     min-height: 44px;
     color: var(--gb-text);
     font-size: 16px;
   }
-  html body .flyout-menu #sidebar-wrapper :is(input[type=submit], button) { min-height: 44px; font-size: var(--gb-fs-md); }
-  html body .flyout-menu #sidebar-wrapper p.buttons,
-  html body .flyout-menu #sidebar-wrapper form > p:last-child { margin: 8px 0 4px; }
-  html body .flyout-menu #sidebar-wrapper #watchers .user,
-  html body .flyout-menu #sidebar-wrapper #watchers a.user { color: var(--gb-nav-text); }
+  .flyout-menu #sidebar-wrapper :is(input[type=submit], button) { min-height: 44px; font-size: var(--gb-fs-md); }
+  .flyout-menu #sidebar-wrapper p.buttons,
+  .flyout-menu #sidebar-wrapper form > p:last-child { margin: 8px 0 4px; }
+  .flyout-menu #sidebar-wrapper #watchers .user,
+  .flyout-menu #sidebar-wrapper #watchers a.user { color: var(--gb-nav-text); }
   /* section actions (追加 / サイドバーを編集) sit on the heading line, right-aligned */
-  html body .flyout-menu .flyout-menu__sidebar #sidebar-wrapper,
-  html body .flyout-menu #sidebar-wrapper :is(#watchers, .gb-wiki-tree-section) { position: relative; }
-  html body .flyout-menu #sidebar-wrapper .contextual {
+  .flyout-menu .flyout-menu__sidebar #sidebar-wrapper,
+  .flyout-menu #sidebar-wrapper :is(#watchers, .gb-wiki-tree-section) { position: relative; }
+  .flyout-menu #sidebar-wrapper .contextual {
     position: absolute;
     top: 10px;
     right: 0;
@@ -414,7 +420,7 @@
     float: none;
     margin: 0;
   }
-  html body .flyout-menu #sidebar-wrapper .contextual a {
+  .flyout-menu #sidebar-wrapper .contextual a {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -423,7 +429,7 @@
     border: 0;
     background: transparent;
   }
-  html body .flyout-menu #sidebar-wrapper .contextual a.icon:has(svg) .icon-label {
+  .flyout-menu #sidebar-wrapper .contextual a.icon:has(svg) .icon-label {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -432,18 +438,19 @@
     white-space: nowrap;
   }
   /* icons: one size; core's flyout separators between links do not belong to these rows */
-  html body .flyout-menu #sidebar-wrapper svg { flex: none; width: 16px; height: 16px; stroke: currentColor; }
-  html body .flyout-menu #sidebar-wrapper ul li > a svg { width: 18px; height: 18px; }
+  .flyout-menu #sidebar-wrapper svg { flex: none; width: 16px; height: 16px; stroke: currentColor; }
+  .flyout-menu #sidebar-wrapper ul li > a svg { width: 18px; height: 18px; }
+  /* `html body`: beats 30-sidebar-nav's `#sidebar-wrapper > ul > li > a:first-child` */
   html body .flyout-menu #sidebar-wrapper a { border: 0; }
-  html body .flyout-menu #sidebar-wrapper h3 :is(.gb-wiki-tree-count, .gb-wiki-count, .gb-count) {
+  .flyout-menu #sidebar-wrapper h3 :is(.gb-wiki-tree-count, .gb-wiki-count, .gb-count) {
     margin-left: 6px;
     background: var(--gb-nav-fill);
     color: var(--gb-nav-text);
   }
   /* wiki page tree (65-wiki): dark rows like the menu, current page marked like the selected menu item */
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-section { margin: 4px 0 0; padding: 0; border: 0; }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree { border-color: var(--gb-nav-fill); }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row {
+  .flyout-menu #sidebar-wrapper .gb-wiki-tree-section { margin: 4px 0 0; padding: 0; border: 0; }
+  .flyout-menu #sidebar-wrapper .gb-wiki-tree { border-color: var(--gb-nav-fill); }
+  .flyout-menu #sidebar-wrapper .gb-wiki-tree-row {
     display: flex;
     align-items: center;
     min-height: 40px;
@@ -452,9 +459,9 @@
     border-radius: 0;
     background: transparent;
   }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row > a,
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row > a:link,
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row > a:visited {
+  .flyout-menu #sidebar-wrapper .gb-wiki-tree-row > a,
+  .flyout-menu #sidebar-wrapper .gb-wiki-tree-row > a:link,
+  .flyout-menu #sidebar-wrapper .gb-wiki-tree-row > a:visited {
     display: flex;
     flex: 1 1 auto;
     align-items: center;
@@ -467,14 +474,15 @@
     font-weight: var(--gb-fw-medium);
     line-height: 1.4;
   }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row:hover { background: var(--gb-nav-active); }
+  .flyout-menu #sidebar-wrapper .gb-wiki-tree-row:hover { background: var(--gb-nav-active); }
+  /* `html body` (here and on .gb-current): beats 65-wiki's drawer tree link colour, which is written with `html body` */
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row:hover > a { color: var(--gb-nav-text-active); }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row.gb-current {
+  .flyout-menu #sidebar-wrapper .gb-wiki-tree-row.gb-current {
     background: var(--gb-nav-active);
     box-shadow: inset 3px 0 0 var(--gb-primary);
   }
   html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-row.gb-current > a { color: var(--gb-nav-text-active); }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-toggle {
+  .flyout-menu #sidebar-wrapper .gb-wiki-tree-toggle {
     flex: none;
     width: 24px;
     height: 24px;
@@ -482,15 +490,15 @@
     background: transparent;
     color: var(--gb-nav-text);
   }
-  html body .flyout-menu #sidebar-wrapper .gb-wiki-tree-toggle:hover { background: var(--gb-nav-divider); }
-  html body .flyout-menu .contextual { float: none; }
+  .flyout-menu #sidebar-wrapper .gb-wiki-tree-toggle:hover { background: var(--gb-nav-divider); }
+  .flyout-menu .contextual { float: none; }
   /* sections whose menu ended up empty (the profile links live in the top bar's user menu);
      marked by 95-responsive.js because :has() cannot be nested */
-  html body .flyout-menu h3.gb-m-empty-section,
-  html body .flyout-menu .gb-m-empty-section + :is(.js-project-menu, .js-general-menu, .js-profile-menu) { display: none; }
+  .flyout-menu h3.gb-m-empty-section,
+  .flyout-menu .gb-m-empty-section + :is(.js-project-menu, .js-general-menu, .js-profile-menu) { display: none; }
 
   /* ---------- page header row: title and actions wrap instead of overflowing ---------- */
-  html body #content > .contextual {
+  #content > .contextual {
     float: none;
     display: flex;
     flex-wrap: wrap;
@@ -501,24 +509,25 @@
     padding: 0;
     white-space: normal;
   }
-  html body #content > .contextual:not(:has(*)) { display: none; }
+  #content > .contextual:not(:has(*)) { display: none; }
   /* actions that come first in the DOM share one row with the title (h2) or the breadcrumb:
      actions float right, the title takes the remaining width, the next block starts below both */
-  html body #content > .contextual:first-of-type:has(+ h2, + p.breadcrumb) {
+  /* `body`: the dashboard / project overview margins further down (body:is(…) #content > .contextual) must not win */
+  body #content > .contextual:first-of-type:has(+ h2, + p.breadcrumb) {
     float: right;
     width: auto;
     max-width: 68%;
     justify-content: flex-end;
     margin: 0 0 8px 12px;
   }
-  html body #content > .contextual:first-of-type + :is(h2, p.breadcrumb) { display: flow-root; }
-  html body #content > .contextual:first-of-type + :is(h2, p.breadcrumb) + * { clear: both; }
+  #content > .contextual:first-of-type + :is(h2, p.breadcrumb) { display: flow-root; }
+  #content > .contextual:first-of-type + :is(h2, p.breadcrumb) + * { clear: both; }
   /* the title would wrap beside the actions (measured by 95-responsive.js): title on its own row,
      actions right-aligned below it */
-  html body #content.gb-m-title-stack { display: flex; flex-direction: column; }
-  html body #content.gb-m-title-stack > * { order: 3; min-width: 0; }
-  html body #content.gb-m-title-stack > .contextual:first-of-type + h2 { order: 1; margin-bottom: 8px; }
-  html body #wrapper #content.gb-m-title-stack > .contextual:first-of-type {
+  #content.gb-m-title-stack { display: flex; flex-direction: column; }
+  #content.gb-m-title-stack > * { order: 3; min-width: 0; }
+  #content.gb-m-title-stack > .contextual:first-of-type + h2 { order: 1; margin-bottom: 8px; }
+  #wrapper #content.gb-m-title-stack > .contextual:first-of-type {
     order: 2;
     float: none;
     width: 100%;
@@ -526,38 +535,39 @@
     justify-content: flex-end;
     margin: 0 0 12px;
   }
-  html body #content.gb-m-title-stack > .contextual:first-of-type > form:not(:has(*)) { display: none; }
-  /* undo core's 9px bordered mobile buttons; the theme's own button styles apply again */
-  html body #content > .contextual > a,
-  html body p.buttons a {
+  #content.gb-m-title-stack > .contextual:first-of-type > form:not(:has(*)) { display: none; }
+  /* undo core's 9px bordered mobile buttons; the theme's own button styles apply again
+     (`body`: beats 10-global's `p.buttons input + a`) */
+  #content > .contextual > a,
+  body p.buttons a {
     margin: 0;
     padding: 0 8px;
     border: 0;
     font-weight: var(--gb-fw-medium);
   }
-  html body #content > .contextual .drdn {
+  #content > .contextual .drdn {
     display: inline-block;
     margin: 0;
     padding: 0;
     border: 0;
     border-radius: 0;
   }
-  html body #content > .contextual .drdn-content { top: calc(100% + 4px); left: auto; right: 0; }
-  html body #content > .contextual .drdn .drdn-content a { padding-top: 0; padding-bottom: 0; }
+  #content > .contextual .drdn-content { top: calc(100% + 4px); left: auto; right: 0; }
+  #content > .contextual .drdn .drdn-content a { padding-top: 0; padding-bottom: 0; }
 
   /* ---------- tables: scroll sideways inside their card, never the page ---------- */
-  html body #content .autoscroll,
-  html body .gb-m-scroll {
+  #content .autoscroll,
+  .gb-m-scroll {
     max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
-  html body .gb-m-scroll { display: block; }
-  html body #content .autoscroll > table.list,
-  html body .gb-m-scroll > table { min-width: 100%; }
-  html body #content table.list td.subject { min-width: 200px; }
+  .gb-m-scroll { display: block; }
+  #content .autoscroll > table.list,
+  .gb-m-scroll > table { min-width: 100%; }
+  #content table.list td.subject { min-width: 200px; }
   /* roadmap / version related issues: the subject shrinks (ellipsis) so the row fits without scrolling */
-  html body #content table.list.related-issues td.subject {
+  #content table.list.related-issues td.subject {
     min-width: 0;
     max-width: 0;
     width: 100%;
@@ -567,28 +577,30 @@
   }
 
   /* ---------- forms: single column, full-width controls ---------- */
-  html body #content .splitcontent { flex-wrap: wrap; }
-  html body .splitcontentleft,
-  html body .splitcontentright { width: 100%; float: none; flex: auto; } /* flex: core's responsive.css, which 10-global's flex: 1 1 0 would otherwise beat */
-  html body .tabular p, html body .tabular.settings p { padding-left: 0; }
-  html body .tabular label, html body .tabular.settings label { float: none; width: auto; margin-left: 0; text-align: left; }
-  html body #content input[type=text], html body #content input[type=password], html body #content input[type=email],
-  html body #content input[type=url], html body #content input[type=number], html body #content select,
-  html body #content textarea { max-width: 100%; }
-  html body #content pre { max-width: 100%; overflow-x: auto; }
-  html body #content img { max-width: 100%; height: auto; }
+  #content .splitcontent { flex-wrap: wrap; }
+  .splitcontentleft,
+  .splitcontentright { width: 100%; float: none; flex: auto; } /* flex: core's responsive.css, which 10-global's flex: 1 1 0 would otherwise beat */
+  /* `body`: beats 65-wiki's `div.wiki p` (padding) and 15-c-form's `input[type=checkbox] + label` (margin) */
+  body .tabular p, .tabular.settings p { padding-left: 0; }
+  body .tabular label, .tabular.settings label { float: none; width: auto; margin-left: 0; text-align: left; }
+  #content input[type=text], #content input[type=password], #content input[type=email],
+  #content input[type=url], #content input[type=number], #content select,
+  #content textarea { max-width: 100%; }
+  #content pre { max-width: 100%; overflow-x: auto; }
+  #content img { max-width: 100%; height: auto; }
 
   /* sticky issue header sits under our 52px bar (core assumes its 64px header) */
-  html body div#sticky-issue-header { top: var(--gb-topbar-h); }
+  div#sticky-issue-header { top: var(--gb-topbar-h); }
+  /* `html body`: 50-issue-detail sets the same header with the same selector */
   html body.controller-issues.action-show div#sticky-issue-header { padding: 0 var(--gb-m-gutter); }
 
   /* modals: full width (beats 10-global's `.ui-dialog.ui-widget.ui-widget-content` max-width) */
-  html body .ui-dialog,
-  html body .ui-dialog.ui-widget.ui-widget-content { max-width: calc(100vw - 16px); margin: 0; }
+  .ui-dialog,
+  .ui-dialog.ui-widget.ui-widget-content { max-width: calc(100vw - 16px); margin: 0; }
 
   /* tab bars (settings, project settings, issue history …): one scrollable row with a right-edge fade,
      core's ‹ › scroll buttons are not needed. render_tabs always prints .tabs-buttons (editor tabs never do) */
-  html body #wrapper #content div.tabs:has(> .tabs-buttons) > ul {
+  #wrapper #content div.tabs:has(> .tabs-buttons) > ul {
     flex-wrap: nowrap;
     overflow-x: auto;
     overflow-y: hidden;
@@ -598,10 +610,10 @@
     mask-image: linear-gradient(to right, var(--gb-mask) calc(100% - 28px), transparent);
     white-space: nowrap;
   }
-  html body #wrapper #content div.tabs:has(> .tabs-buttons) > ul::-webkit-scrollbar { display: none; }
-  html body #wrapper #content div.tabs:has(> .tabs-buttons) > ul > li { flex: none; display: block; }
-  html body #wrapper #content div.tabs:has(> .tabs-buttons) > ul > li:last-child { padding-right: 24px; }
-  html body #wrapper #content div.tabs:has(> .tabs-buttons) > .tabs-buttons { display: none !important; /* core toggles inline display */ }
+  #wrapper #content div.tabs:has(> .tabs-buttons) > ul::-webkit-scrollbar { display: none; }
+  #wrapper #content div.tabs:has(> .tabs-buttons) > ul > li { flex: none; display: block; }
+  #wrapper #content div.tabs:has(> .tabs-buttons) > ul > li:last-child { padding-right: 24px; }
+  #wrapper #content div.tabs:has(> .tabs-buttons) > .tabs-buttons { display: none !important; /* core toggles inline display */ }
 
 }
 
@@ -610,21 +622,21 @@
    absolutely positioned over the due date, 1em row spacing), so the rows are the desktop table rows */
 @media screen and (max-width: 899.98px) {
   @container (min-width: 601px) {
-    html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues { table-layout: auto; border-spacing: 0; }
-    html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td:is(.subject, .status, .assigned_to, .due_date, .buttons) {
+    body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues { table-layout: auto; border-spacing: 0; }
+    body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td:is(.subject, .status, .assigned_to, .due_date, .buttons) {
       display: table-cell;
       float: none;
     }
     /* the subject gets all the room; the other cells shrink to their content (the fixed 84 / 36 / 88px
        columns broke 「ログイン画面のデザイン調整」 into two lines and cut 「2026/11/18」) */
-    html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td.subject { width: 100%; padding-right: 8px; }
-    html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td:is(.status, .assigned_to, .due_date, .buttons) { width: 1%; white-space: nowrap; }
-    html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td:is(.status, .assigned_to, .due_date) { padding-left: 8px; padding-right: 0; }
-    html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td.due_date { padding-right: 4px; }
+    body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td.subject { width: 100%; padding-right: 8px; }
+    body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td:is(.status, .assigned_to, .due_date, .buttons) { width: 1%; white-space: nowrap; }
+    body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td:is(.status, .assigned_to, .due_date) { padding-left: 8px; padding-right: 0; }
+    body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td.due_date { padding-right: 4px; }
     /* empty assignee / due: no 「– –」 pair squeezed next to the pill, the cell simply takes no room */
-    html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td:is(.assigned_to, .due_date):empty { padding: 0; }
-    html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td:is(.assigned_to, .due_date):empty::before { content: none; }
-    html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td.buttons { position: static; }
+    body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td:is(.assigned_to, .due_date):empty { padding: 0; }
+    body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td:is(.assigned_to, .due_date):empty::before { content: none; }
+    body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr > td.buttons { position: static; }
   }
 }
 
@@ -670,13 +682,13 @@
 /* roadmap / version pages: #content is not a card there, so the title row gets the card inset itself
    (12px: the same x as the titles inside the card pages) */
 @media screen and (max-width: 899.98px) {
-  html body.controller-versions #wrapper #content > h2 { padding-left: 12px; }
-  html body.controller-versions #wrapper #content > .contextual:first-of-type { margin-right: 4px; margin-left: 8px; gap: 0; }
-  html body.controller-versions #wrapper #content > .contextual:first-of-type > .drdn > .drdn-trigger { width: 36px; min-width: 36px; }
+  body.controller-versions #wrapper #content > h2 { padding-left: 12px; }
+  body.controller-versions #wrapper #content > .contextual:first-of-type { margin-right: 4px; margin-left: 8px; gap: 0; }
+  body.controller-versions #wrapper #content > .contextual:first-of-type > .drdn > .drdn-trigger { width: 36px; min-width: 36px; }
 
   /* project settings: the identifier is as wide as the other fields (it kept its 320px desktop cap) */
-  html body.controller-projects.action-settings #content #tab-content-info :is(input#project_identifier, select#project_parent_id) { width: 100%; max-width: none; box-sizing: border-box; }
-  html body.controller-versions #content .gb-filter-note__link { display: inline-block; white-space: nowrap; }
+  body.controller-projects.action-settings #content #tab-content-info :is(input#project_identifier, select#project_parent_id) { width: 100%; max-width: none; box-sizing: border-box; }
+  body.controller-versions #content .gb-filter-note__link { display: inline-block; white-space: nowrap; }
 }
 
 /* board swimlane title wrapper (95-responsive.js): no box of its own on wider screens */
@@ -684,26 +696,26 @@
 .controller-issues_panel #content table.issues-panel tr.group > td > .gb-m-lane > * { vertical-align: middle; }
 @media screen and (max-width: 599.98px) {
   /* phones: the lane title stays at the left edge while the board snaps to the 2nd, 3rd … column */
-  html body.controller-issues_panel #content table.issues-panel tr.group > td > .gb-m-lane {
+  body.controller-issues_panel #content table.issues-panel tr.group > td > .gb-m-lane {
     display: inline-flex;
     align-items: center;
     position: sticky;
     left: 16px;
     max-width: calc(84vw - 8px);
   }
-  html body.controller-issues_panel #content table.issues-panel tr.group > td > .gb-m-lane > .name { min-width: 0; }
+  body.controller-issues_panel #content table.issues-panel tr.group > td > .gb-m-lane > .name { min-width: 0; }
 }
 
 /* ---------- < 600: issue list as stacked cards (DESIGN §3.9) ---------- */
 @media screen and (max-width: 599.98px) {
-  html body.controller-issues.action-index #content .autoscroll:has(> table.list.issues) {
+  body.controller-issues.action-index #content .autoscroll:has(> table.list.issues) {
     overflow: visible;
     border: 0;
     border-radius: 0;
     background: transparent;
   }
-  html body.controller-issues.action-index #content table.list.issues,
-  html body.controller-issues.action-index #content table.list.issues > tbody {
+  body.controller-issues.action-index #content table.list.issues,
+  body.controller-issues.action-index #content table.list.issues > tbody {
     display: block;
     width: 100%;
     border: 0;
@@ -711,8 +723,8 @@
     background: transparent;
     overflow: visible;
   }
-  html body.controller-issues.action-index #content table.list.issues > thead { display: none; }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue {
+  body.controller-issues.action-index #content table.list.issues > thead { display: none; }
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue {
     position: relative;
     display: flex;
     flex-wrap: wrap;
@@ -727,7 +739,7 @@
     border-radius: var(--gb-radius);
     background: var(--gb-surface);
   }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td {
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td {
     display: none;
     width: auto;
     min-width: 0;
@@ -740,10 +752,10 @@
     white-space: nowrap;
   }
   /* line 1: tracker badge + key … status pill + "…" */
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.tracker { display: block; order: 1; }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.id { display: block; order: 2; font-size: var(--gb-fs-sm); }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.status { display: block; order: 3; margin-left: auto; }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.buttons {
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.tracker { display: block; order: 1; }
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.id { display: block; order: 2; font-size: var(--gb-fs-sm); }
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.status { display: block; order: 3; margin-left: auto; }
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.buttons {
     display: block;
     order: 4;
     position: static;
@@ -754,9 +766,9 @@
     box-shadow: none;
     background: transparent;
   }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.buttons a.icon-only { width: 32px; height: 32px; }
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.buttons a.icon-only { width: 32px; height: 32px; }
   /* line 2: subject */
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.subject {
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.subject {
     display: block;
     order: 5;
     flex: 1 0 100%;
@@ -766,22 +778,22 @@
     font-weight: var(--gb-fw-medium);
     line-height: 1.5;
   }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.subject a { font-size: inherit; font-weight: inherit; }
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.subject a { font-size: inherit; font-weight: inherit; }
   /* line 3: assignee, due date, priority */
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td:is(.assigned_to, .due_date, .priority) {
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td:is(.assigned_to, .due_date, .priority) {
     display: block;
     font-size: var(--gb-fs-sm);
     color: var(--gb-text-2);
   }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.assigned_to { order: 6; max-width: 60%; overflow: hidden; text-overflow: ellipsis; }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.assigned_to .gb-user-chip { max-width: 100%; }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.due_date { order: 7; }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.priority { order: 8; }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td:is(.assigned_to, .due_date):empty { display: none; }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.due_date:not(:empty)::before { content: var(--gb-copy-due-date); color: var(--gb-muted); }
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.assigned_to { order: 6; max-width: 60%; overflow: hidden; text-overflow: ellipsis; }
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.assigned_to .gb-user-chip { max-width: 100%; }
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.due_date { order: 7; }
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.priority { order: 8; }
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td:is(.assigned_to, .due_date):empty { display: none; }
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue > td.due_date:not(:empty)::before { content: var(--gb-copy-due-date); color: var(--gb-muted); }
   /* group headers and description / last-notes rows: full-width blocks */
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.group { display: block; margin: 16px 0 8px; background: transparent; }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.group > td {
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.group { display: block; margin: 16px 0 8px; background: transparent; }
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.group > td {
     display: block;
     height: auto;
     padding: 4px 2px;
@@ -789,7 +801,7 @@
     background: transparent;
     white-space: normal;
   }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue + tr:not(.issue):not(.group) {
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue + tr:not(.issue):not(.group) {
     display: block;
     margin: -8px 0 8px;
     padding: 0 12px 12px;
@@ -798,20 +810,20 @@
     border-radius: 0 0 var(--gb-radius) var(--gb-radius);
     background: var(--gb-surface);
   }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue:has(+ tr:not(.issue):not(.group)) { border-radius: var(--gb-radius) var(--gb-radius) 0 0; border-bottom: 0; }
-  html body.controller-issues.action-index #content table.list.issues > tbody > tr.issue + tr:not(.issue):not(.group) > td { display: block; padding: 0; border: 0; }
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue:has(+ tr:not(.issue):not(.group)) { border-radius: var(--gb-radius) var(--gb-radius) 0 0; border-bottom: 0; }
+  body.controller-issues.action-index #content table.list.issues > tbody > tr.issue + tr:not(.issue):not(.group) > td { display: block; padding: 0; border: 0; }
 
   /* subtasks / relations on the issue page (2-line rows from 50-issue-detail.css): the unlink / … buttons
      sit at the right of line 1 next to the subject; status, assignee and due date fill line 2 */
-  html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr[data-gb-sub] > td.subject {
+  body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr[data-gb-sub] > td.subject {
     order: 1;
     flex: 1 1 calc(100% - 80px);
     min-width: 0;
   }
-  html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr[data-gb-sub] > td.subject > :is(.gb-rel-type, .gb-tracker, a.gb-issue-key) {
+  body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr[data-gb-sub] > td.subject > :is(.gb-rel-type, .gb-tracker, a.gb-issue-key) {
     white-space: nowrap;
   }
-  html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr[data-gb-sub] > td.buttons {
+  body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr[data-gb-sub] > td.buttons {
     order: 2;
     position: static;
     flex: none;
@@ -820,21 +832,22 @@
     background: transparent;
     box-shadow: none;
   }
-  html body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr[data-gb-sub] > td:not(.subject):not(.buttons) { order: 3; }
+  body.controller-issues.action-show #content :is(#issue_tree, #relations) table.list.issues > tbody > tr[data-gb-sub] > td:not(.subject):not(.buttons) { order: 3; }
   /* the last section before the history tabs ends like 子課題 does — 16px under its content and a 1px rule —
      whether it lists issues or is empty (no :has(table) condition); the tab labels then start 24px under
      the rule (the 40px tab row centres its 13px label: 11px + 13px) */
-  html body.controller-issues.action-show #content div.issue > #relations:last-child {
+  body.controller-issues.action-show #content div.issue > #relations:last-child {
     padding-bottom: 16px;
     border-bottom: 1px solid var(--gb-border);
   }
-  html body.controller-issues.action-show #content > div.issue:has(> #relations:last-child) + #history > div.tabs:first-child { margin-top: 11px; }
+  body.controller-issues.action-show #content > div.issue:has(> #relations:last-child) + #history > div.tabs:first-child { margin-top: 11px; }
 
-  html body.controller-issues.action-show #content > div.issue div.subject h3 { font-size: 20px; line-height: 1.4; }
+  body.controller-issues.action-show #content > div.issue div.subject h3 { font-size: 20px; line-height: 1.4; }
 
   /* issue detail: secondary actions live in the … menu (mirrored there by 95-responsive.js) */
-  html body #content .gb-issue-head > .contextual:has(.gb-m-mirror) > a.gb-m-secondary { display: none; }
-  html body #content .gb-issue-head > .contextual { flex-wrap: nowrap; }
+  /* `body`: beats 50-issue-detail's `body.controller-issues.action-show :is(…) > a { display: inline-flex }` */
+  body #content .gb-issue-head > .contextual:has(.gb-m-mirror) > a.gb-m-secondary { display: none; }
+  #content .gb-issue-head > .contextual { flex-wrap: nowrap; }
 }
 /* issue detail, narrow issue column (< 640px: right sidebar open at 1024, tablets; marked .gb-m-np-head by
    95-responsive.js): the prev / next pager leaves the subject row and sits at the right end of header row 1
@@ -845,13 +858,13 @@
    even that does not fit (900px with both side columns and the pager) it wraps to row 2, left-aligned.
    Phones (< 600) put the pager on the author line (50-issue-detail). */
 @media screen and (min-width: 600px) {
-  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) { position: relative; }
-  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head > .next-prev-links:not(.gb-np--inline)) > .gb-issue-head {
+  body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) { position: relative; }
+  body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head > .next-prev-links:not(.gb-np--inline)) > .gb-issue-head {
     padding-right: calc(var(--gb-np-w, 140px) + 16px);
   }
-  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .contextual:has(.gb-m-mirror) { flex-wrap: nowrap; }
-  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .contextual:has(.gb-m-mirror) > a.gb-m-secondary { display: none; }
-  html body.controller-issues.action-show #content > div.issue.gb-m-np-head > .next-prev-links:not(.gb-np--inline) {
+  body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .contextual:has(.gb-m-mirror) { flex-wrap: nowrap; }
+  body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .contextual:has(.gb-m-mirror) > a.gb-m-secondary { display: none; }
+  body.controller-issues.action-show #content > div.issue.gb-m-np-head > .next-prev-links:not(.gb-np--inline) {
     position: absolute;
     top: 26px;
     right: 24px;
@@ -860,12 +873,12 @@
   }
 }
 @media screen and (min-width: 600px) and (max-width: 899.98px) {
-  html body.controller-issues.action-show #content > div.issue.gb-m-np-head > .next-prev-links:not(.gb-np--inline) { top: 18px; right: 16px; }
+  body.controller-issues.action-show #content > div.issue.gb-m-np-head > .next-prev-links:not(.gb-np--inline) { top: 18px; right: 16px; }
 }
 @media screen and (min-width: 600px) {
-  html body #content .contextual .drdn-items > a.gb-m-mirror { display: none; }
+  #content .contextual .drdn-items > a.gb-m-mirror { display: none; }
   /* narrow issue column: the secondary actions are folded into the … menu (see above), so the copies show */
-  html body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .contextual .drdn-items > a.gb-m-mirror { display: flex; }
+  body.controller-issues.action-show #content:has(> div.issue.gb-m-np-head) > .gb-issue-head > .contextual .drdn-items > a.gb-m-mirror { display: flex; }
 }
 /* issue list in table layout (>= 600) whose card is narrower than 900px — 600–899 with the icon rail, but also
    900–1279 with the left nav expanded (a container query, so both cases get it): the date-time columns are the
@@ -873,27 +886,27 @@
    (name as tooltip / for screen readers) and the priority its arrow only (their headers show an icon,
    the 「優先度」 / 「担当者」 texts stay for screen readers), so subjects stay on one line instead of breaking mid-word next to half-empty columns */
 @media screen and (min-width: 600px) {
-  html body.controller-issues.action-index #content .autoscroll:has(> table.list.issues) { container: gb-issue-list / inline-size; }
+  body.controller-issues.action-index #content .autoscroll:has(> table.list.issues) { container: gb-issue-list / inline-size; }
 }
 @media screen and (min-width: 600px) {
   @container gb-issue-list (max-width: 899px) {
-    html body.controller-issues.action-index #content table.list.issues :is(th, td):is(.updated_on, .created_on, .closed_on) { display: none; }
+    body.controller-issues.action-index #content table.list.issues :is(th, td):is(.updated_on, .created_on, .closed_on) { display: none; }
     /* the other columns take about 390px; a 280px minimum overflowed the 652px card at 768px (refs #34) and slid the
        assignee under the sticky ⋯ column, so the subject may shrink further and wraps onto a second line instead */
-    html body.controller-issues.action-index #content table.list.issues td.subject {
+    body.controller-issues.action-index #content table.list.issues td.subject {
       width: 100%;
       min-width: 180px;
     }
-    html body.controller-issues.action-index #content table.list.issues :is(th, td):is(.id, .tracker, .status, .priority, .assigned_to, .due_date, .start_date, .done_ratio) {
+    body.controller-issues.action-index #content table.list.issues :is(th, td):is(.id, .tracker, .status, .priority, .assigned_to, .due_date, .start_date, .done_ratio) {
       width: 1%;
       padding-left: 6px;
       padding-right: 6px;
       white-space: nowrap;
     }
-    html body.controller-issues.action-index #content table.list.issues :is(th, td).assigned_to { min-width: 0; max-width: none; text-align: center; text-overflow: clip; }
-    html body.controller-issues.action-index #content table.list.issues td.assigned_to .gb-user-chip { position: relative; display: inline-flex; vertical-align: middle; max-width: none; }
-    html body.controller-issues.action-index #content table.list.issues td.assigned_to .gb-user-chip > .gb-avatar { margin: 0; }
-    html body.controller-issues.action-index #content table.list.issues td.assigned_to .gb-user-chip > a.user {
+    body.controller-issues.action-index #content table.list.issues :is(th, td).assigned_to { min-width: 0; max-width: none; text-align: center; text-overflow: clip; }
+    body.controller-issues.action-index #content table.list.issues td.assigned_to .gb-user-chip { position: relative; display: inline-flex; vertical-align: middle; max-width: none; }
+    body.controller-issues.action-index #content table.list.issues td.assigned_to .gb-user-chip > .gb-avatar { margin: 0; }
+    body.controller-issues.action-index #content table.list.issues td.assigned_to .gb-user-chip > a.user {
       position: absolute;
       inset: 0;
       overflow: hidden;
@@ -901,9 +914,9 @@
       color: transparent;
       font-size: 0;
     }
-    html body.controller-issues.action-index #content table.list.issues td.assigned_to .gb-user-chip > a.user:focus-visible { box-shadow: var(--gb-focus-ring-inset); }
+    body.controller-issues.action-index #content table.list.issues td.assigned_to .gb-user-chip > a.user:focus-visible { box-shadow: var(--gb-focus-ring-inset); }
     /* priority: a 32px column holding the arrow, centred on the row like the pills and the key */
-    html body.controller-issues.action-index #content table.list.issues :is(th, td).priority {
+    body.controller-issues.action-index #content table.list.issues :is(th, td).priority {
       width: 28px;
       min-width: 28px;
       max-width: 28px;
@@ -913,7 +926,7 @@
       vertical-align: middle;
       line-height: 1;
     }
-    html body.controller-issues.action-index #content table.list.issues td.priority .gb-prio {
+    body.controller-issues.action-index #content table.list.issues td.priority .gb-prio {
       display: flex;
       justify-content: center;
       align-items: center;
@@ -922,11 +935,11 @@
       font-size: 0;
       line-height: 1;
     }
-    html body.controller-issues.action-index #content table.list.issues td.priority .gb-prio__arrow { display: flex; align-items: center; }
+    body.controller-issues.action-index #content table.list.issues td.priority .gb-prio__arrow { display: flex; align-items: center; }
     /* their headers: 「優先度」 / 「担当者」 do not fit the 20px, so the sort link shows a 14px icon (flag / person,
        refs #32). The text stays in the link for screen readers; the link's title (「並べ替え "優先度"」) is the tooltip.
        Sorted by it, the column widens to fit the sort arrow after the icon. */
-    html body.controller-issues.action-index #content table.list.issues th:is(.priority, .assigned_to) > a {
+    body.controller-issues.action-index #content table.list.issues th:is(.priority, .assigned_to) > a {
       display: inline-flex;
       justify-content: center;
       align-items: center;
@@ -937,7 +950,7 @@
       line-height: 1;
       vertical-align: middle;
     }
-    html body.controller-issues.action-index #content table.list.issues th:is(.priority, .assigned_to) > a::before {
+    body.controller-issues.action-index #content table.list.issues th:is(.priority, .assigned_to) > a::before {
       content: "";
       flex: none;
       width: 14px;
@@ -946,9 +959,9 @@
       -webkit-mask: var(--gb-th-icon) center / 14px 14px no-repeat;
       mask: var(--gb-th-icon) center / 14px 14px no-repeat;
     }
-    html body.controller-issues.action-index #content table.list.issues th.priority { --gb-th-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4.5'/%3E%3Cpath d='M5 4.5c2.5-1.7 5-1.7 7 0s4.5 1.7 7 0V14c-2.5 1.7-5 1.7-7 0s-4.5-1.7-7 0'/%3E%3C/svg%3E"); }
-    html body.controller-issues.action-index #content table.list.issues th.assigned_to { --gb-th-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M5 20.5v-1A4.5 4.5 0 0 1 9.5 15h5a4.5 4.5 0 0 1 4.5 4.5v1'/%3E%3C/svg%3E"); }
-    html body.controller-issues.action-index #content table.list.issues th:is(.priority, .assigned_to):has(> a.sort) { width: auto; max-width: none; }
+    body.controller-issues.action-index #content table.list.issues th.priority { --gb-th-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4.5'/%3E%3Cpath d='M5 4.5c2.5-1.7 5-1.7 7 0s4.5 1.7 7 0V14c-2.5 1.7-5 1.7-7 0s-4.5-1.7-7 0'/%3E%3C/svg%3E"); }
+    body.controller-issues.action-index #content table.list.issues th.assigned_to { --gb-th-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M5 20.5v-1A4.5 4.5 0 0 1 9.5 15h5a4.5 4.5 0 0 1 4.5 4.5v1'/%3E%3C/svg%3E"); }
+    body.controller-issues.action-index #content table.list.issues th:is(.priority, .assigned_to):has(> a.sort) { width: auto; max-width: none; }
   }
 }
 /* cards narrower than ~572px (viewport 600–687px with the icon rail): the columns above still need 390px + 180px,
@@ -956,8 +969,8 @@
    otherwise the sticky ⋯ column covers the assignee before any scrolling (refs #34) */
 @media screen and (min-width: 600px) {
   @container gb-issue-list (max-width: 571px) {
-    html body.controller-issues.action-index #content table.list.issues :is(th, td).tracker { display: none; }
-    html body.controller-issues.action-index #content table.list.issues td.subject { min-width: 160px; }
+    body.controller-issues.action-index #content table.list.issues :is(th, td).tracker { display: none; }
+    body.controller-issues.action-index #content table.list.issues td.subject { min-width: 160px; }
   }
 }
 
@@ -967,18 +980,18 @@
   html.gb-header-ready body #top-menu #quick-search { flex: 1 1 auto; }
   html.gb-header-ready body #top-menu #quick-search form { flex: 1 1 auto; min-width: 0; }
   html.gb-header-ready body #top-menu #quick-search input#q { width: 100%; min-width: 0; }
-  html body #project-jump.drdn,
+  #project-jump.drdn,
   html.gb-header-ready body #project-jump.drdn { flex: none; }
-  html body #top-menu a.gb-add-issue,
-  html body #top-menu a.gb-add-issue:link,
-  html body #top-menu a.gb-add-issue:visited {
+  #top-menu a.gb-add-issue,
+  #top-menu a.gb-add-issue:link,
+  #top-menu a.gb-add-issue:visited {
     flex: none;
     width: 36px;
     height: 36px;
     padding: 0;
     justify-content: center;
   }
-  html body #top-menu a.gb-add-issue span {
+  #top-menu a.gb-add-issue span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -992,7 +1005,7 @@
    the subject cell: 70-dashboard's 419px container step) the lone 「題名」 header row has nothing to label;
    it stays for screen readers. Same condition as the cards, so it also applies in the 2-column grid at 1024 */
 @container (max-width: 419px) {
-  html body.controller-my.action-page #my-page .mypage-box table.list:has(.gb-subj__status) > thead {
+  body.controller-my.action-page #my-page .mypage-box table.list:has(.gb-subj__status) > thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1007,32 +1020,33 @@
    (the grey chip vanished into those backgrounds). The list has the room: every issue of a day is shown,
    no 「+n件」 toggle */
 @media screen and (max-width: 899.98px) {
-  html body.controller-calendars #content ul.cal div.issue {
+  body.controller-calendars #content ul.cal div.issue {
     padding-right: 12px;
     border: 1px solid var(--gb-border);
     border-radius: 6px;
     background: var(--gb-surface);
   }
-  html body.controller-calendars #content ul.cal div.issue:hover { background: var(--gb-primary-softer); }
-  html body.controller-calendars #content ul.cal li.calbody div.issue.gb-cal-chip--extra { display: grid; }
-  html body.controller-calendars #content ul.cal > li.calbody > span.icon-package.gb-cal-chip--extra { display: flex; }
-  html body.controller-calendars #content ul.cal li > .gb-cal-more { display: none; }
+  body.controller-calendars #content ul.cal div.issue:hover { background: var(--gb-primary-softer); }
+  body.controller-calendars #content ul.cal li.calbody div.issue.gb-cal-chip--extra { display: grid; }
+  body.controller-calendars #content ul.cal > li.calbody > span.icon-package.gb-cal-chip--extra { display: flex; }
+  body.controller-calendars #content ul.cal li > .gb-cal-more { display: none; }
 }
 
 /* time report toolbar (< 600): the two 44px select rows are 12px apart like every other form row
    (8px read as touching); クリア stays centred on the 追加 select */
 @media screen and (max-width: 599.98px) {
-  html body.controller-timelog.action-report #content #query_form > p:has(#columns) { row-gap: 12px; align-items: center; }
+  body.controller-timelog.action-report #content #query_form > p:has(#columns) { row-gap: 12px; align-items: center; }
 }
 
 /* (text editor heights < 600px: C-editor, 15-c-editor.css) */
 
 /* ---------- phones ---------- */
 @media screen and (max-width: 599.98px) {
-  html body .gb-brand__name { display: none; }
-  html body #wrapper #top-menu a.gb-brand,
-  html body #wrapper #top-menu a.gb-brand:link,
-  html body #wrapper #top-menu a.gb-brand:visited { padding: 0 6px 0 10px; }
+  .gb-brand__name { display: none; }
+  /* `body`: overrides the brand padding of the < 900 block above, which keeps `body` */
+  body #wrapper #top-menu a.gb-brand,
+  body #wrapper #top-menu a.gb-brand:link,
+  body #wrapper #top-menu a.gb-brand:visited { padding: 0 6px 0 10px; }
   html.gb-header-ready body #top-menu { padding-right: 6px; }
 
   /* search pill collapses to an icon; focusing it expands it across the whole bar */
@@ -1059,21 +1073,21 @@
   }
   html.gb-header-ready body #quick-search input#q:focus::placeholder { color: var(--gb-muted); }
 
-  html body #project-jump.drdn,
+  #project-jump.drdn,
   html.gb-header-ready body #project-jump.drdn { max-width: none; flex: 0 1 auto; }
-  html body #project-jump.drdn .drdn-trigger { height: 36px; line-height: 34px; padding: 0 28px 0 10px; background-position: right 6px center; }
+  #project-jump.drdn .drdn-trigger { height: 36px; line-height: 34px; padding: 0 28px 0 10px; background-position: right 6px center; }
 
   /* 課題の追加: icon-only square */
-  html body #top-menu a.gb-add-issue,
-  html body #top-menu a.gb-add-issue:link,
-  html body #top-menu a.gb-add-issue:visited {
+  #top-menu a.gb-add-issue,
+  #top-menu a.gb-add-issue:link,
+  #top-menu a.gb-add-issue:visited {
     flex: none;
     width: 36px;
     height: 36px;
     padding: 0;
     justify-content: center;
   }
-  html body #top-menu a.gb-add-issue span {
+  #top-menu a.gb-add-issue span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1081,73 +1095,75 @@
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
-  html body #top-menu button.gb-user__btn { padding: 0 4px; }
-  html body .gb-user__menu { position: fixed; top: calc(var(--gb-topbar-h) + 4px); right: 8px; }
+  #top-menu button.gb-user__btn { padding: 0 4px; }
+  .gb-user__menu { position: fixed; top: calc(var(--gb-topbar-h) + 4px); right: 8px; }
 
-  html body #main { padding: 8px 8px 8px; }
+  #main { padding: 8px 8px 8px; }
 
   /* issue author line and journal headers: name on line 1, 「さんが…前に更新」 on line 2 (as one run of text,
      so it never breaks inside 「1日前」 the way separate flex items did) */
-  html body.controller-issues.action-show #content div.issue p.author {
+  body.controller-issues.action-show #content div.issue p.author {
     display: block;
     position: relative;
     min-height: 28px;
     padding-left: 36px;
     line-height: 1.5;
   }
-  html body.controller-issues.action-show #content div.issue p.author > .gb-avatar {
+  body.controller-issues.action-show #content div.issue p.author > .gb-avatar {
     position: absolute;
     top: 50%;
     left: 0;
     transform: translateY(-50%);
   }
-  html body.controller-issues.action-show #content div.issue p.author > a.user,
-  html body.controller-issues.action-show #content .journal-header .journal-info > a.user { display: block; }
-  html body.controller-issues.action-show #content .journal-header .journal-info { display: block; min-width: 0; line-height: 1.5; }
-  html body #content > h2 { font-size: var(--gb-fs-xl); line-height: 1.4; }
-  html body #content #issue-form .gb-form-actions input[type=submit][name=commit],
-  html body #content #bulk_edit_form .gb-form-actions input[type=submit]:first-of-type { flex: 1 1 auto; }
+  body.controller-issues.action-show #content div.issue p.author > a.user,
+  body.controller-issues.action-show #content .journal-header .journal-info > a.user { display: block; }
+  body.controller-issues.action-show #content .journal-header .journal-info { display: block; min-width: 0; line-height: 1.5; }
+  #content > h2 { font-size: var(--gb-fs-xl); line-height: 1.4; }
+  #content #issue-form .gb-form-actions input[type=submit][name=commit],
+  #content #bulk_edit_form .gb-form-actions input[type=submit]:first-of-type { flex: 1 1 auto; }
 
   /* touch: 16px inputs (no iOS zoom), 44px controls. Two IDs so the per-feature 14px rules
      (`#issue-form select:not([multiple])` …) lose */
-  html body #wrapper #content :is(input:is([type=text], [type=password], [type=email], [type=url], [type=number], [type=date], [type=search], [type=tel], :not([type])), select, textarea),
-  html body .ui-dialog #ajax-modal :is(input:is([type=text], [type=password], [type=email], [type=url], [type=number], [type=date], [type=search], [type=tel], :not([type])), select, textarea),
-  html body .ui-dialog .ui-dialog-content :is(input:is([type=text], [type=password], [type=email], [type=url], [type=number], [type=date], [type=search], [type=tel], :not([type])), select, textarea),
-  html body #wrapper #top-menu #quick-search input#q,
-  html body #wrapper .flyout-menu input#flyout-search { font-size: 16px; }
-  html body #content input[type=text], html body #content input[type=password], html body #content input[type=email],
-  html body #content input[type=url], html body #content input[type=number], html body #content input[type=date],
-  html body #content select:not([multiple]) { min-height: 44px; }
+  #wrapper #content :is(input:is([type=text], [type=password], [type=email], [type=url], [type=number], [type=date], [type=search], [type=tel], :not([type])), select, textarea),
+  .ui-dialog #ajax-modal :is(input:is([type=text], [type=password], [type=email], [type=url], [type=number], [type=date], [type=search], [type=tel], :not([type])), select, textarea),
+  .ui-dialog .ui-dialog-content :is(input:is([type=text], [type=password], [type=email], [type=url], [type=number], [type=date], [type=search], [type=tel], :not([type])), select, textarea),
+  #wrapper #top-menu #quick-search input#q,
+  #wrapper .flyout-menu input#flyout-search { font-size: 16px; }
+  #content input[type=text], #content input[type=password], #content input[type=email],
+  #content input[type=url], #content input[type=number], #content input[type=date],
+  #content select:not([multiple]) { min-height: 44px; }
 
   /* attachment lists: each file wraps onto its own lines instead of a wide table row */
-  html body div.attachments table,
-  html body div.attachments table > tbody { display: block; width: 100%; }
-  html body div.attachments table tr {
+  div.attachments table,
+  div.attachments table > tbody { display: block; width: 100%; }
+  /* line 1: file name + size + download … delete; line 2: author, date (under the file name) */
+  div.attachments table tr {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     column-gap: 8px;
-    padding: 6px 0;
+    height: auto;
+    padding: 8px 0 12px;
+    border-bottom: 1px solid var(--gb-border);
   }
-  html body div.attachments table td { display: block; height: auto; padding: 0; border: 0; min-width: 0; max-width: 100%; }
-  /* line 1: file name + size + download … delete; line 2: author, date (under the file name) */
-  html body div.attachments table tr { height: auto; padding: 8px 0 12px; border-bottom: 1px solid var(--gb-border); }
-  html body div.attachments table tr:last-child { border-bottom: 0; padding-bottom: 4px; }
-  html body div.attachments table td:first-child { flex: 1 1 0; order: 1; }
-  html body div.attachments table td:empty { display: none; }
-  html body div.attachments table td:has(> a.delete, > a.icon-del) { order: 2; flex: none; margin-left: auto; }
-  html body div.attachments table td:has(> span.author) {
+  div.attachments table td { display: block; height: auto; padding: 0; border: 0; min-width: 0; max-width: 100%; }
+  div.attachments table tr:last-child { border-bottom: 0; padding-bottom: 4px; }
+  div.attachments table td:first-child { flex: 1 1 0; order: 1; }
+  div.attachments table td:empty { display: none; }
+  div.attachments table td:has(> a.delete, > a.icon-del) { order: 2; flex: none; margin-left: auto; }
+  div.attachments table td:has(> span.author) {
     order: 3;
     flex: 1 0 100%;
     width: 100%;
     padding-left: 26px;
     line-height: 1.5;
   }
-  html body div.attachments table td > span.author { display: block; white-space: normal; }
+  div.attachments table td > span.author { display: block; white-space: normal; }
 
   /* modals: full-screen sheet; jQuery UI writes width / left / top inline, hence !important */
-  html body .ui-dialog,
-  html body .ui-dialog.ui-widget.ui-widget-content {
+  /* `body`: beats 10-global's `div.modal` radius (the jQuery UI dialog is a div.modal too) */
+  body .ui-dialog,
+  .ui-dialog.ui-widget.ui-widget-content {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
@@ -1162,8 +1178,8 @@
     border-radius: 0;
     overflow: hidden;
   }
-  html body .ui-dialog .ui-dialog-titlebar { flex: none; padding: 14px 56px 14px 16px; }
-  html body .ui-dialog.ui-widget > .ui-dialog-content.ui-widget-content {
+  .ui-dialog .ui-dialog-titlebar { flex: none; padding: 14px 56px 14px 16px; }
+  .ui-dialog.ui-widget > .ui-dialog-content.ui-widget-content {
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
@@ -1175,15 +1191,15 @@
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  html body .ui-dialog.ui-widget > .ui-dialog-content > form { display: flex; flex-direction: column; flex: 1 0 auto; }
-  html body .ui-dialog.ui-widget > .ui-dialog-content :is(input, select, textarea):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]) { max-width: 100%; box-sizing: border-box; }
-  html body .ui-dialog.ui-widget > .ui-dialog-content .tabular p { padding-left: 0; }
-  html body .ui-dialog.ui-widget > .ui-dialog-content .tabular label { float: none; display: block; width: auto; margin: 0 0 6px; text-align: left; }
-  html body .ui-dialog.ui-widget > .ui-dialog-content .tabular input[type=text],
-  html body .ui-dialog.ui-widget > .ui-dialog-content .tabular select { width: 100%; }
-  html body .ui-dialog.ui-widget > .ui-dialog-content :is(input:is([type=text], [type=date], [type=number], [type=email], :not([type])), select:not([multiple])) { min-height: 44px; }
+  .ui-dialog.ui-widget > .ui-dialog-content > form { display: flex; flex-direction: column; flex: 1 0 auto; }
+  .ui-dialog.ui-widget > .ui-dialog-content :is(input, select, textarea):not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]) { max-width: 100%; box-sizing: border-box; }
+  .ui-dialog.ui-widget > .ui-dialog-content .tabular p { padding-left: 0; }
+  .ui-dialog.ui-widget > .ui-dialog-content .tabular label { float: none; display: block; width: auto; margin: 0 0 6px; text-align: left; }
+  .ui-dialog.ui-widget > .ui-dialog-content .tabular input[type=text],
+  .ui-dialog.ui-widget > .ui-dialog-content .tabular select { width: 100%; }
+  .ui-dialog.ui-widget > .ui-dialog-content :is(input:is([type=text], [type=date], [type=number], [type=email], :not([type])), select:not([multiple])) { min-height: 44px; }
   /* footer: sticky at the bottom of the sheet, primary button fills the row */
-  html body .ui-dialog.ui-widget > .ui-dialog-content p.buttons {
+  .ui-dialog.ui-widget > .ui-dialog-content p.buttons {
     position: sticky;
     bottom: 0;
     z-index: 2;
@@ -1192,20 +1208,20 @@
     background: var(--gb-surface);
     border-top: 1px solid var(--gb-border);
   }
-  html body .ui-dialog.ui-widget > .ui-dialog-content p.buttons > input[type=submit]:first-of-type { flex: 1; min-height: 44px; }
-  html body .ui-dialog.ui-widget > .ui-dialog-content p.buttons > :is(a, button, input:not(:first-of-type)) { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-  html body .ui-dialog .ui-dialog-buttonpane { flex: none; padding: 12px 16px; }
+  .ui-dialog.ui-widget > .ui-dialog-content p.buttons > input[type=submit]:first-of-type { flex: 1; min-height: 44px; }
+  .ui-dialog.ui-widget > .ui-dialog-content p.buttons > :is(a, button, input:not(:first-of-type)) { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .ui-dialog .ui-dialog-buttonpane { flex: none; padding: 12px 16px; }
 
   /* search results: line 1 project + date, line 2 title, line 3 excerpt */
-  html body #wrapper #content #search-results > dt {
+  #wrapper #content #search-results > dt {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     column-gap: 8px;
     row-gap: 2px;
   }
-  html body #wrapper #content #search-results > dt > svg { order: 0; flex: none; }
-  html body #wrapper #content #search-results > dt > .project {
+  #wrapper #content #search-results > dt > svg { order: 0; flex: none; }
+  #wrapper #content #search-results > dt > .project {
     order: 1;
     flex: 1 1 0;
     min-width: 0;
@@ -1217,7 +1233,7 @@
     font-size: 12px;
     color: var(--gb-text-2);
   }
-  html body #wrapper #content #search-results > dt > .author {
+  #wrapper #content #search-results > dt > .author {
     order: 2;
     flex: none;
     width: auto;
@@ -1226,7 +1242,7 @@
     color: var(--gb-muted);
     white-space: nowrap;
   }
-  html body #wrapper #content #search-results > dt > a {
+  #wrapper #content #search-results > dt > a {
     order: 3;
     flex: 1 0 100%;
     width: 100%;
@@ -1236,40 +1252,40 @@
     line-height: 1.5;
     white-space: normal;
   }
-  html body #wrapper #content #search-results > dd { margin-left: 0; padding-left: 0; }
+  #wrapper #content #search-results > dd { margin-left: 0; padding-left: 0; }
 
   /* calendar / gantt query bar: 月・年 (and ヶ月分) on the first row, 適用 / クリア on the second with the save
      icon at the right, like the issue list; the selects match the 36px filter controls above them
      (they were 44px next to 28px buttons, 「適用」 broke into two lines and クリア ran off the card) */
-  html body:is(.controller-calendars, .controller-gantts) #content #query_form p.buttons {
+  body:is(.controller-calendars, .controller-gantts) #content #query_form p.buttons {
     flex-wrap: wrap;
     align-items: center;
     row-gap: 12px;
   }
-  html body:is(.controller-calendars, .controller-gantts) #content #query_form p.buttons::before {
+  body:is(.controller-calendars, .controller-gantts) #content #query_form p.buttons::before {
     content: "";
     order: 1;
     flex: 0 0 100%;
     height: 0;
   }
-  html body:is(.controller-calendars, .controller-gantts) #content #query_form p.buttons > a.icon { order: 2; flex: none; white-space: nowrap; }
-  html body:is(.controller-calendars, .controller-gantts) #wrapper #content #query_form p.buttons :is(select, input[type=number]) {
+  body:is(.controller-calendars, .controller-gantts) #content #query_form p.buttons > a.icon { order: 2; flex: none; white-space: nowrap; }
+  body:is(.controller-calendars, .controller-gantts) #wrapper #content #query_form p.buttons :is(select, input[type=number]) {
     height: 36px;
     min-height: 36px;
   }
 
   /* roadmap / version: related issues as grid rows. The cell placement (row 1 = avatar, tracker, key … status, …;
      row 2 = subject) is 75-project-pages' (three ids); this only turns the table into a stack of rows */
-  html body.controller-versions #wrapper #content table.list.related-issues,
-  html body.controller-versions #wrapper #content table.list.related-issues > tbody { display: block; width: 100%; }
-  html body.controller-versions #wrapper #content table.list.related-issues tr {
+  body.controller-versions #wrapper #content table.list.related-issues,
+  body.controller-versions #wrapper #content table.list.related-issues > tbody { display: block; width: 100%; }
+  body.controller-versions #wrapper #content table.list.related-issues tr {
     display: grid;
     height: auto;
     border-bottom: 1px solid var(--gb-border);
   }
   /* the card ends with its own padding: no rule under the last row */
-  html body.controller-versions #wrapper #main #content table.list.related-issues > tbody > tr:last-child { border-bottom: 0; }
-  html body.controller-versions #wrapper #content table.list.related-issues tr > td {
+  body.controller-versions #wrapper #main #content table.list.related-issues > tbody > tr:last-child { border-bottom: 0; }
+  body.controller-versions #wrapper #content table.list.related-issues tr > td {
     display: block;
     width: auto;
     min-width: 0;
@@ -1278,30 +1294,31 @@
     padding: 0;
     border: 0;
   }
-  html body.controller-versions #wrapper #content table.list.related-issues tr > td.checkbox { display: none; }
-  html body.controller-versions #wrapper #content table.list.related-issues > caption { display: block; width: auto; text-align: left; }
+  body.controller-versions #wrapper #content table.list.related-issues tr > td.checkbox { display: none; }
+  body.controller-versions #wrapper #content table.list.related-issues > caption { display: block; width: auto; text-align: left; }
 
   /* dashboard / project overview: #content is not a card there, so its blocks are the cards. They line up
      with the card edge of every other page (8px from the screen) instead of sitting 20px in; the title row
      keeps the 20px text inset of the card pages */
-  html body:is(.controller-my.action-page, .controller-projects.action-show) #main #content { padding-left: 0; padding-right: 0; }
+  body:is(.controller-my.action-page, .controller-projects.action-show) #main #content { padding-left: 0; padding-right: 0; }
   /* 13px = card border + card padding: the page title starts on the same line as the card headings */
-  html body:is(.controller-my.action-page, .controller-projects.action-show) #content > :is(h2, .contextual) { margin-left: 13px; margin-right: 13px; }
-  html body:is(.controller-my.action-page, .controller-projects.action-show) #content > .contextual:first-of-type { max-width: calc(68% - 24px); }
-  html body.controller-my.action-page #wrapper #content .mypage-box,
-  html body.controller-projects.action-show #wrapper #content .splitcontent :is(.box, .wiki.gb-desc) { padding-left: 12px; padding-right: 12px; }
+  body:is(.controller-my.action-page, .controller-projects.action-show) #content > :is(h2, .contextual) { margin-left: 13px; margin-right: 13px; }
+  body:is(.controller-my.action-page, .controller-projects.action-show) #content > .contextual:first-of-type { max-width: calc(68% - 24px); }
+  body.controller-my.action-page #wrapper #content .mypage-box,
+  body.controller-projects.action-show #wrapper #content .splitcontent :is(.box, .wiki.gb-desc) { padding-left: 12px; padding-right: 12px; }
   /* the issue tables bleed to the card edges by the card padding (70-dashboard uses 24px) */
-  html body.controller-my.action-page #wrapper #my-page .mypage-box .autoscroll { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
+  body.controller-my.action-page #wrapper #my-page .mypage-box .autoscroll { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
 
 }
 
 /* ---------- small phones ---------- */
 @media screen and (max-width: 599.98px) {
-  html body #main.nosidebar #content,
-  html body div#content { padding: 16px 12px; }
+  /* `body`: as in the < 900 block (login / error page) */
+  body #main.nosidebar #content,
+  div#content { padding: 16px 12px; }
   /* sticky submit bar: flush with the card edges (card padding 12px) and its bottom corners */
-  html body #content #issue-form .gb-form-actions,
-  html body #content #bulk_edit_form .gb-form-actions {
+  #content #issue-form .gb-form-actions,
+  #content #bulk_edit_form .gb-form-actions {
     margin-left: -12px;
     margin-right: -12px;
     margin-bottom: -16px;
@@ -1309,34 +1326,35 @@
     padding-right: 12px;
     border-radius: 0 0 var(--gb-radius) var(--gb-radius);
   }
-  html body #content #update.gb-compact #issue-form .gb-form-actions { margin-bottom: 0; border-radius: 0; }
+  #content #update.gb-compact #issue-form .gb-form-actions { margin-bottom: 0; border-radius: 0; }
 
   /* date fields in the two-column form grid (~140px): the full yyyy/mm/dd must fit next to the picker icon */
-  html body #wrapper #content input[type=date] {
+  #wrapper #content input[type=date] {
     padding-left: 8px;
     padding-right: 6px;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
   }
-  html body #wrapper #content input[type=date]::-webkit-datetime-edit { padding: 0; }
-  html body #wrapper #content input[type=date]::-webkit-calendar-picker-indicator { margin: 0 0 0 2px; padding: 0; }
+  #wrapper #content input[type=date]::-webkit-datetime-edit { padding: 0; }
+  #wrapper #content input[type=date]::-webkit-calendar-picker-indicator { margin: 0 0 0 2px; padding: 0; }
 
   /* dashboard: the add-block select gets its own full-width row under the title */
-  html body.controller-my.action-page div#content { display: flex; flex-direction: column; }
-  html body.controller-my.action-page div#content > * { order: 3; min-width: 0; }
-  html body.controller-my.action-page div#content > h2 { order: 1; }
-  html body.controller-my.action-page #content > .contextual:first-of-type {
+  body.controller-my.action-page div#content { display: flex; flex-direction: column; }
+  body.controller-my.action-page div#content > * { order: 3; min-width: 0; }
+  body.controller-my.action-page div#content > h2 { order: 1; }
+  body.controller-my.action-page #content > .contextual:first-of-type {
     float: none;
     width: 100%;
     max-width: none;
     margin: 0 0 12px;
     order: 2;
   }
-  html body.controller-my.action-page #content > .contextual:first-of-type #block-form,
-  html body.controller-my.action-page #content > .contextual:first-of-type #block-form select { width: 100%; flex: 1 1 auto; }
-  /* card headers: the title keeps one line (ellipsis), すべて見る stays at its right end */
-  html body.controller-my.action-page .mypage-box > h3 { min-width: 0; }
-  html body.controller-my.action-page .mypage-box > h3 > a:not(.gb-box-link) {
+  body.controller-my.action-page #content > .contextual:first-of-type #block-form,
+  body.controller-my.action-page #content > .contextual:first-of-type #block-form select { width: 100%; flex: 1 1 auto; }
+  /* card headers: the title keeps one line (ellipsis), すべて見る stays at its right end; a title without its
+     own link (最近の更新) stays on one line next to すべて見る */
+  body.controller-my.action-page .mypage-box > h3 { min-width: 0; white-space: nowrap; }
+  body.controller-my.action-page .mypage-box > h3 > a:not(.gb-box-link) {
     flex: 0 1 auto;
     min-width: 0;
     overflow: hidden;
@@ -1344,30 +1362,28 @@
     text-overflow: ellipsis;
     font-size: 15px;
   }
-  html body.controller-my.action-page .mypage-box > h3 > .gb-count { flex: none; }
-  /* a title without its own link (最近の更新) stays on one line next to すべて見る */
-  html body.controller-my.action-page .mypage-box > h3 { white-space: nowrap; }
+  body.controller-my.action-page .mypage-box > h3 > .gb-count { flex: none; }
   /* issue blocks are stacked two-line rows here: the lone 「題名」 column header has nothing to label */
-  html body.controller-my.action-page .mypage-box table.list.issues > thead { display: none; }
+  body.controller-my.action-page .mypage-box table.list.issues > thead { display: none; }
   /* one left edge per card: the issue rows start on the card heading's line (the cell padding put the
      tracker badges 8px inside it) and end on its right edge */
-  html body.controller-my.action-page #wrapper #my-page .mypage-box table.list.issues > tbody > tr > td.subject { padding-left: 0; }
-  html body.controller-my.action-page #wrapper #my-page .mypage-box table.list.issues > tbody > tr > td.buttons { padding-right: 0; }
+  body.controller-my.action-page #wrapper #my-page .mypage-box table.list.issues > tbody > tr > td.subject { padding-left: 0; }
+  body.controller-my.action-page #wrapper #my-page .mypage-box table.list.issues > tbody > tr > td.buttons { padding-right: 0; }
   /* the drop zones' 1px (transparent) border sat between the screen gutter and the cards: the cards line up
      with the full-width add-block select above them */
-  html body.controller-my.action-page #wrapper #my-page .block-receiver { margin-left: -1px; margin-right: -1px; }
+  body.controller-my.action-page #wrapper #my-page .block-receiver { margin-left: -1px; margin-right: -1px; }
 }
 
 
-/* ---------- round 3 ---------- */
+/* ---------- phones (< 600), page by page: time entries, calendar, comment sheet, dashboard, gantt, time report ---------- */
 
 /* time entries (< 600): every entry is a card instead of a squeezed table row —
    line 1: tracker badge + key … hours (bold) + 「…」, line 2: the whole subject at full width (no clamp),
    line 3: avatar + date + comment (one line, 12px grey). The header row stays for screen readers only */
 @media screen and (max-width: 599.98px) {
-  html body.controller-timelog #content table.time-entries,
-  html body.controller-timelog #content table.time-entries > tbody { display: block; width: 100%; min-width: 0; }
-  html body.controller-timelog #content table.time-entries > thead {
+  body.controller-timelog #content table.time-entries,
+  body.controller-timelog #content table.time-entries > tbody { display: block; width: 100%; min-width: 0; }
+  body.controller-timelog #content table.time-entries > thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1375,7 +1391,7 @@
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
-  html body.controller-timelog #content table.time-entries > tbody > tr.time-entry {
+  body.controller-timelog #content table.time-entries > tbody > tr.time-entry {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1385,7 +1401,7 @@
     padding: 12px 0;
     border-bottom: 1px solid var(--gb-border);
   }
-  html body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td {
+  body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td {
     display: none;
     width: auto;
     min-width: 0;
@@ -1395,30 +1411,30 @@
     border: 0;
     background: transparent;
   }
-  html body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.issue,
-  html body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.issue > .gb-te-issue { display: contents; }
-  html body.controller-timelog #content table.time-entries > tbody > tr.time-entry .gb-te-issue > .gb-tracker { order: 1; flex: none; margin: 0; vertical-align: baseline; }
-  html body.controller-timelog #content table.time-entries > tbody > tr.time-entry .gb-te-issue > a.issue { order: 2; flex: none; line-height: 20px; }
-  html body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.hours {
+  body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.issue,
+  body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.issue > .gb-te-issue { display: contents; }
+  body.controller-timelog #content table.time-entries > tbody > tr.time-entry .gb-te-issue > .gb-tracker { order: 1; flex: none; margin: 0; vertical-align: baseline; }
+  body.controller-timelog #content table.time-entries > tbody > tr.time-entry .gb-te-issue > a.issue { order: 2; flex: none; line-height: 20px; }
+  body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.hours {
     display: block;
     order: 3;
     margin-left: auto;
     font-size: 15px;
     line-height: 20px;
   }
-  html body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.buttons {
+  body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.buttons {
     display: block;
     order: 4;
     flex: none;
     margin: -10px -6px -10px -4px;
   }
-  html body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.buttons a.icon-only.icon-actions {
+  body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.buttons a.icon-only.icon-actions {
     display: inline-grid;
     place-items: center;
     width: 40px;
     height: 40px;
   }
-  html body.controller-timelog #content table.time-entries > tbody > tr.time-entry .gb-te-issue > .gb-te-subj {
+  body.controller-timelog #content table.time-entries > tbody > tr.time-entry .gb-te-issue > .gb-te-subj {
     order: 5;
     flex: 0 0 100%;
     width: auto;
@@ -1429,7 +1445,7 @@
     line-height: 1.5;
     color: var(--gb-text);
   }
-  html body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.spent_on {
+  body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.spent_on {
     display: flex;
     order: 6;
     flex: none;
@@ -1438,9 +1454,9 @@
     line-height: 18px;
     color: var(--gb-text-2);
   }
-  html body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.spent_on .gb-te-day-avatar { display: inline-grid; margin: 0 6px 0 0; }
-  html body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.spent_on .gb-te-year { display: none; }
-  html body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.issue .gb-te-note {
+  body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.spent_on .gb-te-day-avatar { display: inline-grid; margin: 0 6px 0 0; }
+  body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.spent_on .gb-te-year { display: none; }
+  body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.issue .gb-te-note {
     display: block;
     order: 7;
     flex: 1 1 0;
@@ -1450,63 +1466,63 @@
     font-size: var(--gb-fs-sm);
     line-height: 18px;
   }
-  html body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.issue .gb-te-note:empty { display: none; }
+  body.controller-timelog #content table.time-entries > tbody > tr.time-entry > td.issue .gb-te-note:empty { display: none; }
 }
 
 /* calendar day list (< 600): the date is the heading of its day block (full width, 13px/600, 8px above
    the chips) and the chips take the whole card width; key and subject run on as one text
    (「DEMO-15 [UIテスト] ボードレビュー用カード」), wrapping only where the line is full */
 @media screen and (max-width: 599.98px) {
-  html body.controller-calendars #content ul.cal > li.calbody {
+  body.controller-calendars #content ul.cal > li.calbody {
     display: block;
     padding: 12px 10px;
   }
-  html body.controller-calendars #content ul.cal > li.calbody > p.day-num {
+  body.controller-calendars #content ul.cal > li.calbody > p.day-num {
     display: block;
     height: auto;
     margin: 0 0 8px;
     line-height: 20px;
   }
-  html body.controller-calendars #content ul.cal > li.calbody > p.day-num .gb-cal-date {
+  body.controller-calendars #content ul.cal > li.calbody > p.day-num .gb-cal-date {
     font-size: 13px;
     font-weight: 600;
   }
-  html body.controller-calendars #content ul.cal > li.calbody.gb-cal-empty { padding-top: 10px; padding-bottom: 10px; min-height: 0; }
-  html body.controller-calendars #content ul.cal > li.calbody.gb-cal-empty > p.day-num { margin-bottom: 0; }
-  html body.controller-calendars #content ul.cal > li.calbody div.issue,
-  html body.controller-calendars #content ul.cal > li.calbody div.issue:has(> svg) {
+  body.controller-calendars #content ul.cal > li.calbody.gb-cal-empty { padding-top: 10px; padding-bottom: 10px; min-height: 0; }
+  body.controller-calendars #content ul.cal > li.calbody.gb-cal-empty > p.day-num { margin-bottom: 0; }
+  body.controller-calendars #content ul.cal > li.calbody div.issue,
+  body.controller-calendars #content ul.cal > li.calbody div.issue:has(> svg) {
     display: block;
     padding: 7px 10px 7px 8px;
     font-size: 13px;
     line-height: 20px;
     white-space: normal;
   }
-  html body.controller-calendars #content ul.cal > li.calbody div.issue.gb-cal-chip--extra { display: block; }
-  html body.controller-calendars #content ul.cal > li.calbody div.issue > svg {
+  body.controller-calendars #content ul.cal > li.calbody div.issue.gb-cal-chip--extra { display: block; }
+  body.controller-calendars #content ul.cal > li.calbody div.issue > svg {
     display: inline-block;
     width: 12px;
     height: 12px;
     margin: 0 4px 0 0;
     vertical-align: -1px;
   }
-  html body.controller-calendars #content ul.cal > li.calbody div.issue > a.issue {
+  body.controller-calendars #content ul.cal > li.calbody div.issue > a.issue {
     display: inline;
     overflow: visible;
     white-space: nowrap;
     font-size: 13px;
     line-height: 20px;
   }
-  html body.controller-calendars #content ul.cal > li.calbody div.issue .gb-cal-chip__subject { margin-top: 2px; }
+  body.controller-calendars #content ul.cal > li.calbody div.issue .gb-cal-chip__subject { margin-top: 2px; }
 }
 /* milestone markers in the day list: the same 34px chip height, radius and text size as the issue chips */
 @media screen and (max-width: 599.98px) {
-  html body.controller-calendars #content ul.cal > li.calbody > span.icon-package {
+  body.controller-calendars #content ul.cal > li.calbody > span.icon-package {
     padding: 7px 10px 7px 8px;
     border-radius: 6px;
     font-size: 13px;
     line-height: 20px;
   }
-  html body.controller-calendars #content ul.cal > li.calbody > span.icon-package > svg { width: 14px; height: 14px; }
+  body.controller-calendars #content ul.cal > li.calbody > span.icon-package > svg { width: 14px; height: 14px; }
 }
 
 /* issue detail, compact comment panel (< 600): a bottom sheet over a dimmed page — fixed to the bottom
@@ -1514,7 +1530,7 @@
    sheet scrolls. One white surface: no card inside the sheet. The dimmed backdrop (tap = 閉じる) and the
    page scroll lock come from 95-responsive.js (html.gb-m-sheet-open) */
 @media screen and (max-width: 599.98px) {
-  html body.controller-issues #content #update.gb-compact:has(> #issue-form) {
+  body.controller-issues #content #update.gb-compact:has(> #issue-form) {
     position: fixed;
     inset: auto 0 0 0;
     z-index: calc(var(--gb-z-modal) + 1);
@@ -1530,7 +1546,7 @@
     box-shadow: 0 -8px 32px var(--gb-shadow-color-sheet);
     overscroll-behavior: contain;
   }
-  html body #content #update.gb-compact #issue-form .box {
+  #content #update.gb-compact #issue-form .box {
     margin: 0;
     padding: 0;
     border: 0;
@@ -1538,8 +1554,8 @@
     background: transparent;
     box-shadow: none;
   }
-  html body #content #update.gb-compact #issue-form .gb-form-actions,
-  html body #wrapper #content #update.gb-compact #issue-form .gb-form-actions {
+  #content #update.gb-compact #issue-form .gb-form-actions,
+  #wrapper #content #update.gb-compact #issue-form .gb-form-actions {
     position: sticky;
     bottom: 0;
     z-index: 2;
@@ -1550,16 +1566,16 @@
     background: var(--gb-surface);
   }
   /* one row: すべての項目を編集 (text link) at the left, 閉じる + 登録 at the right */
-  html body #wrapper #content #update.gb-compact #issue-form .gb-form-actions { flex-wrap: nowrap; column-gap: 8px; }
-  html body #wrapper #content #update.gb-compact #issue-form .gb-form-actions > .gb-edit-all {
+  #wrapper #content #update.gb-compact #issue-form .gb-form-actions { flex-wrap: nowrap; column-gap: 8px; }
+  #wrapper #content #update.gb-compact #issue-form .gb-form-actions > .gb-edit-all {
     flex: 0 1 auto;
     min-width: 0;
     margin: 0 auto 0 -8px;
     padding: 0 8px;
     white-space: nowrap;
   }
-  html body #wrapper #content #update.gb-compact #issue-form .gb-form-actions > input[type=submit] { flex: none; min-width: 88px; }
-  html body #wrapper #content #update.gb-compact #issue-form .gb-form-actions > a.gb-cancel { flex: none; }
+  #wrapper #content #update.gb-compact #issue-form .gb-form-actions > input[type=submit] { flex: none; min-width: 88px; }
+  #wrapper #content #update.gb-compact #issue-form .gb-form-actions > a.gb-cancel { flex: none; }
   html.gb-m-sheet-open,
   html.gb-m-sheet-open body { overflow: hidden; }
   .gb-m-sheet-backdrop {
@@ -1577,52 +1593,52 @@
    and × (block layout editing) are desktop tools and go — the options gear stays, as a 40px button at
    the header's right end */
 @media screen and (max-width: 599.98px) {
-  html body.controller-my.action-page #my-page .mypage-box > .contextual:has(.sort-handle) { display: none; }
-  html body.controller-my.action-page #my-page .mypage-box > .contextual:has(.icon-settings) {
+  body.controller-my.action-page #my-page .mypage-box > .contextual:has(.sort-handle) { display: none; }
+  body.controller-my.action-page #my-page .mypage-box > .contextual:has(.icon-settings) {
     top: 14px;
     right: 6px;
     opacity: 1;
   }
-  html body.controller-my.action-page #my-page .mypage-box > .contextual:has(.icon-settings) > a {
+  body.controller-my.action-page #my-page .mypage-box > .contextual:has(.icon-settings) > a {
     width: 40px;
     height: 40px;
   }
-  html body.controller-my.action-page #my-page .mypage-box > h3 .gb-box-link { display: inline-flex; flex: none; margin-right: 0; }
-  html body.controller-my.action-page #my-page .mypage-box:has(> .contextual .icon-settings) > h3 .gb-box-link { margin-right: 36px; }
+  body.controller-my.action-page #my-page .mypage-box > h3 .gb-box-link { display: inline-flex; flex: none; margin-right: 0; }
+  body.controller-my.action-page #my-page .mypage-box:has(> .contextual .icon-settings) > h3 .gb-box-link { margin-right: 36px; }
 }
 
 /* dashboard issue cards (block <= 419px): the … button sits on the first line (the subject clamp is C-issue-row) */
 @container (max-width: 419px) {
-  html body.controller-my.action-page #my-page .mypage-box table.list tr:has(td.subject .gb-subj__status) > td.buttons { vertical-align: top; padding-top: 0; }
+  body.controller-my.action-page #my-page .mypage-box table.list tr:has(td.subject .gb-subj__status) > td.buttons { vertical-align: top; padding-top: 0; }
 }
 
 /* gantt on phones (< 600): the subject column is min(62vw, 240px) and shows key + subject on one line
    (the tracker name is in the title); rows end on the column edge */
 @media screen and (max-width: 599.98px) {
-  html body.controller-gantts #content table.gantt-table td.gantt_subjects_column {
+  body.controller-gantts #content table.gantt-table td.gantt_subjects_column {
     width: min(62vw, 240px) !important; /* beats the inline width 75-project-pages.js / core write */
     min-width: min(62vw, 240px) !important;
   }
-  html body.controller-gantts #content table.gantt-table .gantt_subjects_container,
-  html body.controller-gantts #content table.gantt-table .gantt_subjects_container > .gantt_hdr {
+  body.controller-gantts #content table.gantt-table .gantt_subjects_container,
+  body.controller-gantts #content table.gantt-table .gantt_subjects_container > .gantt_hdr {
     width: calc(min(62vw, 240px) - 1px) !important; /* beats inline widths */
   }
-  html body.controller-gantts #content .gantt_subjects :is(.issue-subject, .project-name, .version-name) {
+  body.controller-gantts #content .gantt_subjects :is(.issue-subject, .project-name, .version-name) {
     right: 0;
     width: auto !important; /* beats the inline row width */
   }
-  html body.controller-gantts #content .gantt_subjects .issue-subject > span { font-size: 13px; }
+  body.controller-gantts #content .gantt_subjects .issue-subject > span { font-size: 13px; }
   /* a long project part of the key shows as its short copy (REDMINE-BACKLOG-37 -> REDM…-37, 75-project-pages.js)
      so the number and the subject stay in view (refs #43); the full key is in the link title */
-  html body.controller-gantts #content .gantt_subjects a.issue.gb-issue-key--long > .gb-issue-key__prefix { display: none; }
-  html body.controller-gantts #content .gantt_subjects a.issue.gb-issue-key--long > .gb-issue-key__prefix-short { display: inline; }
+  body.controller-gantts #content .gantt_subjects a.issue.gb-issue-key--long > .gb-issue-key__prefix { display: none; }
+  body.controller-gantts #content .gantt_subjects a.issue.gb-issue-key--long > .gb-issue-key__prefix-short { display: inline; }
 }
 /* gantt toolbar 600–899: 「[年] [月] から [6] ヶ月分」 + 適用 / クリア / save (icon) on one row,
    zoom and 「« 10月」「12月 »」 on the next, right-aligned */
 @media screen and (min-width: 600px) and (max-width: 899.98px) {
-  html body.controller-gantts #content #query_form p.buttons::before { display: none; }
-  html body.controller-gantts #content #query_form p.buttons { flex-wrap: wrap; column-gap: 8px; }
-  html body.controller-gantts #query_form_with_buttons > p.contextual {
+  body.controller-gantts #content #query_form p.buttons::before { display: none; }
+  body.controller-gantts #content #query_form p.buttons { flex-wrap: wrap; column-gap: 8px; }
+  body.controller-gantts #query_form_with_buttons > p.contextual {
     flex: 0 0 100%;
     justify-content: flex-end;
     margin-left: 0;
@@ -1632,19 +1648,19 @@
 /* time report toolbar (< 600): 詳細 and 追加 are one label column + one full-width select column, so both
    selects end on the same right edge; クリア sits under them at the right */
 @media screen and (max-width: 599.98px) {
-  html body.controller-timelog.action-report #content #query_form > p:has(#columns) {
+  body.controller-timelog.action-report #content #query_form > p:has(#columns) {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: 12px 8px;
   }
-  html body.controller-timelog.action-report #content #query_form > p:has(#columns) > .gb-report-pair { display: contents; }
-  html body.controller-timelog.action-report #content #query_form > p:has(#columns) select {
+  body.controller-timelog.action-report #content #query_form > p:has(#columns) > .gb-report-pair { display: contents; }
+  body.controller-timelog.action-report #content #query_form > p:has(#columns) select {
     width: 100% !important; /* beats core's inline width: 200px */
     min-width: 0;
     max-width: none;
   }
-  html body.controller-timelog.action-report #content #query_form > p:has(#columns) > a.icon-reload {
+  body.controller-timelog.action-report #content #query_form > p:has(#columns) > a.icon-reload {
     grid-column: 2;
     justify-self: end;
     margin: -4px 0 0;
@@ -1652,12 +1668,11 @@
 }
 
 
-/* ==========================================================================
-   Round 7 (strict review round 4, 2026-11-24)
-   ========================================================================== */
+/* ---------- search results (< 600) ---------- */
 @media screen and (max-width: 599.98px) {
   /* issue titles on /search, as the mobile issue card (DESIGN 3.9):
      line 1 = tracker badge + status pill, line 2 = key + subject from the left edge */
+  /* `html body` (this block): 80-account-search-misc styles the same title with the same selectors */
   html body dl#search-results > dt > .gb-issue-title {
     display: flex;
     flex-wrap: wrap;
@@ -1665,10 +1680,10 @@
     gap: 4px 6px;
   }
   html body dl#search-results > dt > .gb-issue-title > :is(.gb-tracker, .gb-status) { margin: 0; }
-  html body dl#search-results > dt > .gb-issue-title > .gb-tracker { order: 1; }
-  html body dl#search-results > dt > .gb-issue-title > .gb-status { order: 2; }
+  dl#search-results > dt > .gb-issue-title > .gb-tracker { order: 1; }
+  dl#search-results > dt > .gb-issue-title > .gb-status { order: 2; }
   html body dl#search-results > dt > .gb-issue-title > a,
-  html body dl#search-results > dt > .gb-issue-title > a:is(:link, :visited) {
+  dl#search-results > dt > .gb-issue-title > a:is(:link, :visited) {
     order: 3;
     flex: 1 1 100%;
     display: block;
@@ -1679,15 +1694,15 @@
    95-responsive.js marks an .autoscroll that is wider than its box (.gb-scroll-x) and which edge it is
    scrolled to (.gb-scroll-start / .gb-scroll-end). Content cut at an edge fades out instead of ending
    mid-glyph. Only active while a table overflows, so lists that fit render exactly as before. */
-html body #content .autoscroll.gb-scroll-x {
+#content .autoscroll.gb-scroll-x {
   --gb-fade-l: 0px;
   --gb-fade-r: 0px;
   -webkit-mask-image: linear-gradient(to right, transparent, var(--gb-mask) var(--gb-fade-l), var(--gb-mask) calc(100% - var(--gb-fade-r)), transparent);
   mask-image: linear-gradient(to right, transparent, var(--gb-mask) var(--gb-fade-l), var(--gb-mask) calc(100% - var(--gb-fade-r)), transparent);
 }
-html body #content .autoscroll.gb-scroll-x:not(.gb-scroll-end) { --gb-fade-r: 40px; }
-html body #content .autoscroll.gb-scroll-x:not(.gb-scroll-start) { --gb-fade-l: 24px; }
-html body #content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
+#content .autoscroll.gb-scroll-x:not(.gb-scroll-end) { --gb-fade-r: 40px; }
+#content .autoscroll.gb-scroll-x:not(.gb-scroll-start) { --gb-fade-l: 24px; }
+#content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
   -webkit-mask-image: none;
   mask-image: none;
 }
@@ -1698,11 +1713,12 @@ html body #content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
    /projects: 80-account-search-misc collapsed 新しいプロジェクト to an icon — undone here, 管理 collapses instead. */
 /* an empty helper form in the action bar (/projects renders one) is not a flex item: no phantom 8px gap */
 @media screen and (max-width: 899.98px) {
-  html body #content > .contextual > form:not(:has(*)) { display: none; }
+  #content > .contextual > form:not(:has(*)) { display: none; }
 }
 @media screen and (max-width: 599.98px) {
   /* 「プロジェクト」 + both actions fit one 375px row with an 8px (not 12px) gap before the actions */
-  html body.controller-projects.action-index #wrapper #content > .contextual:first-of-type { margin-left: 8px; }
+  body.controller-projects.action-index #wrapper #content > .contextual:first-of-type { margin-left: 8px; }
+  /* `html body` (this and the next two): 80-account-search-misc collapses the button with the same selectors */
   html body.controller-projects.action-index #wrapper #content > .contextual > a.icon-add {
     width: auto;
     padding: 0 14px 0 10px;
@@ -1716,8 +1732,8 @@ html body #content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
     clip: auto;
   }
   html body.controller-projects.action-index #wrapper #content > .contextual > a.icon-add .icon-svg { width: 16px; height: 16px; }
-  html body.controller-projects.action-index #wrapper #content > .contextual > a.icon-settings,
-  html body.controller-projects.action-settings #content .tab-content:has(> p > a.icon-add) > .contextual > a.icon {
+  body.controller-projects.action-index #wrapper #content > .contextual > a.icon-settings,
+  body.controller-projects.action-settings #content .tab-content:has(> p > a.icon-add) > .contextual > a.icon {
     box-sizing: border-box;
     width: 32px;
     height: 32px;
@@ -1727,16 +1743,16 @@ html body #content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
     border-radius: var(--gb-radius-sm);
     background: var(--gb-surface);
   }
-  html body.controller-projects.action-index #wrapper #content > .contextual > a.icon-settings .icon-label,
-  html body.controller-projects.action-settings #content .tab-content:has(> p > a.icon-add) > .contextual > a.icon .icon-label {
+  body.controller-projects.action-index #wrapper #content > .contextual > a.icon-settings .icon-label,
+  body.controller-projects.action-settings #content .tab-content:has(> p > a.icon-add) > .contextual > a.icon .icon-label {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
   }
-  html body.controller-projects.action-index #wrapper #content > .contextual > a.icon-settings .icon-svg,
-  html body.controller-projects.action-settings #content .tab-content:has(> p > a.icon-add) > .contextual > a.icon .icon-svg { margin: 0; }
+  body.controller-projects.action-index #wrapper #content > .contextual > a.icon-settings .icon-svg,
+  body.controller-projects.action-settings #content .tab-content:has(> p > a.icon-add) > .contextual > a.icon .icon-svg { margin: 0; }
 }
 @media screen and (max-width: 599.98px) {
   /* search: the issue title takes line 2 under 「icon  project … date」, as every other result's title does */
-  html body #wrapper #content #search-results > dt > .gb-issue-title {
+  #wrapper #content #search-results > dt > .gb-issue-title {
     order: 3;
     flex: 1 0 100%;
     width: 100%;
@@ -1748,7 +1764,7 @@ html body #content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
 /* ---------- tables wider than their card (marked by 95-responsive.js below 1280, e.g. settings → マイルストーン
    in a clipping tab panel): their own thin scroller with the same edge fade as .autoscroll ---------- */
 @media screen and (max-width: 1279.98px) {
-  html body #content table.gb-m-wide {
+  #content table.gb-m-wide {
     display: block;
     width: auto;
     max-width: 100%;
@@ -1758,7 +1774,7 @@ html body #content .autoscroll.gb-scroll-x.gb-scroll-start.gb-scroll-end {
     -webkit-mask-image: linear-gradient(to right, var(--gb-mask) calc(100% - 40px), transparent);
     mask-image: linear-gradient(to right, var(--gb-mask) calc(100% - 40px), transparent);
   }
-  html body #content table.gb-m-wide.gb-m-end {
+  #content table.gb-m-wide.gb-m-end {
     -webkit-mask-image: none;
     mask-image: none;
   }
