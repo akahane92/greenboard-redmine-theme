@@ -549,6 +549,8 @@
     }
   }
 
+  var GANTT_KEY_PREFIX = 5; // longest project part of a key that phones show whole (DEMO, ABCDE)
+
   // gantt: issues without dates have no bar — their "status 0%" label sits at the far left; mute it
   function decorateGantt() {
     document.querySelectorAll('.controller-gantts #gantt_area .task.label').forEach(function (n) {
@@ -557,12 +559,27 @@
       var left = parseFloat(n.style.left);
       if (!isNaN(left) && left <= 8) n.classList.add('gb-task-label--nobar');
     });
-    // subject column: "バグ #14" -> "バグ DEMO-14" (same key format everywhere)
+    // subject column: "#14" -> "DEMO-14" (same key format everywhere). A project part longer than
+    // GANTT_KEY_PREFIX characters also gets a short copy (「REDM…」) that phones show instead, so the number and
+    // the subject stay in view (refs #43; the project part gives way first, as on board cards, DESIGN §6.7).
+    // The full key stays in the link title (15-c-issue-row.js).
     document.querySelectorAll('.controller-gantts .gantt_subjects_column .issue-subject a.issue').forEach(function (a) {
       if (a.getAttribute('data-gb-key')) return;
       a.setAttribute('data-gb-key', '1');
       var m = a.textContent.trim().match(/^(.*?)#(\d+)$/);
-      if (m) a.textContent = m[1] + issueKey(m[2]);
+      if (!m) return;
+      var key = issueKey(m[2]);
+      var dash = key.lastIndexOf('-');
+      a.textContent = m[1];
+      if (dash > 0) {
+        var prefix = key.slice(0, dash);
+        a.appendChild(el('span', 'gb-issue-key__prefix', prefix));
+        if (prefix.length > GANTT_KEY_PREFIX) {
+          a.classList.add('gb-issue-key--long');
+          a.appendChild(el('span', 'gb-issue-key__prefix-short', prefix.slice(0, GANTT_KEY_PREFIX - 1) + '\u2026'));
+        }
+      }
+      a.appendChild(el('span', 'gb-issue-key__num', key.slice(dash > 0 ? dash : 0)));
     });
     // zoom / month navigation: drop the "|" text between 「« 10月」 and 「12月 »」
     document.querySelectorAll('.controller-gantts #query_form_with_buttons > p.contextual, .controller-gantts #query_form_with_buttons > p.contextual > span').forEach(function (p) {
