@@ -1333,7 +1333,8 @@ body.controller-versions.action-show div#roadmap table.related-issues { width: 1
   z-index: 1;
   background: var(--gb-surface);
   /* the 2px strip in the row colour beyond the right edge covers the sliver of the scrolled columns that the
-     compositor could leave visible at the scroller's clip edge (phones: none, at the end of this file) */
+     compositor could leave visible at the scroller's clip edge (phones: none in the phone rules below;
+     the grouped phone report, .gb-report--grp, pins 合計 again with its own strip) */
   box-shadow: inset 1px 0 0 var(--gb-border), 2px 0 0 var(--gb-surface);
 }
 .controller-timelog #time-report thead th.total { background: var(--gb-surface-2); }
