@@ -49,7 +49,7 @@ OS の設定がダークのときは、自動で暗い配色になります。�
 動作を確かめた版をそろって入れられます。変更点は [CHANGELOG.md](CHANGELOG.md) にあります。
 
 1. `themes/greenboard` を Redmine の `themes/` に、`plugins/redmine_greenboard` を `plugins/` にコピーします。
-2. （ボードを使う場合）`redmine_issues_panel` を `plugins/` に入れます。ボードはプロジェクトのモジュールなので、プロジェクトの設定 → モジュール で「ボード」を有効にすると、そのプロジェクトのメニューに出ます。Greenboard のプラグインを入れたあとに作ったプロジェクトは、課題トラッキングが有効ならボードも最初から有効になります。
+2. （ボードを使う場合）`redmine_issues_panel` を `plugins/` に入れます。ボードはプロジェクトのモジュールなので、プロジェクトの設定 → モジュール で「ボード」を有効にすると、そのプロジェクトのメニューに出ます。Greenboard のプラグインを入れていれば、新しいプロジェクトの作成画面ではボードにチェックが付いた状態で始まります（課題トラッキングが有効なとき）。
 3. Redmine のディレクトリで `bin/rails redmine:plugins:migrate RAILS_ENV=production` を実行し、Redmine を再起動します。課題キー（`DEMO-5`）のプロジェクトごとの番号を保存する表を作り、既存の課題に作成順で番号を振ります。
 4. 管理 → 設定 → 表示 → テーマ で「Greenboard」を選びます。
 
