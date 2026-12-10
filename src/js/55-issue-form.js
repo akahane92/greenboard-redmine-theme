@@ -172,7 +172,7 @@
     var onPage = document.querySelector('#content div.issue div.description div.wiki');
     if (onPage && form.closest('#update')) { usePeekHtml(peek, onPage); return; }
     var url = form.getAttribute('action');
-    if (!url || !/^\/issues\/\d+$/.test(url) || !window.fetch || !window.DOMParser) return;
+    if (!url || !/^\/issues\/\d+$/.test(GB.appPath(url)) || !window.fetch || !window.DOMParser) return;
     fetch(url, { credentials: 'same-origin', headers: { Accept: 'text/html' } })
       .then(function (r) { return r.ok ? r.text() : ''; })
       .then(function (html) {
@@ -387,12 +387,13 @@
     if (form.id === 'bulk_edit_form') {
       try {
         var r = document.referrer ? new URL(document.referrer) : null;
-        if (r && r.origin === location.origin && !/\/bulk_/.test(r.pathname)) return r.pathname + r.search;
+        var refAppPath = r && r.origin === location.origin ? GB.appPath(r.pathname) : '';
+        if (refAppPath && !/\/bulk_/.test(refAppPath)) return r.pathname + r.search;
       } catch (e) { /* ignore malformed referrer */ }
-      var m = location.pathname.match(/^\/projects\/[^/]+/);
-      return (m ? m[0] : '') + '/issues';
+      var m = GB.appPath(location.pathname).match(/^\/projects\/[^/]+/);
+      return GB.url((m ? m[0] : '') + '/issues');
     }
-    return form.getAttribute('action') || '/issues';
+    return form.getAttribute('action') || GB.url('/issues');
   }
 
   function buildActionBar(form) {

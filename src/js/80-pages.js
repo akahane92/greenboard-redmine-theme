@@ -11,13 +11,13 @@
     { cls: 'issues-panel', label: 'pages.board', icon: 'apps', path: '/issues_panel' },
     { cls: 'wiki', label: 'pages.wiki', icon: 'wiki-page', path: '/wiki' }
   ];
-  var MOD_KEY = 'greenboard.projmods.';
+  var MOD_KEY = 'greenboard.projmods.' + GB.storageScope();
 
   function fillLinks(box, ident, mods) {
     LINKS.forEach(function (l) {
       if (mods.indexOf(l.cls) < 0) return;
       var a = el('a');
-      a.href = '/projects/' + encodeURIComponent(ident) + l.path;
+      a.href = GB.url('/projects/' + encodeURIComponent(ident) + l.path);
       var ic = GB.icon(l.icon, 'icon-svg');
       if (ic) a.appendChild(ic);
       a.appendChild(el('span', '', GB.t(l.label)));
@@ -30,7 +30,7 @@
     try { cached = sessionStorage.getItem(MOD_KEY + ident); } catch (e) { cached = null; }
     if (cached != null) { cb(cached ? cached.split(',') : []); return; }
     if (!window.fetch) return;
-    fetch('/projects/' + encodeURIComponent(ident), { credentials: 'same-origin', headers: { Accept: 'text/html' } })
+    fetch(GB.url('/projects/' + encodeURIComponent(ident)), { credentials: 'same-origin', headers: { Accept: 'text/html' } })
       .then(function (r) { return r.ok ? r.text() : ''; })
       .then(function (html) {
         var mods = [];
@@ -72,9 +72,9 @@
 
   // projects list view: small project avatar before each name
   function decorateProjectTable() {
-    document.querySelectorAll('table.list.projects td.name a[href^="/projects/"]:not([data-gb-av])').forEach(function (a) {
+    document.querySelectorAll('table.list.projects td.name a[href*="/projects/"]:not([data-gb-av])').forEach(function (a) {
       a.setAttribute('data-gb-av', '1');
-      if (!/^\/projects\/[^/]+$/.test(a.getAttribute('href'))) return;
+      if (!/^\/projects\/[^/]+$/.test(GB.appPath(a.getAttribute('href') || ''))) return;
       var av = GB.projectAvatar(a.textContent.trim(), 20);
       av.classList.add('gb-proj-avatar--20');
       a.parentNode.insertBefore(av, a);
@@ -87,7 +87,7 @@
   // being asked for it is kept invisible (no "#9" -> "WEBSITE-3" flicker).
   function keyifyLink(link) {
     if (!link || link.dataset.gbKey) return;
-    var m = (link.getAttribute('href') || '').match(/\/issues\/(\d+)(?:[?#]|$)/);
+    var m = GB.appPath(link.getAttribute('href') || '').match(/^\/issues\/(\d+)$/);
     if (!m) return;
     var id = m[1];
     var walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
@@ -173,7 +173,7 @@
           if (l.auth && !signedIn) return;
           var li = el('li');
           var a = el('a', 'gb-welcome__link');
-          a.href = l.href;
+          a.href = GB.url(l.href);
           var ic = GB.icon(l.icon, 'gb-welcome__icon');
           if (ic) a.appendChild(ic);
           var body = el('span', 'gb-welcome__body');
@@ -219,7 +219,7 @@
       }
       p.replaceWith(item);
     });
-    var all = document.querySelector('#content .splitcontentright .news > a[href="/news"]');
+    var all = document.querySelector('#content .splitcontentright .news > a[href="' + GB.url('/news') + '"]');
     if (all) all.classList.add('gb-home-news__all');
   }
 
@@ -331,7 +331,8 @@
       }
     });
     // issue titles: "バグ #9 (未対応): …" -> project key (WEBSITE-9) like every other page
-    document.querySelectorAll('dl#search-results dt.issue > a[href^="/issues/"]').forEach(function (a) {
+    document.querySelectorAll('dl#search-results dt.issue > a[href*="/issues/"]').forEach(function (a) {
+      if (!/^\/issues\/\d+$/.test(GB.appPath(a.getAttribute('href') || ''))) return;
       badgeIssueLink(a);
     });
     // excerpts are raw Markdown/Textile source: drop the markup characters for display only

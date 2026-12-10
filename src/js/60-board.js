@@ -18,7 +18,7 @@
   // Core reads this key on DOM ready (collapsibleSidebar); this runs earlier, while the theme script loads.
   // Only an unset key is changed: a user who reopens the sidebar keeps that choice.
   (function () {
-    if (!/\/issues_panel\/?$/.test(location.pathname)) return;
+    if (!/\/issues_panel\/?$/.test(GB.appPath(location.pathname))) return;
     try {
       var key = 'redmine-sidebar-state-action-index-controller-issues_panel';
       if (window.localStorage && localStorage.getItem(key) === null) localStorage.setItem(key, 'hidden');
@@ -137,8 +137,8 @@
     for (var i = 0; i < missing.length; i += 150) chunks.push(missing.slice(i, i + 150));
     chunks.forEach(function (ids) {
       // CSV export does not touch the session query, so the user's saved filters stay intact
-      var url = '/issues.csv?set_filter=1&f[]=issue_id&op[issue_id]=%3D&v[issue_id][]=' + ids.join(',') +
-        '&f[]=status_id&op[status_id]=*&c[]=due_date&encoding=UTF-8';
+      var url = GB.url('/issues.csv?set_filter=1&f[]=issue_id&op[issue_id]=%3D&v[issue_id][]=' + ids.join(',') +
+        '&f[]=status_id&op[status_id]=*&c[]=due_date&encoding=UTF-8');
       fetch(url, { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
         .then(function (r) { return r.ok ? r.text() : ''; })
         .then(function (csv) {

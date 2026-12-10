@@ -177,7 +177,7 @@
   // Remember it there and rebuild the same nav where core omits it (home, my page/account, profile),
   // so the content card does not jump between 24px and the nav width. Admin pages get the same nav too (P2):
   // their own admin menu stays as the settings card inside the content area.
-  var APPMENU_KEY = 'greenboard.appmenu.';
+  var APPMENU_KEY = 'greenboard.appmenu.' + GB.storageScope();
   var NO_APPNAV = ['account', 'issue_relations', 'repositories'];
 
   function appMenuKey() {
@@ -264,7 +264,7 @@
     done();
     if (!window.fetch) return;
     // first visit ever: borrow the menu from the projects page once, then cache it
-    fetch('/projects', { credentials: 'same-origin', headers: { Accept: 'text/html' } })
+    fetch(GB.url('/projects'), { credentials: 'same-origin', headers: { Accept: 'text/html' } })
       .then(function (r) { return r.ok ? r.text() : ''; })
       .then(function (html) {
         if (!html) return;

@@ -399,19 +399,20 @@
 
   // ---------- journals ----------
   var statusIds = null;
+  var STATUS_IDS_KEY = 'gb-status-ids.' + GB.storageScope();
   function loadStatusIds() {
     if (statusIds) return Promise.resolve(statusIds);
     try {
-      var c = JSON.parse(sessionStorage.getItem('gb-status-ids') || 'null');
+      var c = JSON.parse(sessionStorage.getItem(STATUS_IDS_KEY) || 'null');
       if (c && c.t > Date.now() - 600000) { statusIds = c.m; return Promise.resolve(statusIds); }
     } catch (e) { statusIds = null; }
-    return fetch('/issue_statuses.json', { credentials: 'same-origin' })
+    return fetch(GB.url('/issue_statuses.json'), { credentials: 'same-origin' })
       .then(function (r) { if (!r.ok) throw new Error('statuses ' + r.status); return r.json(); })
       .then(function (j) {
         var m = {};
         (j.issue_statuses || []).forEach(function (s) { m[s.name] = s.id; });
         statusIds = m;
-        try { sessionStorage.setItem('gb-status-ids', JSON.stringify({ t: Date.now(), m: m })); } catch (e) { statusIds = m; }
+        try { sessionStorage.setItem(STATUS_IDS_KEY, JSON.stringify({ t: Date.now(), m: m })); } catch (e) { statusIds = m; }
         return m;
       });
   }

@@ -7,11 +7,12 @@
   // table gets the full width (DESIGN §3.3). Applied once per browser, before core reads its
   // per-page state; afterwards the user's own toggle (stored by core) is respected.
   (function defaultCollapseListSidebar() {
-    if (!/^\/(?:projects\/[^\/]+\/)?issues\/?$/.test(location.pathname)) return;
+    if (!/^\/(?:projects\/[^\/]+\/)?issues\/?$/.test(GB.appPath(location.pathname))) return;
     if (window.matchMedia && window.matchMedia(GB.mq.wide).matches) return;
     try {
-      if (localStorage.getItem('gb-issues-sidebar-default')) return;
-      localStorage.setItem('gb-issues-sidebar-default', '1');
+      var defKey = 'gb-issues-sidebar-default.' + GB.storageScope();
+      if (localStorage.getItem(defKey)) return;
+      localStorage.setItem(defKey, '1');
       localStorage.setItem('redmine-sidebar-state-action-index-controller-issues', 'hidden');
     } catch (e) { /* storage unavailable: core default applies */ }
   })();
@@ -306,7 +307,7 @@
   // report details page (/issues/report/version …): same heading term and blank labels
   function decorateReportDetails() {
     if (!document.body.classList.contains('controller-reports')) return;
-    var m = location.pathname.match(/\/issues\/report\/([a-z_]+)$/);
+    var m = GB.appPath(location.pathname).match(/\/issues\/report\/([a-z_]+)$/);
     if (!m) return;
     document.querySelectorAll('#content > h3, #content > h2').forEach(function (h) {
       var t = h.lastChild;

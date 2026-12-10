@@ -117,7 +117,7 @@
     // brand (site name = last segment of the page title)
     var parts = document.title.split(' - ');
     var brand = el('a', 'gb-brand');
-    brand.href = '/';
+    brand.href = GB.url('/');
     brand.appendChild(el('span', 'gb-brand__mark'));
     brand.appendChild(el('span', 'gb-brand__name', parts[parts.length - 1] || 'Redmine'));
     top.insertBefore(brand, top.firstChild);
@@ -141,7 +141,7 @@
     if (loggedAs) {
       var projectNew = document.querySelector('#main-menu a.new-issue-sub');
       var add = el('a', 'gb-add-issue');
-      add.href = projectNew ? projectNew.getAttribute('href') : '/issues/new';
+      add.href = projectNew ? projectNew.getAttribute('href') : GB.url('/issues/new');
       var ic = GB.icon('add', 'gb-nav-icon');
       if (ic) add.appendChild(ic);
       add.appendChild(el('span', '', GB.t('header.newIssue')));
@@ -284,8 +284,12 @@
     n.setAttribute('role', 'status');
     n.classList.add('gb-toast');
     // 「課題 #22 が作成されました」 -> DEMO-22, the key form used on every page
-    var link = n.querySelector('a[href^="/issues/"]');
-    var m = link && (link.getAttribute('href') || '').match(/\/issues\/(\d+)$/);
+    var link = null, m = null;
+    n.querySelectorAll('a[href*="/issues/"]').forEach(function (cand) {
+      if (link) return;
+      var cm = GB.appPath(cand.getAttribute('href') || '').match(/^\/issues\/(\d+)$/);
+      if (cm) { link = cand; m = cm; }
+    });
     if (m && link.textContent.trim() === '#' + m[1] && GB.il && typeof GB.il.applyKeys === 'function') {
       GB.il.applyKeys([{ el: link, id: m[1] }]);
     }

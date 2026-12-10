@@ -84,7 +84,7 @@
     var found = find(pageData().projects, 'name', name);
     if (found && ident) {
       var a = el('a', null, name);
-      a.href = '/projects/' + encodeURIComponent(ident);
+      a.href = GB.url('/projects/' + encodeURIComponent(ident));
       chip.appendChild(a);
     } else {
       chip.appendChild(el('span', null, name));

@@ -18,6 +18,68 @@
   var GB = window.GB = window.GB || {};
   var readyFns = [], ajaxFns = [], isReady = false;
 
+  // Sub-URI prefix detection (e.g. "/its", "/redmine", or "" when mounted at "/").
+  var THEME_ASSET_RE = /^(.*?)\/(?:assets\/)?themes\/greenboard\//;
+  function extractPrefixFromUrl(raw) {
+    if (!raw) return null;
+    var pathname = '';
+    try {
+      pathname = new URL(raw, (typeof location !== 'undefined' && location.origin) || 'http://localhost').pathname;
+    } catch (e) {
+      pathname = String(raw).split(/[?#]/)[0];
+    }
+    var m = pathname.match(THEME_ASSET_RE);
+    return m ? m[1].replace(/\/+$/, '') : null;
+  }
+  function detectRootPrefix() {
+    if (typeof GB._overrideRootPrefix === 'string') return GB._overrideRootPrefix.replace(/\/+$/, '');
+    if (typeof document === 'undefined') return '';
+    var cs = document.currentScript;
+    var p = cs && extractPrefixFromUrl(cs.getAttribute('src') || cs.src);
+    if (p != null) return p;
+    var nodes = document.querySelectorAll
+      ? document.querySelectorAll('script[src*="/themes/greenboard/"], link[rel="stylesheet"][href*="/themes/greenboard/"]')
+      : [];
+    for (var i = 0; i < nodes.length; i++) {
+      p = extractPrefixFromUrl(nodes[i].getAttribute('src') || nodes[i].getAttribute('href'));
+      if (p != null) return p;
+    }
+    return '';
+  }
+  var rootPrefix = detectRootPrefix();
+  GB.rootPrefix = function () { return rootPrefix; };
+  GB.storageScope = function () {
+    return rootPrefix ? rootPrefix.replace(/^\/+/, '').replace(/\//g, '_') + '.' : '';
+  };
+  GB.url = function (path) {
+    if (!path || typeof path !== 'string' || path.charAt(0) !== '/' || path.slice(0, 2) === '//') return path;
+    if (!rootPrefix) return path;
+    if (path === '/') return rootPrefix + '/';
+    if (path === rootPrefix || path.indexOf(rootPrefix + '/') === 0) return path;
+    return rootPrefix + path;
+  };
+  GB.appPath = function (input) {
+    if (!input || typeof input !== 'string') return '';
+    var pathname = input;
+    if (/^(?:https?:)?\/\//i.test(input)) {
+      try {
+        var origin = (typeof location !== 'undefined' && location.origin) || 'http://localhost';
+        var u = new URL(input, origin);
+        if (u.origin !== origin) return '';
+        pathname = u.pathname;
+      } catch (e) {
+        return '';
+      }
+    } else {
+      pathname = input.split(/[?#]/)[0];
+    }
+    if (pathname.charAt(0) !== '/') return pathname;
+    if (!rootPrefix) return pathname;
+    if (pathname === rootPrefix || pathname === rootPrefix + '/') return '/';
+    if (pathname.indexOf(rootPrefix + '/') === 0) return pathname.slice(rootPrefix.length);
+    return '';
+  };
+
   // Cascade layers (DESIGN.md §7). Redmine links jQuery UI's stylesheet with its own <link> before the theme;
   // unlayered, it would beat every theme layer. This script runs in <head> before the first paint, so it swaps
   // that <link> for an @import into the "redmine" layer (same file, same position). Without JavaScript no
@@ -218,7 +280,7 @@
     (ids || []).forEach(function (id) { if (keyRequests[id]) waits.push(keyRequests[id]); });
     for (var i = 0; i < missing.length; i += 200) {
       var batch = missing.slice(i, i + 200);
-      var req = fetch('/greenboard/issue_keys?ids=' + batch.join(','),
+      var req = fetch(GB.url('/greenboard/issue_keys?ids=' + batch.join(',')),
         { credentials: 'same-origin', headers: { Accept: 'application/json' } })
         .then(function (r) { return r.ok ? r.json() : {}; })
         .then(function (map) { GB.addIssueKeys(map); })
@@ -258,7 +320,7 @@
     var src = document.querySelector('.flyout-menu__avatar a.user');
     var a = document.createElement('a');
     a.className = 'user';
-    a.href = (src && src.getAttribute('href')) || '/users/current';
+    a.href = (src && src.getAttribute('href')) || GB.url('/users/current');
     a.textContent = login || (src ? src.textContent.trim() : '');
     var div = document.createElement('div');
     div.id = 'loggedas';
@@ -402,7 +464,7 @@
 
   // ---- current user (display name is cached; login is always available) ----
   var meFns = [];
-  var ME_KEY = 'greenboard.me2.';
+  var ME_KEY = 'greenboard.me2.' + GB.storageScope();
   function readMe() {
     var a = document.querySelector('#loggedas a.user, #loggedas a');
     if (!a) return null;
@@ -432,7 +494,7 @@
     var stamp;
     try { stamp = Number(sessionStorage.getItem(ME_KEY + 'checked.' + me.id) || 0); } catch (e) { stamp = 0; }
     if (stamp && Date.now() - stamp < 30 * 60 * 1000) return;
-    fetch('/users/' + me.id, { credentials: 'same-origin', headers: { Accept: 'text/html' } })
+    fetch(GB.url('/users/' + me.id), { credentials: 'same-origin', headers: { Accept: 'text/html' } })
       .then(function (r) { return r.ok ? r.text() : ''; })
       .then(function (html) {
         if (!html) return;
