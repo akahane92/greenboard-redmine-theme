@@ -398,22 +398,57 @@
   }
 
   // ---------- journals ----------
-  var statusIds = null;
+  var statusIds = null, statusIdsPromise = null;
+  function statusIdsFromDom() {
+    var m = {};
+    document.querySelectorAll('#issue_status_id option[value]').forEach(function (opt) {
+      var name = opt.textContent.trim();
+      if (name && /^\d+$/.test(opt.value)) m[name] = opt.value;
+    });
+    return m;
+  }
   function loadStatusIds() {
     if (statusIds) return Promise.resolve(statusIds);
+    // 1. Plugin-provided status list (#gb-data): zero extra requests
+    var pd = typeof GB.pageData === 'function' ? GB.pageData() : null;
+    if (pd && Array.isArray(pd.statuses) && pd.statuses.length) {
+      var fromData = {};
+      pd.statuses.forEach(function (s) { if (s && s.name && s.id != null) fromData[s.name] = s.id; });
+      statusIds = fromData;
+      return Promise.resolve(statusIds);
+    }
+    // 2. Session cache
     try {
       var c = JSON.parse(sessionStorage.getItem('gb-status-ids') || 'null');
       if (c && c.t > Date.now() - 600000) { statusIds = c.m; return Promise.resolve(statusIds); }
     } catch (e) { statusIds = null; }
-    return fetch('/issue_statuses.json', { credentials: 'same-origin' })
+    if (statusIdsPromise) return statusIdsPromise;
+    // 3. Redmine's session-authenticated query filter endpoint (QueriesController#filter):
+    //    unlike /issue_statuses.json (api_request? -> NullSession), this keeps the browser session,
+    //    works when login_required=1 or rest_api_enabled=0, and never triggers a Basic auth prompt.
+    statusIdsPromise = fetch('/queries/filter?type=IssueQuery&name=status_id', {
+      credentials: 'same-origin',
+      headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
       .then(function (r) { if (!r.ok) throw new Error('statuses ' + r.status); return r.json(); })
-      .then(function (j) {
+      .then(function (pairs) {
         var m = {};
-        (j.issue_statuses || []).forEach(function (s) { m[s.name] = s.id; });
+        if (Array.isArray(pairs)) {
+          pairs.forEach(function (pair) {
+            if (Array.isArray(pair) && pair.length >= 2 && pair[0] && pair[1] != null) m[pair[0]] = pair[1];
+          });
+        }
         statusIds = m;
         try { sessionStorage.setItem('gb-status-ids', JSON.stringify({ t: Date.now(), m: m })); } catch (e) { statusIds = m; }
         return m;
+      })
+      .catch(function () {
+        statusIdsPromise = null;
+        var domMap = statusIdsFromDom();
+        if (Object.keys(domMap).length) return domMap;
+        throw new Error('statuses unavailable');
       });
+    return statusIdsPromise;
   }
 
   function textAfter(el) {
