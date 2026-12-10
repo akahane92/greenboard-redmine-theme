@@ -24,8 +24,9 @@
   // jQuery UI widget exists, so the link left in place then styles nothing.
   // Right-to-left languages get core rtl.css (linked before this script) and context_menu_rtl.css (linked
   // later in the page's header tags, so swapped again once the document is parsed) the same way.
+  // Redmine 7 / RedMica 4.1 also links gantt.css in page header tags (not present on Redmine 6.0 / 6.1).
   (function layerCoreStylesheets() {
-    var CORE_RE = /\/(?:jquery-ui-\d[^\/]*|(?:context_menu_)?rtl(?:-[0-9a-f]{6,})?\.css(?:[?#]|$))/;
+    var CORE_RE = /\/(?:jquery-ui-\d[^\/]*|(?:(?:context_menu_)?rtl|gantt)(?:-[0-9a-f]{6,})?\.css(?:[?#]|$))/;
     function layer() {
       var links = document.querySelectorAll('link[rel="stylesheet"]');
       for (var i = 0; i < links.length; i++) {
