@@ -126,9 +126,11 @@
 
   function loadDueDates(cards) {
     var missing = [];
+    var cardById = {};
     cards.forEach(function (card) {
       var id = card.getAttribute('data-issue-id');
       if (!id) return;
+      cardById[id] = card;
       if (id in dueCache) { renderDue(card); return; }
       if (!dueRequested[id]) { dueRequested[id] = true; missing.push(id); }
     });
@@ -147,14 +149,17 @@
             var m = line.match(/^"?(\d+)"?,"?([^"]*)"?$/);
             if (m) dueCache[m[1]] = m[2].trim();
           });
-          document.querySelectorAll('.issue-card[data-issue-id]').forEach(renderDue);
+          ids.forEach(function (id) {
+            var c = cardById[id] || document.getElementById('issue-card-' + id);
+            if (c) renderDue(c);
+          });
         })
         .catch(function () { /* due dates are optional decoration */ });
     });
   }
 
   // ---- cards ----
-  function decorateCard(card) {
+  function decorateCard(card, currentGroupBy) {
     if (card.dataset.gbCard) return;
     var content = card.querySelector('.card-content');
     var header = content && content.querySelector(':scope > .header');
@@ -216,6 +221,7 @@
     });
     var due = fieldValue(content, 'due_date');
     if (content.querySelector(':scope > .due_date')) dueCache[id] = due === '-' ? '' : due;
+    else if (card.hasAttribute('data-due-date')) dueCache[id] = card.getAttribute('data-due-date') || '';
 
     // line 3: assignee avatar + priority + due date
     var foot = document.createElement('div');
@@ -223,7 +229,8 @@
     var userLink = content.querySelector(':scope > .assigned_to .value a.user, :scope > .assigned_to .value a');
     var name = userLink ? userLink.textContent.trim() : fieldValue(content, 'assigned_to');
     // grouped by 担当者: the swimlane title already shows who it is; unassigned = no avatar at all (§6.8)
-    if (content.querySelector(':scope > .assigned_to') && groupBy() !== 'assigned_to' && name && name !== '-') {
+    var activeGroup = currentGroupBy !== undefined ? currentGroupBy : groupBy();
+    if (content.querySelector(':scope > .assigned_to') && activeGroup !== 'assigned_to' && name && name !== '-') {
       foot.appendChild(avatar(name, GB.t('board.assignee', { name: name })));
     }
     var cls = inner ? inner.className : '';
@@ -501,10 +508,9 @@
       if (e.target.closest && e.target.closest('#query_form')) later();
     });
     if (window.ResizeObserver) {
-      // anything above the board that changes height (filter card, project header row added by other
-      // features, page header) changes the size of one of these
+      // anything above the board that changes height (filter card, page header)
       var ro = new ResizeObserver(later);
-      ['query_form', 'content', 'main', 'header', 'top-menu', 'wrapper'].forEach(function (idName) {
+      ['query_form', 'header', 'top-menu'].forEach(function (idName) {
         var el = document.getElementById(idName);
         if (el) ro.observe(el);
       });
@@ -606,6 +612,11 @@
 
   function buildHeads() {
     if (!heads) return;
+    var mq = phoneQuery();
+    if (!mq || !mq.matches) {
+      heads.bar.classList.remove('is-shown');
+      return;
+    }
     var track = heads.track;
     var table = heads.table;
     while (track.firstChild) track.removeChild(track.firstChild);
@@ -658,7 +669,12 @@
         scroller.addEventListener('scroll', syncHeads, { passive: true });
         // the columns are measured once the stylesheets have sized them (the first pass can run before that,
         // which left the copy with 85px columns far off to the left)
-        if (window.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(buildHeads); }).observe(table);
+        if (window.ResizeObserver) {
+          new ResizeObserver(function () {
+            var mq2 = phoneQuery();
+            if (mq2 && mq2.matches) requestAnimationFrame(buildHeads);
+          }).observe(table);
+        }
         window.addEventListener('load', function () { requestAnimationFrame(buildHeads); });
       }
       if (!document.body.dataset.gbHeads) {
@@ -752,18 +768,22 @@
 
   // ⇄ (Tabler "arrows-left-right", same stroke style as Redmine's sprite): "move between columns", unlike the
   // → that marks 通常 priority on the same card
+  var moveIconTpl = null;
   function moveIcon() {
-    var ns = 'http://www.w3.org/2000/svg';
-    var svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('class', 'icon-svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('aria-hidden', 'true');
-    ['M21 17H3', 'M6 10L3 7l3-3', 'M3 7h18', 'M18 20l3-3-3-3'].forEach(function (d) {
-      var path = document.createElementNS(ns, 'path');
-      path.setAttribute('d', d);
-      svg.appendChild(path);
-    });
-    return svg;
+    if (!moveIconTpl) {
+      var ns = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('class', 'icon-svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      ['M21 17H3', 'M6 10L3 7l3-3', 'M3 7h18', 'M18 20l3-3-3-3'].forEach(function (d) {
+        var path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', d);
+        svg.appendChild(path);
+      });
+      moveIconTpl = svg;
+    }
+    return moveIconTpl.cloneNode(true);
   }
 
   function statusCells(card) {
@@ -935,40 +955,70 @@
     start.focus({ preventScroll: true });
   }
 
-  function addMoveButton(card, header) {
-    if (header.querySelector('.gb-card-move')) return;
-    if (statusCells(card).length < 2) return;
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'gb-card-move';
-    btn.setAttribute('aria-haspopup', 'menu');
-    btn.setAttribute('aria-expanded', 'false');
-    var td = card.closest('td.issue-card-receiver');
-    btn.setAttribute('aria-label', GB.t('board.moveLabel', { status: td ? cellName(td) : '' }));
-    btn.title = GB.t('board.moveTitle'); // sighted mouse users learn the button from its tooltip (removed while the menu is open)
-    btn.appendChild(moveIcon());
-    // keep the plugin's drag handle and context menu from treating the button as a card click
-    btn.addEventListener('mousedown', function (e) { e.stopPropagation(); });
-    btn.addEventListener('click', function (e) {
+  function bindMoveDelegation(table) {
+    if (!table || table.dataset.gbMoveDelegated) return;
+    table.dataset.gbMoveDelegated = '1';
+    // Capture phase stops mousedown before it reaches the card's jQuery UI draggable listener
+    table.addEventListener('mousedown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('.gb-card-move')) e.stopPropagation();
+    }, true);
+    table.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest && e.target.closest('.gb-card-move');
+      if (!btn) return;
+      var card = btn.closest('.issue-card[data-issue-id]');
+      if (!card) return;
       e.preventDefault();
       e.stopPropagation();
       if (moveMenu && moveMenu.gbButton === btn) closeMoveMenu(true);
       else openMoveMenu(btn, card);
     });
-    btn.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openMoveMenu(btn, card); }
+    table.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      var btn = e.target && e.target.closest && e.target.closest('.gb-card-move');
+      if (!btn) return;
+      var card = btn.closest('.issue-card[data-issue-id]');
+      if (!card) return;
+      e.preventDefault();
+      openMoveMenu(btn, card);
     });
+  }
+
+  function addMoveButton(card, header, statusName, moveTitle) {
+    if (header.querySelector('.gb-card-move')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'gb-card-move';
+    btn.setAttribute('aria-haspopup', 'menu');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', GB.t('board.moveLabel', { status: statusName }));
+    btn.title = moveTitle;
+    btn.appendChild(moveIcon());
     var menuBtn = header.querySelector('.js-contextmenu');
     header.insertBefore(btn, menuBtn || null);
   }
 
-  function decorateMoveButtons() {
+  function decorateMoveButtons(root) {
     if (moveMenu && !document.body.contains(moveMenu.gbButton)) closeMoveMenu(false);
-    if (document.querySelector('.issue-card[data-issue-id]')) liveRegion();
-    document.querySelectorAll('.issue-card[data-issue-id]').forEach(function (card) {
-      var header = card.querySelector('.card-content > .header');
-      if (header) addMoveButton(card, header);
+    var hasAnyCard = false;
+    var moveTitle = GB.t('board.moveTitle');
+    (root || document).querySelectorAll('table.issues-panel').forEach(function (table) {
+      bindMoveDelegation(table);
+      table.querySelectorAll('tr').forEach(function (row) {
+        var cells = Array.prototype.filter.call(row.children, function (c) {
+          return c.matches && c.matches('td.issue-card-receiver[data-status-id]');
+        });
+        if (cells.length < 2) return;
+        cells.forEach(function (td) {
+          var statusName = cellName(td);
+          td.querySelectorAll('.issue-card[data-issue-id]').forEach(function (card) {
+            hasAnyCard = true;
+            var header = card.querySelector('.card-content > .header');
+            if (header) addMoveButton(card, header, statusName, moveTitle);
+          });
+        });
+      });
     });
+    if (hasAnyCard) liveRegion();
   }
 
   // ---- 「完了も表示」: the plugin shows a column per status the status filter lets through, and the default
@@ -1113,8 +1163,9 @@
       if (decorated[id]) { delete dueCache[id]; delete dueRequested[id]; }
       decorated[id] = true;
     });
-    cards.forEach(decorateCard);
-    decorateMoveButtons();
+    var currentGroupBy = groupBy();
+    cards.forEach(function (card) { decorateCard(card, currentGroupBy); });
+    decorateMoveButtons(root);
     loadDueDates(cards);
     watchPreview();
     sizeModal();
